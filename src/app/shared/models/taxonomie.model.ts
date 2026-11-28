@@ -49,6 +49,7 @@ export const TYPES_PAR_CATEGORIE = {
     'calendrier',
     'chargement',
     'etapes',
+    'navigation-mobile',
   ],
   bloc: [
     'navbar',

@@ -1,0 +1,197 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.nav {
+  --i: 0;
+  --n: 5;
+  --d: calc(var(--ngs-duration, 160ms) * 2.5);
+  position: relative;
+  display: block;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.nav[data-fixe='true'] {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+}
+.nav__liste {
+  position: relative;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav__element {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+.nav__onglet {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 3.5rem;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font: inherit;
+  font-size: 0.7rem;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--d) ease;
+}
+.nav__onglet[data-actif='true'] {
+  color: var(--ngs-color-action, #0b0b0c);
+}
+.nav__onglet:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: -4px;
+  border-radius: var(--ngs-radius, 10px);
+}
+.nav__icone {
+  width: 1.4rem;
+  height: 1.4rem;
+  transition: transform var(--d) cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.nav__libelle {
+  white-space: nowrap;
+}
+.nav__badge {
+  position: absolute;
+  top: 4px;
+  left: calc(50% + 0.35rem);
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--ngs-color-danger, #b42318);
+  color: var(--ngs-color-surface, #ffffff);
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1.1rem;
+  text-align: center;
+}
+
+.nav {
+  border-top: 1px solid color-mix(in srgb, var(--ngs-color-border, #8a8a93) 35%%, transparent);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.nav__liste {
+  align-items: stretch;
+}
+.nav__centre {
+  position: relative;
+  display: flex;
+  flex: 0 0 4.25rem;
+  justify-content: center;
+}
+.nav__creer {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-top: -1.25rem;
+  padding: 0;
+  border: 0.25rem solid var(--ngs-color-surface, #ffffff);
+  border-radius: 50%;
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  cursor: pointer;
+  transition: transform var(--d) cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.nav__creer:active {
+  transform: scale(0.94);
+}
+.nav__creer:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 2px;
+}
+.nav__creer-icone {
+  width: 1.5rem;
+  height: 1.5rem;
+  transition: transform var(--d) cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.nav[data-ouvert='true'] .nav__creer-icone {
+  transform: rotate(45deg);
+}
+.nav__actions {
+  position: absolute;
+  top: 0.5rem;
+  left: 50%;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav__action-element {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.nav__action {
+  position: absolute;
+  top: -1.375rem;
+  left: -1.375rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--ngs-color-border, #8a8a93) 35%%, transparent);
+  border-radius: 50%;
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.4);
+  transition:
+    transform var(--d) cubic-bezier(0.3, 1.4, 0.5, 1),
+    opacity var(--d) ease,
+    visibility 0s var(--d);
+}
+.nav[data-ouvert='true'] .nav__action {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(calc(var(--ax) * 4.75rem), calc(var(--ay) * 4.75rem)) scale(1);
+  transition-delay: 0s;
+}
+.nav__action:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 2px;
+}
+.nav__action-icone {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+/* Mouvement réduit ou animations coupées : les changements d'onglet sont immédiats. */
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .nav * {
+    transition: none !important;
+  }
+}
+:host(.ngs-sans-animation) .nav,
+:host(.ngs-sans-animation) .nav *,
+:host-context(.ngs-sans-animation) .nav,
+:host-context(.ngs-sans-animation) .nav * {
+  transition: none !important;
+}

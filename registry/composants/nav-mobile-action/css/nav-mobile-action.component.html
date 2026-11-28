@@ -1,0 +1,116 @@
+<nav
+  class="nav"
+  [attr.aria-label]="libelle()"
+  [attr.data-fixe]="fixe()"
+  [style.--i]="indexActif()"
+  [style.--n]="nombre()"
+  [attr.data-ouvert]="ouvert()"
+  (keydown.escape)="fermer()"
+>
+  <ul class="nav__liste">
+    @for (onglet of rangee(); track $index) {
+      @if (onglet) {
+        <li class="nav__element" [attr.data-actif]="onglet.index === indexActif()">
+          @if (onglet.route) {
+            <a
+              class="nav__onglet"
+              [routerLink]="onglet.route"
+              routerLinkActive
+              ariaCurrentWhenActive="page"
+              [attr.data-actif]="onglet.index === indexActif()"
+              [attr.aria-label]="onglet.etiquette"
+              (isActiveChange)="surActivation(onglet.index, $event)"
+            >
+              <svg class="nav__icone" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  [attr.d]="onglet.trace"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="nav__libelle">{{ onglet.libelle }}</span>
+              @if (onglet.badge) {
+                <span class="nav__badge" aria-hidden="true">{{ onglet.badgeTexte }}</span>
+              }
+            </a>
+          } @else {
+            <button
+              type="button"
+              class="nav__onglet"
+              [attr.data-actif]="onglet.index === indexActif()"
+              [attr.aria-current]="onglet.index === indexActif() ? 'page' : null"
+              [attr.aria-label]="onglet.etiquette"
+              (click)="choisir(onglet.index)"
+            >
+              <svg class="nav__icone" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  [attr.d]="onglet.trace"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="nav__libelle">{{ onglet.libelle }}</span>
+              @if (onglet.badge) {
+                <span class="nav__badge" aria-hidden="true">{{ onglet.badgeTexte }}</span>
+              }
+            </button>
+          }
+        </li>
+      } @else {
+        <li class="nav__centre">
+          <button
+            type="button"
+            class="nav__creer"
+            [attr.aria-label]="libelleCreer()"
+            [attr.aria-expanded]="elementsActions().length > 0 ? ouvert() : null"
+            [attr.aria-controls]="elementsActions().length > 0 ? idMenu : null"
+            (click)="basculer()"
+          >
+            <svg class="nav__creer-icone" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 5v14M5 12h14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          @if (elementsActions().length > 0) {
+            <ul class="nav__actions" [id]="idMenu">
+              @for (item of elementsActions(); track item.index) {
+                <li class="nav__action-element" [style.--ax]="item.ax" [style.--ay]="item.ay">
+                  <button
+                    type="button"
+                    class="nav__action"
+                    [attr.aria-label]="item.libelle"
+                    [attr.title]="item.libelle"
+                    [attr.tabindex]="ouvert() ? null : -1"
+                    (click)="choisirAction(item.index)"
+                  >
+                    <svg class="nav__action-icone" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        [attr.d]="item.trace"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        </li>
+      }
+    }
+  </ul>
+</nav>

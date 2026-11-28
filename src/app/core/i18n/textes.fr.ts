@@ -263,6 +263,7 @@ export const LIBELLES_TYPE: Record<TypeRessource, string> = {
   calendrier: $localize`:@@type.calendrier:Calendrier`,
   chargement: $localize`:@@type.chargement:Chargement`,
   etapes: $localize`:@@type.etapes:Étapes`,
+  'navigation-mobile': $localize`:@@type.navigation-mobile:Navigation mobile`,
   navbar: $localize`:@@type.navbar:Navbar`,
   footer: $localize`:@@type.footer:Footer`,
   hero: $localize`:@@type.hero:Hero`,

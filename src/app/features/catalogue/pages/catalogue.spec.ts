@@ -11,6 +11,12 @@ import { routes } from '../../../app.routes';
 
 /** Nombre de ressources du vrai registre du dépôt (le build du registre l'écrit : il grandit avec lui). */
 const TOTAL = compteurs.total;
+/** Cases montrées avant « Afficher plus » (lot de l'explorateur : 24). */
+const LOT = 24;
+const PREMIER_LOT = Math.min(TOTAL, LOT);
+const COMPTE_TOTAL = `${TOTAL} ressources`;
+/** Ligne de compte sans filtre : « 28 ressources », ou « 24 sur 31 ressources » au-delà d'un lot. */
+const COMPTE = TOTAL > LOT ? TEXTES_CATALOGUE.page(LOT, COMPTE_TOTAL) : COMPTE_TOTAL;
 
 /** La page /catalogue et ses filtres, avec le vrai registre du dépôt. */
 describe('page catalogue', () => {
@@ -51,8 +57,8 @@ describe('page catalogue', () => {
   it('affiche toutes les ressources et le titre de la page', async () => {
     await ouvrir('/catalogue');
     expect(page().querySelector('h1')?.textContent).toBe(TEXTES.pages.catalogue.h1);
-    expect(slugs()).toHaveLength(TOTAL);
-    expect(statut()).toBe(`${TOTAL} ressources`);
+    expect(slugs()).toHaveLength(PREMIER_LOT);
+    expect(statut()).toBe(COMPTE);
   });
 
   it('lit les filtres dans l’URL : type, secteur et option animée, avec leurs compteurs', async () => {
@@ -129,6 +135,15 @@ describe('page catalogue', () => {
       'champ-email',
       'curseur',
       'interrupteur',
+      'nav-mobile-action',
+      'nav-mobile-creation',
+      'nav-mobile-encoche',
+      'nav-mobile-outils',
+      'nav-mobile-ligne',
+      'nav-mobile-etiree',
+      'nav-mobile-point',
+      'nav-mobile-capsule',
+      'nav-mobile-repliable',
       'notifications',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
@@ -146,7 +161,7 @@ describe('page catalogue', () => {
       ?.click();
     await stabiliser();
     expect(url()).toBe('/catalogue');
-    expect(slugs()).toHaveLength(TOTAL);
+    expect(slugs()).toHaveLength(PREMIER_LOT);
   });
 
   it('annonce l’absence de résultat et propose d’effacer les filtres', async () => {
@@ -158,12 +173,12 @@ describe('page catalogue', () => {
     page().querySelector<HTMLButtonElement>('.ngs-state button')?.click();
     await stabiliser();
     expect(url()).toBe('/catalogue');
-    expect(slugs()).toHaveLength(TOTAL);
+    expect(slugs()).toHaveLength(PREMIER_LOT);
   });
 
   it('ignore les paramètres inconnus au lieu d’échouer', async () => {
     await ouvrir('/catalogue?type=zzz&secteur=lune&c=chaises&tri=hasard');
-    expect(slugs()).toHaveLength(TOTAL);
+    expect(slugs()).toHaveLength(PREMIER_LOT);
   });
 
   it('reste indexable sans filtre, passe en noindex avec un filtre', async () => {
@@ -215,7 +230,7 @@ describe('page catalogue', () => {
     echec = false;
     page().querySelector<HTMLButtonElement>('[role="alert"] button')?.click();
     await stabiliser();
-    expect(slugs()).toHaveLength(TOTAL);
+    expect(slugs()).toHaveLength(PREMIER_LOT);
   });
 
   it('montre le squelette tant que l’index se charge', async () => {
@@ -237,7 +252,7 @@ describe('page catalogue', () => {
     expect(statut()).toBe(TEXTES.etats.chargement);
     finir();
     await stabiliser();
-    expect(slugs()).toHaveLength(TOTAL);
+    expect(slugs()).toHaveLength(PREMIER_LOT);
   });
 });
 
