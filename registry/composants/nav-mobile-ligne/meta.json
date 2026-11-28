@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "slug": "nav-mobile-ligne",
+  "categorie": "composant",
+  "type": "navigation-mobile",
+  "titre": {
+    "fr": "Navigation mobile à ligne glissante"
+  },
+  "description": {
+    "fr": "Barre du bas : un trait glisse au-dessus de l'onglet actif, dont le libellé apparaît. Liens du routeur ou boutons, pastilles."
+  },
+  "secteurs": [],
+  "tags": ["navigation", "mobile", "barre-du-bas", "onglets", "tab-bar"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Au changement d'onglet, le trait glisse jusqu'au nouvel onglet ; son icône monte d'un cran et son libellé apparaît, ceux de l'ancien s'effacent."
+    },
+    "moments": ["changement"],
+    "technique": "transitions CSS lues dans deux variables posées sur la barre, --i (onglet actif) et --n (nombre d'onglets) ; aucune bibliothèque"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-11-28",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

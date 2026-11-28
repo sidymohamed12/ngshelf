@@ -1,0 +1,65 @@
+{
+  "usage": "<ngs-nav-mobile-repliable\n  [elements]=\"[\n    { libelle: 'Accueil', icone: 'accueil' },\n    { libelle: 'Boîte de réception', icone: 'boite', badge: 1 },\n    { libelle: 'Mes tickets', icone: 'cible' },\n    { libelle: 'Projets', icone: 'cube' }\n  ]\"\n  [(actif)]=\"element\"\n  (rechercher)=\"ouvrirRecherche()\"\n  fixe\n/>",
+  "api": [
+    {
+      "nom": "elements",
+      "type": "input.required<readonly ElementMenu[]>()",
+      "defaut": "—",
+      "role": "Éléments du menu : { libelle, icone, badge? }. Les premiers vont dans la barre repliée, tous dans la liste. Icônes fournies : accueil, boite, cible, cube, couches, reglages, chevrons, recherche, profil, calendrier, dossier, cloche."
+    },
+    {
+      "nom": "actif",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Index de l’élément actif, à lier avec [(actif)]."
+    },
+    {
+      "nom": "ouvert",
+      "type": "model<boolean>()",
+      "defaut": "true",
+      "role": "true : menu déployé en liste ; false : replié en barre d’icônes. Échap replie ; choisir une ligne replie aussi."
+    },
+    {
+      "nom": "visibles",
+      "type": "input<number>()",
+      "defaut": "3",
+      "role": "Nombre d’éléments gardés dans la barre repliée ; le bouton de dépliage s’y ajoute."
+    },
+    {
+      "nom": "libelle",
+      "type": "input<string>()",
+      "defaut": "'Navigation principale'",
+      "role": "Nom du menu pour les lecteurs d’écran."
+    },
+    {
+      "nom": "libelleDeplier",
+      "type": "input<string>()",
+      "defaut": "'Déplier le menu'",
+      "role": "Nom du bouton de dépliage de la barre."
+    },
+    {
+      "nom": "libelleRecherche",
+      "type": "input<string>()",
+      "defaut": "'Rechercher'",
+      "role": "Nom du bouton de recherche."
+    },
+    {
+      "nom": "fixe",
+      "type": "input<boolean>()",
+      "defaut": "false",
+      "role": "true : fixé en bas de l’écran, au-dessus de la zone de sécurité de l’iPhone. Prévoyez alors une marge en bas du contenu."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : changements sans animation (aussi : classe .ngs-sans-animation sur un parent, ou mouvement réduit du système)."
+    },
+    {
+      "nom": "rechercher",
+      "type": "output<void>()",
+      "defaut": "—",
+      "role": "Clic sur le bouton de recherche."
+    }
+  ]
+}

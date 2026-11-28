@@ -1,0 +1,84 @@
+<nav
+  class="relative block [--i:0] [--n:5] [--d:calc(var(--ngs-duration)*3)] data-[fixe=true]:fixed data-[fixe=true]:z-40 motion-reduce:[&,&_*]:transition-none! in-[.ngs-sans-animation]:[&,&_*]:transition-none! m-3 mb-[calc(.75rem+env(safe-area-inset-bottom))] rounded-full bg-ngs-text p-1.5 data-[fixe=true]:inset-x-3 data-[fixe=true]:bottom-[calc(.75rem+env(safe-area-inset-bottom))] data-[fixe=true]:m-0"
+  [attr.aria-label]="libelle()"
+  [attr.data-fixe]="fixe()"
+  [style.--i]="indexActif()"
+  [style.--n]="nombre()"
+>
+  <span
+    class="absolute top-1.5 left-[calc(.375rem+(100%-.75rem)/var(--n)*(var(--i)+.5)-1.375rem)] size-11 rounded-full bg-ngs-surface transition-[left] duration-(--d) ease-[cubic-bezier(.5,1.4,.5,1)]"
+    aria-hidden="true"
+  ></span>
+  <ul class="relative m-0 flex list-none p-0">
+    @for (onglet of elements(); track onglet.index) {
+      <li class="flex min-w-0 flex-1" [attr.data-actif]="onglet.index === indexActif()">
+        @if (onglet.route) {
+          <a
+            class="group/onglet relative z-[1] grid min-h-11 flex-1 cursor-pointer place-items-center content-center gap-0.5 border-0 bg-transparent p-0 font-[inherit] text-[.7rem] text-[color-mix(in_srgb,var(--color-ngs-surface)_65%,transparent)] no-underline [-webkit-tap-highlight-color:transparent] transition-colors duration-(--d) focus-visible:rounded-full focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ngs-surface data-[actif=true]:text-ngs-text"
+            [routerLink]="onglet.route"
+            routerLinkActive
+            ariaCurrentWhenActive="page"
+            [attr.data-actif]="onglet.index === indexActif()"
+            [attr.aria-label]="onglet.etiquette"
+            (isActiveChange)="surActivation(onglet.index, $event)"
+          >
+            <svg
+              class="size-[1.4rem] transition-transform duration-(--d) ease-[cubic-bezier(.3,1.4,.5,1)]"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                [attr.d]="onglet.trace"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="sr-only">{{ onglet.libelle }}</span>
+            @if (onglet.badge) {
+              <span
+                class="absolute top-0 left-[calc(50%+.35rem)] h-[1.1rem] min-w-[1.1rem] rounded-full bg-ngs-danger px-[.3rem] text-center text-[.65rem] leading-[1.1rem] font-semibold text-ngs-surface shadow-[0_0_0_2px_var(--color-ngs-text)]"
+                aria-hidden="true"
+                >{{ onglet.badgeTexte }}</span
+              >
+            }
+          </a>
+        } @else {
+          <button
+            type="button"
+            class="group/onglet relative z-[1] grid min-h-11 flex-1 cursor-pointer place-items-center content-center gap-0.5 border-0 bg-transparent p-0 font-[inherit] text-[.7rem] text-[color-mix(in_srgb,var(--color-ngs-surface)_65%,transparent)] no-underline [-webkit-tap-highlight-color:transparent] transition-colors duration-(--d) focus-visible:rounded-full focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ngs-surface data-[actif=true]:text-ngs-text"
+            [attr.data-actif]="onglet.index === indexActif()"
+            [attr.aria-current]="onglet.index === indexActif() ? 'page' : null"
+            [attr.aria-label]="onglet.etiquette"
+            (click)="choisir(onglet.index)"
+          >
+            <svg
+              class="size-[1.4rem] transition-transform duration-(--d) ease-[cubic-bezier(.3,1.4,.5,1)]"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                [attr.d]="onglet.trace"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="sr-only">{{ onglet.libelle }}</span>
+            @if (onglet.badge) {
+              <span
+                class="absolute top-0 left-[calc(50%+.35rem)] h-[1.1rem] min-w-[1.1rem] rounded-full bg-ngs-danger px-[.3rem] text-center text-[.65rem] leading-[1.1rem] font-semibold text-ngs-surface shadow-[0_0_0_2px_var(--color-ngs-text)]"
+                aria-hidden="true"
+                >{{ onglet.badgeTexte }}</span
+              >
+            }
+          </button>
+        }
+      </li>
+    }
+  </ul>
+</nav>

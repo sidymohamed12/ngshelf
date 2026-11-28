@@ -1,0 +1,117 @@
+<nav
+  class="relative block px-3 pt-3 pb-[calc(.75rem+env(safe-area-inset-bottom))] [--i:0] [--bx:0] [--d:calc(var(--ngs-duration)*3)] [--fond:color-mix(in_srgb,var(--color-ngs-text)_92%,transparent)] [--vif:var(--color-ngs-surface)] [--discret:color-mix(in_srgb,var(--color-ngs-surface)_55%,transparent)] data-[fixe=true]:fixed data-[fixe=true]:inset-x-0 data-[fixe=true]:bottom-0 data-[fixe=true]:z-40 motion-reduce:[&,&_*]:transition-none! in-[.ngs-sans-animation]:[&,&_*]:transition-none!"
+  [attr.aria-label]="libelle()"
+  [attr.data-fixe]="fixe()"
+  [attr.data-ouvert]="ouvert()"
+  [attr.data-glisse]="glisse()"
+  [attr.data-hors-barre]="horsBarre()"
+  [style.--i]="indexActif()"
+  [style.--bx]="bulleX()"
+  (keydown.escape)="replier()"
+>
+  <div class="relative flex items-end gap-3">
+    <div class="grid min-w-0 flex-1 items-end justify-items-start">
+      <ul
+        class="relative col-start-1 row-start-1 m-0 flex touch-none list-none gap-0.5 rounded-full p-[.3rem] select-none origin-bottom-left bg-(--fond) text-(--discret) transition-[opacity,scale,filter,visibility] duration-(--d) ease-[cubic-bezier(.3,1,.4,1)] in-data-[ouvert=true]:invisible in-data-[ouvert=true]:scale-80 in-data-[ouvert=true]:opacity-0 in-data-[ouvert=true]:blur-[6px]"
+        [attr.inert]="ouvert() ? '' : null"
+        (pointerdown)="debutGlisse($event)"
+        (pointermove)="glissement($event)"
+        (pointerup)="finGlisse($event)"
+        (pointercancel)="annulerGlisse()"
+        (pointerleave)="annulerGlisse()"
+      >
+        <li class="absolute top-[.3rem] left-[.3rem] h-10 w-11 rounded-full bg-[color-mix(in_srgb,var(--vif)_16%,transparent)] translate-x-[calc(var(--i)*2.875rem)] transition-[translate,opacity] duration-(--d) ease-[cubic-bezier(.3,1.3,.5,1)] in-data-[hors-barre=true]:opacity-0" aria-hidden="true"></li>
+        <li class="pointer-events-none absolute top-[.3rem] left-0 size-10 rounded-full bg-[color-mix(in_srgb,var(--vif)_32%,transparent)] translate-x-[calc(var(--bx)*1px-1.25rem)] scale-50 opacity-0 transition-[opacity,scale] duration-(--d) ease-[cubic-bezier(.3,1.4,.5,1)] in-data-[glisse=true]:scale-100 in-data-[glisse=true]:opacity-100" aria-hidden="true"></li>
+        @for (element of dansBarre(); track element.index) {
+          <li class="flex">
+            <button
+              type="button"
+              class="relative z-[1] grid h-10 w-11 cursor-pointer place-items-center border-0 bg-transparent p-0 text-inherit [-webkit-tap-highlight-color:transparent] transition-colors duration-(--d) focus-visible:rounded-full focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ngs-action data-[actif=true]:text-(--vif)"
+              data-position
+              [attr.data-actif]="element.index === indexActif()"
+              [attr.aria-current]="element.index === indexActif() ? 'page' : null"
+              [attr.aria-label]="element.etiquette"
+              (click)="choisir(element.index)"
+            >
+              <svg class="size-[1.3rem]" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  [attr.d]="element.trace"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              @if (element.badge) {
+                <span class="absolute top-[.55rem] right-[.8rem] size-2 rounded-full bg-ngs-danger" aria-hidden="true"></span>
+              }
+            </button>
+          </li>
+        }
+        <li class="flex">
+          <button
+            type="button"
+            class="relative z-[1] grid h-10 w-11 cursor-pointer place-items-center border-0 bg-transparent p-0 text-inherit [-webkit-tap-highlight-color:transparent] transition-colors duration-(--d) focus-visible:rounded-full focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ngs-action data-[actif=true]:text-(--vif)"
+            data-position
+            [attr.aria-label]="libelleDeplier()"
+            [attr.aria-expanded]="ouvert()"
+            [attr.aria-controls]="idListe"
+            (click)="deplier()"
+          >
+            <svg class="size-[1.3rem]" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                [attr.d]="traceChevrons"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </li>
+      </ul>
+      <ul class="col-start-1 row-start-1 m-0 grid w-[min(100%,14rem)] list-none gap-0.5 rounded-3xl border border-[color-mix(in_srgb,var(--vif)_12%,transparent)] bg-(--fond) p-1.5 text-(--discret) origin-bottom-left invisible scale-[.55] opacity-0 blur-[8px] transition-[opacity,scale,filter,visibility] duration-(--d) ease-[cubic-bezier(.3,1.2,.4,1)] in-data-[ouvert=true]:visible in-data-[ouvert=true]:scale-100 in-data-[ouvert=true]:opacity-100 in-data-[ouvert=true]:blur-none" [id]="idListe" [attr.inert]="ouvert() ? null : ''">
+        @for (element of affiches(); track element.index) {
+          <li>
+            <button
+              type="button"
+              class="flex h-10 w-full cursor-pointer items-center gap-3 rounded-[.9rem] border-0 bg-transparent px-3 text-left font-[inherit] text-[.85rem] text-inherit transition-colors duration-(--d) hover:bg-[color-mix(in_srgb,var(--vif)_8%,transparent)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ngs-action data-[actif=true]:bg-[color-mix(in_srgb,var(--vif)_12%,transparent)] data-[actif=true]:text-(--vif)"
+              [attr.data-actif]="element.index === indexActif()"
+              [attr.aria-current]="element.index === indexActif() ? 'page' : null"
+              (click)="choisirDansListe(element.index)"
+            >
+              <svg class="size-5 flex-none" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  [attr.d]="element.trace"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="truncate">{{ element.libelle }}</span>
+              @if (element.badge) {
+                <span class="ml-auto text-xs opacity-80">{{ element.badgeTexte }}</span>
+              }
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+    <button type="button" class="grid size-11 flex-none cursor-pointer place-items-center rounded-full border-0 bg-(--fond) p-0 text-(--vif) [-webkit-tap-highlight-color:transparent] transition-[scale] duration-(--d) active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ngs-action" [attr.aria-label]="libelleRecherche()" (click)="rechercher.emit()">
+      <svg class="size-5" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          [attr.d]="traceRecherche"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  </div>
+</nav>

@@ -1,0 +1,64 @@
+<nav
+  class="nav"
+  [attr.aria-label]="libelle()"
+  [attr.data-fixe]="fixe()"
+  [style.--i]="indexActif()"
+  [style.--n]="nombre()"
+>
+  <ul class="nav__liste">
+    @for (onglet of elements(); track onglet.index) {
+      <li class="nav__element" [attr.data-actif]="onglet.index === indexActif()">
+        @if (onglet.route) {
+          <a
+            class="nav__onglet"
+            [routerLink]="onglet.route"
+            routerLinkActive
+            ariaCurrentWhenActive="page"
+            [attr.data-actif]="onglet.index === indexActif()"
+            [attr.aria-label]="onglet.etiquette"
+            (isActiveChange)="surActivation(onglet.index, $event)"
+          >
+            <svg class="nav__icone" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                [attr.d]="onglet.trace"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="nav__libelle">{{ onglet.libelle }}</span>
+            @if (onglet.badge) {
+              <span class="nav__badge" aria-hidden="true">{{ onglet.badgeTexte }}</span>
+            }
+          </a>
+        } @else {
+          <button
+            type="button"
+            class="nav__onglet"
+            [attr.data-actif]="onglet.index === indexActif()"
+            [attr.aria-current]="onglet.index === indexActif() ? 'page' : null"
+            [attr.aria-label]="onglet.etiquette"
+            (click)="choisir(onglet.index)"
+          >
+            <svg class="nav__icone" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                [attr.d]="onglet.trace"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="nav__libelle">{{ onglet.libelle }}</span>
+            @if (onglet.badge) {
+              <span class="nav__badge" aria-hidden="true">{{ onglet.badgeTexte }}</span>
+            }
+          </button>
+        }
+      </li>
+    }
+  </ul>
+</nav>

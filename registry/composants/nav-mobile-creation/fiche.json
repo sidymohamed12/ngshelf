@@ -1,0 +1,77 @@
+{
+  "usage": "<ngs-nav-mobile-creation\n  [onglets]=\"[\n    { libelle: 'Agenda', icone: 'calendrier' },\n    { libelle: 'Piles', icone: 'pile' },\n    { libelle: 'Contacts', icone: 'profil' },\n    { libelle: 'Fichiers', icone: 'dossier' }\n  ]\"\n  [outils]=\"[{ libelle: 'Note', icone: 'note' }, { libelle: 'Liste', icone: 'liste' }]\"\n  [(actif)]=\"onglet\"\n  (outil)=\"surOutil($event)\"\n  fixe\n/>",
+  "api": [
+    {
+      "nom": "onglets",
+      "type": "input.required<readonly OngletNav[]>()",
+      "defaut": "—",
+      "role": "Onglets en icônes : { libelle, icone, badge? }. Le libellé sert de nom accessible. Icônes fournies : calendrier, pile, profil, dossier, plus, note, liste, photo, scan, voix, croquis, accueil, recherche. De 3 à 5 onglets."
+    },
+    {
+      "nom": "outils",
+      "type": "input.required<readonly OutilNav[]>()",
+      "defaut": "—",
+      "role": "Outils de la grille : { libelle, icone }, avec les mêmes icônes que les onglets."
+    },
+    {
+      "nom": "actif",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Index de l’onglet actif, à lier avec [(actif)]."
+    },
+    {
+      "nom": "ouvert",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Panneau d’outils ouvert ; Échap le referme."
+    },
+    {
+      "nom": "colonnes",
+      "type": "input<number>()",
+      "defaut": "3",
+      "role": "Nombre de colonnes de la grille d’outils."
+    },
+    {
+      "nom": "libelle",
+      "type": "input<string>()",
+      "defaut": "'Navigation principale'",
+      "role": "Nom de la navigation pour les lecteurs d’écran."
+    },
+    {
+      "nom": "libelleOuvrir",
+      "type": "input<string>()",
+      "defaut": "'Créer'",
+      "role": "Nom du bouton « + » quand le panneau est fermé."
+    },
+    {
+      "nom": "libelleFermer",
+      "type": "input<string>()",
+      "defaut": "'Fermer'",
+      "role": "Nom du bouton quand le panneau est ouvert."
+    },
+    {
+      "nom": "libelleOutils",
+      "type": "input<string>()",
+      "defaut": "'Créer'",
+      "role": "Nom du panneau pour les lecteurs d’écran."
+    },
+    {
+      "nom": "fixe",
+      "type": "input<boolean>()",
+      "defaut": "false",
+      "role": "true : barre fixée en bas de l’écran, au-dessus de la zone de sécurité de l’iPhone. Prévoyez alors une marge en bas du contenu."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : changements sans animation (aussi : classe .ngs-sans-animation sur un parent, ou mouvement réduit du système)."
+    },
+    {
+      "nom": "outil",
+      "type": "output<number>()",
+      "defaut": "—",
+      "role": "Index de l’outil choisi ; le panneau se referme."
+    }
+  ]
+}
