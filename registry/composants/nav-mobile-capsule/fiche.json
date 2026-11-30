@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-nav-mobile-capsule\n  [onglets]=\"[\n    { libelle: 'Accueil', icone: 'accueil', route: '/' },\n    { libelle: 'Recherche', icone: 'recherche', route: '/recherche' },\n    { libelle: 'Messages', icone: 'messages', route: '/messages', badge: 3 },\n    { libelle: 'Profil', icone: 'profil', route: '/profil' }\n  ]\"\n  fixe\n/>",
+  "api": [
+    {
+      "nom": "onglets",
+      "type": "input.required<readonly OngletNav[]>()",
+      "defaut": "—",
+      "role": "Onglets : { libelle, icone, route?, badge? }. Avec `route`, l’onglet est un lien et devient actif tout seul quand sa route l’est ; sans, c’est un bouton. Icônes fournies : accueil, recherche, favoris, messages, profil, panier, calendrier, plus, camera, note, micro. De 3 à 5 onglets."
+    },
+    {
+      "nom": "actif",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Index de l’onglet actif, à lier avec [(actif)]."
+    },
+    {
+      "nom": "libelle",
+      "type": "input<string>()",
+      "defaut": "'Navigation principale'",
+      "role": "Nom de la navigation pour les lecteurs d’écran."
+    },
+    {
+      "nom": "fixe",
+      "type": "input<boolean>()",
+      "defaut": "false",
+      "role": "true : barre fixée en bas de l’écran, au-dessus de la zone de sécurité de l’iPhone. Prévoyez alors une marge en bas du contenu."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : changements d’onglet sans animation (aussi : classe .ngs-sans-animation sur un parent, ou mouvement réduit du système)."
+    }
+  ]
+}

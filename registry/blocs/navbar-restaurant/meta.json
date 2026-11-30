@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slug": "navbar-restaurant",
+  "categorie": "bloc",
+  "type": "navbar",
+  "titre": {
+    "fr": "Barre de navigation"
+  },
+  "description": {
+    "fr": "Une navbar qui s’adapte à la largeur de son conteneur (container queries) : liens en ligne, ou menu repliable annoncé."
+  },
+  "tags": ["navbar", "navigation", "header", "menu", "restaurant"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "À l’affichage, la barre descend de 8 px, puis les liens et l’action arrivent en cascade ; les liens du menu replié glissent à l’ouverture."
+    },
+    "moments": ["entree", "ouverture"],
+    "technique": "@keyframes CSS avec délais en cascade",
+    "rejouer": {
+      "entree": true
+    }
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-11-26",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

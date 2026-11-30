@@ -6,6 +6,9 @@
 /out-tsc
 /bazel-out
 
+# Sorties du registre (scripts/registre), régénérées avant build, start, test et lint
+/src/generated
+
 # Node
 /node_modules
 npm-debug.log
@@ -42,3 +45,13 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Secrets locaux
+.env*
+!.env.example
+
+# Cache Angular
+/.angular
+
+# Sources assemblées de l'application d'aperçus (scripts/registre), régénérées avant build, start, test et lint
+/projects/apercus/src/generated

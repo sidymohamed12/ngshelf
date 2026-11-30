@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "notifications",
+  "categorie": "composant",
+  "type": "notification",
+  "titre": {
+    "fr": "Notifications"
+  },
+  "description": {
+    "fr": "Des messages courts qui confirment une action, se ferment seuls après cinq secondes et sont lus par les lecteurs d’écran."
+  },
+  "tags": ["toast", "retour", "message", "snackbar"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Chaque notification glisse depuis la droite en entrant, puis repart de la même façon."
+    },
+    "moments": ["entree", "sortie"],
+    "technique": "animate.enter / animate.leave d’Angular, @keyframes CSS"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-11-26",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

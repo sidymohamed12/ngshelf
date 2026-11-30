@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "nav-mobile-action",
+  "categorie": "composant",
+  "type": "navigation-mobile",
+  "titre": {
+    "fr": "Navigation mobile à action centrale"
+  },
+  "description": {
+    "fr": "Barre du bas avec un bouton central surélevé qui déploie ses actions en éventail (photo, note…). Liens du routeur ou boutons."
+  },
+  "tags": ["navigation", "mobile", "barre-du-bas", "bouton-central", "action"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Au clic sur le bouton central, son « + » tourne en croix et les actions jaillissent en éventail au-dessus de lui ; elles s'y rangent à la fermeture."
+    },
+    "moments": ["changement", "ouverture"],
+    "technique": "transitions CSS lues dans deux variables posées sur la barre, --i (onglet actif) et --n (nombre d'onglets) ; aucune bibliothèque"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-11-28",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

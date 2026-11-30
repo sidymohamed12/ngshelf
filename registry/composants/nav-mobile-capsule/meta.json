@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "nav-mobile-capsule",
+  "categorie": "composant",
+  "type": "navigation-mobile",
+  "titre": {
+    "fr": "Navigation mobile en capsule flottante"
+  },
+  "description": {
+    "fr": "Barre du bas détachée de l'écran, en capsule contrastée : un rond clair rebondit jusqu'à l'onglet actif. Liens du routeur ou boutons."
+  },
+  "tags": ["navigation", "mobile", "barre-du-bas", "flottante", "capsule"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Au changement d'onglet, le rond clair glisse en rebondissant jusqu'au nouvel onglet, dont l'icône change de couleur."
+    },
+    "moments": ["changement"],
+    "technique": "transitions CSS lues dans deux variables posées sur la barre, --i (onglet actif) et --n (nombre d'onglets) ; aucune bibliothèque"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-11-28",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
