@@ -49,6 +49,8 @@ export const TYPES_PAR_CATEGORIE = {
     'calendrier',
     'chargement',
     'etapes',
+    'navigation-mobile',
+    'barre-navigation',
   ],
   bloc: [
     'navbar',
@@ -83,25 +85,6 @@ export type TypeComposant = (typeof TYPES_PAR_CATEGORIE.composant)[number];
 export type TypeBloc = (typeof TYPES_PAR_CATEGORIE.bloc)[number];
 export type TypeTemplate = (typeof TYPES_PAR_CATEGORIE.template)[number];
 export type TypeRessource = TypeComposant | TypeBloc | TypeTemplate;
-
-/** Secteur : « pour quel métier le contenu de démo est pensé » (jamais « thème », réservé au clair / sombre). */
-export const SECTEURS = [
-  'voyage',
-  'restaurant',
-  'transport',
-  'sante',
-  'immobilier',
-  'education',
-  'commerce',
-  'finance',
-  'evenementiel',
-  'beaute-bien-etre',
-  'sport',
-  'saas',
-  'associatif',
-  'creatif',
-] as const;
-export type Secteur = (typeof SECTEURS)[number];
 
 /**
  * Taille de rendu de l'aperçu d'une case, en pixels (largeur × hauteur de l'iframe, marge de 16 px comprise) :

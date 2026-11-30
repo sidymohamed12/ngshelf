@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { EntreeIndex } from '@shared/models/index-catalogue.model';
 import { Categorie, TYPES_PAR_CATEGORIE } from '@shared/models/taxonomie.model';
-import { cheminCategorie, cheminFiche, cheminSecteur, cheminType } from './chemins';
+import { cheminCategorie, cheminFiche, cheminType } from './chemins';
 import { CHARGEUR_INDEX, ChargeurIndex } from './registre.donnees';
 import { RegistreService, estVisible } from './registre.service';
 
@@ -11,7 +11,6 @@ function entree(partiel: Partial<EntreeIndex> & Pick<EntreeIndex, 'slug'>): Entr
     type: 'carte',
     titre: { fr: partiel.slug },
     description: { fr: 'Description' },
-    secteurs: [],
     tags: [],
     contratTokens: 1,
     animee: false,
@@ -23,11 +22,11 @@ function entree(partiel: Partial<EntreeIndex> & Pick<EntreeIndex, 'slug'>): Entr
 
 const FAUX_INDEX: Record<Categorie, readonly EntreeIndex[]> = {
   composant: [
-    entree({ slug: 'carte-a', secteurs: ['voyage'] }),
+    entree({ slug: 'carte-a' }),
     entree({ slug: 'carte-b', statut: 'deprecie' }),
     entree({ slug: 'bouton-a', type: 'bouton' }),
   ],
-  bloc: [entree({ slug: 'nav-a', categorie: 'bloc', type: 'navbar', secteurs: ['voyage'] })],
+  bloc: [entree({ slug: 'nav-a', categorie: 'bloc', type: 'navbar' })],
   template: [],
   design: [entree({ slug: 'fleuve', categorie: 'design', type: null })],
 };
@@ -71,11 +70,6 @@ describe('RegistreService', () => {
   it("liste les ressources d'un type sans les dépréciées", async () => {
     const slugs = (await service().duType('composant', 'carte')).map((e) => e.slug);
     expect(slugs).toEqual(['carte-a']);
-  });
-
-  it("liste les ressources d'un secteur, toutes catégories confondues", async () => {
-    const slugs = (await service().duSecteur('voyage')).map((e) => e.slug);
-    expect(slugs).toEqual(['carte-a', 'nav-a']);
   });
 
   it('retrouve une fiche par les trois segments de son URL, y compris une ressource dépréciée', async () => {
@@ -127,7 +121,6 @@ describe('chemins', () => {
   it('fabrique les URL du catalogue (ADR 0004)', () => {
     expect(cheminCategorie('composant')).toBe('/composants');
     expect(cheminType('bloc', 'navbar')).toBe('/blocs/navbar');
-    expect(cheminSecteur('restaurant')).toBe('/secteurs/restaurant');
     expect(cheminFiche(entree({ slug: 'carte-a' }))).toBe('/composants/carte/carte-a');
   });
 

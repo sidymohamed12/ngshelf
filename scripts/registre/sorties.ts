@@ -1,11 +1,7 @@
 import type { Compteurs, EntreeIndex } from '../../src/app/shared/models/index-catalogue.model.ts';
 import type { MetaRegistre } from './valider.ts';
 import { DIMENSIONS_RENDU } from '../../src/app/shared/models/taxonomie.model.ts';
-import type {
-  Categorie,
-  Secteur,
-  TypeRessource,
-} from '../../src/app/shared/models/taxonomie.model.ts';
+import type { Categorie, TypeRessource } from '../../src/app/shared/models/taxonomie.model.ts';
 
 /**
  * Sorties du registre consommées par le site (phase 2) : un index par catégorie et les compteurs.
@@ -43,7 +39,6 @@ function versEntree(meta: MetaRegistre): EntreeIndex {
     ...apercuCase(meta),
     titre: meta.titre,
     description: meta.description,
-    secteurs: meta.secteurs,
     tags: meta.tags,
     contratTokens: meta.contratTokens,
     statut: meta.statut,
@@ -63,7 +58,6 @@ function incrementer<K extends string>(table: Partial<Record<K, number>>, cle: K
 export function construireCompteurs(entrees: readonly EntreeIndex[]): Compteurs {
   const categories: Record<Categorie, number> = { composant: 0, bloc: 0, template: 0, design: 0 };
   const types: Partial<Record<TypeRessource, number>> = {};
-  const secteurs: Partial<Record<Secteur, number>> = {};
   const options = { reglables: 0, animees: 0 };
   let total = 0;
   for (const entree of entrees.filter((e) => e.statut !== 'deprecie')) {
@@ -72,9 +66,8 @@ export function construireCompteurs(entrees: readonly EntreeIndex[]): Compteurs 
     if (entree.contratTokens !== null) options.reglables += 1;
     if (entree.animee) options.animees += 1;
     if (entree.type !== null) incrementer(types, entree.type);
-    for (const secteur of entree.secteurs) incrementer(secteurs, secteur);
   }
-  return { total, categories, types, secteurs, options };
+  return { total, categories, types, options };
 }
 
 export function construireSorties(metas: readonly MetaRegistre[]): Sorties {

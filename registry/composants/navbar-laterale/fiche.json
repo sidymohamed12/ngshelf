@@ -1,0 +1,77 @@
+{
+  "usage": "<ngs-navbar-laterale\n  marque=\"Atelier\"\n  [elements]=\"[\n    { libelle: 'Accueil', icone: 'M4 11l8-7 8 7v8H5z', route: '/' },\n    { libelle: 'Messages', icone: 'M5 5h14v11H9l-4 4z', route: '/messages', badge: 4 }\n  ]\"\n/>",
+  "api": [
+    {
+      "nom": "elements",
+      "type": "input.required<readonly ElementLateral[]>()",
+      "defaut": "—",
+      "role": "Éléments : { libelle, icone, route? | href?, badge? }. `icone` est le tracé SVG (attribut d, grille 24 × 24) ; avec `route`, l'élément devient un RouterLink et s'active tout seul."
+    },
+    {
+      "nom": "actif",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Index de l'élément actif, à lier avec [(actif)]."
+    },
+    {
+      "nom": "marque",
+      "type": "input<string>()",
+      "defaut": "'Atelier'",
+      "role": "Nom de la marque."
+    },
+    {
+      "nom": "accueil",
+      "type": "input<string>()",
+      "defaut": "'/'",
+      "role": "Route du lien de la marque."
+    },
+    {
+      "nom": "libelle",
+      "type": "input<string>()",
+      "defaut": "'Navigation principale'",
+      "role": "Nom de la navigation pour les lecteurs d'écran."
+    },
+    {
+      "nom": "libelleMenu",
+      "type": "input<string>()",
+      "defaut": "'Ouvrir le menu'",
+      "role": "Nom du bouton de la barre haute (mobile) quand le tiroir est fermé."
+    },
+    {
+      "nom": "libelleFermer",
+      "type": "input<string>()",
+      "defaut": "'Fermer le menu'",
+      "role": "Nom du bouton de la barre haute quand le tiroir est ouvert."
+    },
+    {
+      "nom": "libelleEpingler",
+      "type": "input<string>()",
+      "defaut": "'Épingler le menu'",
+      "role": "Nom du bouton qui épingle le rail déplié."
+    },
+    {
+      "nom": "libelleDetacher",
+      "type": "input<string>()",
+      "defaut": "'Détacher le menu'",
+      "role": "Nom du bouton quand le rail est épinglé."
+    },
+    {
+      "nom": "ouvert",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Tiroir ouvert (mobile) ; Échap ou le voile le referme."
+    },
+    {
+      "nom": "epingle",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Rail épinglé déplié (grand écran)."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : changements sans animation (aussi : classe .ngs-sans-animation sur un parent, ou mouvement réduit du système)."
+    }
+  ]
+}

@@ -6,12 +6,10 @@ import {
   seoCatalogue,
   seoCategorie,
   seoFiche,
-  seoSecteur,
   seoType,
   pageIntrouvableSeo,
 } from './app.seo';
-import { LIBELLES_CATEGORIE, LIBELLES_SECTEUR, LIBELLES_TYPE, TEXTES } from '@core/i18n/textes.fr';
-import { SEGMENT_SECTEURS } from '@core/registre/chemins';
+import { LIBELLES_CATEGORIE, LIBELLES_TYPE, TEXTES } from '@core/i18n/textes.fr';
 import { FicheService } from '@features/ressource/services/fiche.service';
 import { ficheResolver } from '@features/ressource/services/ressource.resolver';
 import { CLE_SEO } from '@core/seo/page-seo';
@@ -20,7 +18,6 @@ import { donneesVitrineResolver } from '@shared/vitrine/donnees-vitrine';
 import {
   CATEGORIES,
   CATEGORIES_TYPEES,
-  SECTEURS,
   SEGMENT_CATEGORIE,
   TYPES_PAR_CATEGORIE,
 } from '@shared/models/taxonomie.model';
@@ -59,13 +56,6 @@ const routesTypes: Route[] = CATEGORIES_TYPEES.map((categorie) => ({
     import('@features/categorie/pages/type.component').then((m) => m.TypeComponent),
 }));
 
-const titreSecteur: ResolveFn<string> = (route) => {
-  const secteur = SECTEURS.find((s) => s === route.paramMap.get('secteur'));
-  return secteur
-    ? TEXTES.pages.listes.titrePageSecteur(LIBELLES_SECTEUR[secteur])
-    : TEXTES.pages.introuvable.titrePage;
-};
-
 /** Toutes les routes sont lazy. L'ordre compte : les chemins fixes avant la fiche, le joker en dernier. */
 export const routes: Routes = [
   {
@@ -90,13 +80,6 @@ export const routes: Routes = [
       },
       ...routesCategories,
       ...routesTypes,
-      {
-        path: `${SEGMENT_SECTEURS}/:secteur`,
-        title: titreSecteur,
-        data: { [CLE_SEO]: seoSecteur },
-        loadComponent: () =>
-          import('@features/secteur/pages/secteur.component').then((m) => m.SecteurComponent),
-      },
       {
         path: 'a-propos',
         title: TEXTES.pages.apropos.titrePage,

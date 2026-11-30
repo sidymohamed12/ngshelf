@@ -5,9 +5,7 @@ import {
   CATEGORIES,
   Categorie,
   CategorieTypee,
-  SECTEURS,
   SEGMENT_CATEGORIE,
-  Secteur,
   TYPES_PAR_CATEGORIE,
   TypeRessource,
 } from '@shared/models/taxonomie.model';
@@ -51,12 +49,6 @@ export class RegistreService {
     return index.filter((e) => e.type === type && estVisible(e));
   }
 
-  /** Ressources visibles d'un secteur, toutes catégories confondues. */
-  async duSecteur(secteur: Secteur): Promise<readonly EntreeIndex[]> {
-    const toutes = await this.toutes();
-    return toutes.filter((e) => e.secteurs.includes(secteur) && estVisible(e));
-  }
-
   async trouver(parametres: Partial<ParametresFiche>): Promise<EntreeIndex | undefined> {
     const categorie = categorieDepuisSegment(parametres.categorie);
     if (categorie === undefined || categorie === 'design') return undefined;
@@ -77,9 +69,5 @@ export class RegistreService {
   /** Types qui ont au moins une ressource : seules leurs pages sont prérendues (ADR 0004). */
   typesNonVides(categorie: CategorieTypee): TypeRessource[] {
     return TYPES_PAR_CATEGORIE[categorie].filter((t) => (this.compteurs.types[t] ?? 0) > 0);
-  }
-
-  secteursNonVides(): Secteur[] {
-    return SECTEURS.filter((s) => (this.compteurs.secteurs[s] ?? 0) > 0);
   }
 }

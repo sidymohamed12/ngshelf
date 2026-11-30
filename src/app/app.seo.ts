@@ -1,19 +1,8 @@
 import { inject } from '@angular/core';
 import { SITE } from '@core/config/site.config';
-import {
-  LIBELLES_CATEGORIE,
-  LIBELLES_SECTEUR,
-  LIBELLES_TYPE,
-  TEXTES,
-  libelleCompte,
-} from '@core/i18n/textes.fr';
+import { LIBELLES_CATEGORIE, LIBELLES_TYPE, TEXTES, libelleCompte } from '@core/i18n/textes.fr';
 import { TEXTES_SEO } from '@core/i18n/textes-seo';
-import {
-  cheminCategorie,
-  cheminRessource,
-  cheminSecteur,
-  cheminType,
-} from '@core/registre/chemins';
+import { cheminCategorie, cheminRessource, cheminType } from '@core/registre/chemins';
 import { RegistreService } from '@core/registre/registre.service';
 import {
   MaillonAriane,
@@ -28,7 +17,6 @@ import { ResultatFiche } from '@features/ressource/services/fiche.service';
 import {
   Categorie,
   CategorieTypee,
-  SECTEURS,
   TYPES_PAR_CATEGORIE,
   TypeRessource,
 } from '@shared/models/taxonomie.model';
@@ -52,7 +40,7 @@ function ariane(...maillons: readonly MaillonAriane[]): JsonLd {
   );
 }
 
-/** Page qui n'existe pas (404, type ou secteur inconnu, ressource introuvable) : `noindex`, sans canonique. */
+/** Page qui n'existe pas (404, type inconnu, ressource introuvable) : `noindex`, sans canonique. */
 export function pageIntrouvableSeo(): PageSeo {
   return {
     description: TEXTES_SEO.introuvable,
@@ -150,22 +138,6 @@ export function seoType(categorie: CategorieTypee): FabriquePageSeo {
     );
   };
 }
-
-export const seoSecteur: FabriquePageSeo = (route) => {
-  const secteur = SECTEURS.find((s) => s === route.paramMap.get('secteur'));
-  if (!secteur) return pageIntrouvableSeo();
-  const nom = LIBELLES_SECTEUR[secteur];
-  const compte = inject(RegistreService).compteurs.secteurs[secteur] ?? 0;
-  return pageListe(
-    {
-      nom,
-      chemin: cheminSecteur(secteur),
-      description: TEXTES_SEO.listeSecteur(nom, libelleCompte(compte)),
-    },
-    compte,
-    [{ nom }],
-  );
-};
 
 /** Fiche : lue dans le résultat du resolver (`data.donnees`) ; introuvable ou en erreur, la page est `noindex`. */
 export const seoFiche: FabriquePageSeo = (route) => {

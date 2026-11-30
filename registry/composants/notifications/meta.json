@@ -9,7 +9,6 @@
   "description": {
     "fr": "Des messages courts qui confirment une action, se ferment seuls après cinq secondes et sont lus par les lecteurs d’écran."
   },
-  "secteurs": [],
   "tags": ["toast", "retour", "message", "snackbar"],
   "contratTokens": 1,
   "motion": {

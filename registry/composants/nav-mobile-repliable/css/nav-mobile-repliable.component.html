@@ -1,0 +1,122 @@
+<nav
+  class="nav"
+  [attr.aria-label]="libelle()"
+  [attr.data-fixe]="fixe()"
+  [attr.data-ouvert]="ouvert()"
+  [attr.data-glisse]="glisse()"
+  [attr.data-hors-barre]="horsBarre()"
+  [style.--i]="indexActif()"
+  [style.--bx]="bulleX()"
+  (keydown.escape)="replier()"
+>
+  <div class="nav__rangee">
+    <div class="nav__corps">
+      <ul
+        class="nav__barre"
+        [attr.inert]="ouvert() ? '' : null"
+        (pointerdown)="debutGlisse($event)"
+        (pointermove)="glissement($event)"
+        (pointerup)="finGlisse($event)"
+        (pointercancel)="annulerGlisse()"
+        (pointerleave)="annulerGlisse()"
+      >
+        <li class="nav__pastille" aria-hidden="true"></li>
+        <li class="nav__bulle" aria-hidden="true"></li>
+        @for (element of dansBarre(); track element.index) {
+          <li class="nav__element">
+            <button
+              type="button"
+              class="nav__onglet"
+              data-position
+              [attr.data-actif]="element.index === indexActif()"
+              [attr.aria-current]="element.index === indexActif() ? 'page' : null"
+              [attr.aria-label]="element.etiquette"
+              (click)="choisir(element.index)"
+            >
+              <svg class="nav__icone" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  [attr.d]="element.trace"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              @if (element.badge) {
+                <span class="nav__point" aria-hidden="true"></span>
+              }
+            </button>
+          </li>
+        }
+        <li class="nav__element">
+          <button
+            type="button"
+            class="nav__onglet"
+            data-position
+            [attr.aria-label]="libelleDeplier()"
+            [attr.aria-expanded]="ouvert()"
+            [attr.aria-controls]="idListe"
+            (click)="deplier()"
+          >
+            <svg class="nav__icone" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                [attr.d]="traceChevrons"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </li>
+      </ul>
+      <ul class="nav__liste" [id]="idListe" [attr.inert]="ouvert() ? null : ''">
+        @for (element of affiches(); track element.index) {
+          <li>
+            <button
+              type="button"
+              class="nav__ligne"
+              [attr.data-actif]="element.index === indexActif()"
+              [attr.aria-current]="element.index === indexActif() ? 'page' : null"
+              (click)="choisirDansListe(element.index)"
+            >
+              <svg class="nav__ligne-icone" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  [attr.d]="element.trace"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="nav__ligne-libelle">{{ element.libelle }}</span>
+              @if (element.badge) {
+                <span class="nav__ligne-badge">{{ element.badgeTexte }}</span>
+              }
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+    <button
+      type="button"
+      class="nav__recherche"
+      [attr.aria-label]="libelleRecherche()"
+      (click)="rechercher.emit()"
+    >
+      <svg class="nav__recherche-icone" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          [attr.d]="traceRecherche"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  </div>
+</nav>

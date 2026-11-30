@@ -21,7 +21,7 @@ const DELAI_FERMETURE_MS = 220;
 
 /**
  * Méga-menu « Catalogue » du header (grands écrans) : un bouton à divulgation (`aria-expanded`) et son
- * panneau de liens (familles, types, secteurs, avec compteurs). Souris : s'ouvre au survol. Clavier :
+ * panneau de liens (familles, types, avec compteurs). Souris : s'ouvre au survol. Clavier :
  * Entrée, Espace ou flèche bas ouvrent et placent le focus sur le premier lien ; Échap ferme et rend le
  * focus au bouton ; Tab hors du menu le referme. Fermé, le panneau est `inert` mais reste dans le HTML
  * prérendu, ses liens aident le maillage interne.

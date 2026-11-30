@@ -36,23 +36,21 @@ describe('MegaMenuComponent', () => {
     expect(panneau().querySelectorAll('a[href]').length).toBeGreaterThan(0);
   });
 
-  it('montre les familles avec leur compteur, les types et les secteurs', async () => {
+  it('montre les familles avec leur compteur, et les types', async () => {
     await monter();
     const compteurs = TestBed.inject(RegistreService).compteurs;
     const composants = panneau().querySelector('a[href="/composants"]') as HTMLElement;
     expect(composants.textContent).toContain('Composants');
     expect(composants.textContent).toContain(`${compteurs.categories.composant} ressources`);
     expect(panneau().querySelector('a[href="/blocs/navbar"]')).not.toBeNull();
-    expect(panneau().querySelector('a[href="/secteurs/restaurant"]')).not.toBeNull();
     expect(panneau().querySelector('a[href="/catalogue"]')?.textContent).toContain(
       'Tout le catalogue',
     );
   });
 
-  it('ne lie pas un type ou un secteur sans ressource, mais l’affiche avec un compteur à zéro', async () => {
+  it('ne lie pas un type sans ressource, mais l’affiche avec un compteur à zéro', async () => {
     await monter();
     expect(panneau().querySelector('a[href="/composants/modale"]')).toBeNull();
-    expect(panneau().querySelector('a[href="/secteurs/finance"]')).toBeNull();
     const vides = [...panneau().querySelectorAll('span.ngs-mega__lien')];
     const modale = vides.find((el) => el.textContent?.includes('Modale'));
     expect(modale?.textContent).toContain('0 ressource');

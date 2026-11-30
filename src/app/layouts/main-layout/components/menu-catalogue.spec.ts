@@ -1,13 +1,12 @@
 import { COMPTEURS } from '@core/registre/registre.donnees';
 import { Compteurs } from '@shared/models/index-catalogue.model';
-import { SECTEURS, TYPES_PAR_CATEGORIE } from '@shared/models/taxonomie.model';
+import { TYPES_PAR_CATEGORIE } from '@shared/models/taxonomie.model';
 import { construireMenuCatalogue } from './menu-catalogue';
 
 const COMPTEURS_TEST: Compteurs = {
   total: 5,
   categories: { composant: 3, bloc: 2, template: 0, design: 0 },
   types: { carte: 2, navbar: 2, bouton: 1 },
-  secteurs: { restaurant: 2 },
   options: { reglables: 5, animees: 1 },
 };
 
@@ -33,17 +32,6 @@ describe('construireMenuCatalogue', () => {
     expect(modale).toMatchObject({ chemin: null, compte: 0 });
   });
 
-  it('liste tous les secteurs avec leur icône, et ne lie que ceux qui ont une page', () => {
-    expect(menu.secteurs).toHaveLength(SECTEURS.length);
-    const restaurant = menu.secteurs.find((l) => l.libelle === 'Restaurant');
-    expect(restaurant).toMatchObject({
-      chemin: '/secteurs/restaurant',
-      compte: 2,
-      icone: 'fork-knife',
-    });
-    expect(menu.secteurs.find((l) => l.libelle === 'Voyage')?.chemin).toBeNull();
-  });
-
   it('donne un texte de compteur accordé pour les lecteurs d’écran', () => {
     expect(menu.composants.find((l) => l.libelle === 'Bouton')?.compteTexte).toBe('1 ressource');
     expect(menu.composants.find((l) => l.libelle === 'Carte')?.compteTexte).toBe('2 ressources');
@@ -52,7 +40,7 @@ describe('construireMenuCatalogue', () => {
 
   it('n’a un lien que vers des pages qui seront prérendues (compteurs du vrai registre)', () => {
     const vrai = construireMenuCatalogue(COMPTEURS);
-    for (const ligne of [...vrai.composants, ...vrai.blocs, ...vrai.secteurs]) {
+    for (const ligne of [...vrai.composants, ...vrai.blocs]) {
       expect(ligne.chemin !== null).toBe(ligne.compte > 0);
     }
   });

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "nav-mobile-point",
+  "categorie": "composant",
+  "type": "navigation-mobile",
+  "titre": {
+    "fr": "Navigation mobile à point rebondissant"
+  },
+  "description": {
+    "fr": "Barre du bas épurée, en icônes seules : un point rebondit sous l'onglet actif, dont l'icône grandit. Pastilles, liens ou boutons."
+  },
+  "tags": ["navigation", "mobile", "barre-du-bas", "icônes", "minimal"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Au changement d'onglet, le point glisse en rebondissant sous le nouvel onglet, dont l'icône monte et grandit légèrement."
+    },
+    "moments": ["changement"],
+    "technique": "transitions CSS lues dans deux variables posées sur la barre, --i (onglet actif) et --n (nombre d'onglets) ; aucune bibliothèque"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-11-28",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

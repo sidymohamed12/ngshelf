@@ -3,13 +3,10 @@ import {
   Categorie,
   CategorieTypee,
   SEGMENT_CATEGORIE,
-  Secteur,
   TypeRessource,
 } from '@shared/models/taxonomie.model';
 
 /** Chemins du site (ADR 0004 décision 3) : la seule fabrique d'URL du catalogue. */
-
-export const SEGMENT_SECTEURS = 'secteurs';
 
 export function cheminCategorie(categorie: Categorie): string {
   return `/${SEGMENT_CATEGORIE[categorie]}`;
@@ -17,10 +14,6 @@ export function cheminCategorie(categorie: Categorie): string {
 
 export function cheminType(categorie: CategorieTypee, type: TypeRessource): string {
   return `${cheminCategorie(categorie)}/${type}`;
-}
-
-export function cheminSecteur(secteur: Secteur): string {
-  return `/${SEGMENT_SECTEURS}/${secteur}`;
 }
 
 /** Chemin de la fiche d'une ressource typée : /<categorie>/<type>/<slug>. */

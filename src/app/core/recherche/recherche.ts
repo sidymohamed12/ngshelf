@@ -1,10 +1,10 @@
-import { LIBELLES_CATEGORIE, LIBELLES_SECTEUR, LIBELLES_TYPE } from '@core/i18n/textes.fr';
+import { LIBELLES_CATEGORIE, LIBELLES_TYPE } from '@core/i18n/textes.fr';
 import { EntreeIndex } from '@shared/models/index-catalogue.model';
 import { CATEGORIES, Categorie } from '@shared/models/taxonomie.model';
 
 /**
  * Recherche locale sur l'index du catalogue (ADR 0004) : correspondance normalisée (casse, accents,
- * tirets) sur titre, description, tags, catégorie, type et secteurs, sans bibliothèque.
+ * tirets) sur titre, description, tags, catégorie et type, sans bibliothèque.
  * Fonctions pures : l'interface (dialogue) est ailleurs.
  */
 
@@ -47,7 +47,6 @@ function versEntreeRecherche(entree: EntreeIndex): EntreeRecherche {
     LIBELLES_CATEGORIE[entree.categorie].pluriel,
     LIBELLES_CATEGORIE[entree.categorie].singulier,
     entree.type ? LIBELLES_TYPE[entree.type] : '',
-    ...entree.secteurs.map((s) => LIBELLES_SECTEUR[s]),
   ];
   const texte = [entree.titre.fr, entree.description.fr, ...entree.tags, ...libelles].join(' ');
   return { entree, titre: normaliser(entree.titre.fr), texte: normaliser(texte) };

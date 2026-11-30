@@ -9,7 +9,6 @@
   "description": {
     "fr": "Les images tapissent l'intérieur d'un dôme qu'on fait tourner au glisser, avec inertie ; un clic agrandit une image, Échap la referme."
   },
-  "secteurs": ["creatif", "voyage"],
   "tags": ["galerie", "3d", "dôme", "glisser", "portfolio"],
   "contratTokens": 1,
   "designsMisEnAvant": ["laterite"],

@@ -1,0 +1,109 @@
+<ng-template #contenu let-el>
+  <span class="nav__icone-boite">
+    <svg class="nav__icone" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        [attr.d]="el.icone"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+    @if (el.badge) {
+      <span class="nav__badge">{{ el.badge }}</span>
+    }
+  </span>
+  <span class="nav__etiquette">{{ el.libelle }}</span>
+</ng-template>
+<div
+  class="nav"
+  [attr.data-ouvert]="ouvert()"
+  [attr.data-epingle]="epingle()"
+  (keydown.escape)="fermer()"
+>
+  <div class="nav__haut">
+    <button
+      type="button"
+      class="nav__burger"
+      [attr.aria-label]="etiquetteMenu()"
+      [attr.aria-expanded]="ouvert()"
+      [attr.aria-controls]="idRail"
+      (click)="basculer()"
+    >
+      <span class="nav__trait"></span>
+    </button>
+    <a class="nav__marque" [routerLink]="accueil()"
+      ><span class="nav__puce" aria-hidden="true"></span>{{ marque() }}</a
+    >
+  </div>
+  <button
+    type="button"
+    class="nav__voile"
+    tabindex="-1"
+    aria-hidden="true"
+    (click)="fermer()"
+  ></button>
+  <aside class="nav__rail" [id]="idRail">
+    <a class="nav__marque-rail" [routerLink]="accueil()" [attr.aria-label]="marque()">
+      <span class="nav__puce" aria-hidden="true"></span>
+      <span class="nav__etiquette">{{ marque() }}</span>
+    </a>
+    <nav class="nav__liens" [attr.aria-label]="libelle()">
+      <ul class="nav__liste">
+        @for (el of elements(); track $index; let i = $index) {
+          <li>
+            @if (el.route !== undefined) {
+              <a
+                class="nav__lien"
+                [routerLink]="el.route"
+                routerLinkActive
+                ariaCurrentWhenActive="page"
+                [attr.data-actif]="i === indexActif()"
+                (isActiveChange)="surActivation(i, $event)"
+                (click)="fermer()"
+              >
+                <ng-container
+                  [ngTemplateOutlet]="contenu"
+                  [ngTemplateOutletContext]="{ $implicit: el }"
+                />
+              </a>
+            } @else {
+              <a
+                class="nav__lien"
+                [attr.href]="el.href ?? '#'"
+                [attr.data-actif]="i === indexActif()"
+                [attr.aria-current]="i === indexActif() ? 'page' : null"
+                (click)="surLien($event, el, i)"
+              >
+                <ng-container
+                  [ngTemplateOutlet]="contenu"
+                  [ngTemplateOutletContext]="{ $implicit: el }"
+                />
+              </a>
+            }
+          </li>
+        }
+      </ul>
+    </nav>
+    <button
+      type="button"
+      class="nav__epingle"
+      [attr.aria-pressed]="epingle()"
+      [attr.aria-label]="etiquetteEpingle()"
+      (click)="basculerEpingle()"
+    >
+      <svg class="nav__icone" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M9 4h6l-1 6 3 3v2h-10v-2l3-3-1-6zM12 15v5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span class="nav__etiquette">{{ etiquetteEpingle() }}</span>
+    </button>
+  </aside>
+</div>

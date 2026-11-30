@@ -65,7 +65,7 @@ export interface PageDecrite {
   readonly chemin: string;
 }
 
-/** `CollectionPage` : une liste de ressources (catalogue, catégorie, type, secteur). ADR 0004. */
+/** `CollectionPage` : une liste de ressources (catalogue, catégorie, type). ADR 0004. */
 export function pageCollection(page: PageDecrite, site: SiteConfig): JsonLd {
   return {
     '@context': CONTEXTE,

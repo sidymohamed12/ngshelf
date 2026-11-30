@@ -9,7 +9,6 @@
   "description": {
     "fr": "Une navbar qui s’adapte à la largeur de son conteneur (container queries) : liens en ligne, ou menu repliable annoncé."
   },
-  "secteurs": ["restaurant"],
   "tags": ["navbar", "navigation", "header", "menu", "restaurant"],
   "contratTokens": 1,
   "motion": {

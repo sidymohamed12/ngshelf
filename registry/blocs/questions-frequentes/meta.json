@@ -9,7 +9,6 @@
   "description": {
     "fr": "Une section de questions-réponses dépliables, construite sur <details> : utilisable sans JavaScript et au clavier."
   },
-  "secteurs": [],
   "tags": ["faq", "accordéon", "section", "details"],
   "contratTokens": 1,
   "motion": {

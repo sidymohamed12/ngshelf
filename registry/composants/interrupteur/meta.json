@@ -9,7 +9,6 @@
   "description": {
     "fr": "Un réglage qui s’active ou se coupe d’un geste, annoncé comme un « switch » aux lecteurs d’écran."
   },
-  "secteurs": [],
   "tags": ["formulaire", "réglage", "switch", "toggle"],
   "contratTokens": 1,
   "motion": null,

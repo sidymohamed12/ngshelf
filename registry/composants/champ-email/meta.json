@@ -9,7 +9,6 @@
   "description": {
     "fr": "Un champ avec label visible, aide, et une erreur qui dit quoi corriger, au bon moment (à la sortie du champ)."
   },
-  "secteurs": [],
   "tags": ["formulaire", "input", "validation", "email"],
   "contratTokens": 1,
   "motion": null,

@@ -1,0 +1,136 @@
+<nav
+  class="relative block pb-[env(safe-area-inset-bottom)] [--i:0] [--n:5] [--d:calc(var(--ngs-duration)*2.5)] data-[fixe=true]:fixed data-[fixe=true]:inset-x-0 data-[fixe=true]:bottom-0 data-[fixe=true]:z-40 motion-reduce:[&,&_*]:transition-none! in-[.ngs-sans-animation]:[&,&_*]:transition-none! group/nav border-t border-[color-mix(in_srgb,var(--color-ngs-border)_35%,transparent)] bg-ngs-surface"
+  [attr.aria-label]="libelle()"
+  [attr.data-fixe]="fixe()"
+  [style.--i]="indexActif()"
+  [style.--n]="nombre()"
+  [attr.data-ouvert]="ouvert()"
+  (keydown.escape)="fermer()"
+>
+  <ul class="relative m-0 flex list-none p-0 items-stretch">
+    @for (onglet of rangee(); track $index) {
+      @if (onglet) {
+        <li class="flex min-w-0 flex-1" [attr.data-actif]="onglet.index === indexActif()">
+          @if (onglet.route) {
+            <a
+              class="group/onglet relative z-[1] grid min-h-14 flex-1 cursor-pointer place-items-center content-center gap-0.5 border-0 bg-transparent px-1 py-1.5 font-[inherit] text-[.7rem] text-ngs-text-muted no-underline [-webkit-tap-highlight-color:transparent] transition-colors duration-(--d) focus-visible:rounded-ngs focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ngs-action data-[actif=true]:text-ngs-action"
+              [routerLink]="onglet.route"
+              routerLinkActive
+              ariaCurrentWhenActive="page"
+              [attr.data-actif]="onglet.index === indexActif()"
+              [attr.aria-label]="onglet.etiquette"
+              (isActiveChange)="surActivation(onglet.index, $event)"
+            >
+              <svg
+                class="size-[1.4rem] transition-transform duration-(--d) ease-[cubic-bezier(.3,1.4,.5,1)]"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  [attr.d]="onglet.trace"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="whitespace-nowrap">{{ onglet.libelle }}</span>
+              @if (onglet.badge) {
+                <span
+                  class="absolute top-1 left-[calc(50%+.35rem)] h-[1.1rem] min-w-[1.1rem] rounded-full bg-ngs-danger px-[.3rem] text-center text-[.65rem] leading-[1.1rem] font-semibold text-ngs-surface"
+                  aria-hidden="true"
+                  >{{ onglet.badgeTexte }}</span
+                >
+              }
+            </a>
+          } @else {
+            <button
+              type="button"
+              class="group/onglet relative z-[1] grid min-h-14 flex-1 cursor-pointer place-items-center content-center gap-0.5 border-0 bg-transparent px-1 py-1.5 font-[inherit] text-[.7rem] text-ngs-text-muted no-underline [-webkit-tap-highlight-color:transparent] transition-colors duration-(--d) focus-visible:rounded-ngs focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ngs-action data-[actif=true]:text-ngs-action"
+              [attr.data-actif]="onglet.index === indexActif()"
+              [attr.aria-current]="onglet.index === indexActif() ? 'page' : null"
+              [attr.aria-label]="onglet.etiquette"
+              (click)="choisir(onglet.index)"
+            >
+              <svg
+                class="size-[1.4rem] transition-transform duration-(--d) ease-[cubic-bezier(.3,1.4,.5,1)]"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  [attr.d]="onglet.trace"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="whitespace-nowrap">{{ onglet.libelle }}</span>
+              @if (onglet.badge) {
+                <span
+                  class="absolute top-1 left-[calc(50%+.35rem)] h-[1.1rem] min-w-[1.1rem] rounded-full bg-ngs-danger px-[.3rem] text-center text-[.65rem] leading-[1.1rem] font-semibold text-ngs-surface"
+                  aria-hidden="true"
+                  >{{ onglet.badgeTexte }}</span
+                >
+              }
+            </button>
+          }
+        </li>
+      } @else {
+        <li class="relative flex flex-[0_0_4.25rem] justify-center">
+          <button
+            type="button"
+            class="relative z-[2] -mt-5 grid size-14 cursor-pointer place-items-center rounded-full border-4 border-ngs-surface bg-ngs-action p-0 text-ngs-on-action transition-transform duration-(--d) ease-[cubic-bezier(.3,1.5,.5,1)] active:scale-[.94] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ngs-action"
+            [attr.aria-label]="libelleCreer()"
+            [attr.aria-expanded]="elementsActions().length > 0 ? ouvert() : null"
+            [attr.aria-controls]="elementsActions().length > 0 ? idMenu : null"
+            (click)="basculer()"
+          >
+            <svg
+              class="size-6 transition-transform duration-(--d) ease-[cubic-bezier(.3,1.5,.5,1)] group-data-[ouvert=true]/nav:rotate-45"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 5v14M5 12h14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          @if (elementsActions().length > 0) {
+            <ul class="absolute top-2 left-1/2 m-0 size-0 list-none p-0" [id]="idMenu">
+              @for (item of elementsActions(); track item.index) {
+                <li class="absolute top-0 left-0" [style.--ax]="item.ax" [style.--ay]="item.ay">
+                  <button
+                    type="button"
+                    class="invisible absolute -top-[1.375rem] -left-[1.375rem] grid size-11 scale-[.4] cursor-pointer place-items-center rounded-full border border-[color-mix(in_srgb,var(--color-ngs-border)_35%,transparent)] bg-ngs-surface p-0 text-ngs-text opacity-0 transition-[transform,translate,scale,opacity,visibility] duration-(--d) ease-[cubic-bezier(.3,1.4,.5,1)] [transition-delay:0s,0s,0s,0s,var(--d)] group-data-[ouvert=true]/nav:visible group-data-[ouvert=true]/nav:translate-x-[calc(var(--ax)*4.75rem)] group-data-[ouvert=true]/nav:translate-y-[calc(var(--ay)*4.75rem)] group-data-[ouvert=true]/nav:scale-100 group-data-[ouvert=true]/nav:opacity-100 group-data-[ouvert=true]/nav:[transition-delay:0s] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ngs-action"
+                    [attr.aria-label]="item.libelle"
+                    [attr.title]="item.libelle"
+                    [attr.tabindex]="ouvert() ? null : -1"
+                    (click)="choisirAction(item.index)"
+                  >
+                    <svg class="size-5" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        [attr.d]="item.trace"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        </li>
+      }
+    }
+  </ul>
+</nav>

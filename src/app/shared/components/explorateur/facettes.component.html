@@ -61,32 +61,6 @@
     </details>
   }
 
-  @if (vue().secteurs; as secteurs) {
-    <details class="ngs-facette" open>
-      <summary>
-        <span>{{ textes.facetteSecteur }}</span>
-        <svg appIcone="caret-down"></svg>
-      </summary>
-      <div class="ngs-facette__corps" role="group" [attr.aria-label]="textes.facetteSecteur">
-        @for (option of secteurs; track option.valeur) {
-          <label class="ngs-option" [class.is-vide]="option.compte === 0">
-            <input
-              type="checkbox"
-              name="secteur"
-              [value]="option.valeur"
-              [checked]="option.coche"
-              #caseSecteur
-              (change)="secteurBascule.emit({ secteur: option.valeur, coche: caseSecteur.checked })"
-            />
-            <svg [appIcone]="iconeSecteur[option.valeur]" taille="sm"></svg>
-            <span>{{ option.libelle }}</span>
-            <span class="ngs-option__compte">{{ option.compte }}</span>
-          </label>
-        }
-      </div>
-    </details>
-  }
-
   <details class="ngs-facette" open>
     <summary>
       <span>{{ textes.facetteOptions }}</span>

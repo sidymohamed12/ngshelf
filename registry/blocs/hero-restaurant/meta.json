@@ -9,7 +9,6 @@
   "description": {
     "fr": "Un hero qui pose une vraie photo et un panneau de texte lisible, sans voile sur l’image. Il passe en colonne dans un conteneur étroit."
   },
-  "secteurs": ["restaurant"],
   "tags": ["hero", "photo", "accueil", "restaurant", "cta"],
   "contratTokens": 1,
   "motion": {

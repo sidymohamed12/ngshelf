@@ -19,7 +19,6 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
   LIBELLES_CATEGORIE,
-  LIBELLES_SECTEUR,
   LIBELLES_TYPE,
   TEXTES,
   TEXTES_CATALOGUE,
@@ -34,7 +33,6 @@ import {
   aDesParametres,
   appliquerPortee,
   avecCategorie,
-  avecSecteur,
   avecType,
   categorieDuType,
   compterFacettes,
@@ -55,13 +53,7 @@ import { IconeComponent } from '@shared/components/icone/icone.component';
 import { FacettesComponent, OptionFacette, VueFacettes } from './facettes.component';
 import { PlancheComponent } from '@shared/components/planche/planche.component';
 import { EntreeIndex } from '@shared/models/index-catalogue.model';
-import {
-  CATEGORIES,
-  Categorie,
-  SECTEURS,
-  Secteur,
-  TypeRessource,
-} from '@shared/models/taxonomie.model';
+import { CATEGORIES, Categorie, TypeRessource } from '@shared/models/taxonomie.model';
 import { classeCategorie } from '@shared/utils/taxonomie-affichage';
 
 /** Nombre de cases montrées d'abord, puis ajoutées à chaque « Afficher plus » (maquette : 24). */
@@ -76,7 +68,7 @@ const FOCUSABLES = 'a[href], button:not([disabled]), input:not([disabled]), sele
 
 /**
  * Colonne de filtres, recherche, tri, puces des filtres actifs, planche et « Afficher plus » (maquette
- * catalogue.html : un seul gabarit pour /catalogue, /<categorie>, /<categorie>/<type>, /secteurs/<secteur>).
+ * catalogue.html : un seul gabarit pour /catalogue, /<categorie>, /<categorie>/<type>).
  *
  * L'état est dans les paramètres d'URL (partageable) ; un changement de filtre ne remplace que les
  * paramètres de l'URL courante, sans entrée d'historique : ce n'est pas un changement de page. Ces URL
@@ -221,21 +213,9 @@ export class ExplorateurComponent {
     ),
   );
 
-  readonly #optionsSecteurs = computed<readonly OptionFacette<Secteur>[]>(() => {
-    const { secteurs } = this.filtres();
-    const comptes = this.facettes().secteurs;
-    return SECTEURS.map((valeur) => ({
-      valeur,
-      libelle: LIBELLES_SECTEUR[valeur],
-      compte: comptes[valeur] ?? 0,
-      coche: secteurs.includes(valeur),
-      classe: '',
-    }));
-  });
-
   /** Ce que la colonne de filtres montre : les facettes dont l'axe n'est pas imposé par la page. */
   protected readonly vueFacettes = computed<VueFacettes>(() => {
-    const { categorie, type, secteur } = this.portee();
+    const { categorie, type } = this.portee();
     const { reglables, animees } = this.facettes().options;
     const filtres = this.filtres();
     const tousTypes = this.#optionsTypes();
@@ -251,7 +231,6 @@ export class ExplorateurComponent {
               repliables: tousTypes.length > TYPES_VISIBLES,
               caches: tousTypes.length - visibles.length,
             },
-      secteurs: secteur ? null : this.#optionsSecteurs(),
       reglables: { coche: filtres.reglables, compte: reglables },
       animees: { coche: filtres.animees, compte: animees },
     };
@@ -323,8 +302,6 @@ export class ExplorateurComponent {
         return LIBELLES_CATEGORIE[actif.valeur].pluriel;
       case 'type':
         return LIBELLES_TYPE[actif.valeur];
-      case 'secteur':
-        return LIBELLES_SECTEUR[actif.valeur];
       case 'reglables':
         return this.textes.reglables;
       case 'animees':
@@ -351,10 +328,6 @@ export class ExplorateurComponent {
 
   protected basculerType(type: TypeRessource, coche: boolean): Promise<void> {
     return this.appliquer(avecType(this.filtres(), type, coche));
-  }
-
-  protected basculerSecteur(secteur: Secteur, coche: boolean): Promise<void> {
-    return this.appliquer(avecSecteur(this.filtres(), secteur, coche));
   }
 
   protected basculerReglables(coche: boolean): Promise<void> {

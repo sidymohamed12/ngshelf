@@ -1,0 +1,87 @@
+<nav
+  class="nav"
+  [attr.aria-label]="libelle()"
+  [attr.data-fixe]="fixe()"
+  [attr.data-ouvert]="ouvert()"
+  [style.--i]="indexActif()"
+  [style.--n]="nombre()"
+  [style.--c]="colonnes()"
+  (keydown.escape)="fermer()"
+>
+  <div class="nav__rangee">
+    <ul class="nav__barre" [attr.inert]="ouvert() ? '' : null">
+      <li class="nav__pastille" aria-hidden="true"></li>
+      @for (onglet of elements(); track onglet.index) {
+        <li class="nav__element">
+          <button
+            type="button"
+            class="nav__onglet"
+            [attr.data-actif]="onglet.index === indexActif()"
+            [attr.aria-current]="onglet.index === indexActif() ? 'page' : null"
+            [attr.aria-label]="onglet.etiquette"
+            (click)="choisir(onglet.index)"
+          >
+            <svg class="nav__icone" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                [attr.d]="onglet.trace"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            @if (onglet.badge) {
+              <span class="nav__badge" aria-hidden="true">{{ onglet.badgeTexte }}</span>
+            }
+          </button>
+        </li>
+      }
+    </ul>
+    <button
+      type="button"
+      class="nav__declencheur"
+      [attr.aria-label]="etiquetteDeclencheur()"
+      [attr.aria-expanded]="ouvert()"
+      [attr.aria-controls]="idPanneau"
+      (click)="basculer()"
+    >
+      <svg class="nav__declencheur-icone" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M12 5v14M5 12h14"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+    </button>
+    <div
+      class="nav__panneau"
+      role="group"
+      [id]="idPanneau"
+      [attr.aria-label]="libelleOutils()"
+      [attr.inert]="ouvert() ? null : ''"
+    >
+      <ul class="nav__grille">
+        @for (outil of elementsOutils(); track outil.index) {
+          <li [style.--k]="outil.index">
+            <button type="button" class="nav__outil" (click)="choisirOutil(outil.index)">
+              <svg class="nav__outil-icone" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  [attr.d]="outil.trace"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="nav__outil-libelle">{{ outil.libelle }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</nav>
