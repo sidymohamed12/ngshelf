@@ -10,28 +10,16 @@
     "fr": "Barre du bas claire en pilule : le bouton « + » la remplace par une grille de créations rapides (note, photo, scan…) qui sort du bouton."
   },
   "secteurs": [],
-  "tags": [
-    "navigation",
-    "mobile",
-    "barre-du-bas",
-    "creation-rapide",
-    "clair"
-  ],
+  "tags": ["navigation", "mobile", "barre-du-bas", "creation-rapide", "clair"],
   "contratTokens": 1,
   "motion": {
     "resume": {
       "fr": "Au clic sur « + », la barre se fond dans le flou, le bouton se croise en « × » et la grille de créations grandit depuis lui, case après case ; elle s'y replie à la fermeture."
     },
-    "moments": [
-      "changement",
-      "ouverture"
-    ],
+    "moments": ["changement", "ouverture"],
     "technique": "transitions CSS (échelle, flou, opacité) pilotées par l'attribut data-ouvert de la barre ; pastille active déplacée par --i et --n ; aucune bibliothèque"
   },
-  "variantes": [
-    "tailwind",
-    "css"
-  ],
+  "variantes": ["tailwind", "css"],
   "angularMin": "22.0",
   "licence": "MIT",
   "auteur": {

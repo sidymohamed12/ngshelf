@@ -1,0 +1,1 @@
+sticky top-0 z-30 block w-full font-ngs text-ngs-text @container

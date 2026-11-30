@@ -16,8 +16,10 @@ describe('NavMobileRepliableComponent', () => {
   let racine: HTMLElement;
 
   const nav = (): HTMLElement => racine.querySelector('nav') as HTMLElement;
-  const barre = (): HTMLElement => racine.querySelector('nav > div > div > ul:first-child') as HTMLElement;
-  const liste = (): HTMLElement => racine.querySelector('nav > div > div > ul:last-child') as HTMLElement;
+  const barre = (): HTMLElement =>
+    racine.querySelector('nav > div > div > ul:first-child') as HTMLElement;
+  const liste = (): HTMLElement =>
+    racine.querySelector('nav > div > div > ul:last-child') as HTMLElement;
   const boutonsBarre = (): HTMLElement[] => [...barre().querySelectorAll<HTMLElement>('button')];
   const lignes = (): HTMLElement[] => [...liste().querySelectorAll<HTMLElement>('button')];
   const recherche = (): HTMLElement => racine.querySelector('nav > div > button') as HTMLElement;
@@ -111,11 +113,23 @@ describe('NavMobileRepliableComponent', () => {
 
   describe('glissement sur la barre', () => {
     beforeEach(() => {
-      vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+        this: HTMLElement,
+      ) {
         const position = [...(barre()?.querySelectorAll('[data-position]') ?? [])].indexOf(this);
         const gauche = position < 0 ? 0 : position * LARGEUR_BOUTON;
         const largeur = position < 0 ? 4 * LARGEUR_BOUTON : LARGEUR_BOUTON;
-        return { left: gauche, width: largeur, right: gauche + largeur, top: 0, bottom: 40, height: 40, x: gauche, y: 0, toJSON: () => ({}) };
+        return {
+          left: gauche,
+          width: largeur,
+          right: gauche + largeur,
+          top: 0,
+          bottom: 40,
+          height: 40,
+          x: gauche,
+          y: 0,
+          toJSON: () => ({}),
+        };
       });
     });
     afterEach(() => vi.restoreAllMocks());

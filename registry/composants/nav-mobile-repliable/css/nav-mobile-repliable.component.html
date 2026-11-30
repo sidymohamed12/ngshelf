@@ -101,7 +101,12 @@
         }
       </ul>
     </div>
-    <button type="button" class="nav__recherche" [attr.aria-label]="libelleRecherche()" (click)="rechercher.emit()">
+    <button
+      type="button"
+      class="nav__recherche"
+      [attr.aria-label]="libelleRecherche()"
+      (click)="rechercher.emit()"
+    >
       <svg class="nav__recherche-icone" viewBox="0 0 24 24" aria-hidden="true">
         <path
           [attr.d]="traceRecherche"
