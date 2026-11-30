@@ -51,12 +51,17 @@
   (keydown.escape)="fermer()"
 >
   <div class="nav__barre">
-    <a class="nav__marque" [routerLink]="accueil()"><span class="nav__puce" aria-hidden="true"></span>{{ marque() }}</a>
+    <a class="nav__marque" [routerLink]="accueil()"
+      ><span class="nav__puce" aria-hidden="true"></span>{{ marque() }}</a
+    >
     <nav class="nav__liens" [attr.aria-label]="libelle()">
       <ul class="nav__liste">
         @for (lien of liens(); track $index) {
           <li>
-            <ng-container [ngTemplateOutlet]="lienBureau" [ngTemplateOutletContext]="{ $implicit: lien, i: $index }" />
+            <ng-container
+              [ngTemplateOutlet]="lienBureau"
+              [ngTemplateOutletContext]="{ $implicit: lien, i: $index }"
+            />
           </li>
         }
       </ul>
@@ -64,7 +69,14 @@
     <form class="nav__recherche" role="search" (submit)="soumettre($event)">
       <div class="nav__zone">
         <svg class="nav__icone-champ" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM20 20l-4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path
+            d="M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM20 20l-4-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
         </svg>
         <input
           #champ
@@ -79,15 +91,38 @@
         />
         <kbd class="nav__raccourci" aria-hidden="true">Ctrl K</kbd>
       </div>
-      <button type="button" class="nav__fermer-recherche" [attr.aria-label]="libelleFermerRecherche()" (click)="fermerRecherche()">
+      <button
+        type="button"
+        class="nav__fermer-recherche"
+        [attr.aria-label]="libelleFermerRecherche()"
+        (click)="fermerRecherche()"
+      >
         <svg class="nav__icone" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          <path
+            d="M6 6l12 12M18 6 6 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
         </svg>
       </button>
     </form>
-    <button type="button" class="nav__loupe" [attr.aria-label]="libelleRecherche()" (click)="ouvrirRecherche()">
+    <button
+      type="button"
+      class="nav__loupe"
+      [attr.aria-label]="libelleRecherche()"
+      (click)="ouvrirRecherche()"
+    >
       <svg class="nav__icone" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM20 20l-4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        <path
+          d="M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM20 20l-4-4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
       </svg>
     </button>
     @if (action()) {
@@ -104,17 +139,27 @@
       <span class="nav__trait"></span>
     </button>
   </div>
-  <nav class="nav__panneau" [id]="idPanneau" [attr.aria-label]="libelle()" [attr.inert]="ouvert() ? null : ''">
+  <nav
+    class="nav__panneau"
+    [id]="idPanneau"
+    [attr.aria-label]="libelle()"
+    [attr.inert]="ouvert() ? null : ''"
+  >
     <div class="nav__panneau-int">
       <ul class="nav__panneau-liste">
         @for (lien of liens(); track $index) {
           <li>
-            <ng-container [ngTemplateOutlet]="lienMobile" [ngTemplateOutletContext]="{ $implicit: lien, i: $index }" />
+            <ng-container
+              [ngTemplateOutlet]="lienMobile"
+              [ngTemplateOutletContext]="{ $implicit: lien, i: $index }"
+            />
           </li>
         }
       </ul>
       @if (action()) {
-        <button type="button" class="nav__panneau-action" (click)="agir.emit()">{{ action() }}</button>
+        <button type="button" class="nav__panneau-action" (click)="agir.emit()">
+          {{ action() }}
+        </button>
       }
     </div>
   </nav>

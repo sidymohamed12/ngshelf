@@ -9,28 +9,16 @@
   "description": {
     "fr": "Menu de navigation qui se replie en barre d'icônes avec un bouton de recherche ; glisser le doigt sur la barre choisit une icône."
   },
-  "tags": [
-    "navigation",
-    "mobile",
-    "menu-repliable",
-    "recherche",
-    "glisser"
-  ],
+  "tags": ["navigation", "mobile", "menu-repliable", "recherche", "glisser"],
   "contratTokens": 1,
   "motion": {
     "resume": {
       "fr": "Le menu déployé se replie en barre d'icônes en se floutant, et inversement. Sur la barre, une bulle suit le doigt et choisit l'icône sous lui au relâché."
     },
-    "moments": [
-      "changement",
-      "ouverture"
-    ],
+    "moments": ["changement", "ouverture"],
     "technique": "transitions CSS (échelle, flou, opacité) pilotées par data-ouvert ; pastille active déplacée par --i ; bulle de glissement suivant --bx posé depuis les événements pointeur ; aucune bibliothèque"
   },
-  "variantes": [
-    "tailwind",
-    "css"
-  ],
+  "variantes": ["tailwind", "css"],
   "angularMin": "22.0",
   "licence": "MIT",
   "auteur": {

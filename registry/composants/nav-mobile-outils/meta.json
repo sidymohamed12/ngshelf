@@ -9,28 +9,16 @@
   "description": {
     "fr": "Barre du bas en pilule sombre : le bouton « + » la remplace par une grille d'outils (couper, recadrer, audio…) qui jaillit du bouton."
   },
-  "tags": [
-    "navigation",
-    "mobile",
-    "barre-du-bas",
-    "grille-outils",
-    "sombre"
-  ],
+  "tags": ["navigation", "mobile", "barre-du-bas", "grille-outils", "sombre"],
   "contratTokens": 1,
   "motion": {
     "resume": {
       "fr": "Au clic sur « + », la barre s'efface en se floutant, le bouton tourne en croix et la grille d'outils grandit depuis lui, case après case ; elle s'y replie à la fermeture."
     },
-    "moments": [
-      "changement",
-      "ouverture"
-    ],
+    "moments": ["changement", "ouverture"],
     "technique": "transitions CSS (échelle, flou, opacité) pilotées par l'attribut data-ouvert de la barre ; pastille active déplacée par --i et --n ; aucune bibliothèque"
   },
-  "variantes": [
-    "tailwind",
-    "css"
-  ],
+  "variantes": ["tailwind", "css"],
   "angularMin": "22.0",
   "licence": "MIT",
   "auteur": {

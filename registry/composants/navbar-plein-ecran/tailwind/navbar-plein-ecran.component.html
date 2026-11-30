@@ -50,7 +50,12 @@
   (keydown.escape)="fermer()"
 >
   <div class="relative z-[2] flex min-h-(--h) items-center gap-4 px-[clamp(1rem,4vw,2rem)]">
-    <a class="mr-auto inline-flex items-center gap-2 text-[1.05rem] font-semibold text-inherit no-underline" [routerLink]="accueil()"><span class="size-[1.35rem] rounded-md bg-ngs-action" aria-hidden="true"></span>{{ marque() }}</a>
+    <a
+      class="mr-auto inline-flex items-center gap-2 text-[1.05rem] font-semibold text-inherit no-underline"
+      [routerLink]="accueil()"
+      ><span class="size-[1.35rem] rounded-md bg-ngs-action" aria-hidden="true"></span
+      >{{ marque() }}</a
+    >
     <button
       type="button"
       class="grid h-10 cursor-pointer grid-flow-col place-items-center gap-3 rounded-full border border-ngs-border bg-transparent px-4 font-[inherit] text-inherit hover:bg-ngs-surface-alt focus-visible:outline-2 focus-visible:outline-ngs-action"
@@ -60,20 +65,39 @@
       (click)="basculer()"
     >
       <span class="text-[.9rem] font-medium">{{ ouvert() ? texteFermer() : texteMenu() }}</span>
-      <span class="relative block h-0.5 w-5 rounded-full bg-current transition-colors duration-(--d) before:absolute before:top-[-.375rem] before:left-0 before:block before:h-0.5 before:w-5 before:rounded-full before:bg-current before:transition-transform before:duration-(--d) before:content-[''] after:absolute after:top-1.5 after:left-0 after:block after:h-0.5 after:w-5 after:rounded-full after:bg-current after:transition-transform after:duration-(--d) after:content-[''] in-data-[ouvert=true]:bg-transparent in-data-[ouvert=true]:before:translate-y-1.5 in-data-[ouvert=true]:before:rotate-45 in-data-[ouvert=true]:after:-translate-y-1.5 in-data-[ouvert=true]:after:-rotate-45"></span>
+      <span
+        class="relative block h-0.5 w-5 rounded-full bg-current transition-colors duration-(--d) before:absolute before:top-[-.375rem] before:left-0 before:block before:h-0.5 before:w-5 before:rounded-full before:bg-current before:transition-transform before:duration-(--d) before:content-[''] after:absolute after:top-1.5 after:left-0 after:block after:h-0.5 after:w-5 after:rounded-full after:bg-current after:transition-transform after:duration-(--d) after:content-[''] in-data-[ouvert=true]:bg-transparent in-data-[ouvert=true]:before:translate-y-1.5 in-data-[ouvert=true]:before:rotate-45 in-data-[ouvert=true]:after:-translate-y-1.5 in-data-[ouvert=true]:after:-rotate-45"
+      ></span>
     </button>
   </div>
-  <nav class="fixed inset-0 z-[1] invisible block overflow-y-auto border-0 bg-ngs-surface pt-(--h) [clip-path:circle(0_at_calc(100%-3.5rem)_2.25rem)] transition-[clip-path,visibility] duration-[calc(var(--d)*2)] ease-[cubic-bezier(.7,0,.2,1)] in-data-[ouvert=true]:visible in-data-[ouvert=true]:[clip-path:circle(150vmax_at_calc(100%-3.5rem)_2.25rem)]" [id]="idPanneau" [attr.aria-label]="libelle()" [attr.inert]="ouvert() ? null : ''">
+  <nav
+    class="fixed inset-0 z-[1] invisible block overflow-y-auto border-0 bg-ngs-surface pt-(--h) [clip-path:circle(0_at_calc(100%-3.5rem)_2.25rem)] transition-[clip-path,visibility] duration-[calc(var(--d)*2)] ease-[cubic-bezier(.7,0,.2,1)] in-data-[ouvert=true]:visible in-data-[ouvert=true]:[clip-path:circle(150vmax_at_calc(100%-3.5rem)_2.25rem)]"
+    [id]="idPanneau"
+    [attr.aria-label]="libelle()"
+    [attr.inert]="ouvert() ? null : ''"
+  >
     <div class="grid min-h-full content-center px-[clamp(1rem,6vw,4rem)] pt-8 pb-12">
       <ul class="m-0 grid list-none gap-0 p-0 [counter-reset:n]">
         @for (lien of liens(); track $index) {
-          <li class="translate-y-6 opacity-0 [counter-increment:n] transition-[opacity,translate] duration-(--d) in-data-[ouvert=true]:translate-y-0 in-data-[ouvert=true]:opacity-100 in-data-[ouvert=true]:delay-[calc(var(--d)+var(--k)*60ms)]" [style.--k]="$index">
-            <ng-container [ngTemplateOutlet]="lienMobile" [ngTemplateOutletContext]="{ $implicit: lien, i: $index }" />
+          <li
+            class="translate-y-6 opacity-0 [counter-increment:n] transition-[opacity,translate] duration-(--d) in-data-[ouvert=true]:translate-y-0 in-data-[ouvert=true]:opacity-100 in-data-[ouvert=true]:delay-[calc(var(--d)+var(--k)*60ms)]"
+            [style.--k]="$index"
+          >
+            <ng-container
+              [ngTemplateOutlet]="lienMobile"
+              [ngTemplateOutletContext]="{ $implicit: lien, i: $index }"
+            />
           </li>
         }
       </ul>
       @if (action()) {
-        <button type="button" class="mt-8 flex h-11 cursor-pointer items-center justify-center rounded-full border-0 bg-ngs-text px-6 font-[inherit] font-medium text-ngs-surface" (click)="agir.emit()">{{ action() }}</button>
+        <button
+          type="button"
+          class="mt-8 flex h-11 cursor-pointer items-center justify-center rounded-full border-0 bg-ngs-text px-6 font-[inherit] font-medium text-ngs-surface"
+          (click)="agir.emit()"
+        >
+          {{ action() }}
+        </button>
       }
     </div>
   </nav>

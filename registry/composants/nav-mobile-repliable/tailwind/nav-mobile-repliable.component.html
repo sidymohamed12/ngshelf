@@ -20,8 +20,14 @@
         (pointercancel)="annulerGlisse()"
         (pointerleave)="annulerGlisse()"
       >
-        <li class="absolute top-[.3rem] left-[.3rem] h-10 w-11 rounded-full bg-[color-mix(in_srgb,var(--vif)_16%,transparent)] translate-x-[calc(var(--i)*2.875rem)] transition-[translate,opacity] duration-(--d) ease-[cubic-bezier(.3,1.3,.5,1)] in-data-[hors-barre=true]:opacity-0" aria-hidden="true"></li>
-        <li class="pointer-events-none absolute top-[.3rem] left-0 size-10 rounded-full bg-[color-mix(in_srgb,var(--vif)_32%,transparent)] translate-x-[calc(var(--bx)*1px-1.25rem)] scale-50 opacity-0 transition-[opacity,scale] duration-(--d) ease-[cubic-bezier(.3,1.4,.5,1)] in-data-[glisse=true]:scale-100 in-data-[glisse=true]:opacity-100" aria-hidden="true"></li>
+        <li
+          class="absolute top-[.3rem] left-[.3rem] h-10 w-11 rounded-full bg-[color-mix(in_srgb,var(--vif)_16%,transparent)] translate-x-[calc(var(--i)*2.875rem)] transition-[translate,opacity] duration-(--d) ease-[cubic-bezier(.3,1.3,.5,1)] in-data-[hors-barre=true]:opacity-0"
+          aria-hidden="true"
+        ></li>
+        <li
+          class="pointer-events-none absolute top-[.3rem] left-0 size-10 rounded-full bg-[color-mix(in_srgb,var(--vif)_32%,transparent)] translate-x-[calc(var(--bx)*1px-1.25rem)] scale-50 opacity-0 transition-[opacity,scale] duration-(--d) ease-[cubic-bezier(.3,1.4,.5,1)] in-data-[glisse=true]:scale-100 in-data-[glisse=true]:opacity-100"
+          aria-hidden="true"
+        ></li>
         @for (element of dansBarre(); track element.index) {
           <li class="flex">
             <button
@@ -44,7 +50,10 @@
                 />
               </svg>
               @if (element.badge) {
-                <span class="absolute top-[.55rem] right-[.8rem] size-2 rounded-full bg-ngs-danger" aria-hidden="true"></span>
+                <span
+                  class="absolute top-[.55rem] right-[.8rem] size-2 rounded-full bg-ngs-danger"
+                  aria-hidden="true"
+                ></span>
               }
             </button>
           </li>
@@ -72,7 +81,11 @@
           </button>
         </li>
       </ul>
-      <ul class="col-start-1 row-start-1 m-0 grid w-[min(100%,14rem)] list-none gap-0.5 rounded-3xl border border-[color-mix(in_srgb,var(--vif)_12%,transparent)] bg-(--fond) p-1.5 text-(--discret) origin-bottom-left invisible scale-[.55] opacity-0 blur-[8px] transition-[opacity,scale,filter,visibility] duration-(--d) ease-[cubic-bezier(.3,1.2,.4,1)] in-data-[ouvert=true]:visible in-data-[ouvert=true]:scale-100 in-data-[ouvert=true]:opacity-100 in-data-[ouvert=true]:blur-none" [id]="idListe" [attr.inert]="ouvert() ? null : ''">
+      <ul
+        class="col-start-1 row-start-1 m-0 grid w-[min(100%,14rem)] list-none gap-0.5 rounded-3xl border border-[color-mix(in_srgb,var(--vif)_12%,transparent)] bg-(--fond) p-1.5 text-(--discret) origin-bottom-left invisible scale-[.55] opacity-0 blur-[8px] transition-[opacity,scale,filter,visibility] duration-(--d) ease-[cubic-bezier(.3,1.2,.4,1)] in-data-[ouvert=true]:visible in-data-[ouvert=true]:scale-100 in-data-[ouvert=true]:opacity-100 in-data-[ouvert=true]:blur-none"
+        [id]="idListe"
+        [attr.inert]="ouvert() ? null : ''"
+      >
         @for (element of affiches(); track element.index) {
           <li>
             <button
@@ -101,7 +114,12 @@
         }
       </ul>
     </div>
-    <button type="button" class="grid size-11 flex-none cursor-pointer place-items-center rounded-full border-0 bg-(--fond) p-0 text-(--vif) [-webkit-tap-highlight-color:transparent] transition-[scale] duration-(--d) active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ngs-action" [attr.aria-label]="libelleRecherche()" (click)="rechercher.emit()">
+    <button
+      type="button"
+      class="grid size-11 flex-none cursor-pointer place-items-center rounded-full border-0 bg-(--fond) p-0 text-(--vif) [-webkit-tap-highlight-color:transparent] transition-[scale] duration-(--d) active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ngs-action"
+      [attr.aria-label]="libelleRecherche()"
+      (click)="rechercher.emit()"
+    >
       <svg class="size-5" viewBox="0 0 24 24" aria-hidden="true">
         <path
           [attr.d]="traceRecherche"

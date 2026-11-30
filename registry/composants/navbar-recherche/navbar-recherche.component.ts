@@ -7,7 +7,7 @@ import {
   input,
   model,
   output,
-ElementRef,
+  ElementRef,
   HostListener,
   Injector,
   afterNextRender,

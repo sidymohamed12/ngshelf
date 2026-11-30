@@ -13,7 +13,11 @@
   --n: 4;
   --c: 3;
   --d: calc(var(--ngs-duration, 160ms) * 3);
-  --fond: color-mix(in srgb, var(--ngs-color-surface-alt, #f1f1f3) 85%, var(--ngs-color-surface, #ffffff));
+  --fond: color-mix(
+    in srgb,
+    var(--ngs-color-surface-alt, #f1f1f3) 85%,
+    var(--ngs-color-surface, #ffffff)
+  );
   --bouton: var(--ngs-color-surface, #ffffff);
   --vif: var(--ngs-color-text, #0b0b0c);
   --discret: var(--ngs-color-text-muted, #5f5f66);

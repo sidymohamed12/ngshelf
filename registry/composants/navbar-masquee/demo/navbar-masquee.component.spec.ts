@@ -135,7 +135,10 @@ describe('NavbarMasqueeComponent', () => {
   });
 
   it('suit l’avancement de la lecture dans --p', async () => {
-    Object.defineProperty(document.documentElement, 'scrollHeight', { value: 2000, configurable: true });
+    Object.defineProperty(document.documentElement, 'scrollHeight', {
+      value: 2000,
+      configurable: true,
+    });
     Object.defineProperty(window, 'innerHeight', { value: 1000, configurable: true });
     await monter();
     defiler(250);

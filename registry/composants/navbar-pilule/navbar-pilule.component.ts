@@ -7,7 +7,7 @@ import {
   input,
   model,
   output,
-HostListener,
+  HostListener,
   signal,
 } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';

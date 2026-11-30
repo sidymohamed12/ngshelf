@@ -9,27 +9,16 @@
   "description": {
     "fr": "Barre arrondie détachée du bord, collée en haut de page ; elle se resserre dès qu'on défile. Sous 48 rem, un burger l'ouvre en carte."
   },
-  "tags": [
-    "navbar",
-    "navigation",
-    "flottante",
-    "pilule",
-    "responsive"
-  ],
+  "tags": ["navbar", "navigation", "flottante", "pilule", "responsive"],
   "contratTokens": 1,
   "motion": {
     "resume": {
       "fr": "La pilule flotte au-dessus du contenu et se resserre en douceur dès qu'on défile ; sur mobile, le menu s'ouvre en carte arrondie sous elle."
     },
-    "moments": [
-      "ouverture"
-    ],
+    "moments": ["ouverture"],
     "technique": "position sticky, attribut data-reduit posé au défilement et transition de max-width ; container queries, aucune bibliothèque"
   },
-  "variantes": [
-    "tailwind",
-    "css"
-  ],
+  "variantes": ["tailwind", "css"],
   "angularMin": "22.0",
   "licence": "MIT",
   "auteur": {

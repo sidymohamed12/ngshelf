@@ -81,7 +81,9 @@ describe('NavbarLateraleComponent', () => {
 
   it('referme avec Échap et en cliquant sur le voile', async () => {
     await monter({ ouvert: true });
-    q('[data-ouvert]')?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    q('[data-ouvert]')?.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+    );
     await fixture.whenStable();
     expect(fixture.componentInstance.ouvert()).toBe(false);
     fixture.componentRef.setInput('ouvert', true);

@@ -9,29 +9,16 @@
   "description": {
     "fr": "Un rail d'icônes à gauche qui se déplie au survol ou au clavier (épinglable) ; sous 48 rem, une barre en haut ouvre le menu en tiroir."
   },
-  "tags": [
-    "navbar",
-    "navigation",
-    "laterale",
-    "sidebar",
-    "responsive"
-  ],
+  "tags": ["navbar", "navigation", "laterale", "sidebar", "responsive"],
   "contratTokens": 1,
   "motion": {
     "resume": {
       "fr": "Le rail d'icônes s'élargit au survol ou au focus et révèle les libellés ; il peut être épinglé. Sur mobile, un tiroir glisse depuis la gauche."
     },
-    "moments": [
-      "ouverture",
-      "survol",
-      "entree"
-    ],
+    "moments": ["ouverture", "survol", "entree"],
     "technique": "transitions CSS de width et de translate, états data-epingle et data-ouvert ; media query à 48 rem, aucune bibliothèque"
   },
-  "variantes": [
-    "tailwind",
-    "css"
-  ],
+  "variantes": ["tailwind", "css"],
   "angularMin": "22.0",
   "licence": "MIT",
   "auteur": {

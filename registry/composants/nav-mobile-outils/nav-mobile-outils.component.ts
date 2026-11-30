@@ -64,7 +64,8 @@ const ICONES: Readonly<Record<IconeNav, string>> = {
   cloche: 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',
   couches: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
   plus: 'M12 5v14M5 12h14',
-  ciseaux: 'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.5 7.5 20 19M8.5 16.5 20 5',
+  ciseaux:
+    'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.5 7.5 20 19M8.5 16.5 20 5',
   recadrer: 'M7 3v14h14M3 7h14v14',
   baguette: 'M5 19 15 9M15 9l3 3M18 3v3M16.5 4.5h3M6 3v2M5 4h2',
   texte: 'M3 19l5-13 5 13M5 14h6M15 19v-6a3 3 0 0 1 6 0v6M15 16h6',

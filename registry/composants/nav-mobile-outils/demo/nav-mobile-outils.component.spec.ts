@@ -26,7 +26,9 @@ describe('NavMobileOutilsComponent', () => {
   let racine: HTMLElement;
 
   const nav = (): HTMLElement => racine.querySelector('nav') as HTMLElement;
-  const onglets = (): HTMLElement[] => [...racine.querySelectorAll<HTMLElement>('nav > div > ul > li > button')];
+  const onglets = (): HTMLElement[] => [
+    ...racine.querySelectorAll<HTMLElement>('nav > div > ul > li > button'),
+  ];
   const declencheur = (): HTMLElement => racine.querySelector('nav > div > button') as HTMLElement;
   const panneau = (): HTMLElement => racine.querySelector('nav > div > div') as HTMLElement;
   const outils = (): HTMLElement[] => [...panneau().querySelectorAll<HTMLElement>('button')];

@@ -50,19 +50,35 @@
   [attr.data-reduit]="reduit()"
   (keydown.escape)="fermer()"
 >
-  <div class="mx-auto flex min-h-(--h) max-w-5xl items-center gap-4 rounded-full border border-ngs-border bg-ngs-surface py-0 pr-3 pl-5 [box-shadow:0_.5rem_1.5rem_color-mix(in_srgb,#000_6%,transparent)] transition-[max-width,min-height] duration-(--d) in-data-[reduit=true]:min-h-12 in-data-[reduit=true]:max-w-[46rem]">
-    <a class="mr-auto inline-flex items-center gap-2 text-[1.05rem] font-semibold text-inherit no-underline @3xl:mr-0" [routerLink]="accueil()"><span class="size-[1.35rem] rounded-md bg-ngs-action" aria-hidden="true"></span>{{ marque() }}</a>
+  <div
+    class="mx-auto flex min-h-(--h) max-w-5xl items-center gap-4 rounded-full border border-ngs-border bg-ngs-surface py-0 pr-3 pl-5 [box-shadow:0_.5rem_1.5rem_color-mix(in_srgb,#000_6%,transparent)] transition-[max-width,min-height] duration-(--d) in-data-[reduit=true]:min-h-12 in-data-[reduit=true]:max-w-[46rem]"
+  >
+    <a
+      class="mr-auto inline-flex items-center gap-2 text-[1.05rem] font-semibold text-inherit no-underline @3xl:mr-0"
+      [routerLink]="accueil()"
+      ><span class="size-[1.35rem] rounded-md bg-ngs-action" aria-hidden="true"></span
+      >{{ marque() }}</a
+    >
     <nav class="hidden @3xl:mx-auto @3xl:block" [attr.aria-label]="libelle()">
       <ul class="m-0 flex list-none gap-1 p-0">
         @for (lien of liens(); track $index) {
           <li>
-            <ng-container [ngTemplateOutlet]="lienBureau" [ngTemplateOutletContext]="{ $implicit: lien, i: $index }" />
+            <ng-container
+              [ngTemplateOutlet]="lienBureau"
+              [ngTemplateOutletContext]="{ $implicit: lien, i: $index }"
+            />
           </li>
         }
       </ul>
     </nav>
     @if (action()) {
-      <button type="button" class="hidden h-9 cursor-pointer items-center rounded-full border-0 bg-ngs-text px-4 font-[inherit] text-[.9rem] font-medium text-ngs-surface transition-opacity duration-(--d) hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ngs-action @3xl:inline-flex" (click)="agir.emit()">{{ action() }}</button>
+      <button
+        type="button"
+        class="hidden h-9 cursor-pointer items-center rounded-full border-0 bg-ngs-text px-4 font-[inherit] text-[.9rem] font-medium text-ngs-surface transition-opacity duration-(--d) hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ngs-action @3xl:inline-flex"
+        (click)="agir.emit()"
+      >
+        {{ action() }}
+      </button>
     }
     <button
       type="button"
@@ -72,20 +88,36 @@
       [attr.aria-controls]="idPanneau"
       (click)="basculer()"
     >
-      <span class="relative block h-0.5 w-5 rounded-full bg-current transition-colors duration-(--d) before:absolute before:top-[-.375rem] before:left-0 before:block before:h-0.5 before:w-5 before:rounded-full before:bg-current before:transition-transform before:duration-(--d) before:content-[''] after:absolute after:top-1.5 after:left-0 after:block after:h-0.5 after:w-5 after:rounded-full after:bg-current after:transition-transform after:duration-(--d) after:content-[''] in-data-[ouvert=true]:bg-transparent in-data-[ouvert=true]:before:translate-y-1.5 in-data-[ouvert=true]:before:rotate-45 in-data-[ouvert=true]:after:-translate-y-1.5 in-data-[ouvert=true]:after:-rotate-45"></span>
+      <span
+        class="relative block h-0.5 w-5 rounded-full bg-current transition-colors duration-(--d) before:absolute before:top-[-.375rem] before:left-0 before:block before:h-0.5 before:w-5 before:rounded-full before:bg-current before:transition-transform before:duration-(--d) before:content-[''] after:absolute after:top-1.5 after:left-0 after:block after:h-0.5 after:w-5 after:rounded-full after:bg-current after:transition-transform after:duration-(--d) after:content-[''] in-data-[ouvert=true]:bg-transparent in-data-[ouvert=true]:before:translate-y-1.5 in-data-[ouvert=true]:before:rotate-45 in-data-[ouvert=true]:after:-translate-y-1.5 in-data-[ouvert=true]:after:-rotate-45"
+      ></span>
     </button>
   </div>
-  <nav class="absolute inset-x-[clamp(.5rem,3vw,1rem)] top-[calc(100%+.5rem)] invisible grid grid-rows-[0fr] overflow-hidden rounded-3xl bg-ngs-surface transition-[grid-template-rows,visibility] duration-(--d) in-data-[ouvert=true]:visible in-data-[ouvert=true]:grid-rows-[1fr] in-data-[ouvert=true]:border in-data-[ouvert=true]:border-ngs-border in-data-[ouvert=true]:shadow-[0_1rem_2rem_color-mix(in_srgb,#000_10%,transparent)] @3xl:hidden" [id]="idPanneau" [attr.aria-label]="libelle()" [attr.inert]="ouvert() ? null : ''">
+  <nav
+    class="absolute inset-x-[clamp(.5rem,3vw,1rem)] top-[calc(100%+.5rem)] invisible grid grid-rows-[0fr] overflow-hidden rounded-3xl bg-ngs-surface transition-[grid-template-rows,visibility] duration-(--d) in-data-[ouvert=true]:visible in-data-[ouvert=true]:grid-rows-[1fr] in-data-[ouvert=true]:border in-data-[ouvert=true]:border-ngs-border in-data-[ouvert=true]:shadow-[0_1rem_2rem_color-mix(in_srgb,#000_10%,transparent)] @3xl:hidden"
+    [id]="idPanneau"
+    [attr.aria-label]="libelle()"
+    [attr.inert]="ouvert() ? null : ''"
+  >
     <div class="min-h-0 overflow-hidden">
       <ul class="m-0 grid list-none gap-1 p-4 pb-2">
         @for (lien of liens(); track $index) {
           <li>
-            <ng-container [ngTemplateOutlet]="lienMobile" [ngTemplateOutletContext]="{ $implicit: lien, i: $index }" />
+            <ng-container
+              [ngTemplateOutlet]="lienMobile"
+              [ngTemplateOutletContext]="{ $implicit: lien, i: $index }"
+            />
           </li>
         }
       </ul>
       @if (action()) {
-        <button type="button" class="mx-4 mb-4 flex h-11 w-[calc(100%-2rem)] cursor-pointer items-center justify-center rounded-full border-0 bg-ngs-text font-[inherit] font-medium text-ngs-surface" (click)="agir.emit()">{{ action() }}</button>
+        <button
+          type="button"
+          class="mx-4 mb-4 flex h-11 w-[calc(100%-2rem)] cursor-pointer items-center justify-center rounded-full border-0 bg-ngs-text font-[inherit] font-medium text-ngs-surface"
+          (click)="agir.emit()"
+        >
+          {{ action() }}
+        </button>
       }
     </div>
   </nav>

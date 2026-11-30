@@ -44,13 +44,11 @@
     >
   }
 </ng-template>
-<header
-  class="nav"
-  [attr.data-ouvert]="ouvert()"
-  (keydown.escape)="fermer()"
->
+<header class="nav" [attr.data-ouvert]="ouvert()" (keydown.escape)="fermer()">
   <div class="nav__barre">
-    <a class="nav__marque" [routerLink]="accueil()"><span class="nav__puce" aria-hidden="true"></span>{{ marque() }}</a>
+    <a class="nav__marque" [routerLink]="accueil()"
+      ><span class="nav__puce" aria-hidden="true"></span>{{ marque() }}</a
+    >
     <button
       type="button"
       class="nav__burger"
@@ -63,17 +61,27 @@
       <span class="nav__trait"></span>
     </button>
   </div>
-  <nav class="nav__panneau" [id]="idPanneau" [attr.aria-label]="libelle()" [attr.inert]="ouvert() ? null : ''">
+  <nav
+    class="nav__panneau"
+    [id]="idPanneau"
+    [attr.aria-label]="libelle()"
+    [attr.inert]="ouvert() ? null : ''"
+  >
     <div class="nav__panneau-int">
       <ul class="nav__panneau-liste">
         @for (lien of liens(); track $index) {
           <li class="nav__item" [style.--k]="$index">
-            <ng-container [ngTemplateOutlet]="lienMobile" [ngTemplateOutletContext]="{ $implicit: lien, i: $index }" />
+            <ng-container
+              [ngTemplateOutlet]="lienMobile"
+              [ngTemplateOutletContext]="{ $implicit: lien, i: $index }"
+            />
           </li>
         }
       </ul>
       @if (action()) {
-        <button type="button" class="nav__panneau-action" (click)="agir.emit()">{{ action() }}</button>
+        <button type="button" class="nav__panneau-action" (click)="agir.emit()">
+          {{ action() }}
+        </button>
       }
     </div>
   </nav>
