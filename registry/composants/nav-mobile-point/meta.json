@@ -9,7 +9,6 @@
   "description": {
     "fr": "Barre du bas épurée, en icônes seules : un point rebondit sous l'onglet actif, dont l'icône grandit. Pastilles, liens ou boutons."
   },
-  "secteurs": [],
   "tags": ["navigation", "mobile", "barre-du-bas", "icônes", "minimal"],
   "contratTokens": 1,
   "motion": {

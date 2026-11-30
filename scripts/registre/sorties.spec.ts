@@ -25,7 +25,6 @@ function ressource(partiel: Partial<MetaRessource> & Pick<MetaRessource, 'slug'>
     categorie: 'composant',
     type: 'carte',
     titre: { fr: partiel.slug },
-    secteurs: [],
     variantes: ['tailwind', 'css'],
     angularMin: '22.0',
     auteur: { nom: 'Sidy' },
@@ -41,7 +40,6 @@ const DESIGN: MetaDesign = {
   slug: 'fleuve',
   categorie: 'design',
   titre: { fr: 'Design Fleuve' },
-  secteurs: [],
   valeurs: { clair: {} },
   statut: 'provisoire',
 };
@@ -50,16 +48,14 @@ const METAS: readonly MetaRegistre[] = [
   ressource({
     slug: 'zebre',
     titre: { fr: 'Zèbre' },
-    secteurs: ['voyage'],
     motion: MOTION,
   }),
   ressource({
     slug: 'abeille',
     titre: { fr: 'Éléphant' },
     type: 'bouton',
-    secteurs: ['voyage', 'sport'],
   }),
-  ressource({ slug: 'ancienne', statut: 'deprecie', secteurs: ['voyage'] }),
+  ressource({ slug: 'ancienne', statut: 'deprecie' }),
   ressource({ slug: 'nav', categorie: 'bloc', type: 'navbar', titre: { fr: 'Navigation' } }),
   DESIGN,
 ];
@@ -81,7 +77,6 @@ describe('construireSorties', () => {
       type: null,
       titre: { fr: 'Design Fleuve' },
       description: { fr: 'Description' },
-      secteurs: [],
       tags: [],
       contratTokens: 1,
       animee: false,
@@ -90,12 +85,11 @@ describe('construireSorties', () => {
     });
   });
 
-  it('compte par catégorie, type et secteur, sans les ressources dépréciées', () => {
+  it('compte par catégorie et type, sans les ressources dépréciées', () => {
     expect(sorties.compteurs).toEqual({
       total: 4,
       categories: { composant: 2, bloc: 1, template: 0, design: 1 },
       types: { carte: 1, bouton: 1, navbar: 1 },
-      secteurs: { voyage: 2, sport: 1 },
       options: { reglables: 4, animees: 1 },
     });
   });

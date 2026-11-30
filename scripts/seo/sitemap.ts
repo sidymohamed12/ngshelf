@@ -1,7 +1,6 @@
 import {
   CATEGORIES,
   CATEGORIES_TYPEES,
-  SECTEURS,
   SEGMENT_CATEGORIE,
   TYPES_PAR_CATEGORIE,
 } from '../../src/app/shared/models/taxonomie.model.ts';
@@ -9,7 +8,7 @@ import type { Compteurs, EntreeIndex } from '../../src/app/shared/models/index-c
 import type { Categorie } from '../../src/app/shared/models/taxonomie.model.ts';
 
 /**
- * Sitemap (ADR 0004) : catégories, types et secteurs non vides, fiches. Jamais `/apercu/*`, les URL à
+ * Sitemap (ADR 0004) : catégories et types non vides, fiches. Jamais `/apercu/*`, les URL à
  * paramètres, les pages sans contenu ni la 404. Fonctions pures : le script `scripts/dist/seo.ts` lit les
  * sorties du registre et écrit les fichiers. Les chemins sont ceux de `core/registre/chemins.ts` (testé).
  */
@@ -35,7 +34,7 @@ export function validerUrlSite(url: string | null): string | null {
   return url;
 }
 
-/** Chemins publics à indexer, dans un ordre stable : pages fixes, catégories, types, secteurs, fiches. */
+/** Chemins publics à indexer, dans un ordre stable : pages fixes, catégories, types, fiches. */
 export function cheminsSitemap({ compteurs, index }: SourceSitemap): string[] {
   const chemins = ['/', '/catalogue', '/a-propos'];
   for (const categorie of CATEGORIES) {
@@ -47,9 +46,6 @@ export function cheminsSitemap({ compteurs, index }: SourceSitemap): string[] {
         chemins.push(`/${SEGMENT_CATEGORIE[categorie]}/${type}`);
       }
     }
-  }
-  for (const secteur of SECTEURS) {
-    if ((compteurs.secteurs[secteur] ?? 0) > 0) chemins.push(`/secteurs/${secteur}`);
   }
   for (const categorie of CATEGORIES) {
     for (const entree of index[categorie]) {

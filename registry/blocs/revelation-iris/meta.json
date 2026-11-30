@@ -9,7 +9,6 @@
   "description": {
     "fr": "Un disque au bord flou s'ouvre depuis le centre jusqu'à révéler l'image plein écran, puis le texte apparaît : lié au défilement, dans les deux sens."
   },
-  "secteurs": ["creatif", "evenementiel"],
   "tags": ["défilement", "scroll", "iris", "révélation", "image", "plein-écran"],
   "contratTokens": 1,
   "designsMisEnAvant": ["fleuve"],

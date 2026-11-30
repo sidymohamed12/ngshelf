@@ -9,7 +9,6 @@
   "description": {
     "fr": "Barre du bas avec un bouton central surélevé qui déploie ses actions en éventail (photo, note…). Liens du routeur ou boutons."
   },
-  "secteurs": [],
   "tags": ["navigation", "mobile", "barre-du-bas", "bouton-central", "action"],
   "contratTokens": 1,
   "motion": {

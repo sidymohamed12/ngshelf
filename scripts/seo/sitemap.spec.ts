@@ -1,9 +1,4 @@
-import {
-  cheminCategorie,
-  cheminRessource,
-  cheminSecteur,
-  cheminType,
-} from '@core/registre/chemins';
+import { cheminCategorie, cheminRessource, cheminType } from '@core/registre/chemins';
 import type { Compteurs, EntreeIndex } from '../../src/app/shared/models/index-catalogue.model.ts';
 import {
   ENTETE_SITEMAP,
@@ -21,7 +16,6 @@ function entree(partiel: Partial<EntreeIndex> & Pick<EntreeIndex, 'slug'>): Entr
     type: 'carte',
     titre: { fr: partiel.slug },
     description: { fr: 'd' },
-    secteurs: [],
     tags: [],
     contratTokens: 1,
     animee: false,
@@ -35,7 +29,6 @@ const COMPTEURS: Compteurs = {
   total: 4,
   categories: { composant: 2, bloc: 1, template: 0, design: 1 },
   types: { carte: 1, champ: 1, hero: 1 },
-  secteurs: { restaurant: 2 },
   options: { reglables: 4, animees: 0 },
 };
 
@@ -56,7 +49,7 @@ const SOURCE: SourceSitemap = {
 describe('cheminsSitemap', () => {
   const chemins = cheminsSitemap(SOURCE);
 
-  it('liste les pages fixes, les catégories, types et secteurs non vides, et les fiches', () => {
+  it('liste les pages fixes, les catégories et types non vides, et les fiches', () => {
     expect(chemins).toEqual([
       '/',
       '/catalogue',
@@ -67,7 +60,6 @@ describe('cheminsSitemap', () => {
       '/composants/champ',
       '/composants/carte',
       '/blocs/hero',
-      '/secteurs/restaurant',
       '/composants/carte/carte-sejour',
       '/composants/champ/champ-email',
       '/blocs/hero/hero-restaurant',
@@ -86,7 +78,6 @@ describe('cheminsSitemap', () => {
     expect(chemins).toContain(cheminCategorie('design'));
     expect(chemins).toContain(cheminType('composant', 'champ'));
     expect(chemins).toContain(cheminType('bloc', 'hero'));
-    expect(chemins).toContain(cheminSecteur('restaurant'));
     expect(chemins).toContain(cheminRessource('bloc', 'hero', 'hero-restaurant'));
   });
 });

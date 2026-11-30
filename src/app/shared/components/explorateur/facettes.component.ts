@@ -1,8 +1,7 @@
 import { Component, input, output } from '@angular/core';
 import { TEXTES_CATALOGUE } from '@core/i18n/textes.fr';
 import { IconeComponent } from '@shared/components/icone/icone.component';
-import { Categorie, Secteur, TypeRessource } from '@shared/models/taxonomie.model';
-import { ICONE_SECTEUR } from '@shared/utils/taxonomie-affichage';
+import { Categorie, TypeRessource } from '@shared/models/taxonomie.model';
 
 /** Une valeur d'une facette : son libellé, le nombre de ressources et si elle est cochée. */
 export interface OptionFacette<T> {
@@ -28,13 +27,12 @@ export interface VueFacettes {
     readonly repliables: boolean;
     readonly caches: number;
   } | null;
-  readonly secteurs: readonly OptionFacette<Secteur>[] | null;
   readonly reglables: OptionBascule;
   readonly animees: OptionBascule;
 }
 
 /**
- * Facettes du catalogue (maquette : `.ngs-facettes`) : famille (radio), type et secteur (cases), options
+ * Facettes du catalogue (maquette : `.ngs-facettes`) : famille (radio), type (cases), options
  * (interrupteurs). Composant d'affichage : il ne connaît ni l'URL ni l'index, il émet les changements.
  * Une valeur sans ressource reste visible en grisé.
  */
@@ -48,11 +46,9 @@ export class FacettesComponent {
 
   readonly categorieChoisie = output<Categorie | null>();
   readonly typeBascule = output<{ type: TypeRessource; coche: boolean }>();
-  readonly secteurBascule = output<{ secteur: Secteur; coche: boolean }>();
   readonly reglablesBascule = output<boolean>();
   readonly animeesBascule = output<boolean>();
   readonly typesBascules = output();
 
   protected readonly textes = TEXTES_CATALOGUE;
-  protected readonly iconeSecteur = ICONE_SECTEUR;
 }

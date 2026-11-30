@@ -5,7 +5,6 @@ import {
   aDesParametres,
   appliquerPortee,
   avecCategorie,
-  avecSecteur,
   avecType,
   categorieDuType,
   compterFacettes,
@@ -27,7 +26,6 @@ function entree(partiel: Partial<EntreeIndex> & Pick<EntreeIndex, 'slug'>): Entr
     type: 'carte',
     titre: { fr: partiel.slug },
     description: { fr: 'Description' },
-    secteurs: [],
     tags: [],
     contratTokens: 1,
     animee: false,
@@ -38,14 +36,13 @@ function entree(partiel: Partial<EntreeIndex> & Pick<EntreeIndex, 'slug'>): Entr
 }
 
 const ENTREES: readonly EntreeIndex[] = [
-  entree({ slug: 'carte-voyage', secteurs: ['voyage'], animee: true, ajouteLe: '2026-03-01' }),
+  entree({ slug: 'carte-voyage', animee: true, ajouteLe: '2026-03-01' }),
   entree({ slug: 'bouton', type: 'bouton', ajouteLe: '2026-02-01' }),
   entree({ slug: 'champ-libre', type: 'champ', contratTokens: null, ajouteLe: '2026-02-01' }),
   entree({
     slug: 'navbar-resto',
     categorie: 'bloc',
     type: 'navbar',
-    secteurs: ['restaurant', 'voyage'],
     animee: true,
     titre: { fr: 'Éclair' },
     ajouteLe: '2026-01-15',
@@ -60,13 +57,10 @@ const slugs = (liste: readonly EntreeIndex[]): string[] => liste.map((e) => e.sl
 describe('lireFiltres', () => {
   it('lit tous les paramètres de la maquette', () => {
     expect(
-      lire(
-        'c=composants&type=bouton,carte&secteur=voyage&q=%20date%20&tri=az&reglables=1&animees=1',
-      ),
+      lire('c=composants&type=bouton,carte&q=%20date%20&tri=az&reglables=1&animees=1'),
     ).toEqual({
       categorie: 'composant',
       types: ['bouton', 'carte'],
-      secteurs: ['voyage'],
       q: 'date',
       tri: 'az',
       reglables: true,
@@ -79,9 +73,10 @@ describe('lireFiltres', () => {
   });
 
   it('ignore ce qui est inconnu ou mal formé au lieu d’échouer', () => {
-    expect(
-      lire('c=chaises&type=zzz,carte&secteur=lune&tri=hasard&reglables=oui&animees=0'),
-    ).toEqual({ ...FILTRES_VIDES, types: ['carte'] });
+    expect(lire('c=chaises&type=zzz,carte&tri=hasard&reglables=oui&animees=0')).toEqual({
+      ...FILTRES_VIDES,
+      types: ['carte'],
+    });
   });
 
   it('écarte les types qui ne sont pas de la catégorie choisie', () => {
@@ -91,15 +86,11 @@ describe('lireFiltres', () => {
   });
 
   it('impose les axes de la page, quoi que dise l’URL', () => {
-    expect(lire('c=blocs&secteur=voyage', { categorie: 'composant' })).toMatchObject({
-      categorie: 'composant',
-      secteurs: ['voyage'],
-    });
+    expect(lire('c=blocs', { categorie: 'composant' })).toMatchObject({ categorie: 'composant' });
     expect(lire('c=blocs&type=hero', { type: 'carte' })).toMatchObject({
       categorie: 'composant',
       types: ['carte'],
     });
-    expect(lire('secteur=voyage', { secteur: 'restaurant' }).secteurs).toEqual(['restaurant']);
   });
 });
 
@@ -113,7 +104,6 @@ describe('versParametres', () => {
     const filtres: FiltresCatalogue = {
       categorie: 'bloc',
       types: ['hero', 'navbar'],
-      secteurs: ['restaurant', 'voyage'],
       q: 'photo',
       tri: 'az',
       reglables: true,
@@ -123,7 +113,6 @@ describe('versParametres', () => {
     expect(parametres).toEqual({
       c: 'blocs',
       type: 'hero,navbar',
-      secteur: 'restaurant,voyage',
       q: 'photo',
       tri: 'az',
       reglables: '1',
@@ -137,12 +126,11 @@ describe('versParametres', () => {
   });
 
   it('n’écrit jamais les axes imposés par la page (déjà dans le chemin)', () => {
-    const portee = { type: 'navbar', secteur: 'restaurant' } as const;
+    const portee = { type: 'navbar' } as const;
     const filtres = lire('q=menu', portee);
     expect(versParametres(filtres, portee)).toMatchObject({
       c: null,
       type: null,
-      secteur: null,
       q: 'menu',
     });
     expect(aDesParametres(lire('', portee), portee)).toBe(false);
@@ -164,13 +152,11 @@ describe('modification des filtres', () => {
     ]);
   });
 
-  it('coche et décoche un type ou un secteur sans doublon', () => {
+  it('coche et décoche un type sans doublon', () => {
     let filtres = avecType(FILTRES_VIDES, 'carte', true);
     filtres = avecType(filtres, 'carte', true);
-    filtres = avecSecteur(filtres, 'voyage', true);
-    expect(filtres).toMatchObject({ types: ['carte'], secteurs: ['voyage'] });
+    expect(filtres.types).toEqual(['carte']);
     expect(avecType(filtres, 'carte', false).types).toEqual([]);
-    expect(avecSecteur(filtres, 'voyage', false).secteurs).toEqual([]);
   });
 
   it('retire un filtre actif, ou tous sauf le tri et les axes de la page', () => {
@@ -178,7 +164,6 @@ describe('modification des filtres', () => {
       ...FILTRES_VIDES,
       categorie: 'composant',
       types: ['bouton'],
-      secteurs: ['voyage'],
       q: 'x',
       tri: 'az',
       animees: true,
@@ -186,7 +171,6 @@ describe('modification des filtres', () => {
     expect(filtresActifs(filtres)).toEqual([
       { axe: 'categorie', valeur: 'composant' },
       { axe: 'type', valeur: 'bouton' },
-      { axe: 'secteur', valeur: 'voyage' },
       { axe: 'animees' },
       { axe: 'q' },
     ]);
@@ -194,11 +178,15 @@ describe('modification des filtres', () => {
     expect(sansFiltre(filtres, { axe: 'q' }).q).toBe('');
     expect(sansFiltre(filtres, { axe: 'animees' }).animees).toBe(false);
     expect(sansFiltres(filtres)).toEqual({ ...FILTRES_VIDES, tri: 'az' });
-    expect(sansFiltres(filtres, { secteur: 'voyage' }).secteurs).toEqual(['voyage']);
+    expect(sansFiltres(filtres, { categorie: 'composant' })).toEqual({
+      ...FILTRES_VIDES,
+      tri: 'az',
+      categorie: 'composant',
+    });
   });
 
   it('ne propose pas comme puces les axes imposés par la page', () => {
-    const portee = { categorie: 'composant', secteur: 'voyage' } as const;
+    const portee = { categorie: 'composant' } as const;
     const filtres = appliquerPortee({ ...FILTRES_VIDES, types: ['carte'] }, portee);
     expect(filtresActifs(filtres, portee)).toEqual([{ axe: 'type', valeur: 'carte' }]);
   });
@@ -216,10 +204,10 @@ describe('taxonomie des filtres', () => {
 
 describe('correspond et filtrer', () => {
   it('combine les axes : tous doivent passer, les valeurs d’un même axe sont alternatives', () => {
-    const voyage = { ...FILTRES_VIDES, secteurs: ['voyage'] } as const;
-    expect(slugs(filtrer(ENTREES, voyage))).toEqual(['carte-voyage', 'navbar-resto']);
-    const composantsVoyage = { ...voyage, categorie: 'composant' } as const;
-    expect(slugs(filtrer(ENTREES, composantsVoyage))).toEqual(['carte-voyage']);
+    const animees = { ...FILTRES_VIDES, animees: true } as const;
+    expect(slugs(filtrer(ENTREES, animees))).toEqual(['carte-voyage', 'navbar-resto']);
+    const composantsAnimes = { ...animees, categorie: 'composant' } as const;
+    expect(slugs(filtrer(ENTREES, composantsAnimes))).toEqual(['carte-voyage']);
     const deuxTypes = { ...FILTRES_VIDES, types: ['bouton', 'navbar'] } as const;
     expect(slugs(filtrer(ENTREES, deuxTypes))).toEqual(['bouton', 'navbar-resto']);
   });
@@ -273,15 +261,13 @@ describe('correspond et filtrer', () => {
 
 describe('compterFacettes', () => {
   it('compte chaque facette avec tous les autres filtres, pas le sien', () => {
-    const filtres = { ...FILTRES_VIDES, categorie: 'composant', secteurs: ['voyage'] } as const;
+    const filtres = { ...FILTRES_VIDES, categorie: 'composant', animees: true } as const;
     const facettes = compterFacettes(ENTREES, filtres);
-    // catégories : le secteur est appliqué, la catégorie non
+    // catégories : l’option animées est appliquée, la catégorie non
     expect(facettes.categories).toEqual({ composant: 1, bloc: 1 });
     expect(facettes.total).toBe(2);
-    // types : la catégorie et le secteur sont appliqués
+    // types : la catégorie et l’option animées sont appliquées
     expect(facettes.types).toEqual({ carte: 1 });
-    // secteurs : la catégorie est appliquée, le secteur non
-    expect(facettes.secteurs).toEqual({ voyage: 1 });
   });
 
   it('compte les options sans compter celle qu’on est en train de régler', () => {
@@ -295,7 +281,6 @@ describe('compterFacettes', () => {
       total: 0,
       categories: {},
       types: {},
-      secteurs: {},
       options: { reglables: 0, animees: 0 },
     });
   });
@@ -305,7 +290,6 @@ describe('compterFacettes', () => {
       total: 3,
       categories: { composant: 3, bloc: 0, template: 0, design: 0 },
       types: { carte: 3 },
-      secteurs: {},
       options: { reglables: 3, animees: 1 },
     };
     expect(facettesDepuisCompteurs(globaux)).toEqual(globaux);

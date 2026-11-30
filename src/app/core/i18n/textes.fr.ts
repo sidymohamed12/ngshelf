@@ -1,5 +1,5 @@
 import { SITE } from '@core/config/site.config';
-import { Categorie, Secteur, TypeRessource } from '@shared/models/taxonomie.model';
+import { Categorie, TypeRessource } from '@shared/models/taxonomie.model';
 
 /**
  * Textes de l'interface, en français (v1). Source unique des chaînes du site
@@ -59,13 +59,12 @@ export const TEXTES = {
     signature: $localize`:@@pied.signature:Développé par`,
     signatureAria: $localize`:@@pied.signature.aria:Développé par Sidy : voir son portfolio`,
   },
-  /** Méga-menu « Catalogue » du header et liste des secteurs du menu mobile. */
+  /** Méga-menu « Catalogue » du header et menu mobile. */
   mega: {
     familles: $localize`:@@mega.familles:Familles`,
     tout: $localize`:@@mega.tout:Tout le catalogue`,
     typesComposants: $localize`:@@mega.types.composants:Composants par type`,
     typesBlocs: $localize`:@@mega.types.blocs:Blocs par type`,
-    secteurs: $localize`:@@mega.secteurs:Par secteur`,
   },
   /** Recherche globale (dialogue ⌘K / Ctrl+K). */
   recherche: {
@@ -123,15 +122,11 @@ export const TEXTES = {
       h1: $localize`:@@apropos.h1:Des pièces Angular libres, sans compte ni achat`,
       lead: $localize`:@@apropos.lead:${NOM}:nom: rassemble des composants, des blocs et des designs Angular. Vous les essayez dans la page, puis vous copiez leur code ou vous le téléchargez. Ce code est sous licence MIT : il est à vous dès que vous le prenez.`,
     },
-    /** Pages de liste prérendues : catégorie (/composants), type (/blocs/navbar) et secteur. */
+    /** Pages de liste prérendues : catégorie (/composants) et type (/blocs/navbar). */
     listes: {
       /** « Navbar Angular — NgShelf » : le nom d'une catégorie ou d'un type. */
       titrePage: (nom: string) => $localize`:@@liste.titre-page:${nom}:nom: Angular — ${NOM}:site:`,
-      titrePageSecteur: (secteur: string) =>
-        $localize`:@@liste.titre-page-secteur:${secteur}:secteur: : ressources Angular — ${NOM}:site:`,
       types: $localize`:@@liste.types:Par type`,
-      secteur: $localize`:@@liste.secteur:Secteur`,
-      secteurAide: $localize`:@@liste.secteur-aide:Domaine d’activité pour lequel la ressource a été pensée : restaurant, voyage, transport…`,
     },
     ressource: {
       titrePage: (titre: string) =>
@@ -172,7 +167,6 @@ export const TEXTES_LISTE = {
 export const TEXTES_CATALOGUE = {
   facetteFamille: $localize`:@@catalogue.facette.famille:Famille`,
   facetteType: $localize`:@@catalogue.facette.type:Type`,
-  facetteSecteur: $localize`:@@catalogue.facette.secteur:Secteur`,
   facetteOptions: $localize`:@@catalogue.facette.options:Options`,
   tout: $localize`:@@catalogue.tout:Tout`,
   filtres: $localize`:@@catalogue.filtres.ouvrir:Filtres`,
@@ -207,8 +201,6 @@ export const TEXTES_CATALOGUE = {
     design: $localize`:@@catalogue.h1.designs:Designs : habillages visuels (tokens)`,
   } satisfies Record<Categorie, string>,
   titreType: (type: string) => $localize`:@@catalogue.h1.type:${type}:type: Angular`,
-  titreSecteur: (secteur: string) =>
-    $localize`:@@catalogue.h1.secteur:Secteur : ${secteur}:secteur:`,
 } as const;
 
 /** Phrase d'introduction d'une catégorie (page /composants, /blocs…). */
@@ -264,6 +256,7 @@ export const LIBELLES_TYPE: Record<TypeRessource, string> = {
   chargement: $localize`:@@type.chargement:Chargement`,
   etapes: $localize`:@@type.etapes:Étapes`,
   'navigation-mobile': $localize`:@@type.navigation-mobile:Navigation mobile`,
+  'barre-navigation': $localize`:@@type.barre-navigation:Barre de navigation`,
   navbar: $localize`:@@type.navbar:Navbar`,
   footer: $localize`:@@type.footer:Footer`,
   hero: $localize`:@@type.hero:Hero`,
@@ -287,22 +280,4 @@ export const LIBELLES_TYPE: Record<TypeRessource, string> = {
   portfolio: $localize`:@@type.portfolio:Portfolio`,
   boutique: $localize`:@@type.boutique:Boutique`,
   'page-erreur': $localize`:@@type.page-erreur:Page d’erreur`,
-};
-
-/** Libellés des secteurs (vocabulaire contrôlé, ADR 0004). */
-export const LIBELLES_SECTEUR: Record<Secteur, string> = {
-  voyage: $localize`:@@secteur.voyage:Voyage`,
-  restaurant: $localize`:@@secteur.restaurant:Restaurant`,
-  transport: $localize`:@@secteur.transport:Transport`,
-  sante: $localize`:@@secteur.sante:Santé`,
-  immobilier: $localize`:@@secteur.immobilier:Immobilier`,
-  education: $localize`:@@secteur.education:Éducation`,
-  commerce: $localize`:@@secteur.commerce:Commerce`,
-  finance: $localize`:@@secteur.finance:Finance`,
-  evenementiel: $localize`:@@secteur.evenementiel:Événementiel`,
-  'beaute-bien-etre': $localize`:@@secteur.beaute-bien-etre:Beauté et bien-être`,
-  sport: $localize`:@@secteur.sport:Sport`,
-  saas: $localize`:@@secteur.saas:SaaS`,
-  associatif: $localize`:@@secteur.associatif:Associatif`,
-  creatif: $localize`:@@secteur.creatif:Créatif`,
 };

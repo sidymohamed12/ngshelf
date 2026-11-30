@@ -61,38 +61,43 @@ describe('page catalogue', () => {
     expect(statut()).toBe(COMPTE);
   });
 
-  it('lit les filtres dans l’URL : type, secteur et option animée, avec leurs compteurs', async () => {
-    await ouvrir('/catalogue?secteur=restaurant&animees=1');
-    expect(slugs().sort()).toEqual(['hero-restaurant', 'navbar-restaurant']);
-    expect(statut()).toBe('2 ressources');
+  it('lit les filtres dans l’URL : type et option animée, avec leurs compteurs', async () => {
+    await ouvrir('/catalogue?type=hero&animees=1');
+    expect(slugs().sort()).toEqual([
+      'hero-grille-defilante',
+      'hero-restaurant',
+      'media-extensible',
+      'mur-images',
+    ]);
+    expect(statut()).toBe('4 ressources');
     const puces = [...page().querySelectorAll('.ngs-filtre-actif')].map((p) =>
       p.textContent?.trim(),
     );
-    expect(puces).toEqual(['Restaurant', TEXTES_CATALOGUE.animees]);
+    expect(puces).toEqual(['Hero', TEXTES_CATALOGUE.animees]);
     expect(
-      page().querySelector<HTMLInputElement>('input[name="secteur"][value="restaurant"]')?.checked,
+      page().querySelector<HTMLInputElement>('input[name="type"][value="hero"]')?.checked,
     ).toBe(true);
   });
 
-  it('adapte le titre quand le filtre désigne un seul type ou secteur', async () => {
+  it('adapte le titre quand le filtre désigne un seul type ou une seule catégorie', async () => {
     await ouvrir('/catalogue?type=hero');
     expect(page().querySelector('h1')?.textContent).toBe('Hero Angular');
-    await harness.navigateByUrl('/catalogue?secteur=voyage');
+    await harness.navigateByUrl('/catalogue?c=blocs');
     await stabiliser();
-    expect(page().querySelector('h1')?.textContent).toBe('Secteur : Voyage');
+    expect(page().querySelector('h1')?.textContent).toBe(TEXTES_CATALOGUE.titreCategorie.bloc);
   });
 
   it('écrit le filtre coché dans l’URL, sans entrée d’historique, et met la liste à jour', async () => {
     await ouvrir('/catalogue');
     const avant = history.length;
-    cocher('input[name="secteur"][value="voyage"]');
-    await stabiliser();
-    expect(url()).toBe('/catalogue?secteur=voyage');
-    expect(history.length).toBe(avant);
-    expect(slugs()).toContain('carte-sejour');
     cocher('input[name="type"][value="carte"]');
     await stabiliser();
-    expect(url()).toBe('/catalogue?type=carte&secteur=voyage');
+    expect(url()).toBe('/catalogue?type=carte');
+    expect(history.length).toBe(avant);
+    expect(slugs()).toEqual(['carte-sejour']);
+    cocher('input[name="famille"][value="composant"]');
+    await stabiliser();
+    expect(url()).toBe('/catalogue?c=composants&type=carte');
   });
 
   it('change de catégorie en retirant les types qui n’en font pas partie', async () => {
@@ -104,14 +109,14 @@ describe('page catalogue', () => {
   });
 
   it('compte chaque facette avec les autres filtres, et grise une valeur sans résultat', async () => {
-    await ouvrir('/catalogue?secteur=restaurant');
+    await ouvrir('/catalogue?type=hero');
     const option = (valeur: string) =>
       page()
         .querySelector<HTMLElement>(`input[name="famille"][value="${valeur}"]`)
         ?.closest('label');
-    expect(option('bloc')?.querySelector('.ngs-option__compte')?.textContent).toBe('2');
+    expect(option('bloc')?.querySelector('.ngs-option__compte')?.textContent).toBe('4');
     expect(option('composant')?.classList).toContain('is-vide');
-    expect(option('')?.querySelector('.ngs-option__compte')?.textContent).toBe('2');
+    expect(option('')?.querySelector('.ngs-option__compte')?.textContent).toBe('4');
   });
 
   it('filtre par la recherche après une courte pause de frappe, et la met dans l’URL', async () => {
@@ -135,6 +140,13 @@ describe('page catalogue', () => {
       'champ-email',
       'curseur',
       'interrupteur',
+      'navbar-mega-menu',
+      'navbar-recherche',
+      'navbar-classique',
+      'navbar-laterale',
+      'navbar-masquee',
+      'navbar-plein-ecran',
+      'navbar-pilule',
       'nav-mobile-action',
       'nav-mobile-creation',
       'nav-mobile-encoche',
@@ -150,11 +162,11 @@ describe('page catalogue', () => {
   });
 
   it('retire un filtre depuis sa puce, puis efface tout', async () => {
-    await ouvrir('/catalogue?secteur=restaurant&animees=1');
+    await ouvrir('/catalogue?type=hero&animees=1');
     page().querySelector<HTMLButtonElement>('.ngs-filtre-actif')?.click();
     await stabiliser();
     expect(url()).toBe('/catalogue?animees=1');
-    cocher('input[name="secteur"][value="voyage"]');
+    cocher('input[name="type"][value="carte"]');
     await stabiliser();
     [...page().querySelectorAll<HTMLButtonElement>('.ngs-filtres-actifs button')]
       .find((b) => b.textContent?.includes(TEXTES_CATALOGUE.filtresEffacer))
@@ -177,7 +189,7 @@ describe('page catalogue', () => {
   });
 
   it('ignore les paramètres inconnus au lieu d’échouer', async () => {
-    await ouvrir('/catalogue?type=zzz&secteur=lune&c=chaises&tri=hasard');
+    await ouvrir('/catalogue?type=zzz&c=chaises&tri=hasard');
     expect(slugs()).toHaveLength(PREMIER_LOT);
   });
 
@@ -188,7 +200,7 @@ describe('page catalogue', () => {
       '/catalogue',
     );
     expect(meta('robots')).toBeNull();
-    cocher('input[name="secteur"][value="voyage"]');
+    cocher('input[name="type"][value="carte"]');
     await stabiliser();
     expect(meta('robots')).toBe('noindex, follow');
   });
@@ -202,10 +214,7 @@ describe('page catalogue', () => {
     await harness.navigateByUrl('/catalogue?c=blocs&type=navbar');
     await stabiliser();
     expect(canonique()).toBe('/blocs/navbar');
-    await harness.navigateByUrl('/catalogue?secteur=voyage');
-    await stabiliser();
-    expect(canonique()).toBe('/secteurs/voyage');
-    await harness.navigateByUrl('/catalogue?secteur=voyage,restaurant');
+    await harness.navigateByUrl('/catalogue?type=hero,bouton');
     await stabiliser();
     expect(canonique()).toBe('/catalogue');
   });
@@ -226,7 +235,7 @@ describe('page catalogue', () => {
     await ouvrir('/catalogue', chargeur);
     expect(page().querySelector('[role="alert"]')?.textContent).toContain(TEXTES.etats.erreurTitre);
     // les facettes restent là, avec les compteurs globaux
-    expect(page().querySelectorAll('.ngs-facette')).toHaveLength(4);
+    expect(page().querySelectorAll('.ngs-facette')).toHaveLength(3);
     echec = false;
     page().querySelector<HTMLButtonElement>('[role="alert"] button')?.click();
     await stabiliser();
@@ -264,7 +273,6 @@ describe('page catalogue avec beaucoup de ressources', () => {
     type: 'carte',
     titre: { fr: `Carte ${String(i).padStart(2, '0')}` },
     description: { fr: 'Description' },
-    secteurs: [],
     tags: [],
     contratTokens: 1,
     animee: false,

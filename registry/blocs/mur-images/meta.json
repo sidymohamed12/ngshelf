@@ -9,7 +9,6 @@
   "description": {
     "fr": "Un mur d'images en perspective dérive lentement et s'estompe avant le texte : titre, phrase et deux actions à droite."
   },
-  "secteurs": ["creatif", "commerce"],
   "tags": ["hero", "images", "perspective", "dérive", "accueil"],
   "contratTokens": 1,
   "designsMisEnAvant": ["planche"],

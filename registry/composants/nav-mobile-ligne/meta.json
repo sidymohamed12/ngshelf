@@ -9,7 +9,6 @@
   "description": {
     "fr": "Barre du bas : un trait glisse au-dessus de l'onglet actif, dont le libellé apparaît. Liens du routeur ou boutons, pastilles."
   },
-  "secteurs": [],
   "tags": ["navigation", "mobile", "barre-du-bas", "onglets", "tab-bar"],
   "contratTokens": 1,
   "motion": {

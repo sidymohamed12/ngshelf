@@ -9,7 +9,6 @@
   "description": {
     "fr": "Les colonnes de côté descendent, celle du centre monte ; la grille s'écarte puis s'ouvre au centre pour révéler le titre, le texte et le bouton."
   },
-  "secteurs": ["creatif", "saas"],
   "tags": ["défilement", "scroll", "grille", "images", "hero", "parallaxe"],
   "contratTokens": 1,
   "motion": {

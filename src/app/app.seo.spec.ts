@@ -5,7 +5,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { SITE } from '@core/config/site.config';
 import { TEXTES_SEO } from '@core/i18n/textes-seo';
 import { RegistreService } from '@core/registre/registre.service';
-import { cheminCategorie, cheminSecteur, cheminType } from '@core/registre/chemins';
+import { cheminCategorie, cheminType } from '@core/registre/chemins';
 import { TitreSeoStrategy } from '@core/seo/titre-seo.strategy';
 import { CATEGORIES, CATEGORIES_TYPEES } from '@shared/models/taxonomie.model';
 import { routes } from './app.routes';
@@ -31,7 +31,6 @@ async function pagesIndexables(): Promise<string[]> {
   for (const categorie of CATEGORIES_TYPEES) {
     for (const type of registre.typesNonVides(categorie)) pages.push(cheminType(categorie, type));
   }
-  for (const secteur of registre.secteursNonVides()) pages.push(cheminSecteur(secteur));
   for (const p of await registre.parametresPrerendu()) {
     pages.push(`/${p.categorie}/${p.type}/${p.slug}`);
   }
@@ -111,7 +110,6 @@ describe('SEO des pages (titres et descriptions uniques)', () => {
       '/404',
       '/une/adresse/inconnue/de/plus',
       '/composants/navbar',
-      '/secteurs/jardinage',
       '/composants/bouton/nexiste-pas',
     ]) {
       const page = await lire(url);

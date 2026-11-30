@@ -9,7 +9,6 @@
   "description": {
     "fr": "Trois variantes (principale, secondaire, discrète), un état de chargement annoncé et une cible tactile de 44 px."
   },
-  "secteurs": [],
   "tags": ["bouton", "action", "cta", "chargement"],
   "contratTokens": 1,
   "motion": null,

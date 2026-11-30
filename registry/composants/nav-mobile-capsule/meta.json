@@ -9,7 +9,6 @@
   "description": {
     "fr": "Barre du bas détachée de l'écran, en capsule contrastée : un rond clair rebondit jusqu'à l'onglet actif. Liens du routeur ou boutons."
   },
-  "secteurs": [],
   "tags": ["navigation", "mobile", "barre-du-bas", "flottante", "capsule"],
   "contratTokens": 1,
   "motion": {

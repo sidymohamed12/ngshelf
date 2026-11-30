@@ -7,7 +7,6 @@ import {
   BORNES_APERCU_CASE,
   CATEGORIES,
   RENDUS_APERCU,
-  SECTEURS,
   SEGMENT_CATEGORIE,
   TYPES_PAR_CATEGORIE,
 } from '../../src/app/shared/models/taxonomie.model.ts';
@@ -32,7 +31,6 @@ export interface ResultatValidation {
   readonly erreurs: readonly string[];
 }
 
-const MAX_SECTEURS = 3;
 const MAX_TAGS = 8;
 const MAX_DESCRIPTION = 160;
 const STATUTS = ['provisoire', 'publie', 'deprecie'];
@@ -63,7 +61,6 @@ const CLES_COMMUNES = [
   'categorie',
   'titre',
   'description',
-  'secteurs',
   'tags',
   'contratTokens',
   'licence',
@@ -173,11 +170,6 @@ function validerCommun(meta: Objet, rapport: Rapport): void {
   }
   validerTexte(meta['titre'], 'titre', rapport);
   validerTexte(meta['description'], 'description', rapport, MAX_DESCRIPTION);
-  validerListe(
-    meta['secteurs'],
-    { nom: 'secteurs', max: MAX_SECTEURS, valide: (s) => SECTEURS.some((x) => x === s) },
-    rapport,
-  );
   validerListe(
     meta['tags'],
     { nom: 'tags', max: MAX_TAGS, valide: (t) => MOTIF_TAG.test(t) },

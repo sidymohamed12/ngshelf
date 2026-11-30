@@ -9,7 +9,6 @@
   "description": {
     "fr": "Une rangée d'images dont une s'ouvre au survol, au clic ou au clavier : les autres se referment en s'inclinant, en nuances de gris."
   },
-  "secteurs": ["voyage", "creatif"],
   "tags": ["galerie", "images", "accordéon", "survol", "portfolio"],
   "contratTokens": 1,
   "designsMisEnAvant": ["fleuve"],

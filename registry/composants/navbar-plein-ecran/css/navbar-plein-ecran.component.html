@@ -1,0 +1,80 @@
+<ng-template #lienBureau let-lien let-i="i">
+  @if (lien.route !== undefined) {
+    <a
+      class="nav__lien"
+      [routerLink]="lien.route"
+      routerLinkActive
+      ariaCurrentWhenActive="page"
+      [attr.data-actif]="i === indexActif()"
+      (isActiveChange)="surActivation(i, $event)"
+      (click)="fermer()"
+      >{{ lien.libelle }}</a
+    >
+  } @else {
+    <a
+      class="nav__lien"
+      [attr.href]="lien.href ?? '#'"
+      [attr.data-actif]="i === indexActif()"
+      [attr.aria-current]="i === indexActif() ? 'page' : null"
+      (click)="surLien($event, lien, i)"
+      >{{ lien.libelle }}</a
+    >
+  }
+</ng-template>
+<ng-template #lienMobile let-lien let-i="i">
+  @if (lien.route !== undefined) {
+    <a
+      class="nav__lien-mobile"
+      [routerLink]="lien.route"
+      routerLinkActive
+      ariaCurrentWhenActive="page"
+      [attr.data-actif]="i === indexActif()"
+      (isActiveChange)="surActivation(i, $event)"
+      (click)="fermer()"
+      >{{ lien.libelle }}</a
+    >
+  } @else {
+    <a
+      class="nav__lien-mobile"
+      [attr.href]="lien.href ?? '#'"
+      [attr.data-actif]="i === indexActif()"
+      [attr.aria-current]="i === indexActif() ? 'page' : null"
+      (click)="surLien($event, lien, i)"
+      >{{ lien.libelle }}</a
+    >
+  }
+</ng-template>
+<header
+  class="nav"
+  [attr.data-ouvert]="ouvert()"
+  (keydown.escape)="fermer()"
+>
+  <div class="nav__barre">
+    <a class="nav__marque" [routerLink]="accueil()"><span class="nav__puce" aria-hidden="true"></span>{{ marque() }}</a>
+    <button
+      type="button"
+      class="nav__burger"
+      [attr.aria-label]="etiquetteMenu()"
+      [attr.aria-expanded]="ouvert()"
+      [attr.aria-controls]="idPanneau"
+      (click)="basculer()"
+    >
+      <span class="nav__burger-texte">{{ ouvert() ? texteFermer() : texteMenu() }}</span>
+      <span class="nav__trait"></span>
+    </button>
+  </div>
+  <nav class="nav__panneau" [id]="idPanneau" [attr.aria-label]="libelle()" [attr.inert]="ouvert() ? null : ''">
+    <div class="nav__panneau-int">
+      <ul class="nav__panneau-liste">
+        @for (lien of liens(); track $index) {
+          <li class="nav__item" [style.--k]="$index">
+            <ng-container [ngTemplateOutlet]="lienMobile" [ngTemplateOutletContext]="{ $implicit: lien, i: $index }" />
+          </li>
+        }
+      </ul>
+      @if (action()) {
+        <button type="button" class="nav__panneau-action" (click)="agir.emit()">{{ action() }}</button>
+      }
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "slug": "navbar-mega-menu",
+  "categorie": "composant",
+  "type": "barre-navigation",
+  "titre": {
+    "fr": "Navbar à méga-menu"
+  },
+  "description": {
+    "fr": "Les liens à sous-liens ouvrent un large panneau en colonnes sous la barre ; sous 48 rem, ils deviennent un accordéon dans le menu burger."
+  },
+  "tags": [
+    "navbar",
+    "navigation",
+    "mega-menu",
+    "accordeon",
+    "responsive"
+  ],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Un clic sur un lien à sous-liens déroule un large panneau en colonnes sous la barre, le chevron se retourne ; sur mobile, il devient un accordéon."
+    },
+    "moments": [
+      "ouverture"
+    ],
+    "technique": "transitions CSS (opacity, translate, grid-template-rows pour l'accordéon) pilotées par data-mega et data-acc ; container queries, aucune bibliothèque"
+  },
+  "variantes": [
+    "tailwind",
+    "css"
+  ],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-11-28",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  },
+  "rendu": "grand-ecran"
+}

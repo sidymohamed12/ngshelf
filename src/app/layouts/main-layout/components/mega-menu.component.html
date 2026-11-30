@@ -48,13 +48,5 @@
         </ul>
       </div>
     }
-    <div>
-      <p class="ngs-mega__titre">{{ textes.secteurs }}</p>
-      <ul class="ngs-mega__liste">
-        @for (lien of menu.secteurs; track lien.libelle) {
-          <li><app-ligne-compte [lien]="lien" (navigue)="fermer()" /></li>
-        }
-      </ul>
-    </div>
   </div>
 </div>

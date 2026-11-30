@@ -9,7 +9,6 @@
   "description": {
     "fr": "Barre du bas : l'onglet actif s'étire en pastille et révèle son libellé, les autres restent en icône. Liens du routeur ou boutons."
   },
-  "secteurs": [],
   "tags": ["navigation", "mobile", "barre-du-bas", "onglets", "pastille"],
   "contratTokens": 1,
   "motion": {

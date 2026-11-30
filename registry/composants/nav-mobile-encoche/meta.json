@@ -9,7 +9,6 @@
   "description": {
     "fr": "Barre du bas où l'onglet actif sort dans une bulle qui creuse une encoche et glisse d'un onglet à l'autre. Liens du routeur ou boutons."
   },
-  "secteurs": [],
   "tags": ["navigation", "mobile", "barre-du-bas", "encoche", "bulle"],
   "contratTokens": 1,
   "motion": {

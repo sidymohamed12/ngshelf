@@ -9,7 +9,6 @@
   "description": {
     "fr": "Un cadre arrondi au centre grandit jusqu'à remplir l'écran pendant le défilement, puis le contenu apparaît sur l'image."
   },
-  "secteurs": ["voyage", "creatif"],
   "tags": ["hero", "défilement", "scroll", "plein-écran", "image"],
   "contratTokens": 1,
   "designsMisEnAvant": ["laterite"],

@@ -85,12 +85,6 @@
             </p>
             <div class="flex flex-wrap gap-1.5">
               <span class="ngs-badge">{{ ressource.libelle }}</span>
-              @for (secteur of ressource.secteurs; track secteur.libelle) {
-                <span class="ngs-badge ngs-badge--secteur">
-                  <svg [appIcone]="secteur.icone" taille="sm"></svg>
-                  <span class="sr-only">{{ secteurLibelle }} : </span>{{ secteur.libelle }}
-                </span>
-              }
               @if (ressource.entree.animee) {
                 <span class="ngs-badge ngs-badge--anime" [title]="textes.animeTitre">
                   <svg appIcone="wave-sine" taille="sm"></svg>

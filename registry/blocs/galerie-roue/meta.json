@@ -9,7 +9,6 @@
   "description": {
     "fr": "Des titres sur un arc de cercle, l'image du titre actif à côté : lecture automatique, molette, flèches et balayage tactile."
   },
-  "secteurs": ["creatif", "evenementiel"],
   "tags": ["galerie", "roue", "carrousel", "titres", "autoplay"],
   "contratTokens": 1,
   "motion": {

@@ -71,7 +71,7 @@ export const TEXTES_FICHE = {
     titre: $localize`:@@ressource.reglages:Réglages`,
     aide: $localize`:@@ressource.reglages.aide:L’aperçu et le fichier tokens.css suivent vos réglages. Rien n’est enregistré.`,
     design: $localize`:@@ressource.reglages.design:Design`,
-    designAide: $localize`:@@ressource.reglages.design.aide:Le design est l’habillage visuel (tokens). Il ne change pas le secteur de la ressource.`,
+    designAide: $localize`:@@ressource.reglages.design.aide:Le design est l’habillage visuel (tokens). Il ne change pas le contenu de la ressource.`,
     couleur: $localize`:@@ressource.reglages.couleur:Couleur d’action`,
     couleurDesign: $localize`:@@ressource.reglages.couleur.design:Couleur du design`,
     couleurPerso: $localize`:@@ressource.reglages.couleur.perso:Choisir une autre couleur`,

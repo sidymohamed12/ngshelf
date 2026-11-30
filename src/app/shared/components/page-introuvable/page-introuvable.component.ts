@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TEXTES } from '@core/i18n/textes.fr';
 
-/** Contenu « cette page n'existe pas » pour une route valide dont le paramètre ne l'est pas (type ou secteur inconnu). */
+/** Contenu « cette page n'existe pas » pour une route valide dont le paramètre ne l'est pas (type inconnu). */
 @Component({
   selector: 'app-page-introuvable',
   imports: [RouterLink],

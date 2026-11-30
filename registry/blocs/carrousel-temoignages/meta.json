@@ -9,7 +9,6 @@
   "description": {
     "fr": "Des cartes portrait dont la carte active passe au centre, liées à une grille de logos, avec un titre et deux boutons. Lecture automatique, pause, flèches."
   },
-  "secteurs": ["saas"],
   "tags": ["témoignages", "carrousel", "logos", "portrait", "autoplay"],
   "contratTokens": 1,
   "motion": {

@@ -21,8 +21,6 @@ export class BarreComponent {
   'demo/demo.component.ts': 'export class DemoComponent {}',
 };
 
-const UN_SECTEUR = ['restaurant'];
-
 const MOTION = {
   resume: { fr: 'La barre descend en entrant.' },
   moments: ['entree'],
@@ -37,7 +35,6 @@ function ressource(surcharge: Record<string, unknown> = {}): Record<string, unkn
     type: 'navbar',
     titre: { fr: 'Barre' },
     description: { fr: 'Une barre de navigation.' },
-    secteurs: UN_SECTEUR,
     tags: ['navbar', 'menu'],
     contratTokens: 1,
     variantes: ['tailwind', 'css'],
@@ -75,7 +72,6 @@ function design(surcharge: Record<string, unknown> = {}): Record<string, unknown
     categorie: 'design',
     titre: { fr: 'Design Fleuve' },
     description: { fr: 'Un habillage.' },
-    secteurs: [],
     tags: [],
     contratTokens: 1,
     valeurs: { clair },
@@ -219,14 +215,7 @@ describe('validerRegistre', () => {
     ]);
   });
 
-  it('refuse un secteur inconnu, plus de 3 secteurs et plus de 8 tags', () => {
-    expect(valider(ressource({ secteurs: ['jardinage'] }))).toEqual([
-      expect.stringContaining('« secteurs » : valeur inconnue'),
-    ]);
-    const quatre = ['voyage', 'restaurant', 'transport', 'sante'];
-    expect(valider(ressource({ secteurs: quatre }))).toEqual([
-      expect.stringContaining('3 éléments au plus'),
-    ]);
+  it('refuse plus de 8 tags', () => {
     const neuf = Array.from({ length: 9 }, (_, i) => `tag-${i}`);
     expect(valider(ressource({ tags: neuf }))).toEqual([
       expect.stringContaining('8 éléments au plus'),
@@ -255,8 +244,8 @@ describe('validerRegistre', () => {
   });
 
   it('refuse un champ inconnu (faute de frappe) et un schéma inconnu', () => {
-    expect(valider(ressource({ secteur: ['voyage'] }))).toEqual([
-      expect.stringContaining('champ inconnu « secteur »'),
+    expect(valider(ressource({ secteurs: ['voyage'] }))).toEqual([
+      expect.stringContaining('champ inconnu « secteurs »'),
     ]);
     expect(valider(ressource({ schema: 2 }))).toEqual([expect.stringContaining('« schema »')]);
   });

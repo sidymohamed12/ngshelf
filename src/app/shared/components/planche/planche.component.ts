@@ -1,12 +1,6 @@
 import { Component, computed, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-  LIBELLES_CATEGORIE,
-  LIBELLES_SECTEUR,
-  LIBELLES_TYPE,
-  TEXTES,
-  TEXTES_LISTE,
-} from '@core/i18n/textes.fr';
+import { LIBELLES_CATEGORIE, LIBELLES_TYPE, TEXTES, TEXTES_LISTE } from '@core/i18n/textes.fr';
 import { MorphApercuService } from '@core/motion/morph-apercu.service';
 import { cheminFiche } from '@core/registre/chemins';
 import { ApercuVignetteComponent } from '@shared/components/apercu-vignette/apercu-vignette.component';
@@ -15,7 +9,7 @@ import { NomIcone } from '@shared/components/icone/icones';
 import { ValeursContrat } from '@shared/livraison/livraison';
 import { SqueletteComponent } from '@shared/components/squelette/squelette.component';
 import { EntreeIndex } from '@shared/models/index-catalogue.model';
-import { ICONE_CATEGORIE, ICONE_SECTEUR, classeCategorie } from '@shared/utils/taxonomie-affichage';
+import { ICONE_CATEGORIE, classeCategorie } from '@shared/utils/taxonomie-affichage';
 
 /** Nombre de cases fantômes pendant le chargement de l'index (maquette : 6). */
 const CASES_CHARGEMENT = [1, 2, 3, 4, 5, 6] as const;
@@ -30,13 +24,12 @@ interface CaseRessource {
   readonly chemin: string | null;
   /** Vrai si la case peut montrer l'aperçu vivant de la ressource (tout sauf un design). */
   readonly apercu: boolean;
-  readonly secteurs: readonly { readonly libelle: string; readonly icone: NomIcone }[];
   readonly idDescription: string;
 }
 
 /**
  * Planche du catalogue (DESIGN.md « Case de planche ») : la grille régulière (ADR 0026, toutes les cases de même taille) de cases `ngs-case` de toutes les
- * pages de liste (catalogue, catégorie, type, secteur). Gère tous ses états : chargement, erreur avec
+ * pages de liste (catalogue, catégorie, type). Gère tous ses états : chargement, erreur avec
  * « Réessayer », vide, planche. La vignette d'une case est l'aperçu vivant de la ressource, chargé quand la
  * case entre dans le viewport (`@defer`, ADR 0015), l'icône de sa catégorie sinon (design, hors place,
  * échec, économie de données) ; la case entière ouvre la fiche.
@@ -68,7 +61,6 @@ export class PlancheComponent {
 
   protected readonly etats = TEXTES.etats;
   protected readonly textes = TEXTES_LISTE;
-  protected readonly secteurLibelle = TEXTES.pages.listes.secteur;
   protected readonly casesChargement = CASES_CHARGEMENT;
 
   protected readonly cases = computed<readonly CaseRessource[]>(() =>
@@ -81,10 +73,6 @@ export class PlancheComponent {
         : LIBELLES_CATEGORIE[entree.categorie].singulier,
       chemin: cheminFiche(entree),
       apercu: entree.categorie !== 'design',
-      secteurs: entree.secteurs.map((s) => ({
-        libelle: LIBELLES_SECTEUR[s],
-        icone: ICONE_SECTEUR[s],
-      })),
       idDescription: `case-${entree.slug}-description`,
     })),
   );

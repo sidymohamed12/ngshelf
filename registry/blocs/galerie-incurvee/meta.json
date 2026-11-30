@@ -9,7 +9,6 @@
   "description": {
     "fr": "Des images sur l'intérieur d'un cylindre, la carte active au centre avec son titre, un reflet au sol. Défilement automatique lent, flèches, glissé."
   },
-  "secteurs": ["creatif", "immobilier"],
   "tags": ["galerie", "carrousel", "3d", "perspective", "cylindre", "reflet"],
   "contratTokens": 1,
   "motion": {

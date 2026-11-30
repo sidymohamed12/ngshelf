@@ -39,16 +39,6 @@ describe('MainLayoutComponent', () => {
     expect(liens).toEqual(['Catalogue', 'Composants', 'Blocs', 'Designs', 'À propos']);
   });
 
-  it('liste les secteurs avec leurs compteurs dans le menu mobile, sans lien pour un secteur vide', async () => {
-    const { racine } = await monter();
-    const menu = racine.querySelector('#menu-mobile') as HTMLElement;
-    expect(menu.querySelector('details summary')?.textContent).toContain('Par secteur');
-    expect(menu.querySelector('a[href="/secteurs/restaurant"]')?.textContent).toContain(
-      'Restaurant',
-    );
-    expect(menu.querySelector('a[href="/secteurs/finance"]')).toBeNull();
-  });
-
   it('montre le lien GitHub du dépôt dans le header, nommé et sûr', async () => {
     const { racine } = await monter();
     const lien = racine.querySelector<HTMLAnchorElement>('.ngs-header__github');

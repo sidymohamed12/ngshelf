@@ -10,7 +10,6 @@ const CARTE: EntreeIndex = {
   type: 'carte',
   titre: { fr: 'Carte de séjour' },
   description: { fr: 'Une carte cliquable.' },
-  secteurs: ['voyage'],
   tags: [],
   contratTokens: 1,
   animee: false,
@@ -24,7 +23,6 @@ const DESIGN: EntreeIndex = {
   categorie: 'design',
   type: null,
   titre: { fr: 'Design Fleuve' },
-  secteurs: [],
   statut: 'publie',
 };
 
@@ -69,13 +67,12 @@ describe('PlancheComponent', () => {
     expect(fixture.nativeElement.textContent).toContain('Pas encore de template');
   });
 
-  it('affiche une case par ressource : lien de fiche, type, secteur, scène exposée (aperçu manipulable)', () => {
+  it('affiche une case par ressource : lien de fiche, type, scène exposée (aperçu manipulable)', () => {
     const el = afficher([CARTE]);
     const lien = el.querySelector<HTMLAnchorElement>('h3 a');
     expect(lien?.getAttribute('href')).toBe('/composants/carte/carte-sejour');
     expect(lien?.textContent).toContain('Carte de séjour');
     expect(el.querySelector('.ngs-badge')?.textContent).toContain('Carte');
-    expect(el.querySelector('.ngs-badge--secteur')?.textContent).toContain('Voyage');
     expect(el.querySelector('.ngs-case__stage')?.hasAttribute('aria-hidden')).toBe(false);
     expect(el.querySelector('.ngs-case')?.classList).toContain('ngs-cat-composants');
   });

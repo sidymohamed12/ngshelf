@@ -7,7 +7,7 @@ import { routes } from '../../../app.routes';
 import { TEXTES, TEXTES_CATALOGUE } from '@core/i18n/textes.fr';
 import { CHARGEUR_INDEX, ChargeurIndex, chargerIndexGenere } from '@core/registre/registre.donnees';
 
-/** Les pages prérendues de catégorie, de type et de secteur, avec le vrai registre du dépôt. */
+/** Les pages prérendues de catégorie et de type, avec le vrai registre du dépôt. */
 describe('pages de liste', () => {
   async function ouvrir(url: string, chargeur?: ChargeurIndex): Promise<HTMLElement> {
     TestBed.configureTestingModule({
@@ -49,18 +49,6 @@ describe('pages de liste', () => {
 
   it('affiche « page introuvable » pour un type qui n’existe pas dans la catégorie', async () => {
     await ouvrir('/composants/navbar');
-    expect(principal().querySelector('h1')?.textContent).toBe(TEXTES.pages.introuvable.h1);
-  });
-
-  it('liste les ressources d’un secteur, toutes catégories confondues', async () => {
-    await ouvrir('/secteurs/restaurant');
-    const page = principal();
-    expect(page.querySelector('h1')?.textContent).toBe('Restaurant');
-    expect(page.querySelectorAll('li.ngs-case')).toHaveLength(2);
-  });
-
-  it('affiche « page introuvable » pour un secteur inconnu', async () => {
-    await ouvrir('/secteurs/jardinage');
     expect(principal().querySelector('h1')?.textContent).toBe(TEXTES.pages.introuvable.h1);
   });
 

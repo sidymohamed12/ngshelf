@@ -14,7 +14,6 @@ function entree(partiel: Partial<EntreeIndex> & Pick<EntreeIndex, 'slug'>): Entr
     type: 'carte',
     titre: { fr: partiel.slug },
     description: { fr: 'Description' },
-    secteurs: [],
     tags: [],
     contratTokens: 1,
     animee: false,
@@ -43,7 +42,6 @@ const ENTREES: readonly EntreeIndex[] = [
     categorie: 'bloc',
     type: 'navbar',
     titre: { fr: 'Barre de navigation' },
-    secteurs: ['restaurant'],
     tags: ['menu'],
   }),
   entree({
@@ -81,12 +79,11 @@ describe('chercher', () => {
     expect(slugs('THEME')).toEqual(['fleuve']);
   });
 
-  it('cherche dans le titre, la description, les tags, le type, le secteur et la catégorie', () => {
+  it('cherche dans le titre, la description, les tags, le type et la catégorie', () => {
     expect(slugs('barre')).toEqual(['navbar-restaurant']);
     expect(slugs('choisir')).toEqual(['calendrier']);
     expect(slugs('input')).toEqual(['champ-email']);
     expect(slugs('navbar')).toEqual(['navbar-restaurant']);
-    expect(slugs('restaurant')).toEqual(['navbar-restaurant']);
     expect(slugs('blocs')).toEqual(['navbar-restaurant']);
   });
 

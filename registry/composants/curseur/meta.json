@@ -9,7 +9,6 @@
   "description": {
     "fr": "Régler une valeur continue en voyant le résultat écrit en grand, avec ses bornes."
   },
-  "secteurs": [],
   "tags": ["formulaire", "slider", "range", "réglage"],
   "contratTokens": 1,
   "motion": null,

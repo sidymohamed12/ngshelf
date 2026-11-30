@@ -13,7 +13,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { LIBELLES_CATEGORIE, LIBELLES_SECTEUR, LIBELLES_TYPE, TEXTES } from '@core/i18n/textes.fr';
+import { LIBELLES_CATEGORIE, LIBELLES_TYPE, TEXTES } from '@core/i18n/textes.fr';
 import { Resultats, Segment, chercher, segmenter } from '@core/recherche/recherche';
 import { RechercheService } from '@core/recherche/recherche.service';
 import { cheminCategorie, cheminFiche } from '@core/registre/chemins';
@@ -46,10 +46,7 @@ function cheminResultat(entree: EntreeIndex): string {
 }
 
 function detailResultat(entree: EntreeIndex): string {
-  const base = entree.type
-    ? LIBELLES_TYPE[entree.type]
-    : LIBELLES_CATEGORIE[entree.categorie].singulier;
-  return [base, ...entree.secteurs.map((s) => LIBELLES_SECTEUR[s])].join(', ');
+  return entree.type ? LIBELLES_TYPE[entree.type] : LIBELLES_CATEGORIE[entree.categorie].singulier;
 }
 
 function versGroupes(resultats: Resultats, requete: string): GroupeAffiche[] {

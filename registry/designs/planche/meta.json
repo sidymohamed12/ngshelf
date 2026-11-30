@@ -8,7 +8,6 @@
   "description": {
     "fr": "Le design par défaut : encre noire, rayons moyens, police du système. Sobre, il laisse le contenu parler."
   },
-  "secteurs": [],
   "tags": ["design", "tokens", "couleurs", "mode-sombre", "thème-visuel"],
   "contratTokens": 1,
   "valeurs": {

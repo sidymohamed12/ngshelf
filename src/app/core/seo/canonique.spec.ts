@@ -8,7 +8,6 @@ function filtres(partiel: Partial<FiltresCatalogue>): FiltresCatalogue {
 describe('cheminCanonique (ADR 0012)', () => {
   it('garde le chemin d’une page de chemin, filtres ou non', () => {
     expect(cheminCanonique('/blocs', filtres({ q: 'nav' }))).toBe('/blocs');
-    expect(cheminCanonique('/secteurs/restaurant', FILTRES_VIDES)).toBe('/secteurs/restaurant');
   });
 
   it('renvoie /catalogue sans filtre', () => {
@@ -20,12 +19,9 @@ describe('cheminCanonique (ADR 0012)', () => {
     expect(cheminCanonique('/catalogue', filtres({ categorie: 'design' }))).toBe('/designs');
   });
 
-  it('pointe un type vers sa page de type, et un secteur vers sa page de secteur', () => {
+  it('pointe un type vers sa page de type', () => {
     expect(cheminCanonique('/catalogue', filtres({ categorie: 'bloc', types: ['navbar'] }))).toBe(
       '/blocs/navbar',
-    );
-    expect(cheminCanonique('/catalogue', filtres({ secteurs: ['restaurant'] }))).toBe(
-      '/secteurs/restaurant',
     );
   });
 
@@ -39,14 +35,8 @@ describe('cheminCanonique (ADR 0012)', () => {
   });
 
   it('retombe sur /catalogue quand les filtres ne décrivent aucune page de chemin', () => {
-    expect(cheminCanonique('/catalogue', filtres({ secteurs: ['restaurant', 'voyage'] }))).toBe(
+    expect(cheminCanonique('/catalogue', filtres({ types: ['navbar', 'hero'] }))).toBe(
       '/catalogue',
     );
-    expect(
-      cheminCanonique('/catalogue', filtres({ categorie: 'bloc', secteurs: ['restaurant'] })),
-    ).toBe('/catalogue');
-    expect(
-      cheminCanonique('/catalogue', filtres({ types: ['navbar'], secteurs: ['restaurant'] })),
-    ).toBe('/catalogue');
   });
 });

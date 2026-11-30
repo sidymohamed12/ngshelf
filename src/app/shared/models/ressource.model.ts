@@ -1,4 +1,4 @@
-import { ApercuCase, CategorieTypee, RenduApercu, Secteur, TypeRessource } from './taxonomie.model';
+import { ApercuCase, CategorieTypee, RenduApercu, TypeRessource } from './taxonomie.model';
 import { Motion } from './motion.model';
 import { ParametreReglable } from './parametre.model';
 import { Texte } from './texte.model';
@@ -33,8 +33,6 @@ export interface MetaRessource {
   readonly titre: Texte;
   /** 160 caractères au plus (meta description). */
   readonly description: Texte;
-  /** 0 à 3 secteurs. */
-  readonly secteurs: readonly Secteur[];
   /** 0 à 8 tags normalisés (minuscules, tirets). */
   readonly tags: readonly string[];
   /** Version majeure du contrat de tokens suivie ; null = non réglable. */
@@ -76,7 +74,6 @@ export interface MetaDesign {
   readonly categorie: 'design';
   readonly titre: Texte;
   readonly description: Texte;
-  readonly secteurs: readonly Secteur[];
   readonly tags: readonly string[];
   readonly contratTokens: 1;
   readonly valeurs: {
