@@ -1,0 +1,131 @@
+<ng-template #contenu let-el>
+  <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true">
+    <path
+      [attr.d]="el.icone"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+  <span class="sidebar__texte">{{ el.libelle }}</span>
+  @if (el.badge) {
+    <span class="sidebar__badge">{{ el.badge }}</span>
+  }
+</ng-template>
+<div class="sidebar" [attr.data-ouvert]="ouvert()" (keydown.escape)="fermer()">
+  <div class="sidebar__haut">
+    <a class="sidebar__marque" [routerLink]="accueil()"
+      ><span class="sidebar__puce" aria-hidden="true"></span>{{ marque() }}</a
+    >
+    <button
+      #declencheur
+      type="button"
+      class="sidebar__bouton-menu"
+      [attr.aria-label]="etiquetteMenu()"
+      [attr.aria-expanded]="ouvert()"
+      [attr.aria-controls]="idFeuille"
+      (click)="basculer()"
+    >
+      <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M4 7h16M4 12h16M4 17h10"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  </div>
+  <button
+    type="button"
+    class="sidebar__voile"
+    tabindex="-1"
+    aria-hidden="true"
+    (click)="fermer()"
+  ></button>
+  <aside #panneau class="sidebar__panneau" [id]="idFeuille" (keydown)="pieger($event)">
+    <div class="sidebar__entete">
+      <a class="sidebar__marque-panneau" [routerLink]="accueil()"
+        ><span class="sidebar__puce" aria-hidden="true"></span>{{ marque() }}</a
+      >
+      <button
+        type="button"
+        class="sidebar__fermer"
+        [attr.aria-label]="libelleFermer()"
+        (click)="fermer()"
+      >
+        <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M6 6l12 12M18 6L6 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+    <nav class="sidebar__nav" [attr.aria-label]="libelle()">
+      @for (g of groupes(); track g.id) {
+        <section class="sidebar__groupe" [attr.aria-labelledby]="idTitre(g.id)">
+          <h2 class="sidebar__titre" [id]="idTitre(g.id)">{{ g.libelle }}</h2>
+          <ul class="sidebar__liste">
+            @for (el of g.elements; track el.id) {
+              <li>
+                @if (el.route !== undefined) {
+                  <a
+                    class="sidebar__lien"
+                    [routerLink]="el.route"
+                    routerLinkActive
+                    ariaCurrentWhenActive="page"
+                    [attr.data-actif]="el.id === actif()"
+                    (isActiveChange)="surActivation(el.id, $event)"
+                    (click)="fermer()"
+                  >
+                    <ng-container
+                      [ngTemplateOutlet]="contenu"
+                      [ngTemplateOutletContext]="{ $implicit: el }"
+                    />
+                  </a>
+                } @else {
+                  <a
+                    class="sidebar__lien"
+                    [attr.href]="el.href ?? '#'"
+                    [attr.data-actif]="el.id === actif()"
+                    [attr.aria-current]="el.id === actif() ? 'page' : null"
+                    (click)="surLien($event, el)"
+                  >
+                    <ng-container
+                      [ngTemplateOutlet]="contenu"
+                      [ngTemplateOutletContext]="{ $implicit: el }"
+                    />
+                  </a>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </nav>
+    <div class="sidebar__pied">
+      <a class="sidebar__aide" [attr.href]="hrefAide()">
+        <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5M12 17h.01"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span class="sidebar__texte">{{ libelleAide() }}</span>
+      </a>
+    </div>
+  </aside>
+</div>

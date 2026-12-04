@@ -7,6 +7,9 @@ import { routes } from '../../../app.routes';
 import { TEXTES, TEXTES_CATALOGUE } from '@core/i18n/textes.fr';
 import { CHARGEUR_INDEX, ChargeurIndex, chargerIndexGenere } from '@core/registre/registre.donnees';
 
+/** Cases montrées avant « Afficher plus » (lot de l'explorateur). */
+const TAILLE_LOT = 24;
+
 /** Les pages prérendues de catégorie et de type, avec le vrai registre du dépôt. */
 describe('pages de liste', () => {
   async function ouvrir(url: string, chargeur?: ChargeurIndex): Promise<HTMLElement> {
@@ -28,7 +31,9 @@ describe('pages de liste', () => {
     await ouvrir('/composants');
     const page = principal();
     expect(page.querySelector('h1')?.textContent).toBe('Composants');
-    expect(page.querySelectorAll('li.ngs-case')).toHaveLength(compteurs.categories.composant);
+    expect(page.querySelectorAll('li.ngs-case')).toHaveLength(
+      Math.min(compteurs.categories.composant, TAILLE_LOT),
+    );
     const types = [...page.querySelectorAll('nav a.ngs-chip')].map((a) => a.getAttribute('href'));
     expect(types).toContain('/composants/champ');
     expect(types).not.toContain('/composants/modale');

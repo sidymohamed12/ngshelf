@@ -1,0 +1,59 @@
+{
+  "usage": "<ngs-sidebar-double-rail\n  [sections]=\"[\n    {\n      id: 'projets',\n      libelle: 'Projets',\n      icone: 'M4 7h6l2 2h8v10H4z',\n      liens: [\n        { id: 'actifs', libelle: 'Actifs', route: '/projets', badge: 3 },\n        { id: 'archives', libelle: 'Archivés', route: '/archives' }\n      ]\n    }\n  ]\"\n  [(section)]=\"section\"\n  [(actif)]=\"actif\"\n/>",
+  "api": [
+    {
+      "nom": "sections",
+      "type": "input.required<readonly SectionRail[]>()",
+      "defaut": "—",
+      "role": "Sections du rail : { id, libelle, icone, badge?, liens: [{ id, libelle, route? | href?, badge? }] }. `icone` est le tracé SVG (attribut d, grille 24 × 24) ; avec `route`, un lien devient un RouterLink et s'active tout seul."
+    },
+    {
+      "nom": "section",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Index de la section affichée dans le second panneau, à lier avec [(section)]."
+    },
+    {
+      "nom": "actif",
+      "type": "model<string>()",
+      "defaut": "''",
+      "role": "Identifiant du lien actif, à lier avec [(actif)]."
+    },
+    {
+      "nom": "marque",
+      "type": "input<string>()",
+      "defaut": "'Atelier'",
+      "role": "Nom de la marque."
+    },
+    {
+      "nom": "accueil",
+      "type": "input<string>()",
+      "defaut": "'/'",
+      "role": "Route du lien de la marque."
+    },
+    {
+      "nom": "libelle",
+      "type": "input<string>()",
+      "defaut": "'Sections'",
+      "role": "Nom du rail de sections pour les lecteurs d’écran."
+    },
+    {
+      "nom": "libellePanneau",
+      "type": "input<string>()",
+      "defaut": "'Liens de'",
+      "role": "Début du nom du panneau de liens, complété par le nom de la section."
+    },
+    {
+      "nom": "ouvert",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Feuille de liens ouverte (mobile) ; toucher la même section, Échap ou le voile la referme."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : changements sans animation (aussi : classe .ngs-sans-animation sur un parent, ou mouvement réduit du système)."
+    }
+  ]
+}

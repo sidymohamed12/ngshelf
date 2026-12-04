@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "slug": "sidebar-compacte-info",
+  "categorie": "composant",
+  "type": "barre-laterale",
+  "titre": {
+    "fr": "Sidebar compacte à icônes et libellés"
+  },
+  "description": {
+    "fr": "Colonne étroite, icône au-dessus du libellé, pastille de notification ; sous 48 rem, barre du bas limitée à cinq entrées, le reste dans « Plus »."
+  },
+  "tags": ["sidebar", "navigation", "compacte", "notifications", "responsive"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "L'icône de l'élément survolé ou actif s'entoure d'une pastille ; sur mobile, la feuille « Plus » monte depuis la barre du bas."
+    },
+    "moments": ["ouverture", "survol"],
+    "technique": "transitions CSS de fond et de translate pilotées par data-actif et data-ouvert ; entrées de la barre du bas masquées par data-mobile ; aucune bibliothèque"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-04",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  },
+  "rendu": "grand-ecran"
+}

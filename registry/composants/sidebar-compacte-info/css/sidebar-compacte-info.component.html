@@ -1,0 +1,115 @@
+<ng-template #contenu let-el>
+  <span class="sidebar__pastille">
+    <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        [attr.d]="el.icone"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+    @if (el.badge) {
+      <span class="sidebar__badge">{{ el.badge }}</span>
+    }
+  </span>
+  <span class="sidebar__etiquette">{{ el.libelle }}</span>
+</ng-template>
+<ng-template #lien let-el let-i="index" let-zone="zone">
+  @if (el.route !== undefined) {
+    <a
+      class="sidebar__lien"
+      [routerLink]="el.route"
+      routerLinkActive
+      ariaCurrentWhenActive="page"
+      [attr.data-actif]="i === indexActif()"
+      [attr.data-zone]="zone"
+      (isActiveChange)="surActivation(i, $event)"
+      (click)="fermer()"
+    >
+      <ng-container [ngTemplateOutlet]="contenu" [ngTemplateOutletContext]="{ $implicit: el }" />
+    </a>
+  } @else {
+    <a
+      class="sidebar__lien"
+      [attr.href]="el.href ?? '#'"
+      [attr.data-actif]="i === indexActif()"
+      [attr.data-zone]="zone"
+      [attr.aria-current]="i === indexActif() ? 'page' : null"
+      (click)="surLien($event, el, i)"
+    >
+      <ng-container [ngTemplateOutlet]="contenu" [ngTemplateOutletContext]="{ $implicit: el }" />
+    </a>
+  }
+</ng-template>
+<div class="sidebar" [attr.data-ouvert]="ouvert()" (keydown.escape)="fermer()">
+  <button
+    type="button"
+    class="sidebar__voile"
+    tabindex="-1"
+    aria-hidden="true"
+    (click)="fermer()"
+  ></button>
+  <nav class="sidebar__nav" [attr.aria-label]="libelle()">
+    <a class="sidebar__marque" [routerLink]="accueil()" [attr.aria-label]="marque()">
+      <span class="sidebar__puce" aria-hidden="true"></span>
+    </a>
+    <ul class="sidebar__liste">
+      @for (el of elements(); track $index; let i = $index) {
+        <li class="sidebar__item" [attr.data-mobile]="i < nombreVisibles() ? 'visible' : 'cache'">
+          <ng-container
+            [ngTemplateOutlet]="lien"
+            [ngTemplateOutletContext]="{ $implicit: el, index: i, zone: 'barre' }"
+          />
+        </li>
+      }
+      @if (debordement().length > 0) {
+        <li class="sidebar__item-plus">
+          <button
+            #boutonPlus
+            type="button"
+            class="sidebar__lien"
+            data-zone="barre"
+            [attr.data-actif]="plusActif()"
+            [attr.aria-expanded]="ouvert()"
+            [attr.aria-controls]="idFeuille"
+            (click)="basculer()"
+          >
+            <span class="sidebar__pastille">
+              <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M5 12h.01M12 12h.01M19 12h.01"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span class="sidebar__etiquette">{{ libellePlus() }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  </nav>
+  @if (debordement().length > 0) {
+    <aside class="sidebar__feuille" [id]="idFeuille" [attr.aria-label]="libellePlus()">
+      <ul class="sidebar__liste-feuille">
+        @for (el of debordement(); track $index; let j = $index) {
+          <li>
+            <ng-container
+              [ngTemplateOutlet]="lien"
+              [ngTemplateOutletContext]="{
+                $implicit: el,
+                index: nombreVisibles() + j,
+                zone: 'feuille',
+              }"
+            />
+          </li>
+        }
+      </ul>
+    </aside>
+  }
+</div>

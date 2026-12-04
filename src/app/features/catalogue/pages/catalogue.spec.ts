@@ -49,7 +49,13 @@ describe('page catalogue', () => {
   const url = (): string => TestBed.inject(Router).url;
 
   function cocher(selecteur: string): void {
-    const champ = page().querySelector<HTMLInputElement>(selecteur);
+    let champ = page().querySelector<HTMLInputElement>(selecteur);
+    if (!champ) {
+      // Les types au-delà des huit premiers sont repliés : on déplie la liste.
+      page().querySelector<HTMLButtonElement>('.ngs-facette__corps button[aria-expanded]')?.click();
+      harness.detectChanges();
+      champ = page().querySelector<HTMLInputElement>(selecteur);
+    }
     if (!champ) throw new Error(`Introuvable : ${selecteur}`);
     champ.click();
   }
@@ -157,6 +163,7 @@ describe('page catalogue', () => {
       'nav-mobile-capsule',
       'nav-mobile-repliable',
       'notifications',
+      'sidebar-double-rail',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });

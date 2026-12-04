@@ -1,0 +1,148 @@
+<ng-template #contenu let-el>
+  <span
+    class="relative grid h-8 w-14 flex-none place-items-center rounded-full transition-colors duration-(--d) group-hover/lien:bg-ngs-surface-alt group-data-[actif=true]/lien:bg-ngs-surface-alt group-data-[zone=feuille]/lien:h-6 group-data-[zone=feuille]/lien:w-6 group-data-[zone=feuille]/lien:rounded-none group-data-[zone=feuille]/lien:bg-transparent!"
+  >
+    <svg class="size-[1.3rem]" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        [attr.d]="el.icone"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+    @if (el.badge) {
+      <span
+        class="absolute -top-1 right-1 min-w-[1.05rem] rounded-full bg-ngs-danger px-[.3rem] text-center text-[.65rem] leading-[1.05rem] font-semibold text-white group-data-[zone=feuille]/lien:-top-1.5 group-data-[zone=feuille]/lien:-right-2"
+        >{{ el.badge }}</span
+      >
+    }
+  </span>
+  <span
+    class="max-w-full truncate group-data-[actif=true]/lien:font-semibold group-data-[zone=feuille]/lien:text-base group-data-[zone=feuille]/lien:font-normal"
+    >{{ el.libelle }}</span
+  >
+</ng-template>
+<ng-template #lien let-el let-i="index" let-zone="zone">
+  @if (el.route !== undefined) {
+    <a
+      class="group/lien relative flex w-full min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-ngs border-0 bg-transparent px-1 py-1.5 font-[inherit] text-[.7rem] text-ngs-text-muted no-underline transition-colors duration-(--d) hover:text-ngs-text focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ngs-action data-[actif=true]:text-ngs-text data-[zone=feuille]:h-12 data-[zone=feuille]:flex-row data-[zone=feuille]:justify-start data-[zone=feuille]:gap-3 data-[zone=feuille]:px-3 data-[zone=feuille]:py-0 data-[zone=feuille]:text-base data-[zone=feuille]:hover:bg-ngs-surface-alt data-[zone=feuille]:data-[actif=true]:bg-ngs-surface-alt"
+      [routerLink]="el.route"
+      routerLinkActive
+      ariaCurrentWhenActive="page"
+      [attr.data-actif]="i === indexActif()"
+      [attr.data-zone]="zone"
+      (isActiveChange)="surActivation(i, $event)"
+      (click)="fermer()"
+    >
+      <ng-container [ngTemplateOutlet]="contenu" [ngTemplateOutletContext]="{ $implicit: el }" />
+    </a>
+  } @else {
+    <a
+      class="group/lien relative flex w-full min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-ngs border-0 bg-transparent px-1 py-1.5 font-[inherit] text-[.7rem] text-ngs-text-muted no-underline transition-colors duration-(--d) hover:text-ngs-text focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ngs-action data-[actif=true]:text-ngs-text data-[zone=feuille]:h-12 data-[zone=feuille]:flex-row data-[zone=feuille]:justify-start data-[zone=feuille]:gap-3 data-[zone=feuille]:px-3 data-[zone=feuille]:py-0 data-[zone=feuille]:text-base data-[zone=feuille]:hover:bg-ngs-surface-alt data-[zone=feuille]:data-[actif=true]:bg-ngs-surface-alt"
+      [attr.href]="el.href ?? '#'"
+      [attr.data-actif]="i === indexActif()"
+      [attr.data-zone]="zone"
+      [attr.aria-current]="i === indexActif() ? 'page' : null"
+      (click)="surLien($event, el, i)"
+    >
+      <ng-container [ngTemplateOutlet]="contenu" [ngTemplateOutletContext]="{ $implicit: el }" />
+    </a>
+  }
+</ng-template>
+<div
+  class="relative z-30 h-full text-ngs-text [--barre:4rem] [--d:calc(var(--ngs-duration)*2)] md:w-20 motion-reduce:[&,&_*]:transition-none! in-[.ngs-sans-animation]:[&,&_*]:transition-none! motion-reduce:[&_*::before]:transition-none! in-[.ngs-sans-animation]:[&_*::before]:transition-none! motion-reduce:[&_*::after]:transition-none! in-[.ngs-sans-animation]:[&_*::after]:transition-none!"
+  [attr.data-ouvert]="ouvert()"
+  (keydown.escape)="fermer()"
+>
+  <button
+    type="button"
+    class="fixed inset-0 z-[1] invisible border-0 bg-black/35 p-0 opacity-0 transition-[opacity,visibility] duration-(--d) in-data-[ouvert=true]:visible in-data-[ouvert=true]:opacity-100 md:hidden"
+    tabindex="-1"
+    aria-hidden="true"
+    (click)="fermer()"
+  ></button>
+  <nav
+    class="fixed inset-x-0 bottom-0 z-[3] flex h-(--barre) items-stretch border-t border-ngs-border bg-ngs-surface md:fixed md:top-0 md:right-auto md:bottom-0 md:left-0 md:h-auto md:w-20 md:flex-col md:items-center md:gap-3 md:overflow-y-auto md:border-t-0 md:border-r md:py-3"
+    [attr.aria-label]="libelle()"
+  >
+    <a
+      class="hidden size-11 flex-none items-center justify-center md:flex"
+      [routerLink]="accueil()"
+      [attr.aria-label]="marque()"
+    >
+      <span class="size-[1.35rem] rounded-md bg-ngs-action" aria-hidden="true"></span>
+    </a>
+    <ul
+      class="m-0 flex min-w-0 flex-1 list-none items-stretch p-0 md:flex-none md:flex-col md:items-center md:gap-2"
+    >
+      @for (el of elements(); track $index; let i = $index) {
+        <li
+          class="flex min-w-0 flex-1 data-[mobile=cache]:max-md:hidden md:w-full md:flex-none"
+          [attr.data-mobile]="i < nombreVisibles() ? 'visible' : 'cache'"
+        >
+          <ng-container
+            [ngTemplateOutlet]="lien"
+            [ngTemplateOutletContext]="{ $implicit: el, index: i, zone: 'barre' }"
+          />
+        </li>
+      }
+      @if (debordement().length > 0) {
+        <li class="flex min-w-0 flex-1 md:hidden">
+          <button
+            #boutonPlus
+            type="button"
+            class="group/lien relative flex w-full min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-ngs border-0 bg-transparent px-1 py-1.5 font-[inherit] text-[.7rem] text-ngs-text-muted no-underline transition-colors duration-(--d) hover:text-ngs-text focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ngs-action data-[actif=true]:text-ngs-text data-[zone=feuille]:h-12 data-[zone=feuille]:flex-row data-[zone=feuille]:justify-start data-[zone=feuille]:gap-3 data-[zone=feuille]:px-3 data-[zone=feuille]:py-0 data-[zone=feuille]:text-base data-[zone=feuille]:hover:bg-ngs-surface-alt data-[zone=feuille]:data-[actif=true]:bg-ngs-surface-alt"
+            data-zone="barre"
+            [attr.data-actif]="plusActif()"
+            [attr.aria-expanded]="ouvert()"
+            [attr.aria-controls]="idFeuille"
+            (click)="basculer()"
+          >
+            <span
+              class="relative grid h-8 w-14 flex-none place-items-center rounded-full transition-colors duration-(--d) group-hover/lien:bg-ngs-surface-alt group-data-[actif=true]/lien:bg-ngs-surface-alt group-data-[zone=feuille]/lien:h-6 group-data-[zone=feuille]/lien:w-6 group-data-[zone=feuille]/lien:rounded-none group-data-[zone=feuille]/lien:bg-transparent!"
+            >
+              <svg class="size-[1.3rem]" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M5 12h.01M12 12h.01M19 12h.01"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span
+              class="max-w-full truncate group-data-[actif=true]/lien:font-semibold group-data-[zone=feuille]/lien:text-base group-data-[zone=feuille]/lien:font-normal"
+              >{{ libellePlus() }}</span
+            >
+          </button>
+        </li>
+      }
+    </ul>
+  </nav>
+  @if (debordement().length > 0) {
+    <aside
+      class="fixed inset-x-0 bottom-(--barre) z-[2] invisible max-h-[60dvh] translate-y-full overflow-y-auto rounded-t-[1.25rem] bg-ngs-surface px-3 py-3 shadow-[0_-8px_32px_rgb(0_0_0/.12)] transition-[translate,visibility] duration-(--d) in-data-[ouvert=true]:visible in-data-[ouvert=true]:translate-y-0 md:hidden"
+      [id]="idFeuille"
+      [attr.aria-label]="libellePlus()"
+    >
+      <ul class="m-0 grid list-none gap-1 p-0">
+        @for (el of debordement(); track $index; let j = $index) {
+          <li>
+            <ng-container
+              [ngTemplateOutlet]="lien"
+              [ngTemplateOutletContext]="{
+                $implicit: el,
+                index: nombreVisibles() + j,
+                zone: 'feuille',
+              }"
+            />
+          </li>
+        }
+      </ul>
+    </aside>
+  }
+</div>

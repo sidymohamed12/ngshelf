@@ -1,0 +1,132 @@
+<ng-template #contenu let-r>
+  <span class="relative grid size-6 flex-none place-items-center">
+    <svg class="size-[1.2rem] flex-none" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="r.element.icone" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </span>
+  <span class="min-w-0 flex-1 truncate text-left">
+    @if (r.trouve) {
+      {{ r.avant }}<mark class="bg-transparent font-semibold text-ngs-text underline decoration-ngs-action decoration-2 underline-offset-[3px]">{{ r.trouve }}</mark>{{ r.apres }}
+    } @else {
+      {{ r.element.libelle }}
+    }
+  </span>
+  @if (r.element.badge) {
+    <span class="min-w-[1.25rem] flex-none rounded-full bg-ngs-surface-alt px-[.4rem] text-center text-[.7rem] leading-5 font-semibold text-ngs-text">{{ r.element.badge }}</span>
+  }
+</ng-template>
+<div
+  class="relative z-30 h-14 text-ngs-text md:h-full [--d:calc(var(--ngs-duration)*2)] [--larg:17rem] md:w-(--larg) motion-reduce:[&,&_*]:transition-none! in-[.ngs-sans-animation]:[&,&_*]:transition-none! motion-reduce:[&_*::before]:transition-none! in-[.ngs-sans-animation]:[&_*::before]:transition-none! motion-reduce:[&_*::after]:transition-none! in-[.ngs-sans-animation]:[&_*::after]:transition-none!"
+  [attr.data-ouvert]="ouvert()"
+  [attr.data-mode]="mode()"
+  (keydown.escape)="surEchap()"
+>
+  <div class="fixed inset-x-0 top-0 z-[1] flex min-h-14 items-center gap-3 border-b border-ngs-border bg-ngs-surface px-4 md:hidden">
+    <a class="inline-flex flex-none items-center text-inherit no-underline" [routerLink]="accueil()" [attr.aria-label]="marque()"
+      ><span class="size-[1.35rem] flex-none rounded-md bg-ngs-action" aria-hidden="true"></span
+    ></a>
+    <button
+      #declencheur
+      type="button"
+      class="flex h-11 min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-full border-0 bg-ngs-surface-alt px-4 font-[inherit] text-base text-ngs-text-muted focus-visible:outline-2 focus-visible:outline-ngs-action"
+      [attr.aria-expanded]="ouvert()"
+      [attr.aria-controls]="idFeuille"
+      (click)="basculer()"
+    >
+      <svg class="size-[1.2rem] flex-none" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <span class="min-w-0 flex-1 truncate text-left">{{ libelleRecherche() }}</span>
+    </button>
+    <button
+      #declencheurMenu
+      type="button"
+      class="grid size-11 flex-none cursor-pointer place-items-center rounded-ngs border-0 bg-transparent p-0 text-inherit hover:bg-ngs-surface-alt focus-visible:outline-2 focus-visible:outline-ngs-action"
+      [attr.aria-label]="libelleMenu()"
+      [attr.aria-expanded]="ouvert() && mode() === 'menu'"
+      [attr.aria-controls]="idFeuille"
+      (click)="basculerMenu()"
+    >
+      <svg class="size-[1.2rem] flex-none" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+  </div>
+  <aside #panneau class="fixed inset-0 z-[2] invisible flex translate-y-3 flex-col gap-2 overflow-y-auto bg-ngs-surface p-4 opacity-0 transition-[opacity,translate,visibility] duration-(--d) in-data-[ouvert=true]:visible in-data-[ouvert=true]:translate-y-0 in-data-[ouvert=true]:opacity-100 md:visible md:fixed md:inset-y-0 md:left-0 md:h-auto md:w-(--larg) md:translate-y-0 md:overflow-y-auto md:border-r md:border-ngs-border md:p-3 md:opacity-100 md:transition-none" [id]="idFeuille" (keydown)="pieger($event)">
+    <div class="flex items-center gap-2 md:contents">
+      <a class="hidden min-h-11 flex-1 items-center gap-3 pl-[.65rem] font-semibold text-inherit no-underline in-data-[mode=menu]:inline-flex md:inline-flex md:flex-none" [routerLink]="accueil()"
+        ><span class="size-[1.35rem] flex-none rounded-md bg-ngs-action" aria-hidden="true"></span>{{ marque() }}</a
+      >
+      <div class="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-ngs border border-ngs-border bg-ngs-surface px-3 in-data-[mode=menu]:max-md:hidden text-ngs-text-muted focus-within:border-ngs-action focus-within:text-ngs-text focus-within:outline-2 focus-within:outline-ngs-action md:h-10">
+        <svg class="size-[1.2rem] flex-none" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <input
+          #champ
+          type="search"
+          class="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 font-[inherit] text-base text-ngs-text outline-none placeholder:text-ngs-text-muted md:text-[.95rem] [&::-webkit-search-cancel-button]:hidden"
+          autocomplete="off"
+          [attr.aria-label]="libelleRecherche()"
+          [attr.placeholder]="libelleRecherche()"
+          [value]="requete()"
+          (input)="surSaisie($event)"
+          (keydown.enter)="ouvrirPremier()"
+          (keydown.arrowdown)="versListe($event)"
+        />
+        @if (requete() === '') {
+          <kbd class="hidden rounded border border-ngs-border px-1.5 font-[inherit] text-[.7rem] text-ngs-text-muted md:inline" aria-hidden="true">/</kbd>
+        } @else {
+          <button
+            type="button"
+            class="grid size-7 flex-none cursor-pointer place-items-center rounded-full border-0 bg-transparent p-0 text-inherit hover:bg-ngs-surface-alt focus-visible:outline-2 focus-visible:outline-ngs-action"
+            [attr.aria-label]="libelleEffacer()"
+            (click)="effacer()"
+          >
+            <svg class="size-4" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        }
+      </div>
+      <button
+        type="button"
+        class="grid size-11 flex-none cursor-pointer place-items-center rounded-ngs border-0 bg-transparent p-0 text-inherit hover:bg-ngs-surface-alt focus-visible:outline-2 focus-visible:outline-ngs-action md:hidden"
+        [attr.aria-label]="etiquetteFermer()"
+        (click)="fermer()"
+      >
+        <svg class="size-[1.2rem] flex-none" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+    </div>
+    <p class="m-0 min-h-5 in-data-[mode=menu]:max-md:hidden px-[.65rem] text-[.8rem] text-ngs-text-muted" role="status">{{ statut() }}</p>
+    <nav class="min-h-0 overflow-y-auto md:flex-1" [attr.aria-label]="libelle()">
+      <ul class="m-0 grid list-none gap-1 p-0" (keydown)="naviguer($event)">
+        @for (r of resultats(); track r.index) {
+          <li>
+            @if (r.element.route !== undefined) {
+              <a
+                class="relative flex h-11 w-full cursor-pointer items-center gap-3 rounded-ngs border-0 bg-transparent px-[.65rem] font-[inherit] text-base whitespace-nowrap text-ngs-text-muted no-underline transition-colors duration-(--d) hover:bg-ngs-surface-alt hover:text-ngs-text focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ngs-action md:h-10 md:text-[.95rem] data-[actif=true]:bg-ngs-surface-alt data-[actif=true]:text-ngs-text"
+                [routerLink]="r.element.route"
+                routerLinkActive
+                ariaCurrentWhenActive="page"
+                [attr.data-actif]="r.index === indexActif()"
+                (isActiveChange)="surActivation(r.index, $event)"
+                (click)="fermer()"
+              >
+                <ng-container
+                  [ngTemplateOutlet]="contenu"
+                  [ngTemplateOutletContext]="{ $implicit: r }"
+                />
+              </a>
+            } @else {
+              <a
+                class="relative flex h-11 w-full cursor-pointer items-center gap-3 rounded-ngs border-0 bg-transparent px-[.65rem] font-[inherit] text-base whitespace-nowrap text-ngs-text-muted no-underline transition-colors duration-(--d) hover:bg-ngs-surface-alt hover:text-ngs-text focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ngs-action md:h-10 md:text-[.95rem] data-[actif=true]:bg-ngs-surface-alt data-[actif=true]:text-ngs-text"
+                [attr.href]="r.element.href ?? '#'"
+                [attr.data-actif]="r.index === indexActif()"
+                [attr.aria-current]="r.index === indexActif() ? 'page' : null"
+                (click)="surLien($event, r.element, r.index)"
+              >
+                <ng-container
+                  [ngTemplateOutlet]="contenu"
+                  [ngTemplateOutletContext]="{ $implicit: r }"
+                />
+              </a>
+            }
+          </li>
+        }
+      </ul>
+    </nav>
+    @if (resultats().length === 0) {
+      <button type="button" class="mx-[.65rem] w-fit cursor-pointer rounded-ngs border border-ngs-border bg-transparent px-3 py-2 font-[inherit] text-[.85rem] text-ngs-text hover:bg-ngs-surface-alt focus-visible:outline-2 focus-visible:outline-ngs-action" (click)="effacer()">{{ libelleEffacer() }}</button>
+    }
+  </aside>
+</div>

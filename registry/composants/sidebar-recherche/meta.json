@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "slug": "sidebar-recherche",
+  "categorie": "composant",
+  "type": "barre-laterale",
+  "titre": {
+    "fr": "Sidebar avec recherche instantanée"
+  },
+  "description": {
+    "fr": "Champ qui filtre les liens en direct (accents ignorés, touche /) ; sous 48 rem, barre fixe : recherche plein écran, burger pour les liens."
+  },
+  "tags": [
+    "sidebar",
+    "navigation",
+    "recherche",
+    "filtre",
+    "responsive"
+  ],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La liste se filtre à chaque frappe et annonce le nombre de résultats ; sur mobile, le panneau de recherche apparaît en fondu plein écran."
+    },
+    "moments": [
+      "ouverture",
+      "changement"
+    ],
+    "technique": "filtrage par computed() sur le texte normalisé (sans accents), annonce par role=\"status\", transitions CSS d’opacité et de translate ; aucune bibliothèque"
+  },
+  "variantes": [
+    "tailwind",
+    "css"
+  ],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-04",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  },
+  "rendu": "grand-ecran"
+}

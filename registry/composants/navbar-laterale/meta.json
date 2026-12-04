@@ -2,7 +2,7 @@
   "schema": 1,
   "slug": "navbar-laterale",
   "categorie": "composant",
-  "type": "barre-navigation",
+  "type": "barre-laterale",
   "titre": {
     "fr": "Navbar latérale repliable"
   },

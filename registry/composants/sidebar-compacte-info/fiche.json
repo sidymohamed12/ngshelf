@@ -1,0 +1,59 @@
+{
+  "usage": "<ngs-sidebar-compacte-info\n  [maximum]=\"5\"\n  [elements]=\"[\n    { libelle: 'Accueil', icone: 'M4 11l8-7 8 7v8H5z', route: '/' },\n    { libelle: 'Messages', icone: 'M5 5h14v11H9l-4 4z', route: '/messages', badge: 4 }\n  ]\"\n  [(actif)]=\"actif\"\n/>",
+  "api": [
+    {
+      "nom": "elements",
+      "type": "input.required<readonly ElementCompact[]>()",
+      "defaut": "—",
+      "role": "Éléments : { libelle, icone, route? | href?, badge? }. `icone` est le tracé SVG (attribut d, grille 24 × 24) ; avec `route`, l'élément devient un RouterLink et s'active tout seul."
+    },
+    {
+      "nom": "actif",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Index de l'élément actif, à lier avec [(actif)]."
+    },
+    {
+      "nom": "maximum",
+      "type": "input<number>()",
+      "defaut": "5",
+      "role": "Nombre d'entrées de la barre du bas, bouton « Plus » compris ; au-delà, les dernières passent dans la feuille « Plus »."
+    },
+    {
+      "nom": "marque",
+      "type": "input<string>()",
+      "defaut": "'Atelier'",
+      "role": "Nom de la marque."
+    },
+    {
+      "nom": "accueil",
+      "type": "input<string>()",
+      "defaut": "'/'",
+      "role": "Route du lien de la marque."
+    },
+    {
+      "nom": "libelle",
+      "type": "input<string>()",
+      "defaut": "'Navigation principale'",
+      "role": "Nom de la navigation pour les lecteurs d'écran."
+    },
+    {
+      "nom": "libellePlus",
+      "type": "input<string>()",
+      "defaut": "'Plus'",
+      "role": "Texte du bouton qui ouvre les autres entrées (mobile) et nom de la feuille."
+    },
+    {
+      "nom": "ouvert",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Feuille « Plus » ouverte (mobile) ; Échap, le voile ou un lien la referme."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : changements sans animation (aussi : classe .ngs-sans-animation sur un parent, ou mouvement réduit du système)."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+<ng-template #contenu let-r>
+  <span class="sidebar__icone-boite">
+    <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="r.element.icone" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </span>
+  <span class="sidebar__texte">
+    @if (r.trouve) {
+      {{ r.avant }}<mark class="sidebar__marque-texte">{{ r.trouve }}</mark>{{ r.apres }}
+    } @else {
+      {{ r.element.libelle }}
+    }
+  </span>
+  @if (r.element.badge) {
+    <span class="sidebar__badge">{{ r.element.badge }}</span>
+  }
+</ng-template>
+<div
+  class="sidebar"
+  [attr.data-ouvert]="ouvert()"
+  [attr.data-mode]="mode()"
+  (keydown.escape)="surEchap()"
+>
+  <div class="sidebar__haut">
+    <a class="sidebar__marque" [routerLink]="accueil()" [attr.aria-label]="marque()"
+      ><span class="sidebar__puce" aria-hidden="true"></span
+    ></a>
+    <button
+      #declencheur
+      type="button"
+      class="sidebar__declencheur"
+      [attr.aria-expanded]="ouvert()"
+      [attr.aria-controls]="idFeuille"
+      (click)="basculer()"
+    >
+      <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <span class="sidebar__texte">{{ libelleRecherche() }}</span>
+    </button>
+    <button
+      #declencheurMenu
+      type="button"
+      class="sidebar__bouton-menu"
+      [attr.aria-label]="libelleMenu()"
+      [attr.aria-expanded]="ouvert() && mode() === 'menu'"
+      [attr.aria-controls]="idFeuille"
+      (click)="basculerMenu()"
+    >
+      <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+  </div>
+  <aside #panneau class="sidebar__panneau" [id]="idFeuille" (keydown)="pieger($event)">
+    <div class="sidebar__ligne">
+      <a class="sidebar__marque-panneau" [routerLink]="accueil()"
+        ><span class="sidebar__puce" aria-hidden="true"></span>{{ marque() }}</a
+      >
+      <div class="sidebar__champ">
+        <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <input
+          #champ
+          type="search"
+          class="sidebar__saisie"
+          autocomplete="off"
+          [attr.aria-label]="libelleRecherche()"
+          [attr.placeholder]="libelleRecherche()"
+          [value]="requete()"
+          (input)="surSaisie($event)"
+          (keydown.enter)="ouvrirPremier()"
+          (keydown.arrowdown)="versListe($event)"
+        />
+        @if (requete() === '') {
+          <kbd class="sidebar__raccourci" aria-hidden="true">/</kbd>
+        } @else {
+          <button
+            type="button"
+            class="sidebar__effacer"
+            [attr.aria-label]="libelleEffacer()"
+            (click)="effacer()"
+          >
+            <svg class="sidebar__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        }
+      </div>
+      <button
+        type="button"
+        class="sidebar__fermer"
+        [attr.aria-label]="etiquetteFermer()"
+        (click)="fermer()"
+      >
+        <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+    </div>
+    <p class="sidebar__statut" role="status">{{ statut() }}</p>
+    <nav class="sidebar__nav" [attr.aria-label]="libelle()">
+      <ul class="sidebar__liste" (keydown)="naviguer($event)">
+        @for (r of resultats(); track r.index) {
+          <li>
+            @if (r.element.route !== undefined) {
+              <a
+                class="sidebar__lien"
+                [routerLink]="r.element.route"
+                routerLinkActive
+                ariaCurrentWhenActive="page"
+                [attr.data-actif]="r.index === indexActif()"
+                (isActiveChange)="surActivation(r.index, $event)"
+                (click)="fermer()"
+              >
+                <ng-container
+                  [ngTemplateOutlet]="contenu"
+                  [ngTemplateOutletContext]="{ $implicit: r }"
+                />
+              </a>
+            } @else {
+              <a
+                class="sidebar__lien"
+                [attr.href]="r.element.href ?? '#'"
+                [attr.data-actif]="r.index === indexActif()"
+                [attr.aria-current]="r.index === indexActif() ? 'page' : null"
+                (click)="surLien($event, r.element, r.index)"
+              >
+                <ng-container
+                  [ngTemplateOutlet]="contenu"
+                  [ngTemplateOutletContext]="{ $implicit: r }"
+                />
+              </a>
+            }
+          </li>
+        }
+      </ul>
+    </nav>
+    @if (resultats().length === 0) {
+      <button type="button" class="sidebar__vide" (click)="effacer()">{{ libelleEffacer() }}</button>
+    }
+  </aside>
+</div>
