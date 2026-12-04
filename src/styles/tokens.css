@@ -70,6 +70,9 @@
   --logo-tuile-sombre: #ededf0;
   --logo-tuile: var(--logo-tuile-clair);
   --logo-etagere: #fd6437;
+  --logo-lettre-clair: #ffffff;  /* lettres « ng » dans la tuile : blanc sur tuile marine, encre sur tuile claire */
+  --logo-lettre-sombre: #111113;
+  --logo-lettre: var(--logo-lettre-clair);
 
   /* ---------- Sémantique ---------- */
   --color-canvas: var(--color-ink-0);
@@ -241,6 +244,7 @@
   --color-text: #ededf0;
   --color-text-muted: #a4a4ae;
   --logo-tuile: var(--logo-tuile-sombre); /* tuiles claires sur fond sombre ; la planche reste orange */
+  --logo-lettre: var(--logo-lettre-sombre);
   --color-primary: #ededf0;
   --color-primary-hover: #cfcfd6;
   --color-on-primary: #111113;

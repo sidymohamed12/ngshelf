@@ -22,8 +22,67 @@
       type="font/woff2"
       crossorigin
     />
+    <!-- Splash : marqué et animé en CSS seul (aucun script en ligne, CSP). Retiré par SplashService, filet CSS à 3,6 s. -->
+    <style>
+    #splash {
+      --sp-f: #ffffff; --sp-t: #191f42; --sp-l: #ffffff; --sp-o: #fd6437; --sp-g: #c3c7dc;
+      position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center;
+      background: var(--sp-f); pointer-events: none;
+      clip-path: inset(0 0 0 0);
+      animation: ngs-sp-filet 0.01s linear 3.6s forwards;
+    }
+    html[data-theme='sombre'] #splash { --sp-f: #191f42; --sp-t: #ededf0; --sp-l: #191f42; --sp-g: #4a5078; }
+    #splash.is-sortie { animation: ngs-sp-sortie 0.5s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+    .ngs-sp-svg { width: min(90vw, 820px); height: auto; overflow: visible; }
+    .ngs-sp-svg * { transform-box: fill-box; }
+    .ngs-sp-planche { transform-origin: 50% 50%; animation: ngs-sp-trace 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .ngs-sp-chute { transform-origin: 50% 100%; animation: ngs-sp-chute 0.6s cubic-bezier(0.3, 0, 0.6, 1) both; }
+    .ngs-sp-c1 { animation-delay: 0.3s; } .ngs-sp-c2 { animation-delay: 0.45s; } .ngs-sp-c3 { animation-delay: 0.6s; }
+    .ngs-sp-c4 { animation-delay: 0.75s; } .ngs-sp-c5 { animation-delay: 0.9s; }
+    .ngs-sp-piste { fill: var(--sp-t); animation: ngs-sp-piste 0.2s linear 1.05s forwards; }
+    .ngs-sp-bouton { animation: ngs-sp-bascule 0.28s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards; }
+    .ngs-sp-presse { transform-origin: 50% 100%; animation: ngs-sp-presse 0.26s ease-out 1.5s both; }
+    .ngs-sp-curseur { animation: ngs-sp-curseur 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.05s both; }
+    .ngs-sp-fantome { opacity: 0; animation: ngs-sp-apparait 0.25s ease-out 1.65s forwards; }
+    .ngs-sp-sort { transform-origin: 0% 100%; animation: ngs-sp-sort 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.65s forwards; }
+    .ngs-sp-l { animation: ngs-sp-lettre 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .ngs-sp-l0 { animation-delay: 1.2s; } .ngs-sp-l1 { animation-delay: 1.27s; } .ngs-sp-l2 { animation-delay: 1.34s; }
+    .ngs-sp-l3 { animation-delay: 1.41s; } .ngs-sp-l4 { animation-delay: 1.48s; }
+    @keyframes ngs-sp-trace { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes ngs-sp-chute {
+      0% { transform: translateY(-260px); opacity: 0; }
+      12% { opacity: 1; }
+      58% { transform: translateY(0); opacity: 1; }
+      72% { transform: scale(1.08, 0.88); }
+      86% { transform: scale(0.98, 1.03); }
+      100% { transform: none; opacity: 1; }
+    }
+    @keyframes ngs-sp-piste { to { fill: var(--sp-o); } }
+    @keyframes ngs-sp-bascule { to { transform: translateX(34px); } }
+    @keyframes ngs-sp-presse { 0% { transform: none; } 45% { transform: scale(0.93, 0.86); } 100% { transform: none; } }
+    @keyframes ngs-sp-curseur { from { transform: translate(110px, 70px); opacity: 0; } 30% { opacity: 1; } to { transform: translate(498px, 222px); opacity: 1; } }
+    @keyframes ngs-sp-apparait { to { opacity: 1; } }
+    @keyframes ngs-sp-sort { to { transform: translate(12px, -40px) rotate(9deg); } }
+    @keyframes ngs-sp-lettre { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes ngs-sp-sortie { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+    @keyframes ngs-sp-filet { to { visibility: hidden; opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { #splash { display: none; } }
+    </style>
+    <noscript><style>#splash { display: none; }</style></noscript>
   </head>
   <body>
+    <div id="splash" aria-hidden="true">
+      <svg class="ngs-sp-svg" viewBox="0 100 600 280" aria-hidden="true" focusable="false">
+        <rect class="ngs-sp-planche" x="30" y="232" width="540" height="18" rx="9" fill="var(--sp-o)"/>
+        <g class="ngs-sp-chute ngs-sp-c1"><g class="ngs-sp-carte"><rect x="224" y="154" width="100" height="78" rx="14" fill="var(--sp-f)" stroke="var(--sp-t)" stroke-width="4"/><circle cx="248" cy="178" r="9" fill="var(--sp-o)"/><rect x="264" y="172" width="44" height="7" rx="3.5" fill="var(--sp-t)"/><rect x="240" y="196" width="68" height="7" rx="3.5" fill="var(--sp-t)"/><rect x="240" y="211" width="46" height="7" rx="3.5" fill="var(--sp-g)"/></g></g>
+        <g class="ngs-sp-chute ngs-sp-c2"><rect class="ngs-sp-piste" x="354" y="194" width="72" height="38" rx="19"/><circle class="ngs-sp-bouton" cx="373" cy="213" r="14" fill="var(--sp-f)"/></g>
+        <g class="ngs-sp-chute ngs-sp-c3"><g class="ngs-sp-presse"><rect x="454" y="194" width="92" height="38" rx="19" fill="var(--sp-o)"/><rect x="480" y="210" width="40" height="7" rx="3.5" fill="#fff"/></g></g>
+        <g class="ngs-sp-chute ngs-sp-c4"><rect x="34" y="162" width="70" height="70" rx="16" fill="var(--sp-t)"/><path fill="var(--sp-l)" d="M65.1 195.5C65.1 192.8 66.6 191.1 69 191.1C71.5 191.1 72.9 192.8 72.9 195.5V210.8H82.7V193.4C82.7 187.5 79 183.2 73.2 183.2C68.6 183.2 66 186 64.6 189.7L64.5 183.5H55.3V210.8H65.1Z"/></g>
+        <g class="ngs-sp-chute ngs-sp-c5"><rect class="ngs-sp-fantome" x="124" y="162" width="70" height="70" rx="16" fill="none" stroke="var(--sp-g)" stroke-width="3" stroke-dasharray="7 6"/><g class="ngs-sp-sort"><rect x="124" y="162" width="70" height="70" rx="16" fill="var(--sp-t)"/><path fill="var(--sp-l)" d="M158.8 216.2C167.4 216.2 173.2 212.1 173.2 204.4V178.1H163.5V182.9H163.3C162.2 180.1 159.5 177.8 155.5 177.8C150.1 177.8 144.8 181.9 144.8 191.8C144.8 201.2 149.7 205.1 155.6 205.1C159.2 205.1 161.8 203.5 162.8 200.7H163.5V205.4C163.5 208.2 162 209.6 158.8 209.6C156.3 209.6 154.6 208.7 154.3 207.3L145.7 208.5C146.5 213.2 151.4 216.2 158.8 216.2ZM159.2 198.1C156.5 198.1 154.9 195.8 154.9 191.8C154.9 187.7 156.5 185.3 159.2 185.3C161.9 185.3 163.5 187.7 163.5 191.8C163.5 195.8 161.9 198.1 159.2 198.1Z"/></g></g>
+        <g class="ngs-sp-curseur"><path d="M0 0l0 30l8-8l7 16l7-3l-7-16l11-1z" fill="var(--sp-t)" stroke="var(--sp-f)" stroke-width="3" stroke-linejoin="round"/></g>
+        <path class="ngs-sp-l ngs-sp-l0" fill="var(--sp-t)" d="M195.2 352.9C210.2 352.9 221 345.9 221 334.7C221 326.9 215.8 322.4 205.1 320.5L194.4 318.6C190.5 317.9 189.5 316.4 189.5 314.9C189.5 312.7 192 311.5 195.3 311.5C198.9 311.5 201.9 313 202.8 316.5L219.4 314.1C217.7 304.6 208.8 298.9 194.9 298.9C179.9 298.9 170.7 305.1 170.7 316C170.7 324.2 176 329.5 186.6 331.4L195.9 333.1C200 333.8 201.9 334.9 201.9 336.9C201.9 339.1 199.8 340.2 196.1 340.2C190.7 340.2 188.1 337.9 186.9 333.8L169.5 336.3C171.3 346.6 181 352.9 195.2 352.9Z"/><path class="ngs-sp-l ngs-sp-l1" fill="var(--sp-t)" d="M252.1 322.6C252.1 317.4 255.1 314.2 259.7 314.2C264.4 314.2 267.2 317.4 267.2 322.6V352H286V318.6C286 307.2 278.9 298.9 267.8 298.9C259.2 298.9 254.3 303.8 251.6 310.5V282.2H233.3V352H252.1Z"/><path class="ngs-sp-l ngs-sp-l2" fill="var(--sp-t)" d="M325.7 352.9C339.1 352.9 347.9 347 350.6 337.6L334 335.2C332.9 338.1 330 339.7 326.1 339.7C320.9 339.7 317.4 336.6 317.2 330.2H351.3V325.8C351.3 309.2 341.1 298.9 325.3 298.9C309 298.9 298.7 309.7 298.7 325.9C298.7 342.9 308.9 352.9 325.7 352.9ZM317.3 319.8C317.9 314.9 320.7 312.2 325.5 312.2C330.2 312.2 333 314.9 333.6 319.8Z"/><path class="ngs-sp-l ngs-sp-l3" fill="var(--sp-o)" d="M382.7 282.2H363.8V352H382.7Z"/><path class="ngs-sp-l ngs-sp-l4" fill="var(--sp-t)" d="M430.5 299.6H420.5V297.3C420.5 294.9 421.5 293.2 425 293.2C426.4 293.2 428.4 293.5 429.8 293.9L432.5 280.4C430.3 279.9 425.3 278.9 420.5 278.9C409 278.9 401.7 285.2 401.7 298.1V299.6H393.4V313.3H401.7V352H420.5V313.3H430.5Z"/>
+      </svg>
+    </div>
     <app-root></app-root>
   </body>
 </html>

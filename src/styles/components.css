@@ -97,8 +97,10 @@
     font-family: var(--font-display); font-weight: var(--wght-logo); font-size: 1.3125rem; letter-spacing: -0.035em;
     color: var(--color-text); text-decoration: none; min-height: 44px;
   }
-  /* Logo NgShelf (symbole du sprite) : il contient déjà « ng », le texte ne porte que « Shelf ». */
-  .ngs-brand__logo { height: 1.75rem; width: calc(1.75rem * 896 / 491); flex: none; }
+  /* Logo NgShelf (symbole du sprite) : « ng » et « shelf » sont dans le dessin, aucun texte à côté.
+     Horizontal (en-tête, menu mobile) : 1140,5 x 303,1. Empilé (pied de page) : 748,4 x 590,2. */
+  .ngs-brand__logo { height: 2.25rem; width: calc(2.25rem * 1140.5 / 303.1); flex: none; }
+  .ngs-brand__logo--empile { height: 6.5rem; width: calc(6.5rem * 748.4 / 590.2); }
 
   /* ---------- Boutons (une paire : plein / contour, + fantôme pour les outils) ---------- */
   .ngs-btn {
