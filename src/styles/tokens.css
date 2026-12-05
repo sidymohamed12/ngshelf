@@ -41,37 +41,41 @@
 }
 
 @theme static {
-  /* ---------- Primitives : encre (neutres froids, chroma quasi nulle) ---------- */
+  /* ---------- Primitives : encre (neutres teintés bleu nuit de la marque, ADR 0029) ----------
+     ink-950 EST le bleu nuit du logo (#191f42) : texte, actions secondaires, focus, sélection. */
   --color-ink-0: #ffffff;
-  --color-ink-50: #f4f4f5;
-  --color-ink-100: #ebebed;
-  --color-ink-200: #e4e4e7;
-  --color-ink-300: #c9c9ce;
-  --color-ink-400: #7c7c85;
-  --color-ink-500: #5f5f66;
-  --color-ink-700: #2a2a2e;
-  --color-ink-800: #1c1c1f;
-  --color-ink-900: #141416;
-  --color-ink-950: #0b0b0c;
+  --color-ink-50: #f5f6fa;
+  --color-ink-100: #edeff6;
+  --color-ink-200: #e3e6f0;
+  --color-ink-300: #c8cddd;
+  --color-ink-400: #7a8099;
+  --color-ink-500: #565c7a;
+  --color-ink-700: #2c3360;
+  --color-ink-800: #1b2149;
+  --color-ink-900: #131736;
+  --color-ink-950: #191f42;
 
-  /* ---------- Primitives : couleurs de catégorie (repérage uniquement) ---------- */
-  --color-vert-600: #0b6e4f;
-  --color-vert-50: #e8f3ef;
-  --color-bleu-600: #1f4fd1;
-  --color-bleu-50: #ebf0fc;
-  --color-rouille-600: #b4361c;
-  --color-rouille-50: #f8ece9;
-  --color-framboise-600: #b0005e;
-  --color-framboise-50: #f8e6ef;
+  /* ---------- Primitives : couleurs de catégorie (repérage uniquement), nuances de la marque ----------
+     Les noms gardent l'ancienne nomenclature (les classes et tests les référencent) ; les valeurs sont
+     désormais : marine, indigo, ardoise, orange brûlé. Contrastes AA sur blanc et sur leur fond doux. */
+  --color-vert-600: #191f42;
+  --color-vert-50: #e8eaf3;
+  --color-bleu-600: #3d4fb0;
+  --color-bleu-50: #e9ecfb;
+  --color-rouille-600: #5b6a8a;
+  --color-rouille-50: #eceff4;
+  --color-framboise-600: #c2410c;
+  --color-framboise-50: #fdeee8;
 
-  /* ---------- Marque (ADR 0006) ----------
-     Bleu nuit et orange : UNIQUEMENT logo, splash, favicon, image sociale. Jamais action, état, famille ni texte. */
+  /* ---------- Marque (ADR 0006, étendue par l'ADR 0029) ----------
+     Bleu nuit = texte, structure, actions secondaires, focus. Orange = accent RARE : action principale et détails
+     de marque (logo, splash, favicon). L'orange ne porte jamais de texte seul sur blanc (3,0:1) : texte marine dessus. */
   --logo-tuile-clair: #191f42;   /* valeurs fixes : servent aussi à forcer une zone (page de design system) */
   --logo-tuile-sombre: #ededf0;
   --logo-tuile: var(--logo-tuile-clair);
   --logo-etagere: #fd6437;
   --logo-lettre-clair: #ffffff;  /* lettres « ng » dans la tuile : blanc sur tuile marine, encre sur tuile claire */
-  --logo-lettre-sombre: #111113;
+  --logo-lettre-sombre: #0e1230;
   --logo-lettre: var(--logo-lettre-clair);
 
   /* ---------- Sémantique ---------- */
@@ -90,18 +94,22 @@
   --color-border: var(--color-ink-200);
   --color-border-strong: var(--color-ink-400);
   --color-focus: var(--color-ink-950);
+  --color-accent: #fd6437;                       /* orange de la marque : action principale */
+  --color-accent-hover: #ff7f58;
+  --color-on-accent: var(--color-ink-950);       /* marine sur orange : 5,36:1 (le blanc n'en ferait que 3,0:1) */
+  --color-accent-soft: #fff0ea;
   --color-border-hover: var(--color-ink-300);   /* bordure de case au survol, contour pointillé des états */
-  --color-text-faint: #8a8a93;                  /* compteur nul, information grisée (3,42:1, jamais seule) */
-  --color-control-off: var(--color-ink-400);     /* piste d'interrupteur coupé (4,13:1, seuil 3:1) */
+  --color-text-faint: #8a8fa8;                  /* compteur nul, information grisée (3,19:1, jamais seule) */
+  --color-control-off: var(--color-ink-400);     /* piste d'interrupteur coupé (3,91:1, seuil 3:1) */
   --color-ring: var(--color-ink-200);            /* anneau doux autour d'un champ focalisé */
-  --color-backdrop: rgb(11 11 12 / 0.4);         /* voile sous un dialogue ou un tiroir */
-  --color-selection-bg: var(--color-ink-950);
-  --color-selection-text: var(--color-ink-0);
+  --color-backdrop: rgb(25 31 66 / 0.45);         /* voile sous un dialogue ou un tiroir */
+  --color-selection-bg: var(--color-accent);
+  --color-selection-text: var(--color-ink-950);
   --color-scrollbar: var(--color-ink-300);
   --color-toast-bg: var(--color-ink-950);
   --color-toast-text: var(--color-ink-0);
   --color-shimmer: rgb(255 255 255 / 0.65);
-  --color-contour: rgb(11 11 12 / 0.12);         /* liseré des pastilles de couleur */
+  --color-contour: rgb(25 31 66 / 0.12);         /* liseré des pastilles de couleur */
   --color-on-cat: var(--color-ink-0);            /* texte posé sur une couleur de famille (puce active) */
   --color-danger-soft: var(--color-rouille-50);
 
@@ -122,15 +130,15 @@
   /* Blocs de code : toujours sombres */
   --color-code-bg: var(--color-ink-900);
   --color-code-surface: var(--color-ink-800);
-  --color-code-border: #2e2e33;
-  --color-code-text: #e7e7ea;
-  --color-code-comment: #9a9aa3;
-  --color-code-keyword: #f5a3c0;
+  --color-code-border: #2a3060;
+  --color-code-text: #e7e9f5;
+  --color-code-comment: #9aa0c0;
+  --color-code-keyword: #ff9b80;
   --color-code-string: #8fd6b4;
-  --color-code-tag: #9db8ff;
-  --color-code-attr: #ffb59e;
+  --color-code-tag: #a9b8ff;
+  --color-code-attr: #ffd0a8;
   --color-code-number: #f0c674;
-  --color-code-punct: #c4c4cc;
+  --color-code-punct: #c4c8dd;
 
   /* ---------- Typographie ---------- */
   /* Une seule variable à changer pour remplacer la police du site (avec son @font-face en tête). */
@@ -198,9 +206,9 @@
   --fenetre-apercu-hauteur: min(90dvh, 80rem);
 
   /* ---------- Ombres (2 niveaux, décalées et douces) ---------- */
-  --shadow-raise: 0 1px 2px rgb(11 11 12 / 0.06), 0 6px 16px -6px rgb(11 11 12 / 0.1);
-  --shadow-overlay: 0 2px 6px rgb(11 11 12 / 0.08), 0 24px 48px -16px rgb(11 11 12 / 0.24);
-  --shadow-flottant: drop-shadow(0 18px 28px rgb(11 11 12 / 0.18)); /* filtre des pièces posées sur la vitrine */
+  --shadow-raise: 0 1px 2px rgb(25 31 66 / 0.06), 0 6px 16px -6px rgb(25 31 66 / 0.12);
+  --shadow-overlay: 0 2px 6px rgb(25 31 66 / 0.08), 0 24px 48px -16px rgb(25 31 66 / 0.26);
+  --shadow-flottant: drop-shadow(0 18px 28px rgb(25 31 66 / 0.2)); /* filtre des pièces posées sur la vitrine */
 
   /* ---------- z-index ---------- */
   --z-base: 0;
@@ -235,50 +243,52 @@
 */
 [data-theme="sombre"] {
   color-scheme: dark;
-  --color-canvas: #111113;
-  --color-surface: #1a1a1e;
-  --color-surface-hover: #242429;
-  --apercu-fond-planche: #161618;
-  --apercu-fond-fleuve: #0f1a1a;
-  --apercu-fond-laterite: #1a1210;
-  --color-text: #ededf0;
-  --color-text-muted: #a4a4ae;
+  --color-canvas: #0e1230;
+  --color-surface: #161b3c;
+  --color-surface-hover: #1f2550;
+  --apercu-fond-planche: #121637;
+  --apercu-fond-fleuve: #0d1a22;
+  --apercu-fond-laterite: #1c1424;
+  --color-text: #eceef8;
+  --color-text-muted: #a3a8c4;
   --logo-tuile: var(--logo-tuile-sombre); /* tuiles claires sur fond sombre ; la planche reste orange */
   --logo-lettre: var(--logo-lettre-sombre);
-  --color-primary: #ededf0;
-  --color-primary-hover: #cfcfd6;
-  --color-on-primary: #111113;
-  --color-border: #2c2c32;
-  --color-border-strong: #75757f;
-  --color-focus: #ededf0;
-  --color-border-hover: #44444c;
-  --color-text-faint: #6a6a74;
-  --color-control-off: #75757f;
-  --color-ring: #3a3a42;
-  --color-backdrop: rgb(0 0 0 / 0.6);
-  --color-selection-bg: #ededf0;
-  --color-selection-text: #111113;
-  --color-scrollbar: #3a3a42;
-  --color-toast-bg: #2a2a30;
-  --color-toast-text: #ededf0;
+  --color-primary: #eceef8;
+  --color-primary-hover: #cfd3ea;
+  --color-on-primary: #0e1230;
+  --color-accent-soft: #2b1a1c;
+  --color-on-accent: #0e1230;
+  --color-border: #2a3060;
+  --color-border-strong: #7580aa;
+  --color-focus: #eceef8;
+  --color-border-hover: #3d4580;
+  --color-text-faint: #6f7699;
+  --color-control-off: #7580aa;
+  --color-ring: #343c73;
+  --color-backdrop: rgb(5 7 22 / 0.65);
+  --color-selection-bg: #fd6437;
+  --color-selection-text: #0e1230;
+  --color-scrollbar: #343c73;
+  --color-toast-bg: #232a5c;
+  --color-toast-text: #eceef8;
   --color-shimmer: rgb(255 255 255 / 0.07);
   --color-contour: rgb(255 255 255 / 0.18);
-  --color-on-cat: #111113;
-  --color-danger-soft: #2b1813;
+  --color-on-cat: #0e1230;
+  --color-danger-soft: #2b1816;
 
-  --color-cat-composants: #4fca9d;
-  --color-cat-composants-soft: #12271f;
-  --color-cat-blocs: #93abff;
-  --color-cat-blocs-soft: #171e35;
-  --color-cat-templates: #ff9b80;
-  --color-cat-templates-soft: #2b1813;
-  --color-cat-designs: #ff8dc5;
-  --color-cat-designs-soft: #2c1522;
+  --color-cat-composants: #d4d9f5;
+  --color-cat-composants-soft: #1b2146;
+  --color-cat-blocs: #8f9dff;
+  --color-cat-blocs-soft: #1a2152;
+  --color-cat-templates: #9aa8c6;
+  --color-cat-templates-soft: #1c2438;
+  --color-cat-designs: #ff9b80;
+  --color-cat-designs-soft: #2b1816;
 
   --color-success: #5fd394;
   --color-warning: #eab05c;
   --color-danger: #ff8b7d;
-  --color-info: #ededf0;
+  --color-info: #eceef8;
 
   --shadow-raise: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 16px -6px rgb(0 0 0 / 0.5);
   --shadow-overlay: 0 2px 6px rgb(0 0 0 / 0.4), 0 24px 48px -16px rgb(0 0 0 / 0.7);

@@ -104,10 +104,10 @@
 
   /* ---------- Boutons (une paire : plein / contour, + fantôme pour les outils) ---------- */
   .ngs-btn {
-    --btn-bg: var(--color-primary);
-    --btn-fg: var(--color-on-primary);
-    --btn-bd: var(--color-primary);
-    --btn-bg-hover: var(--color-primary-hover);
+    --btn-bg: var(--color-accent);
+    --btn-fg: var(--color-on-accent);
+    --btn-bd: var(--color-accent);
+    --btn-bg-hover: var(--color-accent-hover);
     position: relative;
     display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
     min-height: 48px; padding: 0 1.25rem;
