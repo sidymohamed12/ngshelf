@@ -1,10 +1,20 @@
 <ng-template #contenu let-r>
   <span class="sidebar__icone-boite">
-    <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="r.element.icone" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        [attr.d]="r.element.icone"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
   </span>
   <span class="sidebar__texte">
     @if (r.trouve) {
-      {{ r.avant }}<mark class="sidebar__marque-texte">{{ r.trouve }}</mark>{{ r.apres }}
+      {{ r.avant }}<mark class="sidebar__marque-texte">{{ r.trouve }}</mark
+      >{{ r.apres }}
     } @else {
       {{ r.element.libelle }}
     }
@@ -31,7 +41,16 @@
       [attr.aria-controls]="idFeuille"
       (click)="basculer()"
     >
-      <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
       <span class="sidebar__texte">{{ libelleRecherche() }}</span>
     </button>
     <button
@@ -43,7 +62,16 @@
       [attr.aria-controls]="idFeuille"
       (click)="basculerMenu()"
     >
-      <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M4 7h16M4 12h16M4 17h10"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
     </button>
   </div>
   <aside #panneau class="sidebar__panneau" [id]="idFeuille" (keydown)="pieger($event)">
@@ -52,7 +80,16 @@
         ><span class="sidebar__puce" aria-hidden="true"></span>{{ marque() }}</a
       >
       <div class="sidebar__champ">
-        <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
         <input
           #champ
           type="search"
@@ -74,7 +111,16 @@
             [attr.aria-label]="libelleEffacer()"
             (click)="effacer()"
           >
-            <svg class="sidebar__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <svg class="sidebar__chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 6l12 12M18 6L6 18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
           </button>
         }
       </div>
@@ -84,7 +130,16 @@
         [attr.aria-label]="etiquetteFermer()"
         (click)="fermer()"
       >
-        <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M6 6l12 12M18 6L6 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
       </button>
     </div>
     <p class="sidebar__statut" role="status">{{ statut() }}</p>
@@ -126,7 +181,9 @@
       </ul>
     </nav>
     @if (resultats().length === 0) {
-      <button type="button" class="sidebar__vide" (click)="effacer()">{{ libelleEffacer() }}</button>
+      <button type="button" class="sidebar__vide" (click)="effacer()">
+        {{ libelleEffacer() }}
+      </button>
     }
   </aside>
 </div>
