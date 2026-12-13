@@ -142,11 +142,13 @@ Le nom du Worker du dashboard doit être exactement celui de `wrangler.jsonc`, s
 
 **Premier déploiement.** Un aperçu de branche ne fait qu'envoyer une version d'un Worker qui existe déjà. Tant que `main` n'a jamais été déployée, tout build d'une autre branche échoue avec « This Worker does not exist on your account ». Il faut donc d'abord un déploiement réussi de chaque Worker : build de `main` (et de `preprod`) une fois `wrangler.jsonc` fusionné, ou à la main depuis un poste connecté (`npx wrangler login`, puis `npm run build` et la commande de déploiement du tableau).
 
-### Netlify (secours)
+### Netlify
 
-`netlify.toml` porte la commande de build et le dossier publié. Dans Netlify, relier le dépôt, garder `main` comme branche de production et ajouter `preprod` aux Branch deploys (adresse `preprod--<site>.netlify.app`). Netlify sert `404.html` tout seul.
+Site Netlify `ngshelf` (équipe `mohamedsaizonou86`) : production sur https://ngshelf.netlify.app, préproduction sur https://preprod--ngshelf.netlify.app. `netlify.toml` porte la commande de build, le dossier publié et Node 26. Dans Netlify (Project configuration → Build & deploy → Continuous deployment), relier le dépôt GitHub, garder `main` comme branche de production et ajouter `preprod` aux Branch deploys. Netlify sert `404.html` tout seul.
 
-Limite connue : Netlify ne comprend pas la syntaxe `!` de `public/_headers` (propre à Cloudflare). Sur Netlify, les en-têtes de `/apercu/*` s'ajoutent à ceux du site au lieu de les remplacer : deux CSP s'appliquent (leur intersection), ce qui peut bloquer les images externes des aperçus. À vérifier au premier déploiement Netlify.
+Déploiement manuel depuis un poste connecté (`npx netlify-cli login`, dossier lié par `npx netlify-cli link`) : `npm run build`, puis `npx netlify-cli deploy --prod --no-build --dir dist/ngshelf/browser` (sans `--prod`, une adresse de brouillon unique).
+
+`public/_headers` fonctionne tel quel sur Netlify (vérifié le 2026-12-13) : la CSP propre à `/apercu/*` remplace bien celle du site, et `theme-init.js` garde son cache d'une heure.
 
 `public/_headers` est copié dans la sortie : cache long et immuable sur les fichiers hachés (`.js`, `.css`, `.woff2`), pas de cache forcé sur le HTML, en-têtes de sécurité et Content-Security-Policy stricte (aucun script en ligne, d'où `inlineCritical: false` en production).
 
