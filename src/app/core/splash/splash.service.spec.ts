@@ -17,6 +17,7 @@ function poserSplash(document: Document): HTMLElement {
 describe('SplashService', () => {
   afterEach(() => {
     vi.useRealTimers();
+    vi.unstubAllGlobals();
     document.getElementById(ID_SPLASH)?.remove();
   });
 
@@ -29,7 +30,8 @@ describe('SplashService', () => {
     vi.useFakeTimers();
     const document = TestBed.inject(DOCUMENT);
     const splash = poserSplash(document);
-    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: false } as MediaQueryList);
+    // jsdom n'a pas matchMedia : le test fournit le sien au lieu de dépendre d'un autre fichier de tests.
+    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: false } as MediaQueryList));
     const service = TestBed.inject(SplashService);
 
     const fin = service.retirer();
@@ -46,7 +48,8 @@ describe('SplashService', () => {
     vi.useFakeTimers();
     const document = TestBed.inject(DOCUMENT);
     poserSplash(document);
-    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList);
+    // jsdom n'a pas matchMedia : le test fournit le sien au lieu de dépendre d'un autre fichier de tests.
+    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: true } as MediaQueryList));
     const service = TestBed.inject(SplashService);
 
     const fin = service.retirer();
