@@ -127,43 +127,73 @@ describe('GalerieRoueComponent', () => {
     expect(actif()).toBe(2);
   });
 
-  it('remplit le titre actif pendant la lecture, puis passe au suivant', async () => {
-    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: false }));
-    fixture = TestBed.createComponent(GalerieRoueComponent);
-    fixture.componentRef.setInput('elements', ELEMENTS);
-    fixture.componentRef.setInput('dureeLecture', 0.5);
-    fixture.componentRef.setInput('pauseAuSurvol', false);
-    racine = fixture.nativeElement as HTMLElement;
-    await fixture.whenStable();
-    await vi.waitFor(() => expect(Number(variable(2, '--ngs-p'))).toBeGreaterThan(0), {
-      timeout: 2000,
+  describe('lecture automatique', () => {
+    // Les images d'animation sont jouées à la main sur une horloge du test : le résultat ne dépend plus
+    // de la vitesse de la machine (en CI, l'attente en temps réel ratait la fenêtre de remplissage).
+    let rappels: FrameRequestCallback[];
+    let horloge: number;
+
+    beforeEach(() => {
+      rappels = [];
+      horloge = 0;
+      vi.spyOn(window, 'requestAnimationFrame').mockImplementation((rappel) => {
+        rappels.push(rappel);
+        return rappels.length;
+      });
     });
-    expect(actif()).toBe(2);
-    await vi.waitFor(() => expect(actif()).toBe(3), { timeout: 3000 });
-  });
 
-  it('suspend la lecture quand la souris est sur la galerie', async () => {
-    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: false }));
-    fixture = TestBed.createComponent(GalerieRoueComponent);
-    fixture.componentRef.setInput('elements', ELEMENTS);
-    fixture.componentRef.setInput('dureeLecture', 0.5);
-    racine = fixture.nativeElement as HTMLElement;
-    await fixture.whenStable();
-    racine.querySelector('[role="group"]')?.dispatchEvent(new Event('pointerenter'));
-    await new Promise((resolve) => setTimeout(resolve, 900));
-    expect(actif()).toBe(2);
-  });
+    afterEach(() => vi.restoreAllMocks());
 
-  it('coupe la lecture en mouvement réduit', async () => {
-    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: true }));
-    fixture = TestBed.createComponent(GalerieRoueComponent);
-    fixture.componentRef.setInput('elements', ELEMENTS);
-    fixture.componentRef.setInput('dureeLecture', 0.5);
-    racine = fixture.nativeElement as HTMLElement;
-    await fixture.whenStable();
-    await new Promise((resolve) => setTimeout(resolve, 900));
-    expect(actif()).toBe(2);
-    expect(Number(variable(2, '--ngs-p'))).toBe(0);
+    /** Avance l'horloge de `ms` par pas de 16 ms en jouant les images demandées, puis rend la vue. */
+    async function avancer(ms: number): Promise<void> {
+      for (let t = 0; t < ms; t += 16) {
+        horloge += 16;
+        const enCours = rappels;
+        rappels = [];
+        for (const rappel of enCours) rappel(horloge);
+      }
+      await fixture.whenStable();
+    }
+
+    async function monterEnLecture(
+      reduit: boolean,
+      entrees: Record<string, unknown> = {},
+    ): Promise<void> {
+      vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: reduit }));
+      fixture = TestBed.createComponent(GalerieRoueComponent);
+      fixture.componentRef.setInput('elements', ELEMENTS);
+      fixture.componentRef.setInput('dureeLecture', 0.5);
+      for (const [nom, valeur] of Object.entries(entrees))
+        fixture.componentRef.setInput(nom, valeur);
+      racine = fixture.nativeElement as HTMLElement;
+      await fixture.whenStable();
+    }
+
+    it('remplit le titre actif pendant la lecture, puis passe au suivant', async () => {
+      await monterEnLecture(false, { pauseAuSurvol: false });
+      await avancer(200);
+      const progression = Number(variable(2, '--ngs-p'));
+      expect(progression).toBeGreaterThan(0);
+      expect(progression).toBeLessThan(1);
+      expect(actif()).toBe(2);
+      await avancer(400);
+      expect(actif()).toBe(3);
+    });
+
+    it('suspend la lecture quand la souris est sur la galerie', async () => {
+      await monterEnLecture(false);
+      racine.querySelector('[role="group"]')?.dispatchEvent(new Event('pointerenter'));
+      await avancer(2000);
+      expect(actif()).toBe(2);
+      expect(Number(variable(2, '--ngs-p'))).toBe(0);
+    });
+
+    it('coupe la lecture en mouvement réduit', async () => {
+      await monterEnLecture(true);
+      await avancer(2000);
+      expect(actif()).toBe(2);
+      expect(Number(variable(2, '--ngs-p'))).toBe(0);
+    });
   });
 
   it('ne lance jamais la lecture avec animations = false', async () => {
