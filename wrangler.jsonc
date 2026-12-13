@@ -1,0 +1,29 @@
+// Cloudflare Workers Static Assets (ADR 0013) : site 100 % statique, aucun script Worker.
+// Deux environnements, deux Workers distincts sur le compte :
+//   - production : Worker `ngshelf`, déployé depuis `main` par `npx wrangler deploy` ;
+//   - préproduction : Worker `ngshelf-preprod`, déployé depuis `preprod` par `npx wrangler deploy --env preprod`.
+// Le nom de chaque Worker doit être identique à celui du Worker relié au dépôt dans Workers Builds.
+// Réglages du dashboard : README, section « Déploiement ».
+{
+  "name": "ngshelf",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    // Sortie de `npm run build` ; `public/_headers` y est copié.
+    "directory": "./dist/ngshelf/browser",
+    // Les routes sont prérendues : une adresse inconnue reçoit `404.html` avec le statut 404.
+    "not_found_handling": "404-page",
+  },
+  "env": {
+    "preprod": {
+      "name": "ngshelf-preprod",
+      "workers_dev": true,
+      "preview_urls": true,
+      "assets": {
+        "directory": "./dist/ngshelf/browser",
+        "not_found_handling": "404-page",
+      },
+    },
+  },
+}
