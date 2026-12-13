@@ -55,3 +55,7 @@ Thumbs.db
 
 # Sources assemblées de l'application d'aperçus (scripts/registre), régénérées avant build, start, test et lint
 /projects/apercus/src/generated
+
+# Déploiement (Wrangler, Netlify CLI)
+.wrangler/
+.netlify/

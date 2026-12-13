@@ -55,6 +55,7 @@ export const NOMS_ICONES = [
   'map-pin',
   'moon',
   'ngshelf-logo',
+  'ngshelf-logo-empile',
   'package',
   'paint-brush',
   'palette',

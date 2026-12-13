@@ -257,6 +257,7 @@ export const LIBELLES_TYPE: Record<TypeRessource, string> = {
   etapes: $localize`:@@type.etapes:Étapes`,
   'navigation-mobile': $localize`:@@type.navigation-mobile:Navigation mobile`,
   'barre-navigation': $localize`:@@type.barre-navigation:Barre de navigation`,
+  'barre-laterale': $localize`:@@type.barre-laterale:Barre latérale`,
   navbar: $localize`:@@type.navbar:Navbar`,
   footer: $localize`:@@type.footer:Footer`,
   hero: $localize`:@@type.hero:Hero`,

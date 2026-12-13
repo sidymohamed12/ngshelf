@@ -51,6 +51,7 @@ export const TYPES_PAR_CATEGORIE = {
     'etapes',
     'navigation-mobile',
     'barre-navigation',
+    'barre-laterale',
   ],
   bloc: [
     'navbar',

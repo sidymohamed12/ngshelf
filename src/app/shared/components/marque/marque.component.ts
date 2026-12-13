@@ -1,22 +1,34 @@
-import { Component } from '@angular/core';
-import { SITE } from '@core/config/site.config';
+import { Component, computed, input } from '@angular/core';
 import { CHEMIN_SPRITE } from '../icone/icones';
 
+/** Disposition du logo : horizontale (en-tête, menu mobile) ou empilée (pied de page). */
+export type VarianteMarque = 'horizontale' | 'empilee';
+
+const SYMBOLES: Readonly<Record<VarianteMarque, string>> = {
+  horizontale: `${CHEMIN_SPRITE}#ngshelf-logo`,
+  empilee: `${CHEMIN_SPRITE}#ngshelf-logo-empile`,
+};
+
 /**
- * Marque : logo (symbole du sprite, aux couleurs du thème via --logo-tuile) puis « Shelf ».
+ * Marque : logo NgShelf (symbole du sprite, aux couleurs du thème via --logo-tuile, --logo-etagere
+ * et --logo-lettre). Le logo contient « ng » et « shelf » : aucun texte à côté.
  * À placer dans un élément .ngs-brand (lien ou span), qui porte le nom accessible.
  */
 @Component({
   selector: 'app-marque',
   host: { class: 'contents' },
   template: `
-    <svg class="ngs-brand__logo" aria-hidden="true" focusable="false">
-      <use [attr.href]="logo" />
+    <svg
+      class="ngs-brand__logo"
+      [class.ngs-brand__logo--empile]="variante() === 'empilee'"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <use [attr.href]="symbole()" />
     </svg>
-    <span aria-hidden="true">{{ nomCourt }}</span>
   `,
 })
 export class MarqueComponent {
-  protected readonly logo = `${CHEMIN_SPRITE}#ngshelf-logo`;
-  protected readonly nomCourt = SITE.nomCourt;
+  readonly variante = input<VarianteMarque>('horizontale');
+  protected readonly symbole = computed(() => SYMBOLES[this.variante()]);
 }

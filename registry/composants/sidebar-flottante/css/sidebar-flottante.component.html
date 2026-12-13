@@ -1,0 +1,109 @@
+<ng-template #contenu let-el>
+  <span class="sidebar__icone-boite">
+    <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        [attr.d]="el.icone"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+    @if (el.badge) {
+      <span class="sidebar__badge">{{ el.badge }}</span>
+    }
+  </span>
+  <span class="sidebar__texte">{{ el.libelle }}</span>
+</ng-template>
+<div class="sidebar" [attr.data-ouvert]="ouvert()" (keydown.escape)="fermer()">
+  <button
+    type="button"
+    class="sidebar__voile"
+    tabindex="-1"
+    aria-hidden="true"
+    (click)="fermer()"
+  ></button>
+  <aside #panneau class="sidebar__panneau" (keydown)="pieger($event)">
+    <a class="sidebar__marque" [routerLink]="accueil()"
+      ><span class="sidebar__puce" aria-hidden="true"></span>{{ marque() }}</a
+    >
+    <nav class="sidebar__nav" [attr.aria-label]="libelle()">
+      <div class="sidebar__deplie" [id]="idFeuille">
+        <div class="sidebar__interieur" [style.--i]="indexActif()">
+          <span class="sidebar__indicateur" aria-hidden="true"></span>
+          <ul class="sidebar__liste">
+            @for (el of elements(); track $index; let i = $index) {
+              <li>
+                @if (el.route !== undefined) {
+                  <a
+                    class="sidebar__lien"
+                    [routerLink]="el.route"
+                    routerLinkActive
+                    ariaCurrentWhenActive="page"
+                    [attr.data-actif]="i === indexActif()"
+                    (isActiveChange)="surActivation(i, $event)"
+                    (click)="fermer()"
+                  >
+                    <ng-container
+                      [ngTemplateOutlet]="contenu"
+                      [ngTemplateOutletContext]="{ $implicit: el }"
+                    />
+                  </a>
+                } @else {
+                  <a
+                    class="sidebar__lien"
+                    [attr.href]="el.href ?? '#'"
+                    [attr.data-actif]="i === indexActif()"
+                    [attr.aria-current]="i === indexActif() ? 'page' : null"
+                    (click)="surLien($event, el, i)"
+                  >
+                    <ng-container
+                      [ngTemplateOutlet]="contenu"
+                      [ngTemplateOutletContext]="{ $implicit: el }"
+                    />
+                  </a>
+                }
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <button
+      #declencheur
+      type="button"
+      class="sidebar__bouton"
+      [attr.aria-label]="nomBouton()"
+      [attr.aria-expanded]="ouvert()"
+      [attr.aria-controls]="idFeuille"
+      (click)="basculer()"
+    >
+      @if (elementActif(); as el) {
+        <span class="sidebar__icone-boite">
+          <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              [attr.d]="el.icone"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <span class="sidebar__texte">{{ el.libelle }}</span>
+      }
+      <svg class="sidebar__chevron" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M6 14l6-6 6 6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  </aside>
+</div>

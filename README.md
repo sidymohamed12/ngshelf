@@ -12,7 +12,7 @@ Catalogue public de ressources Angular : composants à voir en vrai, à copier e
 | Rendu       | Prérendu statique (`outputMode: "static"`), hydratation côté client   |
 | Animation   | GSAP 3.15.1 et Lenis 1.3.28 (npm, versions exactes, import dynamique) |
 | Tests       | Vitest via `ng test`                                                  |
-| Hébergement | Cloudflare Pages (plan gratuit)                                       |
+| Hébergement | Cloudflare Workers Static Assets (secours : Netlify)                  |
 | Outils      | Node 26, npm 11                                                       |
 
 ## Démarrage
@@ -115,15 +115,38 @@ Les imports passent par les alias `@core/*`, `@shared/*`, `@features/*`, `@layou
 - **Build** : `npm run build` enchaîne `scripts/dist/seo.ts` : `404.html` (la route `/404` prérendue, déplacée à la racine : l'hébergeur la sert avec le statut 404), `sitemap.xml` (catégories et types non vides, fiches non dépréciées ; ni `/apercu/*`, ni paramètres ; sans `lastmod` car la date de modification n'est pas connue) et `robots.txt`. `npm run verifier:dist` recoupe chaque adresse du sitemap avec une page prérendue.
 - **Image de partage** : `public/ngshelf-og.png` (1200 × 630, logo sur fond blanc, fournie par `design/logo/`). **Pas de `hreflang`** : il n'existe qu'une version française. Pas de manifeste web : aucun n'est prévu dans le design.
 
-## Déploiement : Cloudflare Pages
+## Déploiement
 
-Le build produit uniquement des fichiers statiques, sans serveur Node.
+Le build produit uniquement des fichiers statiques (`dist/ngshelf/browser`), sans serveur Node. Node 26 est fixé par `.node-version`, lu par Cloudflare et Netlify.
 
-| Réglage Cloudflare Pages | Valeur                 |
-| ------------------------ | ---------------------- |
-| Commande de build        | `npm run build`        |
-| Dossier de sortie        | `dist/ngshelf/browser` |
-| Variable `NODE_VERSION`  | `26`                   |
+### Cloudflare Workers (principal) : deux environnements
+
+`wrangler.jsonc` déclare deux Workers, un par environnement :
+
+| Environnement | Branche   | Worker            | Commande de déploiement             |
+| ------------- | --------- | ----------------- | ----------------------------------- |
+| Production    | `main`    | `ngshelf`         | `npx wrangler deploy --env=""`      |
+| Préproduction | `preprod` | `ngshelf-preprod` | `npx wrangler deploy --env preprod` |
+
+Dans Workers & Pages, chaque Worker est relié au dépôt GitHub (Settings → Build) :
+
+| Réglage Workers Builds               | `ngshelf`                      | `ngshelf-preprod`                   |
+| ------------------------------------ | ------------------------------ | ----------------------------------- |
+| Branche de production                | `main`                         | `preprod`                           |
+| Commande de build                    | `npm run build`                | `npm run build`                     |
+| Commande de déploiement              | `npx wrangler deploy --env=""` | `npx wrangler deploy --env preprod` |
+| Builds des autres branches (aperçus) | activés                        | désactivés                          |
+| Commande des autres branches         | `npx wrangler versions upload` | sans objet                          |
+
+Le nom du Worker du dashboard doit être exactement celui de `wrangler.jsonc`, sinon le build échoue.
+
+**Premier déploiement.** Un aperçu de branche ne fait qu'envoyer une version d'un Worker qui existe déjà. Tant que `main` n'a jamais été déployée, tout build d'une autre branche échoue avec « This Worker does not exist on your account ». Il faut donc d'abord un déploiement réussi de chaque Worker : build de `main` (et de `preprod`) une fois `wrangler.jsonc` fusionné, ou à la main depuis un poste connecté (`npx wrangler login`, puis `npm run build` et la commande de déploiement du tableau).
+
+### Netlify (secours)
+
+`netlify.toml` porte la commande de build et le dossier publié. Dans Netlify, relier le dépôt, garder `main` comme branche de production et ajouter `preprod` aux Branch deploys (adresse `preprod--<site>.netlify.app`). Netlify sert `404.html` tout seul.
+
+Limite connue : Netlify ne comprend pas la syntaxe `!` de `public/_headers` (propre à Cloudflare). Sur Netlify, les en-têtes de `/apercu/*` s'ajoutent à ceux du site au lieu de les remplacer : deux CSP s'appliquent (leur intersection), ce qui peut bloquer les images externes des aperçus. À vérifier au premier déploiement Netlify.
 
 `public/_headers` est copié dans la sortie : cache long et immuable sur les fichiers hachés (`.js`, `.css`, `.woff2`), pas de cache forcé sur le HTML, en-têtes de sécurité et Content-Security-Policy stricte (aucun script en ligne, d'où `inlineCritical: false` en production).
 

@@ -1,0 +1,101 @@
+{
+  "usage": "<ngs-sidebar-recherche\n  marque=\"Atelier\"\n  [elements]=\"[\n    { libelle: 'Accueil', icone: 'M4 11l8-7 8 7v8H5z', route: '/' },\n    { libelle: 'Réglages', icone: 'M12 9a3 3 0 1 1 0 6z', route: '/reglages', motsCles: ['préférences'] }\n  ]\"\n  [(requete)]=\"requete\"\n/>",
+  "api": [
+    {
+      "nom": "elements",
+      "type": "input.required<readonly ElementRecherche[]>()",
+      "defaut": "—",
+      "role": "Éléments : { libelle, icone, route? | href?, badge?, motsCles? }. La recherche porte sur le libellé (passage surligné) puis sur `motsCles`, sans tenir compte des accents ni de la casse."
+    },
+    {
+      "nom": "actif",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Index (dans `elements`) de l'élément actif, à lier avec [(actif)]."
+    },
+    {
+      "nom": "requete",
+      "type": "model<string>()",
+      "defaut": "''",
+      "role": "Texte cherché, à lier avec [(requete)] ; Échap l’efface quand la recherche n’est pas en plein écran."
+    },
+    {
+      "nom": "marque",
+      "type": "input<string>()",
+      "defaut": "'Atelier'",
+      "role": "Nom de la marque."
+    },
+    {
+      "nom": "accueil",
+      "type": "input<string>()",
+      "defaut": "'/'",
+      "role": "Route du lien de la marque."
+    },
+    {
+      "nom": "libelle",
+      "type": "input<string>()",
+      "defaut": "'Navigation principale'",
+      "role": "Nom de la navigation pour les lecteurs d'écran."
+    },
+    {
+      "nom": "libelleRecherche",
+      "type": "input<string>()",
+      "defaut": "'Rechercher'",
+      "role": "Nom et texte indicatif du champ, et texte du bouton qui ouvre la recherche sur mobile."
+    },
+    {
+      "nom": "libelleFermer",
+      "type": "input<string>()",
+      "defaut": "'Fermer la recherche'",
+      "role": "Nom du bouton qui ferme la recherche en plein écran (mobile)."
+    },
+    {
+      "nom": "libelleMenu",
+      "type": "input<string>()",
+      "defaut": "'Ouvrir le menu'",
+      "role": "Nom du bouton burger de la barre haute (mobile) : il ouvre la liste des liens sans le champ de recherche."
+    },
+    {
+      "nom": "libelleFermerMenu",
+      "type": "input<string>()",
+      "defaut": "'Fermer le menu'",
+      "role": "Nom du bouton qui ferme le menu ouvert par le burger (mobile)."
+    },
+    {
+      "nom": "libelleEffacer",
+      "type": "input<string>()",
+      "defaut": "'Effacer la recherche'",
+      "role": "Nom du bouton qui efface le texte cherché, et texte du bouton de l’état sans résultat."
+    },
+    {
+      "nom": "texteResultat",
+      "type": "input<string>()",
+      "defaut": "'résultat'",
+      "role": "Mot annoncé après « 1 »."
+    },
+    {
+      "nom": "texteResultats",
+      "type": "input<string>()",
+      "defaut": "'résultats'",
+      "role": "Mot annoncé après un nombre supérieur à 1."
+    },
+    {
+      "nom": "texteAucun",
+      "type": "input<string>()",
+      "defaut": "'Aucun résultat'",
+      "role": "Message annoncé quand aucun élément ne correspond."
+    },
+    {
+      "nom": "ouvert",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Recherche ouverte en plein écran (mobile) ; Échap la referme, et le focus y reste piégé. La touche « / » l’ouvre et place le focus dans le champ."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : changements sans animation (aussi : classe .ngs-sans-animation sur un parent, ou mouvement réduit du système)."
+    }
+  ]
+}
