@@ -1,6 +1,6 @@
 // Cloudflare Workers Static Assets (ADR 0013) : site 100 % statique, aucun script Worker.
 // Deux environnements, deux Workers distincts sur le compte :
-//   - production : Worker `ngshelf`, déployé depuis `main` par `npx wrangler deploy` ;
+//   - production : Worker `ngshelf`, déployé depuis `main` par `npx wrangler deploy --env=""` ;
 //   - préproduction : Worker `ngshelf-preprod`, déployé depuis `preprod` par `npx wrangler deploy --env preprod`.
 // Le nom de chaque Worker doit être identique à celui du Worker relié au dépôt dans Workers Builds.
 // Réglages du dashboard : README, section « Déploiement ».

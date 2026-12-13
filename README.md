@@ -125,7 +125,7 @@ Le build produit uniquement des fichiers statiques (`dist/ngshelf/browser`), san
 
 | Environnement | Branche   | Worker            | Commande de déploiement             |
 | ------------- | --------- | ----------------- | ----------------------------------- |
-| Production    | `main`    | `ngshelf`         | `npx wrangler deploy`               |
+| Production    | `main`    | `ngshelf`         | `npx wrangler deploy --env=""`      |
 | Préproduction | `preprod` | `ngshelf-preprod` | `npx wrangler deploy --env preprod` |
 
 Dans Workers & Pages, chaque Worker est relié au dépôt GitHub (Settings → Build) :
@@ -134,7 +134,7 @@ Dans Workers & Pages, chaque Worker est relié au dépôt GitHub (Settings → B
 | ------------------------------------ | ------------------------------ | ----------------------------------- |
 | Branche de production                | `main`                         | `preprod`                           |
 | Commande de build                    | `npm run build`                | `npm run build`                     |
-| Commande de déploiement              | `npx wrangler deploy`          | `npx wrangler deploy --env preprod` |
+| Commande de déploiement              | `npx wrangler deploy --env=""` | `npx wrangler deploy --env preprod` |
 | Builds des autres branches (aperçus) | activés                        | désactivés                          |
 | Commande des autres branches         | `npx wrangler versions upload` | sans objet                          |
 
