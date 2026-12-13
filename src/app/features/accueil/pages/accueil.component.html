@@ -1,0 +1,11 @@
+<app-hero-accueil
+  [design]="design()"
+  (designChange)="habiller($event)"
+  [reglages]="reglagesVitrine()"
+  [habillable]="habillable()"
+/>
+<app-planche-accueil [entrees]="entrees()" [reglages]="reglagesCases()" (reessayer)="recharger()" />
+<app-familles-accueil [entrees]="entrees()" [fiche]="fiche()" />
+<app-gestes-accueil [fiche]="fiche()" (reessayer)="recharger()" />
+<app-contrat-accueil [fiche]="fiche()" />
+<app-contribuer-accueil />

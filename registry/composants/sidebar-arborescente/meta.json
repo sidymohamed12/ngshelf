@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "slug": "sidebar-arborescente",
+  "categorie": "composant",
+  "type": "barre-laterale",
+  "titre": {
+    "fr": "Sidebar arborescente à sections repliables"
+  },
+  "description": {
+    "fr": "Panneau fixe à sections repliables sur deux niveaux, la page courante marquée d'un filet ; sous 48 rem, l'arbre monte du bas dans une feuille."
+  },
+  "tags": ["sidebar", "navigation", "arborescence", "accordeon", "responsive"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les sections se déplient en douceur, le chevron pivote et le filet de la page courante apparaît ; sur mobile, la feuille monte du bas."
+    },
+    "moments": ["ouverture", "changement"],
+    "technique": "transitions CSS de grid-template-rows, de rotate et de translate pilotées par aria-expanded et data-ouvert ; aucune bibliothèque"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-04",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  },
+  "rendu": "grand-ecran"
+}

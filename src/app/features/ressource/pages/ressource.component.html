@@ -1,0 +1,137 @@
+<div class="ngs-container pt-6 pb-24">
+  @if (resultat().etat === 'erreur') {
+    <div class="ngs-state ngs-state--error" role="alert">
+      <span class="ngs-state__icon"><svg appIcone="warning-circle" taille="lg"></svg></span>
+      <h1 class="ngs-state__title">{{ erreur.erreurTitre }}</h1>
+      <p class="ngs-muted m-0">{{ erreur.erreurTexte }}</p>
+      <button class="ngs-btn" type="button" (click)="reessayer()">
+        <svg appIcone="arrow-clockwise"></svg>
+        <span>{{ erreur.reessayer }}</span>
+      </button>
+    </div>
+  } @else if (fiche(); as f) {
+    <nav [attr.aria-label]="textes.fil">
+      <ol class="fil">
+        <li>
+          <a class="ngs-link" routerLink="/catalogue">{{ textes.catalogue }}</a>
+        </li>
+        @for (etape of chemins(); track etape.chemin) {
+          <li>
+            <a class="ngs-link" [routerLink]="etape.chemin">{{ etape.libelle }}</a>
+          </li>
+        }
+        <li aria-current="page">{{ f.meta.titre.fr }}</li>
+      </ol>
+    </nav>
+
+    <app-fiche-identite
+      class="mt-6 block"
+      [fiche]="f"
+      [categorie]="chemins()[1]?.libelle ?? ''"
+      [copie]="copie()"
+      [telechargement]="telechargement()"
+      (copier)="copierTout()"
+      (telecharger)="telecharger()"
+    />
+
+    <div class="fiche-corps mt-6">
+      <section class="ngs-preview app-apercu" aria-labelledby="apercu-titre">
+        <h2 class="sr-only" id="apercu-titre">{{ textes.apercu.titre }}</h2>
+        <app-barre-apercu
+          [motion]="motion()"
+          (agrandir)="agrandi.set(true)"
+          (rejouerEntree)="rejouerEntree()"
+          (rejouerSortie)="rejouerSortie()"
+        />
+        <app-apercu-frame
+          [slug]="f.meta.slug"
+          [titre]="f.meta.titre.fr"
+          [largeur]="etat.largeur()"
+          [reglages]="etat.messageApercu()"
+          [rechargement]="rechargement()"
+          [sortie]="sortie()"
+        />
+      </section>
+
+      <div class="fiche-corps__reglages">
+        <app-reglages-fiche />
+      </div>
+    </div>
+    <app-apercu-agrandi [slug]="f.meta.slug" [titre]="f.meta.titre.fr" [(ouvert)]="agrandi" />
+
+    <div class="mt-10 grid gap-10 lg:mt-12 lg:grid-cols-12">
+      <div class="fiche-code lg:col-span-8">
+        <app-code-fiche />
+      </div>
+      <div class="grid min-w-0 content-start gap-12 lg:col-span-4">
+        <section class="grid gap-4" aria-labelledby="usage-titre">
+          <h2 class="ngs-h3 m-0" id="usage-titre">{{ textes.utilisation }}</h2>
+          <div class="ngs-code ngs-code--inline">
+            <pre tabindex="0"><code>{{ usage() }}</code></pre>
+          </div>
+        </section>
+        <section class="grid gap-4" aria-labelledby="installer-titre">
+          <h2 class="ngs-h3 m-0" id="installer-titre">{{ textes.installer }}</h2>
+          <ol class="etapes">
+            @for (etape of etapes(); track etape) {
+              <li>{{ etape }}</li>
+            }
+          </ol>
+        </section>
+        <section class="grid gap-3" aria-labelledby="dependances-titre">
+          <h2 class="ngs-h3 m-0" id="dependances-titre">{{ textes.dependances }}</h2>
+          <p class="m-0">{{ textes.dependancesAucune(versionAngular()) }}</p>
+          <p class="m-0 ngs-small ngs-muted">{{ textes.dependancesPlusTard }}</p>
+        </section>
+      </div>
+      @if (f.api.length > 0) {
+        <section class="grid gap-4 lg:col-span-12" aria-labelledby="api-titre">
+          <h2 class="ngs-h3 m-0" id="api-titre">{{ textes.api.titre }}</h2>
+          <div class="overflow-x-auto">
+            <table class="ngs-table">
+              <thead>
+                <tr>
+                  <th scope="col">{{ textes.api.nom }}</th>
+                  <th scope="col">{{ textes.api.type }}</th>
+                  <th scope="col">{{ textes.api.defaut }}</th>
+                  <th scope="col">{{ textes.api.role }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (ligne of f.api; track ligne.nom) {
+                  <tr>
+                    <td>
+                      <code>{{ ligne.nom }}</code>
+                    </td>
+                    <td>
+                      <code>{{ ligne.type }}</code>
+                    </td>
+                    <td>
+                      <code>{{ ligne.defaut }}</code>
+                    </td>
+                    <td>{{ ligne.role }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+    </div>
+
+    @if (autres().length > 0) {
+      <section class="mt-16 grid gap-6" aria-labelledby="autres-titre">
+        <h2 class="ngs-h3 m-0" id="autres-titre">{{ textes.autres }}</h2>
+        <app-planche [entrees]="autres()" />
+      </section>
+    }
+  } @else {
+    <div class="ngs-state ngs-state--error">
+      <h1 class="ngs-state__title">{{ introuvable.introuvableTitre }}</h1>
+      <p class="ngs-muted m-0">{{ introuvable.introuvableTexte }}</p>
+      <div>
+        <a class="ngs-btn" routerLink="/catalogue">{{ introuvable.introuvableCta }}</a>
+      </div>
+    </div>
+  }
+</div>

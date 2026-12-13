@@ -1,0 +1,105 @@
+<nav
+  class="relative block px-3 pt-3 pb-[calc(.75rem+env(safe-area-inset-bottom))] [--i:0] [--n:4] [--c:3] [--d:calc(var(--ngs-duration)*3)] [--fond:color-mix(in_srgb,var(--color-ngs-surface-alt)_85%,var(--color-ngs-surface))] [--bouton:var(--color-ngs-surface)] [--vif:var(--color-ngs-text)] [--discret:var(--color-ngs-text-muted)] [--ombre:0_1px_3px_color-mix(in_srgb,#000_14%,transparent)] [--bord:color-mix(in_srgb,var(--color-ngs-border)_35%,transparent)] data-[fixe=true]:fixed data-[fixe=true]:inset-x-0 data-[fixe=true]:bottom-0 data-[fixe=true]:z-40 motion-reduce:[&,&_*]:transition-none! in-[.ngs-sans-animation]:[&,&_*]:transition-none!"
+  [attr.aria-label]="libelle()"
+  [attr.data-fixe]="fixe()"
+  [attr.data-ouvert]="ouvert()"
+  [style.--i]="indexActif()"
+  [style.--n]="nombre()"
+  [style.--c]="colonnes()"
+  (keydown.escape)="fermer()"
+>
+  <div class="relative flex items-end gap-3">
+    <ul
+      class="relative m-0 grid flex-1 auto-cols-fr grid-flow-col list-none rounded-full p-[.3rem] bg-(--fond) text-(--discret) border border-(--bord) transition-[opacity,scale,filter,visibility] duration-(--d) ease-[cubic-bezier(.3,1,.4,1)] in-data-[ouvert=true]:invisible in-data-[ouvert=true]:scale-90 in-data-[ouvert=true]:opacity-0 in-data-[ouvert=true]:blur-[6px]"
+      [attr.inert]="ouvert() ? '' : null"
+    >
+      <li
+        class="absolute inset-y-[.3rem] left-[.3rem] w-[calc((100%-.6rem)/var(--n))] translate-x-[calc(var(--i)*100%)] rounded-full bg-ngs-surface [box-shadow:var(--ombre)] transition-transform duration-(--d) ease-[cubic-bezier(.3,1.3,.5,1)]"
+        aria-hidden="true"
+      ></li>
+      @for (onglet of elements(); track onglet.index) {
+        <li class="flex min-w-0">
+          <button
+            type="button"
+            class="relative z-[1] grid h-10 w-full cursor-pointer place-items-center border-0 bg-transparent p-0 text-inherit [-webkit-tap-highlight-color:transparent] transition-colors duration-(--d) focus-visible:rounded-full focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ngs-action data-[actif=true]:text-(--vif)"
+            [attr.data-actif]="onglet.index === indexActif()"
+            [attr.aria-current]="onglet.index === indexActif() ? 'page' : null"
+            [attr.aria-label]="onglet.etiquette"
+            (click)="choisir(onglet.index)"
+          >
+            <svg class="size-[1.3rem]" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                [attr.d]="onglet.trace"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            @if (onglet.badge) {
+              <span
+                class="absolute top-0.5 left-[calc(50%+.3rem)] h-4 min-w-4 rounded-full bg-ngs-danger px-1 text-center text-[.6rem] leading-4 font-semibold text-ngs-surface"
+                aria-hidden="true"
+                >{{ onglet.badgeTexte }}</span
+              >
+            }
+          </button>
+        </li>
+      }
+    </ul>
+    <button
+      type="button"
+      class="grid size-11 flex-none cursor-pointer place-items-center rounded-full border-0 bg-(--bouton) p-0 text-(--vif) border border-(--bord) [box-shadow:var(--ombre)] [-webkit-tap-highlight-color:transparent] transition-[scale,background-color] duration-(--d) active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ngs-action"
+      [attr.aria-label]="etiquetteDeclencheur()"
+      [attr.aria-expanded]="ouvert()"
+      [attr.aria-controls]="idPanneau"
+      (click)="basculer()"
+    >
+      <svg
+        class="size-5 transition-transform duration-(--d) ease-[cubic-bezier(.3,1.5,.5,1)] in-data-[ouvert=true]:rotate-45"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 5v14M5 12h14"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+    </button>
+    <div
+      class="absolute right-14 bottom-0 w-[min(calc(100%-3.5rem),16rem)] origin-bottom-right p-2 rounded-[1.75rem] bg-(--fond) text-(--vif) border border-(--bord) shadow-[0_1rem_2.5rem_color-mix(in_srgb,#000_16%,transparent)] invisible scale-[.35] opacity-0 blur-[8px] transition-[opacity,scale,filter,visibility] duration-(--d) ease-[cubic-bezier(.3,1.2,.4,1)] in-data-[ouvert=true]:visible in-data-[ouvert=true]:scale-100 in-data-[ouvert=true]:opacity-100 in-data-[ouvert=true]:blur-none"
+      role="group"
+      [id]="idPanneau"
+      [attr.aria-label]="libelleOutils()"
+      [attr.inert]="ouvert() ? null : ''"
+    >
+      <ul class="m-0 grid list-none gap-1.5 p-0 [grid-template-columns:repeat(var(--c),1fr)]">
+        @for (outil of elementsOutils(); track outil.index) {
+          <li [style.--k]="outil.index">
+            <button
+              type="button"
+              class="grid w-full cursor-pointer place-items-center gap-[.3rem] rounded-2xl border-0 px-1 pt-[.65rem] pb-2 font-[inherit] bg-ngs-surface [box-shadow:var(--ombre)] text-(--vif) text-[0.68rem] opacity-0 translate-y-[.4rem] scale-90 transition-[opacity,translate,scale,background-color] duration-(--d) ease-[cubic-bezier(.3,1.2,.4,1)] hover:bg-ngs-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ngs-action in-data-[ouvert=true]:translate-y-0 in-data-[ouvert=true]:scale-100 in-data-[ouvert=true]:opacity-100 in-data-[ouvert=true]:delay-[calc(var(--k)*28ms+60ms)]"
+              (click)="choisirOutil(outil.index)"
+            >
+              <svg class="size-[1.35rem]" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  [attr.d]="outil.trace"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="whitespace-nowrap leading-none">{{ outil.libelle }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</nav>

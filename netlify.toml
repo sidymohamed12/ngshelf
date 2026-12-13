@@ -1,0 +1,10 @@
+# Déploiement de secours sur Netlify (l'hébergeur principal est Cloudflare, voir wrangler.jsonc et l'ADR 0013).
+# Branche de production à régler dans Netlify : `main`. `preprod` est déployée comme branche à part
+# (Branch deploys), à l'adresse preprod--<site>.netlify.app.
+
+[build]
+  command = "npm run build"
+  publish = "dist/ngshelf/browser"
+
+[build.environment]
+  NODE_VERSION = "26"

@@ -1,0 +1,94 @@
+<ng-template #contenu let-l>
+  <span class="sidebar__texte">{{ l.libelle }}</span>
+  @if (l.badge) {
+    <span class="sidebar__badge">{{ l.badge }}</span>
+  }
+</ng-template>
+<div class="sidebar" [attr.data-ouvert]="ouvert()" (keydown.escape)="fermer()">
+  <button
+    type="button"
+    class="sidebar__voile"
+    tabindex="-1"
+    aria-hidden="true"
+    (click)="fermer()"
+  ></button>
+  <nav class="sidebar__rail" [attr.aria-label]="libelle()">
+    <a class="sidebar__marque" [routerLink]="accueil()" [attr.aria-label]="marque()">
+      <span class="sidebar__puce" aria-hidden="true"></span>
+    </a>
+    <ul class="sidebar__rail-liste">
+      @for (s of sections(); track s.id; let i = $index) {
+        <li class="sidebar__rail-item">
+          <button
+            #boutonRail
+            type="button"
+            class="sidebar__rail-bouton"
+            [attr.aria-label]="s.libelle"
+            [attr.aria-pressed]="i === indexSection()"
+            [attr.aria-controls]="idPanneau"
+            [attr.title]="s.libelle"
+            [attr.data-actif]="i === indexSection()"
+            (click)="choisir(i)"
+          >
+            <span class="sidebar__icone-boite">
+              <svg class="sidebar__icone" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  [attr.d]="s.icone"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              @if (s.badge) {
+                <span class="sidebar__pastille">{{ s.badge }}</span>
+              }
+            </span>
+            <span class="sidebar__etiquette">{{ s.libelle }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  </nav>
+  <aside class="sidebar__panneau" [id]="idPanneau" [attr.aria-label]="etiquettePanneau()">
+    @if (courante(); as s) {
+      <h2 class="sidebar__titre">{{ s.libelle }}</h2>
+      <ul class="sidebar__liste">
+        @for (l of s.liens; track l.id) {
+          <li>
+            @if (l.route !== undefined) {
+              <a
+                class="sidebar__lien"
+                [routerLink]="l.route"
+                routerLinkActive
+                ariaCurrentWhenActive="page"
+                [attr.data-actif]="l.id === actif()"
+                (isActiveChange)="surActivation(l.id, $event)"
+                (click)="surRoute()"
+              >
+                <ng-container
+                  [ngTemplateOutlet]="contenu"
+                  [ngTemplateOutletContext]="{ $implicit: l }"
+                />
+              </a>
+            } @else {
+              <a
+                class="sidebar__lien"
+                [attr.href]="l.href ?? '#'"
+                [attr.data-actif]="l.id === actif()"
+                [attr.aria-current]="l.id === actif() ? 'page' : null"
+                (click)="surLien($event, l)"
+              >
+                <ng-container
+                  [ngTemplateOutlet]="contenu"
+                  [ngTemplateOutletContext]="{ $implicit: l }"
+                />
+              </a>
+            }
+          </li>
+        }
+      </ul>
+    }
+  </aside>
+</div>

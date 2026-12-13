@@ -1,0 +1,341 @@
+/*
+  Fiche d'une ressource : mise en page tirée de la maquette (design/maquette/ressource.html).
+  Les composants (.ngs-preview, .ngs-panel, .ngs-code, .ngs-seg…) sont dans components.css.
+*/
+.fil {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+.fil li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.fil li + li::before {
+  content: '/';
+  color: var(--color-ink-300);
+}
+.fil a {
+  color: var(--color-text-muted);
+}
+
+/*
+  Haut de la fiche (ADR 0020). Bandeau d'identité linéaire, toute la largeur : badges et titre, actions sur
+  la ligne du titre, description, fiche technique en une rangée. Puis l'aperçu et le panneau de réglages à
+  hauteur égale (celle de l'aperçu), le panneau défilant dans son cadre : plus de zone vide sous l'aperçu.
+*/
+.fiche-identite {
+  display: grid;
+  gap: 1rem;
+}
+.fiche-identite__tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+.fiche-identite__actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+}
+.fiche-identite__actions .ngs-btn {
+  justify-content: center;
+}
+@media (min-width: 40rem) {
+  .fiche-identite__actions {
+    display: flex;
+    width: auto;
+  }
+}
+.fiche-identite__description {
+  max-width: 64ch;
+}
+.fiche-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 0;
+  padding-block: 0.75rem;
+  border-block: 1px solid var(--color-border);
+  font-size: var(--text-small);
+}
+.fiche-meta > div {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+}
+.fiche-meta dt {
+  color: var(--color-text-muted);
+}
+.fiche-meta dd {
+  margin: 0;
+  font-weight: 560;
+}
+@media (max-width: 39.99rem) {
+  .fiche-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 1rem;
+  }
+  .fiche-meta > div {
+    display: grid;
+    gap: 0;
+  }
+}
+
+.fiche-corps {
+  display: grid;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+.fiche-corps__reglages {
+  position: relative;
+  min-width: 0;
+}
+@media (min-width: 64rem) {
+  .fiche-corps {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  }
+  /* Le panneau ne compte pas dans la hauteur de la rangée : il remplit celle de l'aperçu et défile. */
+  .fiche-corps__reglages > app-reglages-fiche {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  .fiche-corps__reglages .ngs-panel {
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+}
+@media (min-width: 80rem) {
+  .fiche-corps {
+    grid-template-columns: minmax(0, 9fr) minmax(0, 3fr);
+  }
+}
+
+/* Barre de l'aperçu : taille et mode à gauche, rejouer et « Agrandir l'aperçu » à droite. */
+.fiche-barre {
+  gap: 0.5rem 1rem;
+}
+.fiche-barre__fin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-left: auto;
+}
+@media (max-width: 47.99rem) {
+  .fiche-barre__fin {
+    margin-left: 0;
+  }
+}
+app-barre-apercu {
+  display: block;
+}
+
+/* Aperçu : le cadre garde sa largeur de test et rétrécit (transform) pour tenir dans la scène. */
+.app-apercu {
+  min-height: 34rem;
+}
+@media (min-width: 64rem) {
+  .app-apercu {
+    min-height: 36rem;
+  }
+}
+.app-apercu-scene {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  min-height: 28rem;
+  flex: 1;
+}
+.app-apercu-cadre {
+  position: absolute;
+  top: clamp(0.75rem, 2vw, 1.5rem);
+  bottom: clamp(0.75rem, 2vw, 1.5rem);
+  left: 50%;
+  translate: -50% 0;
+}
+.app-apercu-cadre iframe {
+  box-sizing: content-box;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-canvas);
+}
+.app-apercu-attente {
+  position: absolute;
+  inset: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.onglet-point {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-code-string);
+  margin-left: 6px;
+  vertical-align: middle;
+  opacity: 0;
+}
+.onglet-point.is-on {
+  opacity: 1;
+}
+.etapes {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+}
+.etapes li::marker {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.code-entete__variante {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.code-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+/* Élément partagé de la transition case vers fiche (un seul nom à la fois, ADR 0011). */
+@media (prefers-reduced-motion: no-preference) {
+  .app-apercu {
+    view-transition-name: apercu-ressource;
+  }
+}
+
+/*
+  Bloc Code : en une colonne il a sa hauteur naturelle ; à côté de Utilisation / Installation (à partir de
+  1024 px) il prend la hauteur de cette colonne et le code défile dans son cadre, sans vide sous lui.
+*/
+.fiche-code {
+  min-width: 0;
+}
+.code-fiche {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  min-width: 0;
+}
+@media (min-width: 64rem) {
+  .fiche-code {
+    position: relative;
+    min-height: 30rem;
+  }
+  .fiche-code > app-code-fiche {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  .code-fiche {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .code-fiche .ngs-code {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .code-fiche .ngs-code [role='tabpanel']:not([hidden]) {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+  .code-fiche .ngs-code pre {
+    flex: 1;
+    max-height: none;
+    min-width: 0;
+  }
+}
+
+/* Aperçu agrandi (ADR 0022) : <dialog> natif centré à 90 % de la fenêtre, aperçu à sa pleine taille. */
+.apercu-agrandi {
+  box-sizing: border-box;
+  width: var(--fenetre-apercu-largeur);
+  height: var(--fenetre-apercu-hauteur);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-panel);
+  background: var(--color-canvas);
+  color: var(--color-text);
+  box-shadow: var(--shadow-overlay);
+  overflow: hidden;
+}
+.apercu-agrandi[open] {
+  display: flex;
+  flex-direction: column;
+}
+.apercu-agrandi::backdrop {
+  background: var(--color-backdrop);
+}
+.apercu-agrandi__tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.apercu-agrandi__titre {
+  margin: 0;
+  font-weight: 620;
+  overflow-wrap: anywhere;
+}
+.apercu-agrandi__resume {
+  margin: 0;
+}
+.apercu-agrandi__corps {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+}
+.apercu-agrandi__cadre {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+/* Scène qui remplit le dialogue au lieu de suivre la hauteur du contenu. */
+.app-apercu-scene--plein {
+  min-height: 0;
+  height: auto;
+  flex: 1;
+}
+html:has(dialog.apercu-agrandi[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .apercu-agrandi[open] {
+    animation: ngs-dialog-in var(--duration-panel-in) var(--ease-enter);
+  }
+  .apercu-agrandi[open]::backdrop {
+    animation: ngs-fade-in var(--duration-panel-in) var(--ease-out);
+  }
+}

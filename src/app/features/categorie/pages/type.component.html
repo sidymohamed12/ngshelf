@@ -1,0 +1,14 @@
+@if (typeConnu()) {
+  <div class="ngs-container grid gap-4 pt-10 pb-8 lg:pt-14" [class]="classe()">
+    <a class="ngs-link ngs-link--rest justify-self-start" [routerLink]="cheminRetour()">
+      <svg appIcone="arrow-left" taille="sm"></svg>
+      <span>{{ retour() }}</span>
+    </a>
+    <h1 class="ngs-h2 m-0">{{ titre() }}</h1>
+  </div>
+  <div class="ngs-container pb-24">
+    <app-explorateur [portee]="portee()" />
+  </div>
+} @else {
+  <app-page-introuvable />
+}

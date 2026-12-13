@@ -1,0 +1,83 @@
+{
+  "usage": "<ngs-sidebar-compte\n  marque=\"Atelier\"\n  [utilisateur]=\"{ nom: 'Awa Diop', role: 'Cheffe de projet' }\"\n  [elements]=\"[\n    { libelle: 'Tableau de bord', icone: 'M4 11l8-7 8 7v8H5z', route: '/' },\n    { libelle: 'Messages', icone: 'M5 5h14v11H9l-4 4z', route: '/messages', badge: 4 }\n  ]\"\n  espace=\"Agence Dakar\"\n  (deconnexion)=\"seDeconnecter()\"\n/>",
+  "api": [
+    {
+      "nom": "elements",
+      "type": "input.required<readonly ElementCompte[]>()",
+      "defaut": "—",
+      "role": "Éléments : { libelle, icone, route? | href?, badge? }. `icone` est le tracé SVG (attribut d, grille 24 × 24) ; avec `route`, l'élément devient un RouterLink et s'active tout seul."
+    },
+    {
+      "nom": "utilisateur",
+      "type": "input.required<UtilisateurCompte>()",
+      "defaut": "—",
+      "role": "Personne connectée : { nom, role, initiales? }. Les initiales sont calculées depuis le nom si absentes."
+    },
+    {
+      "nom": "actif",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Index de l'élément actif, à lier avec [(actif)]."
+    },
+    {
+      "nom": "espace",
+      "type": "input<string>()",
+      "defaut": "'Espace personnel'",
+      "role": "Nom de l'espace de travail affiché dans le pied."
+    },
+    {
+      "nom": "marque",
+      "type": "input<string>()",
+      "defaut": "'Atelier'",
+      "role": "Nom de la marque."
+    },
+    {
+      "nom": "accueil",
+      "type": "input<string>()",
+      "defaut": "'/'",
+      "role": "Route du lien de la marque."
+    },
+    {
+      "nom": "libelle",
+      "type": "input<string>()",
+      "defaut": "'Navigation principale'",
+      "role": "Nom de la navigation pour les lecteurs d'écran."
+    },
+    {
+      "nom": "libelleMenu",
+      "type": "input<string>()",
+      "defaut": "'Ouvrir le menu du compte'",
+      "role": "Nom du bouton avatar de la barre haute (mobile) quand le tiroir est fermé."
+    },
+    {
+      "nom": "libelleFermer",
+      "type": "input<string>()",
+      "defaut": "'Fermer le menu du compte'",
+      "role": "Nom du bouton avatar quand le tiroir est ouvert, et du bouton de fermeture du tiroir."
+    },
+    {
+      "nom": "libelleDeconnexion",
+      "type": "input<string>()",
+      "defaut": "'Se déconnecter'",
+      "role": "Texte du bouton de déconnexion."
+    },
+    {
+      "nom": "ouvert",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Tiroir ouvert (mobile) ; Échap ou le voile le referme, et le focus y reste piégé."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : changements sans animation (aussi : classe .ngs-sans-animation sur un parent, ou mouvement réduit du système)."
+    },
+    {
+      "nom": "deconnexion",
+      "type": "output<void>()",
+      "defaut": "—",
+      "role": "Émis au clic sur le bouton de déconnexion."
+    }
+  ]
+}

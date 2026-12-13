@@ -1,0 +1,71 @@
+{
+  "usage": "<ngs-sidebar-sections\n  marque=\"Atelier\"\n  [groupes]=\"[\n    {\n      id: 'principal',\n      libelle: 'Principal',\n      elements: [\n        { id: 'accueil', libelle: 'Accueil', icone: 'M4 11l8-7 8 7v8H5z', route: '/' },\n        { id: 'messages', libelle: 'Messages', icone: 'M5 5h14v11H9l-4 4z', route: '/messages', badge: 4 }\n      ]\n    }\n  ]\"\n  [(actif)]=\"actif\"\n/>",
+  "api": [
+    {
+      "nom": "groupes",
+      "type": "input.required<readonly GroupeSection[]>()",
+      "defaut": "—",
+      "role": "Groupes : { id, libelle, elements: [{ id, libelle, icone, route? | href?, badge? }] }. `icone` est le tracé SVG (attribut d, grille 24 × 24) ; avec `route`, un élément devient un RouterLink et s'active tout seul."
+    },
+    {
+      "nom": "actif",
+      "type": "model<string>()",
+      "defaut": "''",
+      "role": "Identifiant de l'élément actif, à lier avec [(actif)]."
+    },
+    {
+      "nom": "marque",
+      "type": "input<string>()",
+      "defaut": "'Atelier'",
+      "role": "Nom de la marque."
+    },
+    {
+      "nom": "accueil",
+      "type": "input<string>()",
+      "defaut": "'/'",
+      "role": "Route du lien de la marque."
+    },
+    {
+      "nom": "libelle",
+      "type": "input<string>()",
+      "defaut": "'Navigation principale'",
+      "role": "Nom de la navigation pour les lecteurs d'écran."
+    },
+    {
+      "nom": "libelleAide",
+      "type": "input<string>()",
+      "defaut": "'Aide et support'",
+      "role": "Texte du lien d’aide du pied."
+    },
+    {
+      "nom": "hrefAide",
+      "type": "input<string>()",
+      "defaut": "'#'",
+      "role": "Adresse du lien d’aide du pied."
+    },
+    {
+      "nom": "libelleMenu",
+      "type": "input<string>()",
+      "defaut": "'Ouvrir le menu'",
+      "role": "Nom du bouton burger de la barre haute (mobile) quand le tiroir est fermé."
+    },
+    {
+      "nom": "libelleFermer",
+      "type": "input<string>()",
+      "defaut": "'Fermer le menu'",
+      "role": "Nom du bouton qui ferme le tiroir (mobile)."
+    },
+    {
+      "nom": "ouvert",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Tiroir ouvert (mobile) ; Échap, le voile ou un lien le referme."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : changements sans animation (aussi : classe .ngs-sans-animation sur un parent, ou mouvement réduit du système)."
+    }
+  ]
+}

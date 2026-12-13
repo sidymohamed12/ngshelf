@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "slug": "carte-sejour",
+  "categorie": "composant",
+  "type": "carte",
+  "titre": {
+    "fr": "Carte de séjour"
+  },
+  "description": {
+    "fr": "Une carte cliquable en entier : photo, lieu, titre, prix. Le lien porte sur le titre, la zone de clic couvre la carte."
+  },
+  "tags": ["card", "carte", "voyage", "hôtel", "photo"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La photo se pose à l’affichage ; au survol, la carte monte de 2 px et la photo zoome légèrement ; retirée d’une liste, la carte s’efface en rétrécissant."
+    },
+    "moments": ["entree", "survol", "sortie"],
+    "technique": "@keyframes et transitions CSS ; sortie par animate.leave d’Angular (classe sejour-sortie sur l’hôte)",
+    "rejouer": {
+      "entree": true,
+      "sortie": "sejour-sortie"
+    }
+  },
+  "apercuCase": { "largeur": 520, "hauteur": 470 },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-11-26",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

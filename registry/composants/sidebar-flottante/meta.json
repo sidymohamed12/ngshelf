@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "slug": "sidebar-flottante",
+  "categorie": "composant",
+  "type": "barre-laterale",
+  "titre": {
+    "fr": "Sidebar flottante à pastille glissante"
+  },
+  "description": {
+    "fr": "Carte détachée des bords dont une pastille pleine glisse jusqu'à l'élément actif ; sous 48 rem, une capsule en bas de l'écran se déplie vers le haut."
+  },
+  "tags": ["sidebar", "navigation", "flottante", "capsule", "responsive"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Au changement d'élément, la pastille pleine glisse en rebondissant jusqu'au nouvel élément ; sur mobile, la capsule se déplie vers le haut."
+    },
+    "moments": ["changement", "ouverture"],
+    "technique": "transitions CSS lues dans la variable --i (index actif) posée sur la liste, grid-template-rows pour la capsule ; aucune bibliothèque"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-04",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  },
+  "rendu": "grand-ecran"
+}
