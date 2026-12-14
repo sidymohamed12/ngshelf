@@ -1,0 +1,125 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+/*
+  Lu dans --ngs-p (0 à 1), rampes bornées puis adoucies (3t² − 2t³) : le titre rétrécit et monte de 0 à 45 %
+  (e), les logos apparaissent de 25 à 50 % (l), la légende de 70 à 90 % (g). Les rangées glissent
+  pendant toute la section, en sens opposés.
+*/
+.tgl {
+  --ngs-p: 0;
+  --a: clamp(0, var(--ngs-p) / 0.45, 1);
+  --e: calc(var(--a) * var(--a) * (3 - 2 * var(--a)));
+  --l: clamp(0, (var(--ngs-p) - 0.25) / 0.25, 1);
+  --g: clamp(0, (var(--ngs-p) - 0.7) / 0.2, 1);
+  --decal: 24px;
+  position: relative;
+  width: 100%;
+  height: calc(var(--ngs-longueur) * 100svh);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.tgl__scene {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  container-type: size;
+}
+/* Le titre est centré, puis rétrécit autour de son milieu en montant vers le haut de l'écran. */
+.tgl__titre-zone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 30% * var(--e));
+  display: flex;
+  justify-content: center;
+  padding: 0 1.5rem;
+  transform: translateY(-50%) scale(calc(1 - var(--ngs-reduction) * var(--e)));
+  transform-origin: center;
+}
+.tgl__titre {
+  margin: 0;
+  text-align: center;
+  font-size: calc(clamp(2.75rem, 1rem + 11cqi, 10rem) * var(--ngs-taille));
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.tgl__ligne {
+  display: block;
+}
+.tgl__ligne[data-accent='true'] {
+  color: var(--ngs-accent, var(--ngs-color-action, #0b0b0c));
+}
+.tgl__mur {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44%;
+  display: grid;
+  gap: clamp(1rem, 3cqh, 2.5rem);
+  opacity: var(--l);
+  transform: translateY(calc((1 - var(--l)) * var(--decal)));
+}
+.tgl__rangee {
+  overflow: hidden;
+  --sens: 1;
+}
+.tgl__rangee[data-sens='arriere'] {
+  --sens: -1;
+}
+.tgl__piste {
+  display: flex;
+  align-items: center;
+  gap: clamp(2.5rem, 7cqi, 6rem);
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform: translateX(calc(-33.333% + var(--ngs-p) * var(--sens) * var(--ngs-amplitude) * 1%));
+  will-change: transform;
+}
+.tgl__logo {
+  flex: none;
+  height: clamp(2.5rem, 7cqh, 4.5rem);
+}
+.tgl__image {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 14rem;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.tgl__legende {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 7%;
+  margin: 0;
+  padding: 0 1.5rem;
+  text-align: center;
+  font-size: clamp(0.9rem, 0.7rem + 0.6cqi, 1.2rem);
+  color: var(--ngs-color-text-muted, #5f5f66);
+  opacity: var(--g);
+  transform: translateY(calc((1 - var(--g)) * var(--decal)));
+}
+:host(.ngs-sans-animation) .tgl {
+  --decal: 0px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tgl {
+    --decal: 0px;
+  }
+}
