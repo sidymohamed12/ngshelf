@@ -742,7 +742,6 @@
   .ngs-vitrine__flottant { position: absolute; z-index: 2; filter: var(--shadow-flottant); }
   .ngs-vitrine__flottant--cal { right: -0.5rem; bottom: -2.25rem; width: 14rem; height: 18.5rem; }
   .ngs-vitrine__flottant--cal ngs-apercu { width: 19rem; max-width: none; scale: 0.74; transform-origin: 0 0; }
-  .ngs-vitrine__flottant--toast { right: 2.5rem; top: 8.75rem; width: min(18rem, 52%); }
   .ngs-vitrine__flottant ngs-apercu { display: block; }
   .ngs-etiquette {
     position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 32px; padding: 0 0.7rem 0 0.55rem;
@@ -756,7 +755,6 @@
   @media (max-width: 47.99rem) {
     .ngs-vitrine { padding: 0.5rem 0 1.5rem; }
     .ngs-vitrine__flottant--cal { display: none; }
-    .ngs-vitrine__flottant--toast { left: 0.5rem; bottom: -0.75rem; width: min(18rem, 86%); }
   }
 
   /* ---------- Thème du site : clair / sombre / système (header) ---------- */

@@ -107,11 +107,11 @@ describe('page catalogue', () => {
   });
 
   it('change de catégorie en retirant les types qui n’en font pas partie', async () => {
-    await ouvrir('/catalogue?type=hero,bouton');
+    await ouvrir('/catalogue?type=hero,calendrier');
     cocher('input[name="famille"][value="composant"]');
     await stabiliser();
-    expect(url()).toBe('/catalogue?c=composants&type=bouton');
-    expect(slugs()).toEqual(['boutons']);
+    expect(url()).toBe('/catalogue?c=composants&type=calendrier');
+    expect(slugs()).toEqual(['calendrier']);
   });
 
   it('compte chaque facette avec les autres filtres, et grise une valeur sans résultat', async () => {
@@ -140,7 +140,6 @@ describe('page catalogue', () => {
   it('trie de A à Z', async () => {
     await ouvrir('/catalogue?c=composants&tri=az');
     expect(slugs()).toEqual([
-      'boutons',
       'calendrier',
       'carte-sejour',
       'champ-email',
@@ -162,8 +161,9 @@ describe('page catalogue', () => {
       'nav-mobile-point',
       'nav-mobile-capsule',
       'nav-mobile-repliable',
-      'notifications',
       'sidebar-double-rail',
+      'sidebar-sections',
+      'sidebar-arborescente',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });

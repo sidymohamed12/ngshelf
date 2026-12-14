@@ -18,7 +18,7 @@ import {
   LIGNES_EXTRAIT_TS,
   NOMS_DESIGNS,
   PIECES_HABIT,
-  PIECE_NOTIFICATIONS,
+  PIECE_ANIMEE,
 } from '../a-propos.donnees';
 
 const IMAGES = { 'lagos-code': [640, 1024], sidy: [360, 540] } as const;
@@ -88,7 +88,7 @@ export class CommentAProposComponent {
   protected readonly points = POINTS;
   protected readonly nombreEtapes = POINTS.length;
   protected readonly pieces = PIECES_HABIT.slice(0, 2);
-  protected readonly notifications = PIECE_NOTIFICATIONS;
+  protected readonly pieceAnimee = PIECE_ANIMEE;
   protected readonly optionsVersion = [
     { valeur: 'tailwind', libelle: TEXTES_FICHE.code.tailwind },
     { valeur: 'css', libelle: TEXTES_FICHE.code.css },

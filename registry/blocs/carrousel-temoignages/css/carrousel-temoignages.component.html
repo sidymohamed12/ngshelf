@@ -54,65 +54,6 @@
       }
     </div>
 
-    <div class="temoignages__commandes">
-      <button
-        class="temoignages__commande"
-        type="button"
-        [attr.aria-label]="textes.precedent"
-        (click)="precedent()"
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="m14.5 6-6 6 6 6"
-            stroke="currentColor"
-            stroke-width="2.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-      </button>
-      @if (lectureAuto()) {
-        <button
-          class="temoignages__commande"
-          type="button"
-          [attr.aria-label]="libellePause()"
-          [attr.aria-pressed]="enPause()"
-          (click)="basculerPause()"
-        >
-          @if (enPause()) {
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M8 5.5v13l10-6.5-10-6.5Z" fill="currentColor" />
-            </svg>
-          } @else {
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path
-                d="M8 5v14M16 5v14"
-                stroke="currentColor"
-                stroke-width="2.6"
-                stroke-linecap="round"
-              />
-            </svg>
-          }
-        </button>
-      }
-      <button
-        class="temoignages__commande"
-        type="button"
-        [attr.aria-label]="textes.suivant"
-        (click)="suivant()"
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="m9.5 6 6 6-6 6"
-            stroke="currentColor"
-            stroke-width="2.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-      </button>
-    </div>
-
     <ul class="temoignages__logos">
       @for (logo of logosAffiches(); track logo.nom) {
         <li>

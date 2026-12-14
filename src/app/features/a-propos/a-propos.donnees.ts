@@ -3,7 +3,7 @@ import { PieceVitrine } from '@shared/components/piece-vitrine/piece-vitrine.com
 /** Une pièce du hero : sa composition libre (CSS), sa profondeur au pointeur, sa rotation et son départ. */
 export interface PieceApesanteur {
   readonly piece: PieceVitrine;
-  readonly classe: 'cal' | 'inter' | 'boutons' | 'notif' | 'curseur';
+  readonly classe: 'cal' | 'inter' | 'champ' | 'curseur';
   readonly profondeur: number;
   readonly rotation: number;
   /** Départ de l'arrivée « de loin », en pixels (x, y), réduit sur mobile. */
@@ -18,7 +18,7 @@ const composant = (slug: string, type: PieceVitrine['type'], libelle?: string): 
   libelle,
 });
 
-/** Les cinq vraies pièces du hero (maquette a-propos.html). Un test les compare au registre. */
+/** Les quatre vraies pièces du hero (maquette a-propos.html). Un test les compare au registre. */
 export const PIECES_APESANTEUR: readonly PieceApesanteur[] = [
   {
     piece: composant('calendrier', 'calendrier'),
@@ -37,20 +37,12 @@ export const PIECES_APESANTEUR: readonly PieceApesanteur[] = [
     ratio: '5 / 2',
   },
   {
-    piece: composant('boutons', 'bouton', 'Boutons'),
-    classe: 'boutons',
-    profondeur: 10,
-    rotation: -3,
-    depart: [-280, 180],
-    ratio: '3 / 2',
-  },
-  {
-    piece: composant('notifications', 'notification', 'Notifications'),
-    classe: 'notif',
+    piece: composant('champ-email', 'champ', 'Champ e-mail'),
+    classe: 'champ',
     profondeur: 18,
     rotation: 2,
     depart: [40, 300],
-    ratio: '5 / 2',
+    ratio: '520 / 120',
   },
   {
     piece: composant('curseur', 'champ', 'Curseur'),
@@ -70,7 +62,8 @@ export const PIECES_HABIT: readonly PieceVitrine[] = [
 ];
 
 export const PIECE_CALENDRIER = composant('calendrier', 'calendrier');
-export const PIECE_NOTIFICATIONS = composant('notifications', 'notification');
+/** Pièce animée du panneau « Animations » de « Comment c'est fait » (barre de navigation mobile). */
+export const PIECE_ANIMEE = composant('nav-mobile-capsule', 'navigation-mobile');
 
 export const DESIGNS = ['planche', 'fleuve', 'laterite'] as const;
 export type DesignApropos = (typeof DESIGNS)[number];

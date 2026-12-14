@@ -32,7 +32,7 @@ function rayon(hote: HTMLElement, nom: string, repli: string): string {
 
 const forme = (debut: string, rayonCss: string): string => `${debut} round ${rayonCss})`;
 
-/** 24. Hero : mots qui basculent, cinq pièces qui arrivent de loin et s'assemblent, trois faits, étiquettes. */
+/** 24. Hero : mots qui basculent, quatre pièces qui arrivent de loin et s'assemblent, trois faits, étiquettes. */
 function animerHero(c: ContexteMouvement, nettoyages: Nettoyages): void {
   const { gsap, SplitText, hote, large } = c;
   const titre = hote.querySelector<HTMLElement>('#apropos-titre');
@@ -181,20 +181,20 @@ function animerChiffres(
   nettoyages.push(() => jetons.forEach((j) => j.classList.remove('is-on')));
   jetons.forEach((j, i) => tl.call(() => j.classList.add('is-on'), undefined, 0.5 + i * 0.08));
   tl.from(
-    '[data-ap-carres] > span',
-    {
-      scale: 0,
-      autoAlpha: 0,
-      duration: 0.5,
-      stagger: 0.07,
-      clearProps: 'opacity,visibility,transform',
-    },
+    '[data-ap-repartition] > li',
+    { y: 14, autoAlpha: 0, duration: 0.5, stagger: 0.1, clearProps: NETTOYER },
     0.45,
   )
     .from(
-      '[data-ap-legende] > span',
-      { y: 10, autoAlpha: 0, duration: 0.5, stagger: 0.08, clearProps: NETTOYER },
-      1.3,
+      '[data-ap-repartition] i',
+      {
+        scaleX: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+        stagger: 0.1,
+        clearProps: 'transform',
+      },
+      0.6,
     )
     .from(
       '[data-ap-pastilles] > span',

@@ -46,18 +46,9 @@
   }
 
   /* Vitrine du hero : les pièces sont des aperçus en vignette, calés par leur rapport largeur / hauteur */
-  .ngs-vitrine__flottant--toast {
-    width: min(18rem, 52%);
-    top: 11.5rem;
-  }
   .ngs-vitrine__flottant--cal {
     width: 14rem;
     height: auto;
-  }
-  @media (max-width: 47.99rem) {
-    .ngs-vitrine__flottant--toast {
-      width: min(18rem, 86%);
-    }
   }
 
   /* Familles : piste horizontale (épinglée en desktop uniquement) */

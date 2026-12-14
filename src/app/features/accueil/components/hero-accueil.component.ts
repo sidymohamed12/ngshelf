@@ -10,7 +10,7 @@ import { OPTIONS_DESIGNS, PIECES_HERO } from '../accueil.donnees';
 
 /**
  * Hero de l'accueil (mode « Convaincre ») : le titre, deux actions, le choix d'un design, et la vitrine, un
- * faux site de restaurant assemblé avec quatre pièces du catalogue (aperçus en vignette, étiquettes vers
+ * faux site de restaurant assemblé avec trois pièces du catalogue (aperçus en vignette, étiquettes vers
  * leur fiche). Le design choisi est appliqué par la page, qui orchestre la vague.
  */
 @Component({

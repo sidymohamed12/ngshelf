@@ -17,7 +17,7 @@ const NOMBRE_COMPTES = 0;
 /**
  * « Le catalogue aujourd'hui » : mosaïque de tuiles dont toutes les valeurs viennent du registre et du
  * contrat (jamais de chiffre inventé) : nombre de ressources et leur répartition par famille (compteurs
- * générés), les 12 tokens du contrat, les designs (valeurs de la fiche : sans elles, les pastilles sont
+ * générés, en barres : la tuile garde la même hauteur quoi que soit le nombre de ressources), les 12 tokens du contrat, les designs (valeurs de la fiche : sans elles, les pastilles sont
  * omises). Les nombres sont écrits dans le HTML ; la page les fait monter depuis 0 quand elle anime.
  */
 @Component({
@@ -38,17 +38,18 @@ export class ChiffresAProposComponent {
   };
   protected readonly jetons = TOKENS_CONTRAT.map((nom) => nom.replace('--ngs-', ''));
 
-  /** Un carré par ressource, dans la couleur de sa famille. */
-  protected readonly carres = CATEGORIES.flatMap((categorie) =>
-    Array.from({ length: COMPTEURS.categories[categorie] }, () => classeCategorie(categorie)),
+  /**
+   * Répartition par famille : une ligne par famille non vide (quatre au plus), avec une barre proportionnelle.
+   * La hauteur de la tuile ne dépend donc pas du nombre de ressources, qui peut grandir sans la déformer.
+   */
+  protected readonly repartition = CATEGORIES.filter((c) => COMPTEURS.categories[c] > 0).map(
+    (c) => ({
+      classe: classeCategorie(c),
+      libelle: LIBELLES_CATEGORIE[c].pluriel,
+      nombre: COMPTEURS.categories[c],
+      part: `${Math.round((COMPTEURS.categories[c] / COMPTEURS.total) * 100)}%`,
+    }),
   );
-  protected readonly legende = CATEGORIES.filter((c) => COMPTEURS.categories[c] > 0).map((c) => ({
-    classe: classeCategorie(c),
-    texte: TEXTES_APROPOS.chiffresLegende(
-      String(COMPTEURS.categories[c]),
-      LIBELLES_CATEGORIE[c].pluriel.toLowerCase(),
-    ),
-  }));
 
   protected readonly pastilles = computed(() =>
     (this.fiche()?.designs ?? []).flatMap((design) => {

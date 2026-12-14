@@ -16,8 +16,6 @@ export const TEXTES_APROPOS = {
   chiffresVersions: $localize`:@@apropos.chiffres.versions:versions du code`,
   chiffresCompte: $localize`:@@apropos.chiffres.compte:compte à créer`,
   chiffresCreer: $localize`:@@apropos.chiffres.creer:Créer un compte`,
-  chiffresLegende: (n: string, famille: string) =>
-    $localize`:@@apropos.chiffres.legende:${n}:n: ${famille}:famille:`,
   gestesH2: $localize`:@@apropos.gestes.h2:Trois gestes, du catalogue à votre application`,
   gestesCopier: $localize`:@@apropos.gestes.copier:Copier`,
   gestesCopierTexte: $localize`:@@apropos.gestes.copier.texte:Chaque fichier se copie seul ou d’un coup, en Tailwind ou en CSS. Le code affiché est celui qui tourne dans l’aperçu.`,

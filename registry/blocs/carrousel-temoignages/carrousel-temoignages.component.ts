@@ -41,10 +41,6 @@ const MS_PAR_SECONDE = 1000;
 const DUREE_MIN_MS = 1000;
 const TEXTES = {
   carrousel: 'Témoignages',
-  precedent: 'Témoignage précédent',
-  suivant: 'Témoignage suivant',
-  pause: 'Mettre le défilement en pause',
-  lecture: 'Relancer le défilement',
   voir: 'Afficher le témoignage de',
 } as const;
 
@@ -59,9 +55,8 @@ function mouvementPermis(hote: HTMLElement, animations: boolean): boolean {
 /**
  * Bloc « témoignages » : un carrousel de cartes portrait (la carte active au centre, ses voisines atténuées
  * derrière) synchronisé avec une grille de logos, à côté d'un titre, d'une phrase et de deux boutons.
- * Défilement automatique en boucle, mis en pause au survol, au focus, hors de l'écran et sur demande
- * (bouton), jamais en mouvement réduit. Flèches du clavier, boutons Précédent / Suivant, clic sur un logo
- * ou sur une carte voisine.
+ * Défilement automatique en boucle, mis en pause au survol, au focus et hors de l'écran, jamais en
+ * mouvement réduit. Pas de boutons de commande : flèches du clavier, clic sur un logo ou sur une carte voisine.
  */
 @Component({
   selector: 'ngs-carrousel-temoignages',
@@ -89,7 +84,6 @@ export class CarrouselTemoignagesComponent {
   /** false : pas de défilement automatique, cartes changées sans transition (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit). */
   readonly animations = input(true, { transform: booleanAttribute });
 
-  protected readonly textes = TEXTES;
   protected readonly actif = linkedSignal(() => {
     this.temoignages();
     return 0;
@@ -123,23 +117,16 @@ export class CarrouselTemoignagesComponent {
   );
   /** Cartes qui traversent la scène d'un bord à l'autre (boucle) : repositionnées sans transition. */
   protected readonly sautantes = signal<ReadonlySet<number>>(new Set());
-  /** Pause demandée par le visiteur (bouton). */
-  protected readonly enPause = signal(false);
   readonly #survol = signal(false);
   readonly #visible = signal(true);
   readonly #hote = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   readonly #destroyRef = inject(DestroyRef);
   #minuteur: ReturnType<typeof setInterval> | undefined;
 
-  protected readonly libellePause = computed(() =>
-    this.enPause() ? TEXTES.lecture : TEXTES.pause,
-  );
   protected readonly id = `ngs-temoignages-${compteur++}`;
 
-  /** Le défilement tourne : demandé, permis, et ni mis en pause ni survolé. */
-  protected readonly enLecture = computed(
-    () => this.lectureAuto() && !this.enPause() && !this.#survol(),
-  );
+  /** Le défilement tourne : demandé, permis, et pas survolé. */
+  protected readonly enLecture = computed(() => this.lectureAuto() && !this.#survol());
 
   constructor() {
     afterNextRender(() => {
@@ -203,10 +190,6 @@ export class CarrouselTemoignagesComponent {
   protected choisirEntreprise(entreprise: string): void {
     const index = this.temoignages().findIndex((t) => t.entreprise === entreprise);
     if (index >= 0) this.choisir(index);
-  }
-
-  protected basculerPause(): void {
-    this.enPause.update((pause) => !pause);
   }
 
   protected surTouche(evenement: KeyboardEvent): void {

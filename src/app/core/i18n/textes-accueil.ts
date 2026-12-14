@@ -6,7 +6,7 @@
 export const TEXTES_ACCUEIL = {
   fait: $localize`:@@accueil.fait:Pour Angular 22, en composants standalone et signals, sans dépendance.`,
   cta2: $localize`:@@accueil.cta2:Lire comment démarrer`,
-  vitrineLegende: $localize`:@@accueil.vitrine.legende:Quatre pièces du catalogue, une vraie page : survolez une étiquette pour ouvrir sa fiche.`,
+  vitrineLegende: $localize`:@@accueil.vitrine.legende:Trois pièces du catalogue, une vraie page : survolez une étiquette pour ouvrir sa fiche.`,
   vitrineAdresse: $localize`:@@accueil.vitrine.adresse:chez-awa.sn`,
   plancheDesign: $localize`:@@accueil.planche.design:Habiller avec un design`,
   plancheH2: $localize`:@@accueil.planche.h2:Toutes les pièces, en vrai`,

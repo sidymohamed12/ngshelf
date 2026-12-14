@@ -71,12 +71,6 @@ function animerHero({ gsap, SplitText, hote }: ContexteMouvement, nettoyages: Ne
       0.85,
     )
     .fromTo(
-      '.ngs-vitrine__flottant--toast',
-      { y: -24, autoAlpha: 0 },
-      { y: 0, autoAlpha: 1, duration: 0.8, clearProps: NETTOYER },
-      1.05,
-    )
-    .fromTo(
       etiquettes,
       { scale: 0.6, autoAlpha: 0 },
       { scale: 1, autoAlpha: 1, duration: 0.5, stagger: 0.08, clearProps: NETTOYER },
