@@ -1,6 +1,6 @@
 <div
   #racine
-  class="group/ext relative size-full [--decal-c:18px] [--decal-t:-28px] [--e:calc(var(--ngs-p)*var(--ngs-p)*(3_-_2*var(--ngs-p)))] [--entree-e:calc(var(--entree)*var(--entree)*(3_-_2*var(--entree)))] [--entree:clamp(0,(var(--ngs-p)_-_.68)/.32,1)] [--ix:calc((100_-_var(--ngs-lg))/2*(1_-_var(--e))*1%)] [--iy:calc((100_-_var(--ngs-ht))/2*(1_-_var(--e))*1%)] [--ngs-p:0] [--parti-e:calc(var(--parti)*var(--parti)*(3_-_2*var(--parti)))] [--parti:clamp(0,var(--ngs-p)/.12,1)] [--sortie-e:calc(var(--sortie)*var(--sortie)*(3_-_2*var(--sortie)))] [--sortie:clamp(0,(var(--ngs-p)_-_.4)/.48,1)] [--zoom-eff:var(--ngs-zoom)] in-[.ngs-sans-animation]:[--decal-c:0px] in-[.ngs-sans-animation]:[--decal-t:0px] in-[.ngs-sans-animation]:[--zoom-eff:1] motion-reduce:[--decal-c:0px] motion-reduce:[--decal-t:0px] motion-reduce:[--zoom-eff:1] data-[defilement=conteneur]:overflow-x-hidden data-[defilement=conteneur]:overflow-y-auto data-[defilement=conteneur]:overscroll-contain data-[defilement=conteneur]:[container-type:size] data-[defilement=conteneur]:[scrollbar-width:none]"
+  class="group/ext relative size-full [--decal-c:18px] [--decal-t:-28px] [--e:calc(var(--ngs-p)*var(--ngs-p)*(3_-_2*var(--ngs-p)))] [--entree-e:calc(var(--entree)*var(--entree)*(3_-_2*var(--entree)))] [--entree:clamp(0,(var(--ngs-p)_-_.68)/.32,1)] [--ix:calc((100_-_var(--ngs-lg))/2*(1_-_var(--e))*1%)] [--iy:calc((100_-_var(--ngs-ht))/2*(1_-_var(--e))*1%)] [--ngs-k-bouton:1] [--ngs-k-texte:1] [--ngs-k-titre:1] [--ngs-p:0] [--parti-e:calc(var(--parti)*var(--parti)*(3_-_2*var(--parti)))] [--parti:clamp(0,var(--ngs-p)/.12,1)] [--sortie-e:calc(var(--sortie)*var(--sortie)*(3_-_2*var(--sortie)))] [--sortie:clamp(0,(var(--ngs-p)_-_.4)/.48,1)] [--zoom-eff:var(--ngs-zoom)] in-[.ngs-sans-animation]:[--decal-c:0px] in-[.ngs-sans-animation]:[--decal-t:0px] in-[.ngs-sans-animation]:[--zoom-eff:1] motion-reduce:[--decal-c:0px] motion-reduce:[--decal-t:0px] motion-reduce:[--zoom-eff:1] data-[defilement=conteneur]:overflow-x-hidden data-[defilement=conteneur]:overflow-y-auto data-[defilement=conteneur]:overscroll-contain data-[defilement=conteneur]:[container-type:size] data-[defilement=conteneur]:[scrollbar-width:none]"
   [attr.data-defilement]="defilement()"
   [style.--ngs-defil]="distance()"
   [style.--ngs-pause]="maintien()"
@@ -8,6 +8,10 @@
   [style.--ngs-ht]="hauteurDepart()"
   [style.--ngs-zoom]="zoomDepart()"
   [style.--ngs-voile]="voile()"
+  [style.--ngs-opacite-fond]="opaciteFond()"
+  [style.--ngs-k-titre]="tailleTitre() / 100"
+  [style.--ngs-k-texte]="tailleTexte() / 100"
+  [style.--ngs-k-bouton]="tailleBouton() / 100"
 >
   <div
     #piste
@@ -43,9 +47,19 @@
           class="pointer-events-none absolute inset-0 [background:linear-gradient(to_top,color-mix(in_srgb,var(--color-ngs-text)_75%,transparent),color-mix(in_srgb,var(--color-ngs-text)_10%,transparent)_45%,color-mix(in_srgb,var(--color-ngs-text)_35%,transparent))] opacity-[calc(var(--ngs-voile)*var(--e))]"
         ></div>
         <div
-          class="absolute inset-0 flex flex-col items-center justify-center p-[6%] text-center text-ngs-surface opacity-(--entree-e) [transform:translateY(calc(var(--decal-c)*(1_-_var(--entree-e))))]"
+          class="absolute inset-0 flex flex-col items-center justify-center p-[6%] text-center text-[calc(clamp(1.4rem,3.4cqi,3.25rem)*var(--ngs-k-texte))] leading-[1.4] text-ngs-surface opacity-(--entree-e) [transform:translateY(calc(var(--decal-c)*(1_-_var(--entree-e))))]"
           [attr.inert]="contenuVisible() ? null : ''"
         >
+          @if (sousTitre()) {
+            <p class="m-0 max-w-[80cqi] text-balance">{{ sousTitre() }}</p>
+          }
+          @if (action()) {
+            <a
+              class="mt-[1.1em] inline-flex min-h-[2.75em] items-center rounded-ngs bg-ngs-action px-[1.5em] text-[calc(clamp(1.1rem,2cqi,1.75rem)*var(--ngs-k-bouton))] font-semibold text-ngs-on-action no-underline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-current"
+              [href]="lienAction()"
+              >{{ action() }}</a
+            >
+          }
           <ng-content />
         </div>
       </div>
@@ -55,7 +69,8 @@
             class="pointer-events-none absolute inset-0 m-0 grid place-items-center px-[6%] text-center opacity-[calc(1_-_var(--sortie-e))] [transform:translateY(calc(var(--decal-t)*var(--sortie-e)))_scale(calc(1_+_.06*var(--sortie-e)))]"
           >
             <span
-              class="rounded-ngs bg-[color-mix(in_srgb,var(--color-ngs-surface)_88%,transparent)] px-[.7em] py-[.4em] text-[clamp(1.25rem,7.5cqi,5.25rem)] leading-none font-bold tracking-[-.03em] text-ngs-text"
+              class="rounded-ngs bg-[color-mix(in_srgb,var(--pf)_calc(var(--ngs-opacite-fond,70)*1%),transparent)] px-[.7em] py-[.4em] text-[calc(clamp(1.25rem,7.5cqi,5.25rem)*var(--ngs-k-titre))] leading-none font-bold tracking-[-.03em] text-(--pt) [--pf:#fff] [--pt:#0b0b0c] [text-shadow:var(--po,none)] data-[fond=action]:[--pf:var(--color-ngs-action)] data-[fond=action]:[--pt:var(--color-ngs-on-action)] data-[fond=aucun]:bg-none data-[fond=aucun]:[--po:0_2px_4px_rgb(0_0_0/.5),0_4px_30px_rgb(0_0_0/.5)] data-[fond=aucun]:[--pt:#fff] data-[fond=sombre]:[--pf:#111114] data-[fond=sombre]:[--pt:#fff]"
+              [attr.data-fond]="fondTitre()"
               >{{ titre() }}</span
             >
           </h1>
@@ -64,7 +79,8 @@
             class="pointer-events-none absolute inset-0 m-0 grid place-items-center px-[6%] text-center opacity-[calc(1_-_var(--sortie-e))] [transform:translateY(calc(var(--decal-t)*var(--sortie-e)))_scale(calc(1_+_.06*var(--sortie-e)))]"
           >
             <span
-              class="rounded-ngs bg-[color-mix(in_srgb,var(--color-ngs-surface)_88%,transparent)] px-[.7em] py-[.4em] text-[clamp(1.25rem,7.5cqi,5.25rem)] leading-none font-bold tracking-[-.03em] text-ngs-text"
+              class="rounded-ngs bg-[color-mix(in_srgb,var(--pf)_calc(var(--ngs-opacite-fond,70)*1%),transparent)] px-[.7em] py-[.4em] text-[calc(clamp(1.25rem,7.5cqi,5.25rem)*var(--ngs-k-titre))] leading-none font-bold tracking-[-.03em] text-(--pt) [--pf:#fff] [--pt:#0b0b0c] [text-shadow:var(--po,none)] data-[fond=action]:[--pf:var(--color-ngs-action)] data-[fond=action]:[--pt:var(--color-ngs-on-action)] data-[fond=aucun]:bg-none data-[fond=aucun]:[--po:0_2px_4px_rgb(0_0_0/.5),0_4px_30px_rgb(0_0_0/.5)] data-[fond=aucun]:[--pt:#fff] data-[fond=sombre]:[--pf:#111114] data-[fond=sombre]:[--pt:#fff]"
+              [attr.data-fond]="fondTitre()"
               >{{ titre() }}</span
             >
           </h2>
@@ -75,7 +91,23 @@
           class="pointer-events-none absolute inset-x-0 bottom-5 m-0 text-center text-[.8125rem] tracking-[.02em] text-ngs-text-muted opacity-[calc(1_-_var(--parti-e))] [transform:translateY(calc(8px*var(--parti-e)))]"
           aria-hidden="true"
         >
-          {{ indice() }}
+          <span
+            class="inline-flex flex-col items-center gap-[.2rem] motion-safe:animate-[ngs-ext-rebond_calc(var(--ngs-duration)*9)_ease-in-out_infinite] in-[.ngs-sans-animation]:animate-none!"
+          >
+            {{ indice() }}
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
         </p>
       }
     </div>

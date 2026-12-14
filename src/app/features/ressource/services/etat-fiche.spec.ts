@@ -79,16 +79,16 @@ describe('versSurcharges', () => {
 });
 
 describe('EtatFiche', () => {
-  it('démarre sur le design mis en avant de la ressource', () => {
+  it('démarre toujours sur le socle Planche, même si la ressource met un autre design en avant', () => {
     const etat = creer();
-    expect(etat.design()).toBe('fleuve');
-    expect(etat.valeurs()?.['--ngs-color-action']).toBe('#0b6464');
+    expect(etat.design()).toBe('planche');
+    expect(etat.valeurs()?.['--ngs-color-action']).toBe('#0b0b0c');
   });
 
   it('suit le mode : valeurs sombres du design', () => {
     const etat = creer();
     etat.mode.set('sombre');
-    expect(etat.valeurs()?.['--ngs-color-action']).toBe('#9fd');
+    expect(etat.valeurs()?.['--ngs-color-action']).toBe('#0b0b0c');
   });
 
   it('applique les réglages, recalcule le texte sur l’action et le tokens.css', () => {
@@ -96,19 +96,18 @@ describe('EtatFiche', () => {
     etat.regler({ couleur: '#f4f4f5', densite: 1.2 });
     expect(etat.aDesReglages()).toBe(true);
     expect(etat.valeurs()?.['--ngs-color-on-action']).toBe('#0b0b0c');
-    expect(etat.tokensCss()).toContain('Design : Fleuve (réglé par vous)');
+    expect(etat.tokensCss()).toContain('Design : Planche (réglé par vous)');
     expect(etat.tokensCss()).toContain('--ngs-density: 1.2;');
     expect(etat.contraste().conforme).toBe(true);
   });
 
-  it('change de design en effaçant les réglages, et se réinitialise', () => {
+  it('part toujours du socle Planche et se réinitialise sans réglages', () => {
     const etat = creer();
+    expect(etat.design()).toBe('planche');
     etat.regler({ rayon: 2 });
-    etat.choisirDesign('planche');
-    expect(etat.aDesReglages()).toBe(false);
-    etat.regler({ rayon: 2 });
+    expect(etat.aDesReglages()).toBe(true);
     etat.reinitialiser();
-    expect(etat.design()).toBe('fleuve');
+    expect(etat.design()).toBe('planche');
     expect(etat.aDesReglages()).toBe(false);
   });
 

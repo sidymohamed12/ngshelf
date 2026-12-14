@@ -127,6 +127,12 @@ describe('HeroGrilleDefilanteComponent', () => {
     expect(progression()).toBe(0);
   });
 
+  it('ne réserve pas de piste de défilement en pilotage manuel : la section tient dans l’écran', async () => {
+    await monter({ longueur: 6, pilotage: 'manuel', progression: 0.5 });
+    expect(section().style.getPropertyValue('--ngs-longueur')).toBe('1');
+    expect(section().style.getPropertyValue('--ngs-p')).toBe('0.5');
+  });
+
   it('transmet longueur et rangs en variables CSS', async () => {
     await monter({ longueur: 6, rangs: 6 });
     expect(section().style.getPropertyValue('--ngs-longueur')).toBe('6');

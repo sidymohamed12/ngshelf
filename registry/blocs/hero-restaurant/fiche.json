@@ -1,6 +1,12 @@
 {
-  "usage": "<!-- animate.leave (facultatif) : le hero s'efface quand il est retiré de la page -->\n<ngs-hero-restaurant\n  animate.leave=\"hero-sortie\"\n  titre=\"Le yassa du vendredi, comme à la maison\"\n  texte=\"Cuisine sénégalaise de saison, servie midi et soir à Dakar.\"\n  image=\"/images/yassa.webp\"\n  alt=\"Poulet yassa aux oignons et riz blanc servis en poêlons.\"\n  action=\"Réserver une table\"\n  routeAction=\"/reserver\"\n  lien=\"Voir la carte\"\n  routeLien=\"/carte\"\n/>",
+  "usage": "<!-- animate.leave (facultatif) : le hero s'efface quand il est retiré de la page -->\n<ngs-hero-restaurant\n  animate.leave=\"hero-sortie\"\n  surtitre=\"Cuisine sénégalaise · Dakar\"\n  titre=\"Le yassa du vendredi, comme à la maison\"\n  texte=\"Cuisine sénégalaise de saison, servie midi et soir à Dakar.\"\n  image=\"/images/yassa.webp\"\n  alt=\"Poulet yassa aux oignons et riz blanc servis en poêlons.\"\n  badge=\"Ouvert ce soir dès 19 h\"\n  [faits]=\"[{ valeur: '4,8', libelle: 'note des clients' }]\"\n  action=\"Réserver une table\"\n  routeAction=\"/reserver\"\n  lien=\"Voir la carte\"\n  routeLien=\"/carte\"\n/>",
   "api": [
+    {
+      "nom": "surtitre",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Petite ligne soulignée au-dessus du titre (type de cuisine, lieu) ; vide pour la masquer."
+    },
     {
       "nom": "titre / texte",
       "type": "input.required<string>()",
@@ -18,6 +24,30 @@
       "type": "input.required<string>()",
       "defaut": "—",
       "role": "Photo (NgOptimizedImage, priority)."
+    },
+    {
+      "nom": "badge",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Pastille posée sur la photo, par exemple « Ouvert ce soir » ; vide pour la masquer."
+    },
+    {
+      "nom": "faits",
+      "type": "input<readonly FaitHeroRestaurant[]>()",
+      "defaut": "[]",
+      "role": "Chiffres clés sous les boutons : { valeur, libelle }. Deux ou trois conviennent le mieux ; vide pour les masquer."
+    },
+    {
+      "nom": "disposition",
+      "type": "input<'image-droite' | 'image-gauche'>()",
+      "defaut": "'image-droite'",
+      "role": "Côté de la photo quand le bloc est assez large pour deux colonnes (au-delà de 38 rem)."
+    },
+    {
+      "nom": "tailleTitre",
+      "type": "input<number>()",
+      "defaut": "100",
+      "role": "Taille du titre en % de sa taille de base."
     },
     {
       "nom": "action / routeAction / lien / routeLien",

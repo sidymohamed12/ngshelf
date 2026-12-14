@@ -4,6 +4,9 @@
   [attr.aria-label]="libelle()"
   [attr.data-orientation]="orientationEffective()"
   [attr.data-gris]="nuancesDeGris()"
+  [attr.data-fond]="fondLegende()"
+  [style.--ngs-opacite-legende]="opaciteLegende()"
+  [style.--ngs-k-texte]="tailleTexte() / 100"
   [style.--ngs-hauteur]="hauteur()"
   [style.--ngs-ratio]="ratio()"
   [style.--ngs-parallaxe]="parallaxe()"
@@ -37,8 +40,18 @@
           />
         </span>
         @if (legendes() && panneau.element.legende) {
+          @if (titresVerticaux()) {
+            <span class="galerie__titre-ferme" aria-hidden="true">
+              <span class="galerie__titre-ferme-texte">{{ panneau.element.legende }}</span>
+            </span>
+          }
           <span class="galerie__legende">
-            <span class="galerie__texte">{{ panneau.element.legende }}</span>
+            <span class="galerie__texte">
+              <span class="galerie__titre">{{ panneau.element.legende }}</span>
+              @if (sousTitres() && panneau.element.sousTitre) {
+                <span class="galerie__sous-titre">{{ panneau.element.sousTitre }}</span>
+              }
+            </span>
           </span>
         }
       </button>

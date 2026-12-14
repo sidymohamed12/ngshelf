@@ -25,7 +25,6 @@ export class ReglagesFicheComponent {
 
   protected readonly motion = computed(() => this.etat.fiche()?.meta.motion ?? null);
   protected readonly definitions = this.etat.definitionsParametres;
-  protected readonly designs = computed(() => this.etat.fiche()?.designs ?? []);
   protected readonly valeurs = computed(() => this.etat.valeurs());
   protected readonly rayonCourant = computed(() =>
     Number.parseInt(this.valeurs()?.['--ngs-radius'] ?? '0', 10),
@@ -42,7 +41,6 @@ export class ReglagesFicheComponent {
   protected readonly rapport = computed(() =>
     this.etat.contraste().rapport.toFixed(1).replace('.', ','),
   );
-  protected readonly nomDesign = computed(() => this.etat.designActif()?.nom ?? '');
 
   protected readonly libellesDensite: Readonly<Record<string, string>> = {
     '0.85': this.textes.serree,
@@ -53,7 +51,16 @@ export class ReglagesFicheComponent {
     systeme: this.textes.systeme,
     arrondie: this.textes.arrondie,
     serif: this.textes.serif,
+    humaniste: this.textes.humaniste,
+    geometrique: this.textes.geometrique,
+    neutre: this.textes.neutre,
+    classique: this.textes.classique,
+    editoriale: this.textes.editoriale,
+    slab: this.textes.slab,
+    condensee: this.textes.condensee,
+    mono: this.textes.mono,
   };
+  protected readonly pilesPolices = POLICES;
   protected readonly libellesCouleur = this.textes.couleurs;
 
   protected libelleAnimations(): string {

@@ -17,6 +17,17 @@ describe('RevelationIrisComponent', () => {
     await fixture.whenStable();
   }
 
+  it('pose un fond de titre par défaut, réglable, ou aucun fond du tout', async () => {
+    await monter();
+    const plaque = (): HTMLElement | null => racine.querySelector('[data-fond]');
+    expect(plaque()?.getAttribute('data-fond')).toBe('sombre');
+    fixture.componentRef.setInput('fondTitre', 'aucun');
+    fixture.componentRef.setInput('opaciteFond', 40);
+    await fixture.whenStable();
+    expect(plaque()?.getAttribute('data-fond')).toBe('aucun');
+    expect(section()?.style.getPropertyValue('--ngs-opacite-fond')).toBe('40');
+  });
+
   it('nomme la section par son titre, h2 par défaut et h1 sur demande', async () => {
     await monter();
     const titre = racine.querySelector('h2');

@@ -100,12 +100,12 @@ describe('fiche : disposition (ADR 0019 et 0020)', () => {
     expect(el.querySelector('.fiche-barre a[target="_blank"]')).toBeNull();
   });
 
-  it('ne duplique aucun réglage : design et animations sont dans le panneau seul, une fois', () => {
+  it('ne duplique aucun réglage : animations est dans le panneau seul, une fois, et il n’y a plus de choix de design', () => {
     const el = page();
     const reglages = [...el.querySelectorAll('summary > span:first-child')].map((s) =>
       s.textContent?.trim(),
     );
-    expect(reglages.filter((r) => r === 'Design')).toHaveLength(1);
+    expect(reglages).not.toContain('Design');
     expect(reglages.filter((r) => r === 'Animations')).toHaveLength(1);
     expect(el.querySelectorAll('input[type="checkbox"]').length).toBeLessThanOrEqual(1);
     expect(el.querySelector('.fiche-barre [aria-labelledby="barre-design"]')).toBeNull();
@@ -140,7 +140,7 @@ describe('fiche : disposition (ADR 0019 et 0020)', () => {
     const enfants = [...(corps?.children ?? [])].map((c) => c.tagName.toLowerCase());
     expect(enfants[0]).toBe('section');
     expect(corps?.lastElementChild?.classList).toContain('fiche-corps__reglages');
-    expect(corps?.querySelectorAll('aside details.ngs-reglage').length).toBeGreaterThanOrEqual(6);
+    expect(corps?.querySelectorAll('aside details.ngs-reglage').length).toBeGreaterThanOrEqual(5);
   });
 
   it('range les tailles 390, 768 et 1280 dans la barre', () => {

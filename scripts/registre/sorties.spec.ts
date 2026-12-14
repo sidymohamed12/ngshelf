@@ -101,11 +101,10 @@ describe('construireSorties', () => {
     expect(parSlug('abeille')).toMatchObject({ animee: false });
   });
 
-  it('reporte le premier design mis en avant dans l’index, et seulement s’il existe', () => {
+  it('ne reporte plus de design mis en avant dans l’index : les cases suivent le socle Planche', () => {
     const avec = ressource({ slug: 'vedette', designsMisEnAvant: ['fleuve', 'planche'] });
     const index = construireSorties([avec, ...METAS]).index.composant;
-    expect(index.find((e) => e.slug === 'vedette')?.designMisEnAvant).toBe('fleuve');
-    expect('designMisEnAvant' in (index.find((e) => e.slug === 'zebre') ?? {})).toBe(false);
+    expect('designMisEnAvant' in (index.find((e) => e.slug === 'vedette') ?? {})).toBe(false);
   });
 
   it('dérive la taille de l’aperçu du rendu grand écran, sans champ rendu dans l’index (ADR 0027)', () => {

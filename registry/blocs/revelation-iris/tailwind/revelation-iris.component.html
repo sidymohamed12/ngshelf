@@ -2,10 +2,11 @@
   #racine
   class="relative h-[calc(var(--ngs-longueur)*100svh)] w-full bg-ngs-surface text-ngs-text [--c-e:calc(var(--c)*var(--c)*(3_-_2*var(--c)))] [--c:clamp(0,(var(--ngs-p)_-_.6)/.3,1)] [--decal:14px] [--flou:6px] [--m-e:calc(var(--m)*var(--m)*(3_-_2*var(--m)))] [--m:clamp(0,var(--ngs-p)/.8,1)] [--ngs-p:0] [--zoom-eff:var(--ngs-zoom)] [--zt:clamp(0,var(--ngs-p)/.9,1)] in-[.ngs-sans-animation]:[--decal:0px] in-[.ngs-sans-animation]:[--flou:0px] in-[.ngs-sans-animation]:[--zoom-eff:1] motion-reduce:[--decal:0px] motion-reduce:[--flou:0px] motion-reduce:[--zoom-eff:1]"
   [attr.aria-labelledby]="id"
-  [style.--ngs-longueur]="longueur()"
+  [style.--ngs-longueur]="pilotage() === 'manuel' ? 1 : longueur()"
   [style.--ngs-haut]="hauteur()"
   [style.--ngs-zoom]="zoomDepart()"
   [style.--ngs-douceur]="douceur()"
+  [style.--ngs-opacite-fond]="opaciteFond()"
 >
   <div
     #scene
@@ -26,23 +27,24 @@
       class="pointer-events-none absolute inset-0 z-[2] flex flex-col items-center justify-center px-6 text-center opacity-(--c-e) [filter:blur(calc((1_-_var(--c-e))*var(--flou)))] [transform:translateY(calc((1_-_var(--c-e))*var(--decal)))]"
     >
       <div
-        class="grid max-w-[min(100%,34rem)] justify-items-center gap-ngs-3 rounded-ngs-lg bg-[color-mix(in_srgb,var(--color-ngs-surface)_84%,transparent)] px-ngs-8 py-ngs-6"
+        class="grid max-w-[min(100%,56rem)] justify-items-center gap-ngs-3 rounded-ngs-lg bg-[color-mix(in_srgb,var(--pf)_calc(var(--ngs-opacite-fond,60)*1%),transparent)] px-ngs-8 py-ngs-6 [--pd:var(--color-ngs-text-muted)] [--pf:var(--color-ngs-surface)] [--po:none] [--pt:var(--color-ngs-text)] [text-shadow:var(--po)] data-[fond=action]:[--pd:var(--color-ngs-on-action)] data-[fond=action]:[--pf:var(--color-ngs-action)] data-[fond=action]:[--pt:var(--color-ngs-on-action)] data-[fond=aucun]:bg-none data-[fond=aucun]:[--pd:#f4f4f5] data-[fond=aucun]:[--pf:transparent] data-[fond=aucun]:[--po:0_1px_2px_rgb(0_0_0/.55),0_2px_24px_rgb(0_0_0/.45)] data-[fond=aucun]:[--pt:#fff] data-[fond=clair]:[--pd:#5f5f66] data-[fond=clair]:[--pf:#fff] data-[fond=clair]:[--pt:#0b0b0c] data-[fond=sombre]:[--pd:#d4d4d8] data-[fond=sombre]:[--pf:#111114] data-[fond=sombre]:[--pt:#fff]"
+        [attr.data-fond]="fondTitre()"
       >
         @if (surtitre()) {
-          <p class="m-0 text-[.65rem] tracking-[.32em] text-ngs-text-muted uppercase">
+          <p class="m-0 text-[.65rem] tracking-[.32em] text-(--pd) uppercase">
             {{ surtitre() }}
           </p>
         }
         @if (niveauTitre() === 1) {
           <h1
-            class="m-0 text-[clamp(1.75rem,1.2rem+2cqi,2.6rem)] leading-[1.12] font-medium tracking-[-.02em] text-balance text-ngs-text"
+            class="m-0 text-[clamp(2.5rem,1.2rem+5cqi,5.25rem)] leading-[1.12] font-medium tracking-[-.02em] text-balance text-(--pt)"
             [id]="id"
           >
             {{ titre() }}
           </h1>
         } @else {
           <h2
-            class="m-0 text-[clamp(1.75rem,1.2rem+2cqi,2.6rem)] leading-[1.12] font-medium tracking-[-.02em] text-balance text-ngs-text"
+            class="m-0 text-[clamp(2.5rem,1.2rem+5cqi,5.25rem)] leading-[1.12] font-medium tracking-[-.02em] text-balance text-(--pt)"
             [id]="id"
           >
             {{ titre() }}

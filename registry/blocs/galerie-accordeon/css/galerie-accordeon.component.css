@@ -12,6 +12,10 @@
 }
 .galerie {
   --axe: 100cqw;
+  --lf: #111114;
+  --lt: #ffffff;
+  --ls: none;
+  --ngs-k-texte: 1;
   display: flex;
   gap: calc(var(--ngs-density, 1) * 8px);
   height: calc(var(--ngs-hauteur) * 1px);
@@ -97,6 +101,57 @@
   user-select: none;
   -webkit-user-drag: none;
 }
+.galerie[data-fond='action'] {
+  --lf: var(--ngs-color-action, #0b0b0c);
+  --lt: var(--ngs-color-on-action, #ffffff);
+}
+.galerie[data-fond='clair'] {
+  --lf: #ffffff;
+  --lt: #0b0b0c;
+}
+/* Sans fond : texte clair ombré, posé directement sur l'image. */
+.galerie[data-fond='aucun'] {
+  --lf: transparent;
+  --lt: #ffffff;
+  --ls: 0 1px 2px rgb(0 0 0 / 0.6), 0 2px 18px rgb(0 0 0 / 0.5);
+}
+/* Panneau fermé : la légende est écrite en vertical le long de la bande, puis se redresse à l'ouverture. */
+.galerie__titre-ferme {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--ngs-density, 1) * 12px) 0;
+  color: #ffffff;
+  text-shadow:
+    0 1px 2px rgb(0 0 0 / 0.6),
+    0 2px 14px rgb(0 0 0 / 0.5);
+  pointer-events: none;
+}
+.galerie__titre-ferme-texte {
+  max-height: 80%;
+  overflow: hidden;
+  font-size: calc(clamp(1.3rem, 2.6cqw, 2.4rem) * var(--ngs-k-texte));
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.galerie[data-orientation='vertical'] .galerie__titre-ferme {
+  place-items: center start;
+  padding: 0 calc(var(--ngs-density, 1) * 16px);
+}
+.galerie[data-orientation='vertical'] .galerie__titre-ferme-texte {
+  max-width: 100%;
+  max-height: none;
+  writing-mode: horizontal-tb;
+  transform: none;
+}
+.galerie__element[data-actif='true'] .galerie__titre-ferme {
+  opacity: 0;
+}
 .galerie__legende {
   position: absolute;
   right: calc(var(--ngs-density, 1) * 20px);
@@ -112,17 +167,32 @@
   translate: 0 0;
 }
 .galerie__texte {
-  max-width: 100%;
+  display: grid;
+  gap: 0.15em;
+  max-width: 80%;
   overflow: hidden;
   padding: calc(var(--ngs-density, 1) * 8px) calc(var(--ngs-density, 1) * 12px);
   border-radius: var(--ngs-radius, 10px);
-  background: var(--ngs-color-action, #0b0b0c);
-  color: var(--ngs-color-on-action, #ffffff);
-  font-size: clamp(1rem, 1.4cqw + 0.6rem, 1.4rem);
+  background: color-mix(in srgb, var(--lf) calc(var(--ngs-opacite-legende, 70) * 1%), transparent);
+  color: var(--lt);
+  text-shadow: var(--ls);
+}
+.galerie[data-fond='aucun'] .galerie__texte {
+  padding-right: 0;
+  padding-left: 0;
+}
+.galerie__titre {
+  overflow: hidden;
+  font-size: calc(clamp(1.4rem, 2.4cqw + 0.4rem, 2.4rem) * var(--ngs-k-texte));
   font-weight: 600;
   letter-spacing: 0.01em;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.galerie__sous-titre {
+  font-size: calc(clamp(1rem, 1.3cqw + 0.4rem, 1.5rem) * var(--ngs-k-texte));
+  line-height: 1.35;
+  opacity: 0.9;
 }
 /* Mouvement : les panneaux s'ouvrent en transition, sauf mouvement réduit ou animations coupées. */
 @media (prefers-reduced-motion: no-preference) {
@@ -135,6 +205,9 @@
     transition:
       translate calc(var(--ngs-duration, 160ms) * 3.75) cubic-bezier(0.22, 1, 0.36, 1),
       filter calc(var(--ngs-duration, 160ms) * 3.75) cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :host(:not(.ngs-sans-animation)) .galerie__titre-ferme {
+    transition: opacity calc(var(--ngs-duration, 160ms) * 1.5) ease-out;
   }
   :host(:not(.ngs-sans-animation)) .galerie__legende {
     transition:

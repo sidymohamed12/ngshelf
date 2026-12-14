@@ -1,5 +1,5 @@
 {
-  "usage": "<ngs-media-extensible\n  src=\"/images/casamance.webp\"\n  alt=\"Une pirogue sur la rivière au lever du jour.\"\n  titre=\"Casamance, côté rivière\"\n  indice=\"Défiler\"\n>\n  <p>Quatre jours entre mangrove et villages, au rythme des marées.</p>\n  <a href=\"/sejours\">Voir les séjours</a>\n</ngs-media-extensible>",
+  "usage": "<ngs-media-extensible\n  src=\"/images/casamance.webp\"\n  alt=\"Une pirogue sur la rivière au lever du jour.\"\n  titre=\"Casamance, côté rivière\"\n  sousTitre=\"Quatre jours entre mangrove et villages, au rythme des marées.\"\n  action=\"Voir les séjours\"\n  lienAction=\"/sejours\"\n  indice=\"Défiler\"\n  [tailleTexte]=\"120\"\n/>",
   "api": [
     {
       "nom": "src",
@@ -23,7 +23,7 @@
       "nom": "titre / niveauTitre / indice",
       "type": "input<string> / input<1 | 2>()",
       "defaut": "'' / 2 / ''",
-      "role": "Titre sur une plaque (h2 par défaut, h1 si le bloc ouvre la page) et indice sous le cadre. Vides : masqués."
+      "role": "Titre sur une plaque (h2 par défaut, h1 si le bloc ouvre la page) et indice sous le cadre. Vides : masqués. L’indice rebondit doucement pour inviter à défiler (immobile avec animations = false)."
     },
     {
       "nom": "defilement",
@@ -48,6 +48,42 @@
       "type": "input<number>()",
       "defaut": "0.55",
       "role": "Opacité maximale du voile qui rend le contenu lisible sur l’image (0 à 1)."
+    },
+    {
+      "nom": "fondTitre",
+      "type": "input<'aucun' | 'clair' | 'sombre' | 'action'>()",
+      "defaut": "'clair'",
+      "role": "Fond de la plaque du titre. « aucun » : pas de plaque, texte clair ombré posé sur l’image."
+    },
+    {
+      "nom": "opaciteFond",
+      "type": "input<number>()",
+      "defaut": "70",
+      "role": "Opacité du fond de la plaque du titre, de 0 à 100 (sans effet avec « aucun »)."
+    },
+    {
+      "nom": "afficherSousTitre / afficherBouton",
+      "type": "réglage de l’aperçu",
+      "defaut": "true",
+      "role": "Réglages de l’aperçu seulement : pour le masquer dans votre code, laissez sousTitre ou action vides."
+    },
+    {
+      "nom": "sousTitre",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Texte affiché sur l’image en fin de course, sous le titre ; vide pour le masquer."
+    },
+    {
+      "nom": "action / lienAction",
+      "type": "input<string>()",
+      "defaut": "'' / '#'",
+      "role": "Libellé et adresse du bouton de fin de course (lien ordinaire) ; sans libellé, pas de bouton."
+    },
+    {
+      "nom": "tailleTitre / tailleTexte / tailleBouton",
+      "type": "input<number>()",
+      "defaut": "100",
+      "role": "Taille du titre de départ, du texte de fin de course et du bouton, en % de leur taille de base (60 à 200). Le contenu projeté suit la taille du texte."
     },
     {
       "nom": "distance / maintien",

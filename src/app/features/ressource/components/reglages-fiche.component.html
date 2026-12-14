@@ -9,30 +9,6 @@
 
   <details class="ngs-reglage" open>
     <summary>
-      <span>{{ textes.design }}</span>
-      <span class="ngs-reglage__valeur">{{ nomDesign() }}</span>
-      <svg appIcone="caret-down" taille="sm"></svg>
-    </summary>
-    <div class="ngs-reglage__corps">
-      <div class="ngs-seg w-full" role="radiogroup" [attr.aria-label]="textes.design">
-        @for (design of designs(); track design.slug) {
-          <button
-            class="ngs-seg__btn flex-1"
-            type="button"
-            role="radio"
-            [attr.aria-checked]="etat.design() === design.slug"
-            (click)="etat.choisirDesign(design.slug)"
-          >
-            {{ design.nom }}
-          </button>
-        }
-      </div>
-      <p class="ngs-small ngs-muted m-0">{{ textes.designAide }}</p>
-    </div>
-  </details>
-
-  <details class="ngs-reglage" open>
-    <summary>
       <span>{{ textes.couleur }}</span>
       <span class="ngs-reglage__valeur"
         ><i [style.background]="actionCourante()"></i>{{ actionCourante() }}</span
@@ -143,12 +119,17 @@
       <svg appIcone="caret-down" taille="sm"></svg>
     </summary>
     <div class="ngs-reglage__corps">
-      <div class="ngs-seg w-full" role="radiogroup" [attr.aria-label]="textes.police">
+      <div
+        class="ngs-seg ngs-seg--grille w-full"
+        role="radiogroup"
+        [attr.aria-label]="textes.police"
+      >
         @for (police of polices; track police) {
           <button
-            class="ngs-seg__btn flex-1"
+            class="ngs-seg__btn"
             type="button"
             role="radio"
+            [style.font-family]="pilesPolices[police]"
             [attr.aria-checked]="policeCourante() === police"
             (click)="etat.regler({ police })"
           >

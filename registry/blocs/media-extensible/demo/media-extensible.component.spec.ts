@@ -68,6 +68,38 @@ describe('MediaExtensibleComponent', () => {
     expect(contenu()).not.toBeNull();
   });
 
+  it('affiche sous-titre et bouton de fin de course seulement s’ils ont un texte', async () => {
+    await monter();
+    expect(racine.querySelector('a')).toBeNull();
+    fixture.componentRef.setInput('sousTitre', 'Quatre jours');
+    fixture.componentRef.setInput('action', 'Voir');
+    fixture.componentRef.setInput('lienAction', '/sejours');
+    await fixture.whenStable();
+    expect(racine.querySelector('[inert] p')?.textContent?.trim()).toBe('Quatre jours');
+    const lien = racine.querySelector('[inert] a');
+    expect(lien?.textContent?.trim()).toBe('Voir');
+    expect(lien?.getAttribute('href')).toBe('/sejours');
+  });
+
+  it('règle le fond et l’opacité de la plaque du titre', async () => {
+    await monter({ titre: 'T', fondTitre: 'sombre', opaciteFond: 55 });
+    const plaque = racine.querySelector<HTMLElement>('[data-fond]');
+    expect(plaque?.getAttribute('data-fond')).toBe('sombre');
+    expect(
+      racine
+        .querySelector<HTMLElement>('[data-defilement]')
+        ?.style.getPropertyValue('--ngs-opacite-fond'),
+    ).toBe('55');
+  });
+
+  it('règle la taille du titre, du texte et du bouton en pourcentage', async () => {
+    await monter({ tailleTitre: 150, tailleTexte: 120, tailleBouton: 80 });
+    const hote = racine.querySelector<HTMLElement>('[data-defilement]');
+    expect(hote?.style.getPropertyValue('--ngs-k-titre')).toBe('1.5');
+    expect(hote?.style.getPropertyValue('--ngs-k-texte')).toBe('1.2');
+    expect(hote?.style.getPropertyValue('--ngs-k-bouton')).toBe('0.8');
+  });
+
   it('nomme le titre h2 par défaut, h1 sur demande, et masque indice et titre quand ils sont vides', async () => {
     await monter();
     expect(racine.querySelector('h2')).toBeNull();

@@ -7,10 +7,62 @@
     "fr": "Hero avec photo"
   },
   "description": {
-    "fr": "Un hero qui pose une vraie photo et un panneau de texte lisible, sans voile sur l’image. Il passe en colonne dans un conteneur étroit."
+    "fr": "Un hero qui pose une vraie photo, un titre fort, des boutons et des chiffres clés, sans voile sur l’image. Photo à droite ou à gauche, en colonne si étroit."
   },
   "tags": ["hero", "photo", "accueil", "restaurant", "cta"],
   "contratTokens": 1,
+  "parametres": [
+    {
+      "nom": "disposition",
+      "genre": "choix",
+      "libelle": {
+        "fr": "Côté de la photo"
+      },
+      "options": [
+        {
+          "valeur": "image-droite",
+          "libelle": {
+            "fr": "Droite"
+          }
+        },
+        {
+          "valeur": "image-gauche",
+          "libelle": {
+            "fr": "Gauche"
+          }
+        }
+      ],
+      "defaut": "image-droite"
+    },
+    {
+      "nom": "tailleTitre",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Taille du titre"
+      },
+      "min": 70,
+      "max": 140,
+      "pas": 10,
+      "unite": "%",
+      "defaut": 100
+    },
+    {
+      "nom": "badge",
+      "genre": "interrupteur",
+      "libelle": {
+        "fr": "Pastille sur la photo"
+      },
+      "defaut": true
+    },
+    {
+      "nom": "faits",
+      "genre": "interrupteur",
+      "libelle": {
+        "fr": "Chiffres clés"
+      },
+      "defaut": true
+    }
+  ],
   "motion": {
     "resume": {
       "fr": "À l’affichage, la photo se dévoile et se pose, puis le titre, le texte et les boutons montent en cascade. Retiré de la page, le hero s’efface en montant."

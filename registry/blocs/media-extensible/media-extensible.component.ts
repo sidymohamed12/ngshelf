@@ -71,6 +71,22 @@ export class MediaExtensibleComponent {
   readonly distance = input(1.2, { transform: numberAttribute });
   /** Distance de défilement pendant laquelle le cadre reste plein écran, en hauteurs d'écran. */
   readonly maintien = input(0.35, { transform: numberAttribute });
+  /** Texte affiché sur l'image en fin de course, sous le titre ; vide pour le masquer. */
+  readonly sousTitre = input('');
+  /** Libellé du bouton affiché en fin de course ; vide pour le masquer. */
+  readonly action = input('');
+  /** Adresse du bouton (lien ordinaire). */
+  readonly lienAction = input('#');
+  /** Fond de la plaque du titre : `aucun` (texte clair ombré), `clair`, `sombre` ou `action`. */
+  readonly fondTitre = input<'aucun' | 'clair' | 'sombre' | 'action'>('clair');
+  /** Opacité du fond de la plaque du titre, de 0 à 100 (sans effet avec `aucun`). */
+  readonly opaciteFond = input(70, { transform: numberAttribute });
+  /** Taille du titre de départ, en % de sa taille de base (100 = taille de base). */
+  readonly tailleTitre = input(100, { transform: numberAttribute });
+  /** Taille du texte de fin de course (sous-titre et contenu projeté), en % de sa taille de base. */
+  readonly tailleTexte = input(100, { transform: numberAttribute });
+  /** Taille du bouton de fin de course, en % de sa taille de base. */
+  readonly tailleBouton = input(100, { transform: numberAttribute });
   /** Lissage de la progression (0 = elle suit le défilement sans délai). */
   readonly lissage = input(0.1, { transform: numberAttribute });
   /** `defilement` : la progression suit le défilement ; `manuel` : elle vaut `progression` (aperçu, capture, démonstration). */

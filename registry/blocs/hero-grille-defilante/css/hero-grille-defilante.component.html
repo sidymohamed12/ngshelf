@@ -3,7 +3,7 @@
   class="grille"
   data-fin="non"
   [attr.aria-labelledby]="id"
-  [style.--ngs-longueur]="longueur()"
+  [style.--ngs-longueur]="pilotage() === 'manuel' ? 1 : longueur()"
   [style.--ngs-rangs]="rangsPairs()"
 >
   <div #scene class="grille__scene">
@@ -43,8 +43,10 @@
     </div>
     @if (indice()) {
       <div class="grille__indice" aria-hidden="true">
-        <span class="grille__indice-libelle">{{ indice() }}</span>
-        <span class="grille__indice-ligne"></span>
+        <div class="grille__rebond">
+          <span class="grille__indice-libelle">{{ indice() }}</span>
+          <span class="grille__indice-ligne"></span>
+        </div>
       </div>
     }
   </div>

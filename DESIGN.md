@@ -446,3 +446,14 @@ Autres interdits :
 - **Navigation mobile repliable** : repliée par défaut (`ouvert = false`), seule la barre du bas s'affiche.
 - **Carrousel de témoignages** : plus de boutons Précédent, Suivant ni Pause ; flèches du clavier, clic sur un logo ou une carte voisine ; pause au survol et au focus.
 - « À propos », **Le catalogue aujourd'hui** : une barre proportionnelle par famille (4 lignes au plus) à la place d'un carré par ressource, pour que la tuile ne grandisse pas avec le catalogue.
+
+## Ajustements des blocs (décembre 2026, suite)
+
+- **Interrupteurs du panneau de réglages** : la case cachée est ancrée dans son interrupteur (`position: relative`), ce qui évite que la page remonte tout en bas au clic.
+- **Polices** : 11 piles système au total (Système, Arrondie, Serif, Humaniste, Géométrique, Neutre, Classique, Éditoriale, Slab, Condensée, Mono), sans chargement externe ; le sélecteur passe à une grille qui retourne à la ligne.
+- **Paramètres de l'aperçu** : jusqu'à 14 par ressource (au lieu de 8).
+- **Révélation en iris** : fond du titre (aucun, surface, action, sombre, clair) et opacité réglables ; sans fond, texte clair ombré.
+- **Média extensible** : sous-titre et bouton de fin de course, tailles du titre, du texte et du bouton réglables, indice « Défiler » qui rebondit lentement.
+- **Galerie en accordéon** : légende verticale sur les panneaux fermés (elle se redresse à l'ouverture), fond et opacité de légende réglables, sous-titre par image.
+- **Hero à grille** : indice qui rebondit ; en pilotage manuel, la section ne réserve plus de piste de défilement.
+- **Hero avec photo** : surtitre, pastille sur la photo, chiffres clés, photo à droite ou à gauche, taille du titre réglable, zoom léger de la photo au survol.

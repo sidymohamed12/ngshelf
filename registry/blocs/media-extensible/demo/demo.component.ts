@@ -18,7 +18,19 @@ import { MediaExtensibleComponent } from '../media-extensible.component';
         [src]="image.src"
         [alt]="image.alt"
         titre="Casamance, côté rivière"
+        [sousTitre]="
+          contexte.booleen('afficherSousTitre', true)
+            ? 'Quatre jours entre mangrove et villages, au rythme des marées.'
+            : ''
+        "
+        [action]="contexte.booleen('afficherBouton', true) ? 'Voir les séjours' : ''"
+        lienAction="/sejours"
         indice="Défiler"
+        [fondTitre]="contexte.choix('fondTitre', fonds, 'clair')"
+        [opaciteFond]="contexte.nombre('opaciteFond', 70)"
+        [tailleTitre]="contexte.nombre('tailleTitre', 100)"
+        [tailleTexte]="contexte.nombre('tailleTexte', 100)"
+        [tailleBouton]="contexte.nombre('tailleBouton', 100)"
         [largeurDepart]="contexte.nombre('largeurDepart', 42)"
         [hauteurDepart]="contexte.nombre('hauteurDepart', 58)"
         [zoomDepart]="contexte.nombre('zoomDepart', 1.35)"
@@ -26,20 +38,12 @@ import { MediaExtensibleComponent } from '../media-extensible.component';
         [pilotage]="pilotage()"
         [progression]="progression()"
         [animations]="contexte.animations()"
-      >
-        <p class="m-0 max-w-[30rem] text-lg">
-          Quatre jours entre mangrove et villages, au rythme des marées.
-        </p>
-        <a
-          class="mt-4 inline-flex min-h-11 items-center rounded-ngs bg-ngs-action px-5 font-semibold text-ngs-on-action no-underline"
-          href="/sejours"
-          >Voir les séjours</a
-        >
-      </ngs-media-extensible>
+      />
     </div>
   `,
 })
 export class DemoComponent {
+  protected readonly fonds = ['aucun', 'clair', 'sombre', 'action'] as const;
   protected readonly image = imagesDemo('media-extensible')[0] ?? { src: '', alt: '' };
   protected readonly contexte = inject(ApercuService);
   readonly #auto = creerProgressionAuto();

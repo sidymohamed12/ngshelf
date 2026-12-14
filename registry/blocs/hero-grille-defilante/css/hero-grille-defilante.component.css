@@ -179,6 +179,12 @@
   opacity: clamp(0, calc(1 - var(--ngs-p) * 20), 1);
   transform: translateX(-50%);
 }
+.grille__rebond {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
 .grille__indice-libelle {
   margin-right: -0.42em;
   color: var(--ngs-color-text-muted, #5f5f66);
@@ -204,9 +210,22 @@
   --flou: 0px;
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* Petit rebond lent : il invite à défiler. */
+  :host(:not(.ngs-sans-animation)) .grille__rebond {
+    animation: ngs-grille-rebond calc(var(--ngs-duration, 160ms) * 11) ease-in-out infinite;
+  }
   :host(:not(.ngs-sans-animation)) .grille__indice-ligne {
     animation: ngs-grille-ligne calc(var(--ngs-duration, 160ms) * 14) cubic-bezier(0.65, 0, 0.35, 1)
       infinite;
+  }
+}
+@keyframes ngs-grille-rebond {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
   }
 }
 @keyframes ngs-grille-ligne {

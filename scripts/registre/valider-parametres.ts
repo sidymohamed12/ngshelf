@@ -7,7 +7,7 @@ import { lireDonneesFiche } from './valider-sources.ts';
  * à l'aperçu : elle doit donc être complète et sans ambiguïté. Fonction pure, comme valider.ts.
  */
 
-const MAX_PARAMETRES = 8;
+const MAX_PARAMETRES = 14;
 const MIN_OPTIONS = 2;
 const MAX_OPTIONS = 8;
 const MAX_UNITE = 8;

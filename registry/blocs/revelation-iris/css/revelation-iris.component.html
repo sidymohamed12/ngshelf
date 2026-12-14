@@ -2,17 +2,18 @@
   #racine
   class="iris"
   [attr.aria-labelledby]="id"
-  [style.--ngs-longueur]="longueur()"
+  [style.--ngs-longueur]="pilotage() === 'manuel' ? 1 : longueur()"
   [style.--ngs-haut]="hauteur()"
   [style.--ngs-zoom]="zoomDepart()"
   [style.--ngs-douceur]="douceur()"
+  [style.--ngs-opacite-fond]="opaciteFond()"
 >
   <div #scene class="iris__scene" [attr.data-arrondi]="arrondi()">
     <div class="iris__media">
       <img class="iris__image" [src]="image()" [alt]="alt()" draggable="false" />
     </div>
     <div class="iris__copie">
-      <div class="iris__plaque">
+      <div class="iris__plaque" [attr.data-fond]="fondTitre()">
         @if (surtitre()) {
           <p class="iris__surtitre">
             {{ surtitre() }}

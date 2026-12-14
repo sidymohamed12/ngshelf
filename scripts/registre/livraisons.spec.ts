@@ -132,7 +132,7 @@ describe('construireLivraisons', () => {
     expect(livrer().zips.get('barre-css.zip')).toEqual(livrer().zips.get('barre-css.zip'));
   });
 
-  it('prend le premier design mis en avant pour le tokens.css des zips', () => {
+  it('prend toujours le socle Planche pour le tokens.css des zips, même avec un design mis en avant', () => {
     const meta = { ...META, designsMisEnAvant: ['fleuve'] } as MetaRessource;
     const { zips } = construireLivraisons({
       ressources: [{ meta, fichiers: FICHIERS }],
@@ -143,6 +143,6 @@ describe('construireLivraisons', () => {
       pont: '',
       nomSite: 'NgShelf',
     });
-    expect(lire(zips.get('barre-css.zip'))).toContain('Design : Fleuve');
+    expect(lire(zips.get('barre-css.zip'))).toContain('Design : Planche');
   });
 });
