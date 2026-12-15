@@ -1,0 +1,111 @@
+<section
+  #racine
+  class="group/mvd relative h-[calc(var(--ngs-longueur)*100svh)] w-full bg-ngs-surface [--a:clamp(0,var(--ngs-p)/.35,1)] [--b:clamp(0,(var(--ngs-p)_-_.5)/.3,1)] [--decal:22px] [--e1:calc(var(--a)*var(--a)*(3_-_2*var(--a)))] [--e2:calc(var(--b)*var(--b)*(3_-_2*var(--b)))] [--f-e:calc(var(--f)*var(--f)*(3_-_2*var(--f)))] [--f:clamp(0,(var(--ngs-p)_-_.72)/.2,1)] [--fiche-d:0%] [--fiche-g:52%] [--fin-b:8%] [--fin-d:52%] [--fin-g:4%] [--fin-h:8%] [--ngs-p:0] [--sx:calc((100%_-_var(--ngs-largeur)*1%)/2)] [--sy:calc((100%_-_var(--ngs-hauteur)*1%)/2)] [--t-in:clamp(0,(var(--ngs-p)_-_.2)/.15,1)] [--t-out:clamp(0,(var(--ngs-p)_-_.5)/.12,1)] [--zoom-eff:var(--ngs-zoom)] data-[cote=droite]:[--fiche-d:52%] data-[cote=droite]:[--fiche-g:0%] data-[cote=droite]:[--fin-d:4%] data-[cote=droite]:[--fin-g:52%] in-[.ngs-sans-animation]:[--decal:0px] in-[.ngs-sans-animation]:[--zoom-eff:1] motion-reduce:[--decal:0px] motion-reduce:[--zoom-eff:1]"
+  [attr.aria-labelledby]="id"
+  [attr.data-cote]="cote()"
+  [style.--ngs-longueur]="pilotage() === 'manuel' ? 1 : longueur()"
+  [style.--ngs-largeur]="largeurDepart()"
+  [style.--ngs-hauteur]="hauteurDepart()"
+  [style.--ngs-zoom]="zoomDepart()"
+  [style.--ngs-voile]="voile()"
+>
+  <div #scene class="sticky top-0 h-svh w-full overflow-hidden [container-type:size]">
+    <div
+      class="absolute inset-0 [clip-path:inset(calc(var(--sy)*(1_-_var(--e1))_+_var(--fin-h)*var(--e2))_calc(var(--sx)*(1_-_var(--e1))_+_var(--fin-d)*var(--e2))_calc(var(--sy)*(1_-_var(--e1))_+_var(--fin-b)*var(--e2))_calc(var(--sx)*(1_-_var(--e1))_+_var(--fin-g)*var(--e2))_round_calc(var(--ngs-radius)*2.4*max(1_-_var(--e1),var(--e2))))] @max-[40rem]:[--fin-b:52%] @max-[40rem]:[--fin-d:4%] @max-[40rem]:[--fin-g:4%] @max-[40rem]:[--fin-h:4%]"
+    >
+      <img
+        class="block size-full [-webkit-user-drag:none] [transform:scale(calc(1_+_(var(--zoom-eff)_-_1)*(1_-_var(--e1))*(1_-_var(--e1))))] object-cover select-none will-change-transform"
+        [src]="src()"
+        [alt]="alt()"
+        draggable="false"
+      />
+      <div
+        class="absolute inset-0 bg-[#0b0b0c] opacity-[calc(var(--ngs-voile)/100*var(--e1)*(1_-_var(--e2)))]"
+      ></div>
+    </div>
+    <div
+      class="pointer-events-none absolute inset-0 z-[2] grid content-center justify-items-center gap-4 px-6 text-center text-white opacity-[calc(var(--t-in)*(1_-_var(--t-out)))] [transform:translateY(calc((1_-_var(--t-in))*var(--decal)))]"
+      aria-hidden="true"
+    >
+      @if (surtitre()) {
+        <p class="m-0 text-[.8rem] tracking-[.32em] uppercase">{{ surtitre() }}</p>
+      }
+      <p
+        class="m-0 max-w-[18ch] font-[family-name:var(--ngs-font-family-titre,var(--ngs-font-family,Georgia,serif))] text-[clamp(2.5rem,1.2rem+5.5cqi,6rem)] leading-[1.05] font-medium tracking-[-.02em] text-balance [text-shadow:0_2px_28px_rgb(0_0_0/.45)]"
+      >
+        {{ titre() }}
+      </p>
+    </div>
+    @if (indice()) {
+      <div
+        class="pointer-events-none absolute bottom-6 left-1/2 z-[2] -translate-x-1/2 text-[.7rem] tracking-[.3em] text-ngs-text-muted uppercase opacity-[calc(1_-_var(--e1)*2)]"
+        aria-hidden="true"
+      >
+        {{ indice() }}
+      </div>
+    }
+    <div
+      class="absolute inset-y-[8%] right-(--fiche-d) left-(--fiche-g) z-[3] flex flex-col items-start justify-center gap-ngs-3 overflow-auto px-[clamp(1rem,4cqi,4rem)] opacity-(--f-e) [transform:translateX(calc((1_-_var(--f-e))*var(--decal)))] group-data-[fin=non]/mvd:invisible @max-[40rem]:top-[52%] @max-[40rem]:bottom-[4%] @max-[40rem]:justify-start @max-[40rem]:pt-4 @max-[40rem]:[--fiche-d:0%] @max-[40rem]:[--fiche-g:0%]"
+    >
+      @if (surtitre()) {
+        <p class="m-0 text-[.7rem] tracking-[.28em] text-ngs-text-muted uppercase">
+          {{ surtitre() }}
+        </p>
+      }
+      @if (niveauTitre() === 1) {
+        <h1
+          class="m-0 font-[family-name:var(--ngs-font-family-titre,var(--ngs-font-family,Georgia,serif))] text-[clamp(1.75rem,1rem+2.6cqi,3.5rem)] leading-[1.08] font-medium tracking-[-.02em] text-balance"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h1>
+      } @else {
+        <h2
+          class="m-0 font-[family-name:var(--ngs-font-family-titre,var(--ngs-font-family,Georgia,serif))] text-[clamp(1.75rem,1rem+2.6cqi,3.5rem)] leading-[1.08] font-medium tracking-[-.02em] text-balance"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h2>
+      }
+      @if (sousTitre()) {
+        <p class="m-0 text-[clamp(1rem,.8rem+.7cqi,1.35rem)] text-ngs-text-muted italic">
+          {{ sousTitre() }}
+        </p>
+      }
+      @if (infos().length > 0) {
+        <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
+          @for (info of infos(); track $index) {
+            <li class="rounded-full border border-ngs-border px-[.8rem] py-[.3rem] text-[.8rem]">
+              {{ info }}
+            </li>
+          }
+        </ul>
+      }
+      @if (texte()) {
+        <p class="m-0 max-w-[46ch] leading-[1.6] text-ngs-text-muted">{{ texte() }}</p>
+      }
+      @if (points().length > 0) {
+        <ul class="m-0 grid max-w-[46ch] list-none gap-2 p-0">
+          @for (point of points(); track $index) {
+            <li
+              class="relative pl-[1.4rem] leading-[1.5] before:absolute before:top-[.62em] before:left-0 before:size-[.55rem] before:rounded-full before:bg-ngs-action before:content-['']"
+            >
+              {{ point }}
+            </li>
+          }
+        </ul>
+      }
+      @if (action()) {
+        <a
+          class="mt-[.4rem] inline-flex items-center rounded-ngs bg-ngs-action px-ngs-6 py-ngs-3 text-[.78rem] font-semibold tracking-[.14em] text-ngs-on-action uppercase no-underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ngs-action"
+          [href]="lienAction()"
+        >
+          {{ action() }}
+        </a>
+      }
+      @if (mention()) {
+        <p class="m-0 text-[.78rem] text-ngs-text-muted">{{ mention() }}</p>
+      }
+    </div>
+  </div>
+</section>
