@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "slug": "texte-revele-cartes",
+  "categorie": "bloc",
+  "type": "section-contenu",
+  "titre": {
+    "fr": "Texte révélé mot à mot et cartes horizontales"
+  },
+  "description": {
+    "fr": "Un grand texte s'allume mot à mot en défilant, puis rétrécit pendant qu'une rangée de cartes numérotées glisse depuis la droite : lié au défilement."
+  },
+  "tags": ["défilement", "scroll", "texte", "mots", "cartes", "horizontal", "épinglé", "sombre"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "En défilant, les mots d'un grand texte s'allument un à un ; le texte rétrécit vers le haut et une rangée de cartes numérotées entre par la droite jusqu'à la dernière."
+    },
+    "moments": ["ouverture"],
+    "technique": "variable CSS --ngs-p (progression du défilement, lissée en requestAnimationFrame) lue par des calc() ; opacité par mot, translateX de la piste sur une distance mesurée, aucune bibliothèque d'animation"
+  },
+  "parametres": [
+    {
+      "nom": "pilotage",
+      "genre": "choix",
+      "libelle": {
+        "fr": "Pilotage"
+      },
+      "options": [
+        {
+          "valeur": "defilement",
+          "libelle": {
+            "fr": "Défilement"
+          }
+        },
+        {
+          "valeur": "manuel",
+          "libelle": {
+            "fr": "Manuel"
+          }
+        }
+      ],
+      "defaut": "defilement"
+    },
+    {
+      "nom": "progression",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Progression (pilotage manuel)"
+      },
+      "min": 0,
+      "max": 1,
+      "pas": 0.05,
+      "defaut": 0.5
+    },
+    {
+      "nom": "longueur",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Longueur du défilement"
+      },
+      "min": 3,
+      "max": 10,
+      "pas": 0.5,
+      "unite": "écrans",
+      "defaut": 5
+    },
+    {
+      "nom": "fond",
+      "genre": "choix",
+      "libelle": {
+        "fr": "Thème"
+      },
+      "options": [
+        {
+          "valeur": "sombre",
+          "libelle": {
+            "fr": "Sombre"
+          }
+        },
+        {
+          "valeur": "clair",
+          "libelle": {
+            "fr": "Clair"
+          }
+        }
+      ],
+      "defaut": "sombre"
+    },
+    {
+      "nom": "tailleTexte",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Taille du texte"
+      },
+      "min": 60,
+      "max": 140,
+      "pas": 5,
+      "unite": "%",
+      "defaut": 100
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-14",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

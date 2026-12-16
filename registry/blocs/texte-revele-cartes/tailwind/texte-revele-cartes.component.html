@@ -1,0 +1,85 @@
+<section
+  #racine
+  class="relative h-[calc(var(--ngs-longueur)*100svh)] w-full bg-(--fond) text-(--texte) [--a:clamp(0,(var(--ngs-p)_-_.35)/.65,1)] [--c:clamp(0,(var(--ngs-p)_-_.36)/.08,1)] [--e:calc(var(--a)*var(--a)*(3_-_2*var(--a)))] [--fond:#0e0e12] [--ngs-p:0] [--parcours:0px] [--texte:#fff] data-[fond=clair]:[--fond:var(--color-ngs-surface)] data-[fond=clair]:[--texte:var(--color-ngs-text)]"
+  [attr.aria-labelledby]="id"
+  [attr.data-fond]="fond()"
+  [style.--ngs-longueur]="pilotage() === 'manuel' ? 1 : longueur()"
+  [style.--ngs-taille]="tailleTexte() / 100"
+  [style.--n]="mots().length"
+>
+  <div #scene class="sticky top-0 h-svh w-full overflow-hidden [container-type:size]">
+    <div
+      class="absolute left-[6cqi] top-[calc(50%*(1_-_var(--e))_+_9%*var(--e))] w-[calc(88cqi/(1_-_.38*var(--e)))] origin-top-left [transform:translateY(calc(-50%*(1_-_var(--e))))_scale(calc(1_-_.38*var(--e)))]"
+    >
+      @if (surtitre()) {
+        <p class="m-0 mb-5 text-xs tracking-[.3em] uppercase opacity-60">{{ surtitre() }}</p>
+      }
+      @if (niveauTitre() === 1) {
+        <h1
+          class="m-0 max-w-[24ch] font-[family-name:var(--ngs-font-family-titre,var(--ngs-font-family,system-ui,sans-serif))] text-[calc(clamp(1.75rem,1rem+3.6cqi,4.5rem)*var(--ngs-taille))] leading-[1.12] font-semibold tracking-[-.02em] text-balance"
+          [id]="id"
+        >
+          @for (mot of mots(); track $index) {
+            <span
+              class="opacity-[calc(.18+.82*clamp(0,(var(--ngs-p)/.4*(var(--n)+3)_-_var(--i))/3,1))]"
+              [style.--i]="$index"
+              >{{ mot }}</span>&ngsp;
+          }
+        </h1>
+      } @else {
+        <h2
+          class="m-0 max-w-[24ch] font-[family-name:var(--ngs-font-family-titre,var(--ngs-font-family,system-ui,sans-serif))] text-[calc(clamp(1.75rem,1rem+3.6cqi,4.5rem)*var(--ngs-taille))] leading-[1.12] font-semibold tracking-[-.02em] text-balance"
+          [id]="id"
+        >
+          @for (mot of mots(); track $index) {
+            <span
+              class="opacity-[calc(.18+.82*clamp(0,(var(--ngs-p)/.4*(var(--n)+3)_-_var(--i))/3,1))]"
+              [style.--i]="$index"
+              >{{ mot }}</span>&ngsp;
+          }
+        </h2>
+      }
+    </div>
+    <div class="absolute inset-x-0 top-[46%] bottom-[6%] opacity-(--c)">
+      <ul
+        #piste
+        class="m-0 flex h-full w-max list-none gap-[clamp(.75rem,1.6cqi,1.5rem)] px-[6cqi] py-0 [transform:translateX(calc(100cqi*(1_-_var(--e))_-_var(--parcours)*var(--e)))] will-change-transform"
+      >
+        @for (carte of cartes(); track $index) {
+          <li
+            class="relative h-full w-[clamp(14rem,24cqi,22rem)] flex-none overflow-hidden rounded-[calc(var(--ngs-radius)*2)] bg-[#1c1c22] text-white"
+          >
+            <img
+              class="absolute inset-0 size-full [-webkit-user-drag:none] object-cover select-none"
+              [src]="carte.image"
+              [alt]="carte.alt ?? ''"
+              draggable="false"
+            />
+            <div
+              class="absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/.82),rgb(0_0_0/.1)_60%,rgb(0_0_0/.25))]"
+            ></div>
+            @if (carte.etiquette) {
+              <span
+                class="absolute top-4 left-4 rounded-full bg-white/18 px-[.7rem] py-1 text-[.68rem] tracking-[.18em] uppercase backdrop-blur-[6px]"
+                >{{ carte.etiquette }}</span
+              >
+            }
+            <span
+              class="absolute top-4 right-[1.1rem] text-[.85rem] opacity-80 [font-variant-numeric:tabular-nums]"
+              aria-hidden="true"
+              >{{ numeros()[$index] }}</span
+            >
+            <div class="absolute inset-x-5 bottom-5 grid gap-[.4rem]">
+              <h3 class="m-0 text-[clamp(1.1rem,.9rem+.6cqi,1.5rem)] leading-[1.15] font-semibold">
+                {{ carte.titre }}
+              </h3>
+              @if (carte.texte) {
+                <p class="m-0 text-[.85rem] leading-[1.45] opacity-85">{{ carte.texte }}</p>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

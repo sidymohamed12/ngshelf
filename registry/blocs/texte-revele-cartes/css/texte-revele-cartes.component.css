@@ -1,0 +1,152 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+}
+/*
+  Lu dans --ngs-p (0 à 1) : les mots s'allument un à un de 0 à 40 % ; de 35 à 100 % (e), le texte
+  rétrécit vers le haut et la piste de cartes glisse de la droite de l'écran jusqu'à la dernière carte.
+  --parcours (px) est mesuré par le composant ; --n est le nombre de mots.
+*/
+.trc {
+  --ngs-p: 0;
+  --fond: #0e0e12;
+  --texte: #ffffff;
+  --a: clamp(0, (var(--ngs-p) - 0.35) / 0.65, 1);
+  --e: calc(var(--a) * var(--a) * (3 - 2 * var(--a)));
+  --c: clamp(0, (var(--ngs-p) - 0.36) / 0.08, 1);
+  --parcours: 0px;
+  position: relative;
+  width: 100%;
+  height: calc(var(--ngs-longueur) * 100svh);
+  background: var(--fond);
+  color: var(--texte);
+}
+.trc[data-fond='clair'] {
+  --fond: var(--ngs-color-surface, #ffffff);
+  --texte: var(--ngs-color-text, #0b0b0c);
+}
+.trc__scene {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  container-type: size;
+}
+.trc__texte-zone {
+  position: absolute;
+  left: 6cqi;
+  top: calc(50% * (1 - var(--e)) + 9% * var(--e));
+  transform: translateY(calc(-50% * (1 - var(--e)))) scale(calc(1 - 0.38 * var(--e)));
+  transform-origin: left top;
+  width: calc(88cqi / (1 - 0.38 * var(--e)));
+}
+.trc__surtitre {
+  margin: 0 0 1.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.trc__titre {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--ngs-font-family-titre, var(--ngs-font-family, system-ui, sans-serif));
+  font-size: calc(clamp(1.75rem, 1rem + 3.6cqi, 4.5rem) * var(--ngs-taille));
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.trc__mot {
+  opacity: calc(0.18 + 0.82 * clamp(0, (var(--ngs-p) / 0.4 * (var(--n) + 3) - var(--i)) / 3, 1));
+}
+.trc__fenetre {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 46%;
+  bottom: 6%;
+  opacity: var(--c);
+}
+.trc__piste {
+  display: flex;
+  gap: clamp(0.75rem, 1.6cqi, 1.5rem);
+  width: max-content;
+  height: 100%;
+  margin: 0;
+  padding: 0 6cqi;
+  list-style: none;
+  transform: translateX(calc(100cqi * (1 - var(--e)) - var(--parcours) * var(--e)));
+  will-change: transform;
+}
+.trc__carte {
+  position: relative;
+  flex: none;
+  width: clamp(14rem, 24cqi, 22rem);
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--ngs-radius, 10px) * 2);
+  background: #1c1c22;
+  color: #ffffff;
+}
+.trc__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.trc__degrade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.82), rgb(0 0 0 / 0.1) 60%, rgb(0 0 0 / 0.25));
+}
+.trc__etiquette {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.18);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+.trc__numero {
+  position: absolute;
+  top: 1rem;
+  right: 1.1rem;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+.trc__corps {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  display: grid;
+  gap: 0.4rem;
+}
+.trc__carte-titre {
+  margin: 0;
+  font-size: clamp(1.1rem, 0.9rem + 0.6cqi, 1.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+.trc__carte-texte {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  opacity: 0.85;
+}
