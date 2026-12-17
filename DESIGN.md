@@ -457,3 +457,11 @@ Autres interdits :
 - **Galerie en accordéon** : légende verticale sur les panneaux fermés (elle se redresse à l'ouverture), fond et opacité de légende réglables, sous-titre par image.
 - **Hero à grille** : indice qui rebondit ; en pilotage manuel, la section ne réserve plus de piste de défilement.
 - **Hero avec photo** : surtitre, pastille sur la photo, chiffres clés, photo à droite ou à gauche, taille du titre réglable, zoom léger de la photo au survol.
+
+## Trois blocs animés au défilement (décembre 2026)
+
+Catalogue : 46 ressources. Les trois blocs suivent le même principe que la révélation en iris : une section de `longueur` hauteurs d'écran, une scène épinglée, et une variable `--ngs-p` (0 à 1) lue par des `calc()` ; `pilotage="manuel"` la fixe pour l'aperçu.
+
+- **Média vers fiche détail** : une carte image arrondie s'ouvre en plein écran sous un grand titre, puis se range en colonne (gauche ou droite) pendant que la fiche (sous-titre, pastilles, texte, points, bouton) apparaît. Sous 40 rem, l'image passe au-dessus de la fiche. La fiche reste masquée (`visibility`) tant que la progression n'a pas atteint sa phase d'affichage.
+- **Titre géant et mur de logos** : le titre rétrécit en montant, deux rangées de logos apparaissent et glissent en sens opposés, une phrase s'affiche dessous. Dernière ligne du titre en couleur d'accent (`couleurAccent`, sinon couleur d'action).
+- **Texte révélé mot à mot et cartes horizontales** : les mots s'allument un à un, le texte rétrécit vers le haut, une rangée de cartes numérotées entre par la droite ; la distance du glissement est mesurée (`--parcours`), jamais devinée. Thème sombre ou clair.
