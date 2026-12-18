@@ -105,8 +105,8 @@ export class NavMobileRepliableComponent {
   readonly elements = input.required<readonly ElementMenu[]>();
   /** Index de l'élément actif. */
   readonly actif = model(0);
-  /** Menu déployé (liste) ou replié (barre d'icônes). */
-  readonly ouvert = model(true);
+  /** Menu déployé (liste) ou replié (barre d'icônes). Replié par défaut : seule la barre du bas s'affiche. */
+  readonly ouvert = model(false);
   /** Nombre d'éléments gardés dans la barre repliée ; le bouton de dépliage s'y ajoute. */
   readonly visibles = input(3);
   /** Nom du menu pour les lecteurs d'écran. */

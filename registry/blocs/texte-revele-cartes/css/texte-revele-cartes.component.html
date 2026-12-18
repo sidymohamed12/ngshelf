@@ -1,0 +1,50 @@
+<section
+  #racine
+  class="trc"
+  [attr.aria-labelledby]="id"
+  [attr.data-fond]="fond()"
+  [style.--ngs-longueur]="pilotage() === 'manuel' ? 1 : longueur()"
+  [style.--ngs-taille]="tailleTexte() / 100"
+  [style.--n]="mots().length"
+>
+  <div #scene class="trc__scene">
+    <div class="trc__texte-zone">
+      @if (surtitre()) {
+        <p class="trc__surtitre">{{ surtitre() }}</p>
+      }
+      @if (niveauTitre() === 1) {
+        <h1 class="trc__titre" [id]="id">
+          @for (mot of mots(); track $index) {
+            <span class="trc__mot" [style.--i]="$index">{{ mot }}</span>&ngsp;
+          }
+        </h1>
+      } @else {
+        <h2 class="trc__titre" [id]="id">
+          @for (mot of mots(); track $index) {
+            <span class="trc__mot" [style.--i]="$index">{{ mot }}</span>&ngsp;
+          }
+        </h2>
+      }
+    </div>
+    <div class="trc__fenetre">
+      <ul #piste class="trc__piste">
+        @for (carte of cartes(); track $index) {
+          <li class="trc__carte">
+            <img class="trc__image" [src]="carte.image" [alt]="carte.alt ?? ''" draggable="false" />
+            <div class="trc__degrade"></div>
+            @if (carte.etiquette) {
+              <span class="trc__etiquette">{{ carte.etiquette }}</span>
+            }
+            <span class="trc__numero" aria-hidden="true">{{ numeros()[$index] }}</span>
+            <div class="trc__corps">
+              <h3 class="trc__carte-titre">{{ carte.titre }}</h3>
+              @if (carte.texte) {
+                <p class="trc__carte-texte">{{ carte.texte }}</p>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

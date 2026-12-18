@@ -29,6 +29,9 @@
   --zoom-eff: var(--ngs-zoom);
   --decal-t: -28px;
   --decal-c: 18px;
+  --ngs-k-titre: 1;
+  --ngs-k-texte: 1;
+  --ngs-k-bouton: 1;
   position: relative;
   width: 100%;
   height: 100%;
@@ -99,6 +102,8 @@
   justify-content: center;
   padding: 6%;
   color: var(--ngs-color-surface, #ffffff);
+  font-size: calc(clamp(1.4rem, 3.4cqi, 3.25rem) * var(--ngs-k-texte));
+  line-height: 1.4;
   text-align: center;
   opacity: var(--entree-e);
   transform: translateY(calc(var(--decal-c) * (1 - var(--entree-e))));
@@ -119,12 +124,50 @@
 .extensible__plaque {
   padding: 0.4em 0.7em;
   border-radius: var(--ngs-radius, 10px);
-  background: color-mix(in srgb, var(--ngs-color-surface, #ffffff) 88%, transparent);
-  color: var(--ngs-color-text, #0b0b0c);
-  font-size: clamp(1.25rem, 7.5cqi, 5.25rem);
+  --pf: #ffffff;
+  --pt: #0b0b0c;
+  background: color-mix(in srgb, var(--pf) calc(var(--ngs-opacite-fond, 70) * 1%), transparent);
+  color: var(--pt);
+  text-shadow: var(--po, none);
+  font-size: calc(clamp(1.25rem, 7.5cqi, 5.25rem) * var(--ngs-k-titre));
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
+}
+.extensible__plaque[data-fond='sombre'] {
+  --pf: #111114;
+  --pt: #ffffff;
+}
+.extensible__plaque[data-fond='action'] {
+  --pf: var(--ngs-color-action, #0b0b0c);
+  --pt: var(--ngs-color-on-action, #ffffff);
+}
+.extensible__plaque[data-fond='aucun'] {
+  --pt: #ffffff;
+  --po: 0 2px 4px rgb(0 0 0 / 0.5), 0 4px 30px rgb(0 0 0 / 0.5);
+  background: none;
+}
+.extensible__sous-titre {
+  max-width: 80cqi;
+  margin: 0;
+  text-wrap: balance;
+}
+.extensible__action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75em;
+  margin-top: 1.1em;
+  padding: 0 1.5em;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  font-size: calc(clamp(1.1rem, 2cqi, 1.75rem) * var(--ngs-k-bouton));
+  font-weight: 600;
+  text-decoration: none;
+}
+.extensible__action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 .extensible__indice {
   position: absolute;
@@ -138,13 +181,36 @@
   opacity: calc(1 - var(--parti-e));
   transform: translateY(calc(8px * var(--parti-e)));
 }
+/* Petit rebond lent : il invite à défiler. La propriété « translate » est indépendante du transform lié au défilement. */
+.extensible__rebond {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  animation: ngs-ext-rebond calc(var(--ngs-duration, 200ms) * 9) ease-in-out infinite;
+}
+@keyframes ngs-ext-rebond {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 7px;
+  }
+}
 /* Mouvement réduit ou animations coupées : l'expansion suit toujours le défilement, sans zoom ni glissement. */
 @media (prefers-reduced-motion: reduce) {
+  .extensible__rebond {
+    animation: none;
+  }
   .extensible {
     --zoom-eff: 1;
     --decal-t: 0px;
     --decal-c: 0px;
   }
+}
+:host(.ngs-sans-animation) .extensible__rebond {
+  animation: none;
 }
 :host(.ngs-sans-animation) .extensible {
   --zoom-eff: 1;

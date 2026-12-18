@@ -41,7 +41,7 @@
       "nom": "lectureAuto",
       "type": "input<boolean>()",
       "defaut": "true",
-      "role": "Passe au témoignage suivant tout seul, en boucle ; pause au survol, au focus, hors de l'écran et avec le bouton Pause."
+      "role": "Passe au témoignage suivant tout seul, en boucle ; pause au survol, au focus et hors de l'écran."
     },
     {
       "nom": "dureeAffichage",

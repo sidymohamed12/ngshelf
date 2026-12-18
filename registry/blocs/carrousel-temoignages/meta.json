@@ -7,7 +7,7 @@
     "fr": "Carrousel de témoignages"
   },
   "description": {
-    "fr": "Des cartes portrait dont la carte active passe au centre, liées à une grille de logos, avec un titre et deux boutons. Lecture automatique, pause, flèches."
+    "fr": "Cartes portrait dont la carte active passe au centre, liées à une grille de logos, avec un titre et deux actions. Lecture automatique, flèches du clavier."
   },
   "tags": ["témoignages", "carrousel", "logos", "portrait", "autoplay"],
   "contratTokens": 1,

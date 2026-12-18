@@ -1,0 +1,63 @@
+<section
+  #racine
+  class="mvd"
+  [attr.aria-labelledby]="id"
+  [attr.data-cote]="cote()"
+  [style.--ngs-longueur]="pilotage() === 'manuel' ? 1 : longueur()"
+  [style.--ngs-largeur]="largeurDepart()"
+  [style.--ngs-hauteur]="hauteurDepart()"
+  [style.--ngs-zoom]="zoomDepart()"
+  [style.--ngs-voile]="voile()"
+>
+  <div #scene class="mvd__scene">
+    <div class="mvd__cadre">
+      <img class="mvd__image" [src]="src()" [alt]="alt()" draggable="false" />
+      <div class="mvd__voile"></div>
+    </div>
+    <div class="mvd__plein" aria-hidden="true">
+      @if (surtitre()) {
+        <p class="mvd__plein-surtitre">{{ surtitre() }}</p>
+      }
+      <p class="mvd__plein-titre">{{ titre() }}</p>
+    </div>
+    @if (indice()) {
+      <div class="mvd__indice" aria-hidden="true">{{ indice() }}</div>
+    }
+    <div class="mvd__fiche">
+      @if (surtitre()) {
+        <p class="mvd__surtitre">{{ surtitre() }}</p>
+      }
+      @if (niveauTitre() === 1) {
+        <h1 class="mvd__titre" [id]="id">{{ titre() }}</h1>
+      } @else {
+        <h2 class="mvd__titre" [id]="id">{{ titre() }}</h2>
+      }
+      @if (sousTitre()) {
+        <p class="mvd__sous-titre">{{ sousTitre() }}</p>
+      }
+      @if (infos().length > 0) {
+        <ul class="mvd__infos">
+          @for (info of infos(); track $index) {
+            <li class="mvd__info">{{ info }}</li>
+          }
+        </ul>
+      }
+      @if (texte()) {
+        <p class="mvd__texte">{{ texte() }}</p>
+      }
+      @if (points().length > 0) {
+        <ul class="mvd__points">
+          @for (point of points(); track $index) {
+            <li class="mvd__point">{{ point }}</li>
+          }
+        </ul>
+      }
+      @if (action()) {
+        <a class="mvd__action" [href]="lienAction()">{{ action() }}</a>
+      }
+      @if (mention()) {
+        <p class="mvd__mention">{{ mention() }}</p>
+      }
+    </div>
+  </div>
+</section>

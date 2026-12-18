@@ -1,0 +1,81 @@
+<section
+  #racine
+  class="relative h-[calc(var(--ngs-longueur)*100svh)] w-full bg-ngs-surface [--a:clamp(0,var(--ngs-p)/.45,1)] [--decal:24px] [--e:calc(var(--a)*var(--a)*(3_-_2*var(--a)))] [--g:clamp(0,(var(--ngs-p)_-_.7)/.2,1)] [--l:clamp(0,(var(--ngs-p)_-_.25)/.25,1)] [--ngs-p:0] in-[.ngs-sans-animation]:[--decal:0px] motion-reduce:[--decal:0px]"
+  [attr.aria-labelledby]="id"
+  [style.--ngs-longueur]="pilotage() === 'manuel' ? 1 : longueur()"
+  [style.--ngs-amplitude]="amplitude()"
+  [style.--ngs-reduction]="reduction() / 100"
+  [style.--ngs-taille]="tailleTitre() / 100"
+  [style.--ngs-accent]="couleurAccent() || null"
+>
+  <div #scene class="sticky top-0 h-svh w-full overflow-hidden [container-type:size]">
+    <div
+      class="absolute inset-x-0 top-[calc(50%_-_30%*var(--e))] flex justify-center px-6 origin-center [transform:translateY(-50%)_scale(calc(1_-_var(--ngs-reduction)*var(--e)))]"
+    >
+      @if (niveauTitre() === 1) {
+        <h1
+          class="m-0 text-center font-[family-name:var(--ngs-font-family-titre,var(--ngs-font-family,system-ui,sans-serif))] text-[calc(clamp(2.75rem,1rem+11cqi,10rem)*var(--ngs-taille))] leading-[.95] font-extrabold tracking-[-.03em] uppercase"
+          [id]="id"
+        >
+          @for (ligne of lignes(); track $index; let dernier = $last) {
+            <span
+              class="block data-[accent=true]:text-(--ngs-accent,var(--color-ngs-action))"
+              [attr.data-accent]="dernier && lignes().length > 1"
+              >{{ ligne }}</span
+            >
+          }
+        </h1>
+      } @else {
+        <h2
+          class="m-0 text-center font-[family-name:var(--ngs-font-family-titre,var(--ngs-font-family,system-ui,sans-serif))] text-[calc(clamp(2.75rem,1rem+11cqi,10rem)*var(--ngs-taille))] leading-[.95] font-extrabold tracking-[-.03em] uppercase"
+          [id]="id"
+        >
+          @for (ligne of lignes(); track $index; let dernier = $last) {
+            <span
+              class="block data-[accent=true]:text-(--ngs-accent,var(--color-ngs-action))"
+              [attr.data-accent]="dernier && lignes().length > 1"
+              >{{ ligne }}</span
+            >
+          }
+        </h2>
+      }
+    </div>
+    <div
+      class="absolute inset-x-0 top-[44%] grid gap-[clamp(1rem,3cqh,2.5rem)] opacity-(--l) [transform:translateY(calc((1_-_var(--l))*var(--decal)))]"
+    >
+      @for (rangee of rangees(); track $index; let i = $index) {
+        <div
+          class="overflow-hidden [--sens:1] data-[sens=arriere]:[--sens:-1]"
+          [attr.data-sens]="i % 2 === 0 ? 'avant' : 'arriere'"
+        >
+          <ul
+            class="m-0 flex w-max list-none items-center gap-[clamp(2.5rem,7cqi,6rem)] p-0 [transform:translateX(calc(-33.333%_+_var(--ngs-p)*var(--sens)*var(--ngs-amplitude)*1%))] will-change-transform"
+          >
+            @for (copie of copies; track copie) {
+              @for (logo of rangee; track $index) {
+                <li
+                  class="h-[clamp(2.5rem,7cqh,4.5rem)] flex-none"
+                  [attr.aria-hidden]="copie > 0 ? 'true' : null"
+                >
+                  <img
+                    class="block h-full w-auto max-w-56 [-webkit-user-drag:none] object-contain select-none"
+                    [src]="logo.src"
+                    [alt]="copie === 0 ? logo.alt : ''"
+                    draggable="false"
+                  />
+                </li>
+              }
+            }
+          </ul>
+        </div>
+      }
+    </div>
+    @if (legende()) {
+      <p
+        class="absolute inset-x-0 bottom-[7%] m-0 px-6 text-center text-[clamp(.9rem,.7rem+.6cqi,1.2rem)] text-ngs-text-muted opacity-(--g) [transform:translateY(calc((1_-_var(--g))*var(--decal)))]"
+      >
+        {{ legende() }}
+      </p>
+    }
+  </div>
+</section>

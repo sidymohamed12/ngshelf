@@ -7,12 +7,32 @@ import { ModeApercu } from './protocole';
  * aucune dérive possible. Rien n'est lu comme du code : chaque valeur est validée, sinon ignorée.
  */
 
-export type PoliceReglee = 'systeme' | 'arrondie' | 'serif';
+export type PoliceReglee =
+  | 'systeme'
+  | 'arrondie'
+  | 'serif'
+  | 'humaniste'
+  | 'geometrique'
+  | 'neutre'
+  | 'classique'
+  | 'editoriale'
+  | 'slab'
+  | 'condensee'
+  | 'mono';
 
 export const POLICES: Readonly<Record<PoliceReglee, string>> = {
   systeme: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
   arrondie: 'ui-rounded, system-ui, sans-serif',
   serif: 'ui-serif, Georgia, "Times New Roman", serif',
+  humaniste: 'Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", sans-serif',
+  geometrique: 'Avenir, "Avenir Next", Montserrat, Corbel, "URW Gothic", sans-serif',
+  neutre: 'Inter, "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif',
+  classique: 'Palatino, "Palatino Linotype", "Book Antiqua", "URW Palladio L", serif',
+  editoriale: 'Charter, "Bitstream Charter", "Sitka Text", Cambria, serif',
+  slab: 'Rockwell, "Rockwell Nova", "Roboto Slab", "DejaVu Serif", serif',
+  condensee:
+    '"Arial Narrow", "Roboto Condensed", "Liberation Sans Narrow", "Helvetica Neue", sans-serif',
+  mono: 'ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace',
 };
 
 export const RAYON_MAX_PX = 24;

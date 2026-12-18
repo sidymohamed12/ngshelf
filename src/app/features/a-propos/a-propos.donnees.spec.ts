@@ -6,7 +6,7 @@ import {
   PIECES_APESANTEUR,
   PIECES_HABIT,
   PIECE_CALENDRIER,
-  PIECE_NOTIFICATIONS,
+  PIECE_ANIMEE,
 } from './a-propos.donnees';
 
 const REGISTRE = [...composants, ...blocs] as unknown as readonly EntreeIndex[];
@@ -17,7 +17,7 @@ describe('données de « À propos »', () => {
       ...PIECES_APESANTEUR.map((p) => p.piece),
       ...PIECES_HABIT,
       PIECE_CALENDRIER,
-      PIECE_NOTIFICATIONS,
+      PIECE_ANIMEE,
     ];
     for (const piece of pieces) {
       const entree = REGISTRE.find((e) => e.slug === piece.slug);
@@ -26,8 +26,8 @@ describe('données de « À propos »', () => {
     }
   });
 
-  it('garde cinq pièces dans le hero, chacune avec un départ et une rotation', () => {
-    expect(PIECES_APESANTEUR).toHaveLength(5);
+  it('garde quatre pièces dans le hero, chacune avec un départ et une rotation', () => {
+    expect(PIECES_APESANTEUR).toHaveLength(4);
     for (const p of PIECES_APESANTEUR) expect(p.depart).toHaveLength(2);
   });
 

@@ -1,0 +1,53 @@
+{
+  "usage": "<ngs-texte-revele-cartes\n  surtitre=\"L’atelier · Depuis 2009\"\n  titre=\"Une petite équipe de menuisiers qui fabrique, à la main, des meubles faits pour durer.\"\n  [cartes]=\"[\n    { image: '/images/a.webp', etiquette: 'Bois', titre: 'Essences locales', texte: 'Du chêne et du noyer.' },\n    { image: '/images/b.webp', etiquette: 'Atelier', titre: 'Pièces uniques' },\n  ]\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre / surtitre",
+      "type": "input.required<string>() / input<1 | 2>() / input<string>()",
+      "defaut": "— / 2 / ''",
+      "role": "Texte révélé mot à mot (h2 par défaut, h1 si le bloc ouvre la page) et petite ligne au-dessus."
+    },
+    {
+      "nom": "cartes",
+      "type": "input.required<readonly CarteRevelee[]>()",
+      "defaut": "—",
+      "role": "Cartes `{ image, alt?, etiquette?, titre, texte? }`, numérotées 01, 02… dans l’ordre. Le glissement s’adapte au nombre de cartes."
+    },
+    {
+      "nom": "fond",
+      "type": "input<'sombre' | 'clair'>()",
+      "defaut": "'sombre'",
+      "role": "Thème : fond noir et texte clair, ou couleurs du design."
+    },
+    {
+      "nom": "tailleTexte",
+      "type": "input<number>()",
+      "defaut": "100",
+      "role": "Taille du texte, en pourcentage de la taille par défaut."
+    },
+    {
+      "nom": "longueur",
+      "type": "input<number>()",
+      "defaut": "5",
+      "role": "Longueur du défilement de la section en hauteurs d’écran."
+    },
+    {
+      "nom": "lissage",
+      "type": "input<number>()",
+      "defaut": "0.14",
+      "role": "Lissage de la progression (0,01 : quasi instantané)."
+    },
+    {
+      "nom": "pilotage / progression",
+      "type": "input<'defilement' | 'manuel'>() / input<number>()",
+      "defaut": "'defilement' / 0",
+      "role": "`manuel` fixe la progression (0 à 1) à `progression` : aperçu, capture, démonstration."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : pas de lissage (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

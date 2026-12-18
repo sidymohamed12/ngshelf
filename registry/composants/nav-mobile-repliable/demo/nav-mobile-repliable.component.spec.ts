@@ -44,8 +44,15 @@ describe('NavMobileRepliableComponent', () => {
     expect(lignes()[1].textContent).toContain('1');
   });
 
-  it('est déployé au départ : barre inerte, liste active', async () => {
+  it('est replié au départ : barre active, liste inerte', async () => {
     await monter();
+    expect(nav().dataset['ouvert']).toBe('false');
+    expect(barre().hasAttribute('inert')).toBe(false);
+    expect(liste().hasAttribute('inert')).toBe(true);
+  });
+
+  it('est déployé quand `ouvert` vaut true : barre inerte, liste active', async () => {
+    await monter({ ouvert: true });
     expect(nav().dataset['ouvert']).toBe('true');
     expect(barre().hasAttribute('inert')).toBe(true);
     expect(liste().hasAttribute('inert')).toBe(false);
@@ -78,7 +85,7 @@ describe('NavMobileRepliableComponent', () => {
   });
 
   it('choisit un élément dans la liste et se replie', async () => {
-    await monter();
+    await monter({ ouvert: true });
     lignes()[2].click();
     await fixture.whenStable();
     expect(fixture.componentInstance.actif()).toBe(2);

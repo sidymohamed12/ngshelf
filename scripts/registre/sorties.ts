@@ -19,11 +19,6 @@ function champsPropres(meta: MetaRegistre): Pick<EntreeIndex, 'type' | 'animee'>
   return { type: meta.type, animee: meta.motion !== null };
 }
 
-function designMisEnAvant(meta: MetaRegistre): Pick<EntreeIndex, 'designMisEnAvant'> {
-  const slug = meta.categorie === 'design' ? undefined : meta.designsMisEnAvant?.[0];
-  return slug === undefined ? {} : { designMisEnAvant: slug };
-}
-
 function apercuCase(meta: MetaRegistre): Pick<EntreeIndex, 'apercuCase'> {
   if (meta.categorie === 'design') return {};
   const dimensions = meta.rendu === undefined ? meta.apercuCase : DIMENSIONS_RENDU[meta.rendu];
@@ -35,7 +30,6 @@ function versEntree(meta: MetaRegistre): EntreeIndex {
     slug: meta.slug,
     categorie: meta.categorie,
     ...champsPropres(meta),
-    ...designMisEnAvant(meta),
     ...apercuCase(meta),
     titre: meta.titre,
     description: meta.description,

@@ -23,41 +23,97 @@
   overflow: hidden;
   aspect-ratio: 16 / 10;
 }
+.hero__photo {
+  position: absolute;
+  inset: 0;
+  transition: transform calc(var(--ngs-duration, 160ms) * 5) cubic-bezier(0.22, 1, 0.36, 1);
+}
 .hero__image {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero:hover .hero__photo {
+    transform: scale(1.04);
+  }
+}
+.hero__badge {
+  position: absolute;
+  bottom: calc(var(--ngs-density, 1) * 16px);
+  left: calc(var(--ngs-density, 1) * 16px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0;
+  padding: 0.5em 0.9em;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ngs-color-surface, #ffffff) 80%, transparent);
+  color: var(--ngs-color-text, #0b0b0c);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 0.18);
+}
+.hero__badge-point {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--ngs-color-action, #0b0b0c);
+}
 .hero__contenu {
   display: grid;
   gap: calc(var(--ngs-density, 1) * 12px);
   padding: calc(var(--ngs-density, 1) * 20px);
 }
+.hero {
+  --ngs-k-titre: 1;
+}
+.hero__surtitre {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  margin: 0;
+  color: var(--ngs-color-action, #0b0b0c);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.hero__surtitre::before {
+  content: '';
+  width: 1.75rem;
+  height: 2px;
+  background: currentColor;
+}
 .hero__titre {
   margin: 0;
-  font-size: clamp(1.5rem, 1rem + 4cqi, 2.5rem);
-  line-height: 1.08;
+  font-size: calc(clamp(2.25rem, 1rem + 6.5cqi, 4.5rem) * var(--ngs-k-titre));
+  font-weight: 700;
+  line-height: 1.05;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 .hero__texte {
+  max-width: 34em;
   margin: 0;
   color: var(--ngs-color-text-muted, #5f5f66);
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: 1.0625rem;
+  line-height: 1.55;
 }
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: calc(var(--ngs-density, 1) * 8px);
+  margin-top: calc(var(--ngs-density, 1) * 6px);
 }
 .hero__action,
 .hero__lien {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 calc(var(--ngs-density, 1) * 16px);
+  gap: 0.5em;
+  min-height: 48px;
+  padding: 0 calc(var(--ngs-density, 1) * 20px);
   border-radius: var(--ngs-radius, 10px);
   font-weight: 600;
   text-decoration: none;
@@ -65,6 +121,36 @@
 .hero__action {
   background: var(--ngs-color-action, #0b0b0c);
   color: var(--ngs-color-on-action, #ffffff);
+}
+.hero__fleche {
+  transition: translate calc(var(--ngs-duration, 160ms) * 1.5) ease-out;
+}
+@media (hover: hover) {
+  .hero__action:hover .hero__fleche {
+    translate: 3px 0;
+  }
+}
+.hero__faits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--ngs-density, 1) * 8px) calc(var(--ngs-density, 1) * 28px);
+  margin: calc(var(--ngs-density, 1) * 8px) 0 0;
+  padding: calc(var(--ngs-density, 1) * 16px) 0 0;
+  border-top: 1px solid var(--ngs-color-border, #8a8a93);
+}
+.hero__fait {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.hero__fait-valeur {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.hero__fait-libelle {
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: 0.8125rem;
 }
 .hero__lien {
   color: var(--ngs-color-text, #0b0b0c);
@@ -82,7 +168,13 @@
   .hero__cadre {
     order: 2;
     aspect-ratio: auto;
-    min-height: 22rem;
+    min-height: 26rem;
+  }
+  .hero[data-disposition='image-gauche'] {
+    grid-template-columns: 1fr 1.15fr;
+  }
+  .hero[data-disposition='image-gauche'] .hero__cadre {
+    order: 0;
   }
   .hero__contenu {
     align-content: center;
@@ -96,14 +188,22 @@
     animation: ngs-hero-photo calc(var(--ngs-duration, 160ms) * 6) cubic-bezier(0.22, 1, 0.36, 1)
       both;
   }
+  .hero__surtitre,
   .hero__titre,
   .hero__texte,
-  .hero__actions {
+  .hero__actions,
+  .hero__faits {
     animation: ngs-hero-texte calc(var(--ngs-duration, 160ms) * 4) cubic-bezier(0.22, 1, 0.36, 1)
       both;
   }
+  .hero__surtitre {
+    animation-delay: calc(var(--ngs-duration, 160ms) * 0.5);
+  }
   .hero__titre {
     animation-delay: calc(var(--ngs-duration, 160ms) * 1);
+  }
+  .hero__faits {
+    animation-delay: calc(var(--ngs-duration, 160ms) * 2.8);
   }
   .hero__texte {
     animation-delay: calc(var(--ngs-duration, 160ms) * 1.6);

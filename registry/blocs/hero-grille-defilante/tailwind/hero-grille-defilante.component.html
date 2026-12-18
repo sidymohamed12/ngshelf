@@ -3,7 +3,7 @@
   class="group/grille relative h-[calc(var(--ngs-longueur)*100svh)] w-full bg-ngs-surface text-ngs-text [--ngs-p:0] [--as:clamp(0,(var(--ngs-p)_-_.03)/.37,1)] [--as-e:calc(var(--as)*var(--as)*(3_-_2*var(--as)))] [--ac:clamp(0,(var(--ngs-p)_-_.08)/.37,1)] [--ac-e:calc(var(--ac)*var(--ac)*(3_-_2*var(--ac)))] [--b:clamp(0,(var(--ngs-p)_-_.45)/.3,1)] [--b-e:calc(var(--b)*var(--b)*(3_-_2*var(--b)))] [--d:clamp(0,(var(--ngs-p)_-_.72)/.2,1)] [--d-e:calc(var(--d)*var(--d)*(3_-_2*var(--d)))] [--t:clamp(0,(var(--ngs-p)_-_.8)/.16,1)] [--t-e:calc(var(--t)*var(--t)*(3_-_2*var(--t)))] [--decal:14px] [--flou:6px] in-[.ngs-sans-animation]:[--decal:0px] in-[.ngs-sans-animation]:[--flou:0px] motion-reduce:[--decal:0px] motion-reduce:[--flou:0px]"
   data-fin="non"
   [attr.aria-labelledby]="id"
-  [style.--ngs-longueur]="longueur()"
+  [style.--ngs-longueur]="pilotage() === 'manuel' ? 1 : longueur()"
   [style.--ngs-rangs]="rangsPairs()"
 >
   <div
@@ -78,12 +78,16 @@
         class="pointer-events-none absolute bottom-0 left-1/2 z-[3] flex -translate-x-1/2 flex-col items-center gap-[1.1rem] opacity-[clamp(0,calc(1_-_var(--ngs-p)*20),1)]"
         aria-hidden="true"
       >
-        <span class="-mr-[.42em] text-[.6rem] tracking-[.42em] text-ngs-text-muted uppercase">{{
-          indice()
-        }}</span>
-        <span
-          class="block h-[3.2rem] w-px bg-ngs-text-muted motion-safe:animate-[ngs-grille-ligne_calc(var(--ngs-duration)*14)_cubic-bezier(.65,0,.35,1)_infinite] in-[.ngs-sans-animation]:animate-none!"
-        ></span>
+        <div
+          class="flex flex-col items-center gap-[1.1rem] motion-safe:animate-[ngs-grille-rebond_calc(var(--ngs-duration)*11)_ease-in-out_infinite] in-[.ngs-sans-animation]:animate-none!"
+        >
+          <span class="-mr-[.42em] text-[.6rem] tracking-[.42em] text-ngs-text-muted uppercase">{{
+            indice()
+          }}</span>
+          <span
+            class="block h-[3.2rem] w-px bg-ngs-text-muted motion-safe:animate-[ngs-grille-ligne_calc(var(--ngs-duration)*14)_cubic-bezier(.65,0,.35,1)_infinite] in-[.ngs-sans-animation]:animate-none!"
+          ></span>
+        </div>
       </div>
     }
   </div>

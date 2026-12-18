@@ -23,27 +23,53 @@
     {
       "nom": "orientation",
       "genre": "choix",
-      "libelle": { "fr": "Orientation" },
+      "libelle": {
+        "fr": "Orientation"
+      },
       "options": [
-        { "valeur": "horizontal", "libelle": { "fr": "Horizontale" } },
-        { "valeur": "vertical", "libelle": { "fr": "Verticale" } }
+        {
+          "valeur": "horizontal",
+          "libelle": {
+            "fr": "Horizontale"
+          }
+        },
+        {
+          "valeur": "vertical",
+          "libelle": {
+            "fr": "Verticale"
+          }
+        }
       ],
       "defaut": "horizontal"
     },
     {
       "nom": "declencheur",
       "genre": "choix",
-      "libelle": { "fr": "Ouverture" },
+      "libelle": {
+        "fr": "Ouverture"
+      },
       "options": [
-        { "valeur": "survol", "libelle": { "fr": "Au survol" } },
-        { "valeur": "clic", "libelle": { "fr": "Au clic" } }
+        {
+          "valeur": "survol",
+          "libelle": {
+            "fr": "Au survol"
+          }
+        },
+        {
+          "valeur": "clic",
+          "libelle": {
+            "fr": "Au clic"
+          }
+        }
       ],
       "defaut": "survol"
     },
     {
       "nom": "hauteur",
       "genre": "nombre",
-      "libelle": { "fr": "Hauteur" },
+      "libelle": {
+        "fr": "Hauteur"
+      },
       "min": 280,
       "max": 640,
       "pas": 20,
@@ -53,7 +79,9 @@
     {
       "nom": "ratioOuverture",
       "genre": "nombre",
-      "libelle": { "fr": "Part du panneau ouvert" },
+      "libelle": {
+        "fr": "Part du panneau ouvert"
+      },
       "min": 0.3,
       "max": 0.8,
       "pas": 0.05,
@@ -62,7 +90,9 @@
     {
       "nom": "inclinaison",
       "genre": "nombre",
-      "libelle": { "fr": "Inclinaison des panneaux fermés" },
+      "libelle": {
+        "fr": "Inclinaison des panneaux fermés"
+      },
       "min": 0,
       "max": 20,
       "pas": 1,
@@ -72,7 +102,9 @@
     {
       "nom": "parallaxe",
       "genre": "nombre",
-      "libelle": { "fr": "Décalage de l'image" },
+      "libelle": {
+        "fr": "Décalage de l'image"
+      },
       "min": 0,
       "max": 1,
       "pas": 0.1,
@@ -81,14 +113,92 @@
     {
       "nom": "legendes",
       "genre": "interrupteur",
-      "libelle": { "fr": "Légendes" },
+      "libelle": {
+        "fr": "Légendes"
+      },
       "defaut": true
     },
     {
       "nom": "nuancesDeGris",
       "genre": "interrupteur",
-      "libelle": { "fr": "Panneaux fermés en gris" },
+      "libelle": {
+        "fr": "Panneaux fermés en gris"
+      },
       "defaut": true
+    },
+    {
+      "nom": "fondLegende",
+      "genre": "choix",
+      "libelle": {
+        "fr": "Fond de la légende"
+      },
+      "options": [
+        {
+          "valeur": "aucun",
+          "libelle": {
+            "fr": "Aucun"
+          }
+        },
+        {
+          "valeur": "action",
+          "libelle": {
+            "fr": "Action"
+          }
+        },
+        {
+          "valeur": "sombre",
+          "libelle": {
+            "fr": "Sombre"
+          }
+        },
+        {
+          "valeur": "clair",
+          "libelle": {
+            "fr": "Clair"
+          }
+        }
+      ],
+      "defaut": "sombre"
+    },
+    {
+      "nom": "opaciteLegende",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Opacité du fond"
+      },
+      "min": 0,
+      "max": 100,
+      "pas": 5,
+      "unite": "%",
+      "defaut": 70
+    },
+    {
+      "nom": "titresVerticaux",
+      "genre": "interrupteur",
+      "libelle": {
+        "fr": "Titres verticaux (panneaux fermés)"
+      },
+      "defaut": true
+    },
+    {
+      "nom": "sousTitres",
+      "genre": "interrupteur",
+      "libelle": {
+        "fr": "Sous-titres"
+      },
+      "defaut": true
+    },
+    {
+      "nom": "tailleTexte",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Taille du texte"
+      },
+      "min": 60,
+      "max": 160,
+      "pas": 10,
+      "unite": "%",
+      "defaut": 100
     }
   ],
   "rendu": "grand-ecran",

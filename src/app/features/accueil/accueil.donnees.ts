@@ -24,13 +24,12 @@ export function estDesignAccueil(valeur: string): valeur is DesignAccueil {
 }
 
 /**
- * Les quatre pièces de la vitrine du hero (le faux site « Chez Awa »). Constantes plutôt que lues dans
+ * Les trois pièces de la vitrine du hero (le faux site « Chez Awa »). Constantes plutôt que lues dans
  * l'index : le hero est le LCP, il ne dépend d'aucun chargement. Un test les compare au registre.
  */
 export const PIECES_HERO = {
   navbar: { slug: 'navbar-restaurant', categorie: 'bloc', type: 'navbar' },
   hero: { slug: 'hero-restaurant', categorie: 'bloc', type: 'hero' },
-  notification: { slug: 'notifications', categorie: 'composant', type: 'notification' },
   calendrier: { slug: 'calendrier', categorie: 'composant', type: 'calendrier' },
 } as const satisfies Record<string, PieceVitrine>;
 
@@ -43,8 +42,8 @@ export const SLUGS_PLANCHE: readonly string[] = [
   'interrupteur',
   'carte-sejour',
   'curseur',
-  'notifications',
-  'boutons',
+  'sidebar-flottante',
+  'nav-mobile-repliable',
   'questions-frequentes',
   'champ-email',
   'galerie-dome',

@@ -1,0 +1,265 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+/*
+  Deux rampes lues dans --ngs-p (0 à 1), chacune bornée puis adoucie (3t² − 2t³) :
+  e1 ouvre la carte jusqu'au plein écran (0 à 35 %), e2 range l'image en colonne (50 à 80 %).
+  Le titre plein écran apparaît de 20 à 35 %, s'efface de 50 à 62 % ; la fiche arrive de 72 à 92 %.
+*/
+.mvd {
+  --ngs-p: 0;
+  --a: clamp(0, var(--ngs-p) / 0.35, 1);
+  --e1: calc(var(--a) * var(--a) * (3 - 2 * var(--a)));
+  --b: clamp(0, (var(--ngs-p) - 0.5) / 0.3, 1);
+  --e2: calc(var(--b) * var(--b) * (3 - 2 * var(--b)));
+  --t-in: clamp(0, (var(--ngs-p) - 0.2) / 0.15, 1);
+  --t-out: clamp(0, (var(--ngs-p) - 0.5) / 0.12, 1);
+  --f: clamp(0, (var(--ngs-p) - 0.72) / 0.2, 1);
+  --f-e: calc(var(--f) * var(--f) * (3 - 2 * var(--f)));
+  --zoom-eff: var(--ngs-zoom);
+  --decal: 22px;
+  --sx: calc((100% - var(--ngs-largeur) * 1%) / 2);
+  --sy: calc((100% - var(--ngs-hauteur) * 1%) / 2);
+  --fin-g: 4%;
+  --fin-d: 52%;
+  --fin-h: 8%;
+  --fin-b: 8%;
+  position: relative;
+  width: 100%;
+  height: calc(var(--ngs-longueur) * 100svh);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.mvd[data-cote='droite'] {
+  --fin-g: 52%;
+  --fin-d: 4%;
+}
+.mvd__scene {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  container-type: size;
+}
+/* Cadre de l'image : une fenêtre (clip-path) qui s'ouvre puis se range, sans toucher à l'image. */
+.mvd__cadre {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(
+    calc(var(--sy) * (1 - var(--e1)) + var(--fin-h) * var(--e2))
+      calc(var(--sx) * (1 - var(--e1)) + var(--fin-d) * var(--e2))
+      calc(var(--sy) * (1 - var(--e1)) + var(--fin-b) * var(--e2))
+      calc(var(--sx) * (1 - var(--e1)) + var(--fin-g) * var(--e2)) round
+      calc(var(--ngs-radius, 10px) * 2.4 * max(1 - var(--e1), var(--e2)))
+  );
+}
+.mvd__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(calc(1 + (var(--zoom-eff) - 1) * (1 - var(--e1)) * (1 - var(--e1))));
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+}
+.mvd__voile {
+  position: absolute;
+  inset: 0;
+  background: #0b0b0c;
+  opacity: calc(var(--ngs-voile) / 100 * var(--e1) * (1 - var(--e2)));
+}
+.mvd__plein {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 0 1.5rem;
+  text-align: center;
+  color: #ffffff;
+  pointer-events: none;
+  opacity: calc(var(--t-in) * (1 - var(--t-out)));
+  transform: translateY(calc((1 - var(--t-in)) * var(--decal)));
+}
+.mvd__plein-surtitre {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+.mvd__plein-titre {
+  margin: 0;
+  max-width: 18ch;
+  font-family: var(--ngs-font-family-titre, var(--ngs-font-family, Georgia, serif));
+  font-size: clamp(2.5rem, 1.2rem + 5.5cqi, 6rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  text-shadow: 0 2px 28px rgb(0 0 0 / 0.45);
+}
+.mvd__indice {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  z-index: 2;
+  translate: -50% 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  opacity: calc(1 - var(--e1) * 2);
+  pointer-events: none;
+}
+/* Fiche détail : du côté opposé à l'image ; sous 40 rem, sous l'image. */
+.mvd__fiche {
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: calc(var(--ngs-density, 1) * 14px);
+  overflow: auto;
+  padding: 0 clamp(1rem, 4cqi, 4rem);
+  opacity: var(--f-e);
+  transform: translateX(calc((1 - var(--f-e)) * var(--decal)));
+}
+.mvd[data-cote='gauche'] .mvd__fiche {
+  left: 52%;
+  right: 0;
+}
+.mvd[data-cote='droite'] .mvd__fiche {
+  left: 0;
+  right: 52%;
+}
+.mvd[data-fin='non'] .mvd__fiche {
+  visibility: hidden;
+}
+.mvd__surtitre {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ngs-color-text-muted, #5f5f66);
+}
+.mvd__titre {
+  margin: 0;
+  font-family: var(--ngs-font-family-titre, var(--ngs-font-family, Georgia, serif));
+  font-size: clamp(1.75rem, 1rem + 2.6cqi, 3.5rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.mvd__sous-titre {
+  margin: 0;
+  font-style: italic;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: clamp(1rem, 0.8rem + 0.7cqi, 1.35rem);
+}
+.mvd__infos,
+.mvd__points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mvd__infos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.mvd__info {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--ngs-color-border, #d4d4d8);
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+.mvd__texte {
+  margin: 0;
+  max-width: 46ch;
+  line-height: 1.6;
+  color: var(--ngs-color-text-muted, #5f5f66);
+}
+.mvd__points {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 46ch;
+}
+.mvd__point {
+  position: relative;
+  padding-left: 1.4rem;
+  line-height: 1.5;
+}
+.mvd__point::before {
+  content: '';
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--ngs-color-action, #0b0b0c);
+}
+.mvd__action {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.4rem;
+  padding: calc(var(--ngs-density, 1) * 0.85rem) calc(var(--ngs-density, 1) * 1.6rem);
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.mvd__action:focus-visible {
+  outline: 3px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 3px;
+}
+.mvd__mention {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ngs-color-text-muted, #5f5f66);
+}
+@container (max-width: 40rem) {
+  .mvd__cadre {
+    --fin-g: 4%;
+    --fin-d: 4%;
+    --fin-h: 4%;
+    --fin-b: 52%;
+  }
+  .mvd[data-cote] .mvd__fiche {
+    top: 52%;
+    bottom: 4%;
+    left: 0;
+    right: 0;
+    justify-content: flex-start;
+    padding-top: 1rem;
+  }
+}
+:host(.ngs-sans-animation) .mvd {
+  --decal: 0px;
+  --zoom-eff: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mvd {
+    --decal: 0px;
+    --zoom-eff: 1;
+  }
+}

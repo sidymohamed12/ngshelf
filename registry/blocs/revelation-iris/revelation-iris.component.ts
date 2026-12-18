@@ -63,6 +63,10 @@ export class RevelationIrisComponent {
   readonly douceur = input(90, { transform: numberAttribute });
   /** Coins arrondis de la zone épinglée (rayon du design). */
   readonly arrondi = input(false, { transform: booleanAttribute });
+  /** Fond derrière le titre : `aucun` (texte clair ombré directement sur l'image), `surface`, `action`, `sombre` ou `clair`. */
+  readonly fondTitre = input<'aucun' | 'surface' | 'action' | 'sombre' | 'clair'>('sombre');
+  /** Opacité du fond du titre, de 0 à 100 (sans effet avec `aucun`). */
+  readonly opaciteFond = input(60, { transform: numberAttribute });
   /** Lissage de la progression (0,01 : quasi instantané). */
   readonly lissage = input(0.14, { transform: numberAttribute });
   /** `defilement` : la progression suit le défilement ; `manuel` : elle vaut `progression` (aperçu, capture, démonstration). */

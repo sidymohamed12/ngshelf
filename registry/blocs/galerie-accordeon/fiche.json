@@ -1,11 +1,11 @@
 {
-  "usage": "<ngs-galerie-accordeon\n  libelle=\"Quatre ambiances\"\n  [elements]=\"elements\"\n  [indexInitial]=\"1\"\n  orientation=\"horizontal\"\n  [hauteur]=\"460\"\n/>\n\n// elements : { image, legende?, alt? }[]\nelements = [\n  { image: '/images/dunes.webp', legende: 'Dunes', alt: 'Dunes au coucher du soleil.' },\n];",
+  "usage": "<ngs-galerie-accordeon\n  libelle=\"Quatre ambiances\"\n  [elements]=\"elements\"\n  [indexInitial]=\"1\"\n  orientation=\"horizontal\"\n  [hauteur]=\"460\"\n/>\n\n// elements : { image, legende?, sousTitre?, alt? }[]\nelements = [\n  { image: '/images/dunes.webp', legende: 'Dunes', alt: 'Dunes au coucher du soleil.' },\n];",
   "api": [
     {
       "nom": "elements",
       "type": "input.required<readonly ElementGalerieAccordeon[]>()",
       "defaut": "—",
-      "role": "Les images : image (adresse), legende et alt facultatifs. Sans alt, la légende sert de texte alternatif."
+      "role": "Les images : image (adresse), legende, sousTitre et alt facultatifs. Sans alt, la légende sert de texte alternatif."
     },
     {
       "nom": "libelle",
@@ -66,6 +66,36 @@
       "type": "input<boolean>()",
       "defaut": "true",
       "role": "Panneaux fermés en nuances de gris (ils restent assombris)."
+    },
+    {
+      "nom": "fondLegende",
+      "type": "input<'aucun' | 'action' | 'sombre' | 'clair'>()",
+      "defaut": "'sombre'",
+      "role": "Fond de la légende du panneau ouvert. « aucun » : pas de plaque, texte clair ombré posé sur l’image."
+    },
+    {
+      "nom": "opaciteLegende",
+      "type": "input<number>()",
+      "defaut": "70",
+      "role": "Opacité du fond de la légende, de 0 à 100 (sans effet avec « aucun »)."
+    },
+    {
+      "nom": "tailleTexte",
+      "type": "input<number>()",
+      "defaut": "100",
+      "role": "Taille des légendes, des titres verticaux et des sous-titres, en % de leur taille de base. Les textes ne dépassent jamais 80 % de leur panneau."
+    },
+    {
+      "nom": "titresVerticaux",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "Panneaux fermés : la légende s’écrit en vertical le long de la bande (horizontale en orientation verticale) et se redresse à l’ouverture."
+    },
+    {
+      "nom": "sousTitres",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "Affiche, sous la légende du panneau ouvert, le sousTitre des éléments qui en ont un."
     },
     {
       "nom": "animations",

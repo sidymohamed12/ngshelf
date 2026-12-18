@@ -26,8 +26,6 @@ describe('CarrouselTemoignagesComponent', () => {
     logos()
       .find((b) => b.getAttribute('aria-pressed') === 'true')
       ?.textContent?.trim();
-  const bouton = (libelle: string): HTMLButtonElement | null =>
-    racine.querySelector<HTMLButtonElement>(`button[aria-label="${libelle}"]`);
   const scene = (): HTMLElement =>
     racine.querySelector<HTMLElement>('[role="group"]') as HTMLElement;
 
@@ -102,14 +100,12 @@ describe('CarrouselTemoignagesComponent', () => {
     expect(avecBouton).toEqual([false, true, false, false, false, true]);
   });
 
-  it('passe au suivant et au précédent avec les boutons, et boucle aux extrémités', async () => {
-    await monter();
-    bouton('Témoignage précédent')?.click();
-    await fixture.whenStable();
-    expect(logoActif()).toBe('Foxtrot');
-    bouton('Témoignage suivant')?.click();
-    await fixture.whenStable();
-    expect(logoActif()).toBe('Alpha');
+  it('n’a ni bouton Précédent, Suivant ni Pause', async () => {
+    await monter({ lectureAuto: true });
+    const libelles = [...racine.querySelectorAll('button')].map((b) =>
+      b.getAttribute('aria-label'),
+    );
+    expect(libelles.some((l) => /précédent|suivant|pause|relancer/i.test(l ?? ''))).toBe(false);
   });
 
   it('suit les flèches gauche et droite du clavier', async () => {
@@ -124,7 +120,7 @@ describe('CarrouselTemoignagesComponent', () => {
 
   it('repositionne sans transition la carte qui traverse la scène en bouclant', async () => {
     await monter();
-    bouton('Témoignage précédent')?.click();
+    scene().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', cancelable: true }));
     await fixture.whenStable();
     expect(cartes().some((c) => c.getAttribute('data-saut') === 'true')).toBe(true);
   });
@@ -171,21 +167,6 @@ describe('CarrouselTemoignagesComponent', () => {
       expect(logoActif()).toBe('Charlie');
     });
 
-    it('s’arrête avec le bouton Pause et reprend avec le même bouton', async () => {
-      vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
-      await monter({ lectureAuto: true, dureeAffichage: DUREE_S });
-      bouton('Mettre le défilement en pause')?.click();
-      await fixture.whenStable();
-      vi.advanceTimersByTime(DUREE_S * 2000);
-      expect(logoActif()).toBe('Alpha');
-      expect(bouton('Relancer le défilement')?.getAttribute('aria-pressed')).toBe('true');
-      bouton('Relancer le défilement')?.click();
-      await fixture.whenStable();
-      vi.advanceTimersByTime(DUREE_S * 1000);
-      await fixture.whenStable();
-      expect(logoActif()).toBe('Bravo');
-    });
-
     it('se met en pause au survol', async () => {
       vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
       await monter({ lectureAuto: true, dureeAffichage: DUREE_S });
@@ -201,7 +182,7 @@ describe('CarrouselTemoignagesComponent', () => {
       expect(logoActif()).toBe('Bravo');
     });
 
-    it('ne tourne pas quand les animations sont coupées, et n’a alors pas de bouton Pause', async () => {
+    it('ne tourne pas quand les animations sont coupées', async () => {
       vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
       await monter({ lectureAuto: true, animations: false, dureeAffichage: DUREE_S });
       vi.advanceTimersByTime(DUREE_S * 3000);
@@ -212,14 +193,9 @@ describe('CarrouselTemoignagesComponent', () => {
     it('annonce les changements (aria-live) seulement quand la lecture est arrêtée', async () => {
       await monter({ lectureAuto: true });
       expect(scene().getAttribute('aria-live')).toBe('off');
-      bouton('Mettre le défilement en pause')?.click();
+      (scene().parentElement as HTMLElement).dispatchEvent(new Event('pointerenter'));
       await fixture.whenStable();
       expect(scene().getAttribute('aria-live')).toBe('polite');
-    });
-
-    it('n’affiche pas le bouton Pause sans lecture automatique', async () => {
-      await monter({ lectureAuto: false });
-      expect(bouton('Mettre le défilement en pause')).toBeNull();
     });
   });
 });

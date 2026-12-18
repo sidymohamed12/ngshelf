@@ -16,7 +16,7 @@
     {
       "nom": "ouvert",
       "type": "model<boolean>()",
-      "defaut": "true",
+      "defaut": "false",
       "role": "true : menu déployé en liste ; false : replié en barre d’icônes. Échap replie ; choisir une ligne replie aussi."
     },
     {

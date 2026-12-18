@@ -34,7 +34,9 @@ export type CleImages =
   | 'revelation-iris'
   | 'carrousel-temoignages'
   | 'hero-grille-defilante'
-  | 'galerie-incurvee';
+  | 'galerie-incurvee'
+  | 'media-vers-detail'
+  | 'texte-revele-cartes';
 
 const PHOTO = (numero: number): string => `Photographie de démonstration ${numero}`;
 
@@ -94,6 +96,10 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   ),
   'media-extensible': externes([picsum(1043, 1600, 900)]),
   'revelation-iris': externes([picsum(1018, 1920, 1080)]),
+  'media-vers-detail': externes([picsum(1043, 1920, 1280)]),
+  'texte-revele-cartes': externes(
+    [1011, 1016, 1019, 1025, 1036, 1024].map((id) => picsum(id, 800, 1000)),
+  ),
   'hero-grille-defilante': externes(
     [
       '1755331039789-7e5680e26e8f',
@@ -170,6 +176,15 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'mur-images': locales(HUIT),
   'media-extensible': locales(['or-chaud']),
   'revelation-iris': locales(['crepuscule']),
+  'media-vers-detail': locales(['nuit-bleue']),
+  'texte-revele-cartes': locales([
+    'aube-ocre',
+    'rose-poudre',
+    'foret-verte',
+    'nuit-bleue',
+    'or-chaud',
+    'crepuscule',
+  ]),
   'hero-grille-defilante': locales(HUIT),
   'galerie-incurvee': locales(HUIT),
   'carrousel-temoignages': portraitsLocaux(),

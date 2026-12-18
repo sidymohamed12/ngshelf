@@ -131,6 +131,33 @@ describe('GalerieAccordeonComponent', () => {
     expect(racine.querySelector('img')?.getAttribute('alt')).toBe('Image a');
   });
 
+  it('écrit la légende en vertical sur les panneaux fermés, sauf si on le retire', async () => {
+    await monter();
+    expect(racine.querySelectorAll('[aria-hidden="true"]')).toHaveLength(5);
+    fixture.componentRef.setInput('titresVerticaux', false);
+    await fixture.whenStable();
+    expect(racine.querySelectorAll('[aria-hidden="true"]')).toHaveLength(0);
+  });
+
+  it('règle le fond et l’opacité de la légende', async () => {
+    await monter();
+    const liste = racine.querySelector<HTMLElement>('ul');
+    expect(liste?.getAttribute('data-fond')).toBe('sombre');
+    fixture.componentRef.setInput('fondLegende', 'aucun');
+    fixture.componentRef.setInput('opaciteLegende', 30);
+    await fixture.whenStable();
+    expect(liste?.getAttribute('data-fond')).toBe('aucun');
+    expect(liste?.style.getPropertyValue('--ngs-opacite-legende')).toBe('30');
+  });
+
+  it('affiche le sous-titre d’un élément seulement si on le demande', async () => {
+    await monter({ elements: [{ image: 'images/a.svg', legende: 'A', sousTitre: 'Une phrase' }] });
+    expect(racine.textContent).toContain('Une phrase');
+    fixture.componentRef.setInput('sousTitres', false);
+    await fixture.whenStable();
+    expect(racine.textContent).not.toContain('Une phrase');
+  });
+
   it('s’empile quand le bloc devient étroit, quelle que soit l’orientation demandée', async () => {
     await monter({ orientation: 'horizontal' });
     const liste = racine.querySelector('ul');

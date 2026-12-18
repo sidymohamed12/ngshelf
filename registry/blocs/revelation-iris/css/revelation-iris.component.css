@@ -89,22 +89,50 @@
   display: grid;
   gap: calc(var(--ngs-density, 1) * 12px);
   justify-items: center;
-  max-width: min(100%, 34rem);
+  max-width: min(100%, 56rem);
   padding: calc(var(--ngs-density, 1) * 24px) calc(var(--ngs-density, 1) * 32px);
   border-radius: calc(var(--ngs-radius, 10px) * 1.4);
-  background: color-mix(in srgb, var(--ngs-color-surface, #ffffff) 84%, transparent);
+  --pf: var(--ngs-color-surface, #ffffff);
+  --pt: var(--ngs-color-text, #0b0b0c);
+  --pd: var(--ngs-color-text-muted, #5f5f66);
+  --po: none;
+  background: color-mix(in srgb, var(--pf) calc(var(--ngs-opacite-fond, 60) * 1%), transparent);
+  text-shadow: var(--po);
+}
+.iris__plaque[data-fond='action'] {
+  --pf: var(--ngs-color-action, #0b0b0c);
+  --pt: var(--ngs-color-on-action, #ffffff);
+  --pd: var(--ngs-color-on-action, #ffffff);
+}
+.iris__plaque[data-fond='sombre'] {
+  --pf: #111114;
+  --pt: #ffffff;
+  --pd: #d4d4d8;
+}
+.iris__plaque[data-fond='clair'] {
+  --pf: #ffffff;
+  --pt: #0b0b0c;
+  --pd: #5f5f66;
+}
+/* Sans fond : le texte est posé directement sur l'image, clair et ombré pour rester lisible. */
+.iris__plaque[data-fond='aucun'] {
+  --pf: transparent;
+  --pt: #ffffff;
+  --pd: #f4f4f5;
+  --po: 0 1px 2px rgb(0 0 0 / 0.55), 0 2px 24px rgb(0 0 0 / 0.45);
+  background: none;
 }
 .iris__surtitre {
   margin: 0;
-  color: var(--ngs-color-text-muted, #5f5f66);
+  color: var(--pd);
   font-size: 0.65rem;
   letter-spacing: 0.32em;
   text-transform: uppercase;
 }
 .iris__titre {
   margin: 0;
-  color: var(--ngs-color-text, #0b0b0c);
-  font-size: clamp(1.75rem, 1.2rem + 2cqi, 2.6rem);
+  color: var(--pt);
+  font-size: clamp(2.5rem, 1.2rem + 5cqi, 5.25rem);
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.12;

@@ -20,7 +20,7 @@
   padding: calc(var(--ngs-density, 1) * 16px);
 }
 
-/* ───── Panneau : carrousel, commandes, logos ───── */
+/* ───── Panneau : carrousel, logos ───── */
 .temoignages__panneau {
   display: grid;
   gap: calc(var(--ngs-density, 1) * 20px);
@@ -143,34 +143,6 @@
   cursor: pointer;
 }
 
-/* ───── Commandes ───── */
-.temoignages__commandes {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: calc(var(--ngs-density, 1) * 8px);
-}
-.temoignages__commande {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--ngs-color-surface, #ffffff);
-  color: var(--ngs-color-text, #0b0b0c);
-  box-shadow: inset 0 0 0 1.5px var(--ngs-color-border, #8a8a93);
-  cursor: pointer;
-  transition:
-    background-color var(--ngs-duration, 160ms),
-    color var(--ngs-duration, 160ms);
-}
-.temoignages__commande:hover {
-  background: var(--ngs-color-action, #0b0b0c);
-  color: var(--ngs-color-on-action, #ffffff);
-}
-
 /* ───── Logos ───── */
 .temoignages__logos {
   display: grid;
@@ -279,14 +251,12 @@
 }
 
 /* Animations coupées : par l'entrée « animations », par .ngs-sans-animation, ou par le système */
-:host(.ngs-sans-animation)
-  :is(.temoignages__carte, .temoignages__legende, .temoignages__commande, .temoignages__logo) {
+:host(.ngs-sans-animation) :is(.temoignages__carte, .temoignages__legende, .temoignages__logo) {
   transition: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .temoignages__carte,
   .temoignages__legende,
-  .temoignages__commande,
   .temoignages__logo {
     transition: none;
   }

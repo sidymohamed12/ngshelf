@@ -1,0 +1,83 @@
+{
+  "usage": "<ngs-media-vers-detail\n  src=\"/images/formation.webp\"\n  alt=\"Un cockpit vu de l’intérieur.\"\n  surtitre=\"01 · Sécurité\"\n  titre=\"Sensibilisation Sécurité\"\n  sousTitre=\"Comprendre les risques, agir juste.\"\n  [infos]=\"['7 modules', '6 h', 'Français']\"\n  texte=\"Un parcours court pour acquérir les bons réflexes.\"\n  [points]=\"['Repérer les situations à risque', 'Appliquer les procédures']\"\n  action=\"Accéder à la formation\"\n  lienAction=\"/formations/securite\"\n  mention=\"Accès gratuit pour les agents.\"\n  indice=\"Défiler\"\n/>",
+  "api": [
+    {
+      "nom": "src / alt",
+      "type": "input.required<string>() / input<string>()",
+      "defaut": "— / ''",
+      "role": "Adresse de l’image et son texte alternatif (vide si décorative)."
+    },
+    {
+      "nom": "titre / niveauTitre / surtitre",
+      "type": "input.required<string>() / input<1 | 2>() / input<string>()",
+      "defaut": "— / 2 / ''",
+      "role": "Titre (h2 par défaut, h1 si le bloc ouvre la page) et petite ligne au-dessus. Le titre est aussi affiché en grand sur l’image pendant l’ouverture (masqué aux lecteurs d’écran)."
+    },
+    {
+      "nom": "sousTitre / infos / texte / points",
+      "type": "input<string>() / input<readonly string[]>() / input<string>() / input<readonly string[]>()",
+      "defaut": "'' / [] / '' / []",
+      "role": "Contenu de la fiche détail : sous-titre en italique, pastilles, paragraphe et liste à puces. Ce qui est vide n’est pas affiché."
+    },
+    {
+      "nom": "action / lienAction / mention",
+      "type": "input<string>() / input<string>() / input<string>()",
+      "defaut": "'' / '#' / ''",
+      "role": "Bouton de la fiche, son lien, et petite mention dessous."
+    },
+    {
+      "nom": "indice",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Indice en bas de l’écran au départ, par exemple « Défiler » ; il s’efface à l’ouverture."
+    },
+    {
+      "nom": "cote",
+      "type": "input<'gauche' | 'droite'>()",
+      "defaut": "'gauche'",
+      "role": "Côté où l’image se range ; la fiche prend l’autre. Sous 40 rem de large, l’image passe au-dessus de la fiche."
+    },
+    {
+      "nom": "longueur",
+      "type": "input<number>()",
+      "defaut": "5",
+      "role": "Longueur du défilement de la section en hauteurs d’écran : plus c’est grand, plus l’enchaînement est lent."
+    },
+    {
+      "nom": "largeurDepart / hauteurDepart",
+      "type": "input<number>()",
+      "defaut": "42 / 58",
+      "role": "Taille de la carte image au départ, en pourcentage de l’écran."
+    },
+    {
+      "nom": "zoomDepart",
+      "type": "input<number>()",
+      "defaut": "1.25",
+      "role": "Zoom de l’image au départ (1 = aucun) ; elle se dézoome à l’ouverture."
+    },
+    {
+      "nom": "voile",
+      "type": "input<number>()",
+      "defaut": "45",
+      "role": "Opacité du voile sombre qui rend le grand titre lisible sur toute image, de 0 à 100."
+    },
+    {
+      "nom": "lissage",
+      "type": "input<number>()",
+      "defaut": "0.14",
+      "role": "Lissage de la progression (0,01 : quasi instantané)."
+    },
+    {
+      "nom": "pilotage / progression",
+      "type": "input<'defilement' | 'manuel'>() / input<number>()",
+      "defaut": "'defilement' / 0",
+      "role": "`manuel` fixe la progression (0 à 1) à `progression` : aperçu, capture, démonstration."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : pas de lissage ni de zoom (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

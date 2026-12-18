@@ -1,0 +1,55 @@
+<section
+  #racine
+  class="tgl"
+  [attr.aria-labelledby]="id"
+  [style.--ngs-longueur]="pilotage() === 'manuel' ? 1 : longueur()"
+  [style.--ngs-amplitude]="amplitude()"
+  [style.--ngs-reduction]="reduction() / 100"
+  [style.--ngs-taille]="tailleTitre() / 100"
+  [style.--ngs-accent]="couleurAccent() || null"
+>
+  <div #scene class="tgl__scene">
+    <div class="tgl__titre-zone">
+      @if (niveauTitre() === 1) {
+        <h1 class="tgl__titre" [id]="id">
+          @for (ligne of lignes(); track $index; let dernier = $last) {
+            <span class="tgl__ligne" [attr.data-accent]="dernier && lignes().length > 1">{{
+              ligne
+            }}</span>
+          }
+        </h1>
+      } @else {
+        <h2 class="tgl__titre" [id]="id">
+          @for (ligne of lignes(); track $index; let dernier = $last) {
+            <span class="tgl__ligne" [attr.data-accent]="dernier && lignes().length > 1">{{
+              ligne
+            }}</span>
+          }
+        </h2>
+      }
+    </div>
+    <div class="tgl__mur">
+      @for (rangee of rangees(); track $index; let i = $index) {
+        <div class="tgl__rangee" [attr.data-sens]="i % 2 === 0 ? 'avant' : 'arriere'">
+          <ul class="tgl__piste">
+            @for (copie of copies; track copie) {
+              @for (logo of rangee; track $index) {
+                <li class="tgl__logo" [attr.aria-hidden]="copie > 0 ? 'true' : null">
+                  <img
+                    class="tgl__image"
+                    [src]="logo.src"
+                    [alt]="copie === 0 ? logo.alt : ''"
+                    draggable="false"
+                  />
+                </li>
+              }
+            }
+          </ul>
+        </div>
+      }
+    </div>
+    @if (legende()) {
+      <p class="tgl__legende">{{ legende() }}</p>
+    }
+  </div>
+</section>

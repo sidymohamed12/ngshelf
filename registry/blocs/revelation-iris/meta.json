@@ -23,17 +23,31 @@
     {
       "nom": "pilotage",
       "genre": "choix",
-      "libelle": { "fr": "Pilotage" },
+      "libelle": {
+        "fr": "Pilotage"
+      },
       "options": [
-        { "valeur": "defilement", "libelle": { "fr": "Défilement" } },
-        { "valeur": "manuel", "libelle": { "fr": "Manuel" } }
+        {
+          "valeur": "defilement",
+          "libelle": {
+            "fr": "Défilement"
+          }
+        },
+        {
+          "valeur": "manuel",
+          "libelle": {
+            "fr": "Manuel"
+          }
+        }
       ],
       "defaut": "defilement"
     },
     {
       "nom": "progression",
       "genre": "nombre",
-      "libelle": { "fr": "Progression (pilotage manuel)" },
+      "libelle": {
+        "fr": "Progression (pilotage manuel)"
+      },
       "min": 0,
       "max": 1,
       "pas": 0.05,
@@ -42,7 +56,9 @@
     {
       "nom": "longueur",
       "genre": "nombre",
-      "libelle": { "fr": "Longueur du défilement" },
+      "libelle": {
+        "fr": "Longueur du défilement"
+      },
       "min": 2,
       "max": 5,
       "pas": 0.5,
@@ -51,7 +67,9 @@
     {
       "nom": "hauteur",
       "genre": "nombre",
-      "libelle": { "fr": "Hauteur de la zone épinglée" },
+      "libelle": {
+        "fr": "Hauteur de la zone épinglée"
+      },
       "min": 60,
       "max": 100,
       "pas": 5,
@@ -61,7 +79,9 @@
     {
       "nom": "zoomDepart",
       "genre": "nombre",
-      "libelle": { "fr": "Zoom de l'image au départ" },
+      "libelle": {
+        "fr": "Zoom de l'image au départ"
+      },
       "min": 1,
       "max": 2.4,
       "pas": 0.1,
@@ -70,7 +90,9 @@
     {
       "nom": "douceur",
       "genre": "nombre",
-      "libelle": { "fr": "Douceur du bord du disque" },
+      "libelle": {
+        "fr": "Douceur du bord du disque"
+      },
       "min": 0,
       "max": 200,
       "pas": 10,
@@ -80,8 +102,62 @@
     {
       "nom": "arrondi",
       "genre": "interrupteur",
-      "libelle": { "fr": "Coins arrondis" },
+      "libelle": {
+        "fr": "Coins arrondis"
+      },
       "defaut": false
+    },
+    {
+      "nom": "fondTitre",
+      "genre": "choix",
+      "libelle": {
+        "fr": "Fond du titre"
+      },
+      "options": [
+        {
+          "valeur": "aucun",
+          "libelle": {
+            "fr": "Aucun"
+          }
+        },
+        {
+          "valeur": "surface",
+          "libelle": {
+            "fr": "Surface"
+          }
+        },
+        {
+          "valeur": "action",
+          "libelle": {
+            "fr": "Action"
+          }
+        },
+        {
+          "valeur": "sombre",
+          "libelle": {
+            "fr": "Sombre"
+          }
+        },
+        {
+          "valeur": "clair",
+          "libelle": {
+            "fr": "Clair"
+          }
+        }
+      ],
+      "defaut": "sombre"
+    },
+    {
+      "nom": "opaciteFond",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Opacité du fond du titre"
+      },
+      "min": 0,
+      "max": 100,
+      "pas": 5,
+      "unite": "%",
+      "defaut": 60
     }
   ],
   "rendu": "grand-ecran",

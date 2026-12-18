@@ -23,17 +23,31 @@
     {
       "nom": "pilotage",
       "genre": "choix",
-      "libelle": { "fr": "Pilotage" },
+      "libelle": {
+        "fr": "Pilotage"
+      },
       "options": [
-        { "valeur": "defilement", "libelle": { "fr": "Défilement" } },
-        { "valeur": "manuel", "libelle": { "fr": "Manuel" } }
+        {
+          "valeur": "defilement",
+          "libelle": {
+            "fr": "Défilement"
+          }
+        },
+        {
+          "valeur": "manuel",
+          "libelle": {
+            "fr": "Manuel"
+          }
+        }
       ],
       "defaut": "defilement"
     },
     {
       "nom": "progression",
       "genre": "nombre",
-      "libelle": { "fr": "Progression (pilotage manuel)" },
+      "libelle": {
+        "fr": "Progression (pilotage manuel)"
+      },
       "min": 0,
       "max": 1,
       "pas": 0.05,
@@ -42,7 +56,9 @@
     {
       "nom": "largeurDepart",
       "genre": "nombre",
-      "libelle": { "fr": "Largeur du cadre au départ" },
+      "libelle": {
+        "fr": "Largeur du cadre au départ"
+      },
       "min": 30,
       "max": 70,
       "pas": 2,
@@ -52,7 +68,9 @@
     {
       "nom": "hauteurDepart",
       "genre": "nombre",
-      "libelle": { "fr": "Hauteur du cadre au départ" },
+      "libelle": {
+        "fr": "Hauteur du cadre au départ"
+      },
       "min": 40,
       "max": 80,
       "pas": 2,
@@ -62,7 +80,9 @@
     {
       "nom": "zoomDepart",
       "genre": "nombre",
-      "libelle": { "fr": "Zoom de l'image au départ" },
+      "libelle": {
+        "fr": "Zoom de l'image au départ"
+      },
       "min": 1,
       "max": 2,
       "pas": 0.05,
@@ -71,11 +91,111 @@
     {
       "nom": "voile",
       "genre": "nombre",
-      "libelle": { "fr": "Voile sous le contenu" },
+      "libelle": {
+        "fr": "Voile sous le contenu"
+      },
       "min": 0,
       "max": 1,
       "pas": 0.05,
       "defaut": 0.55
+    },
+    {
+      "nom": "tailleTitre",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Taille du titre"
+      },
+      "min": 60,
+      "max": 200,
+      "pas": 10,
+      "unite": "%",
+      "defaut": 100
+    },
+    {
+      "nom": "tailleTexte",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Taille du texte"
+      },
+      "min": 60,
+      "max": 200,
+      "pas": 10,
+      "unite": "%",
+      "defaut": 100
+    },
+    {
+      "nom": "tailleBouton",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Taille du bouton"
+      },
+      "min": 60,
+      "max": 200,
+      "pas": 10,
+      "unite": "%",
+      "defaut": 100
+    },
+    {
+      "nom": "fondTitre",
+      "genre": "choix",
+      "libelle": {
+        "fr": "Fond du titre"
+      },
+      "options": [
+        {
+          "valeur": "aucun",
+          "libelle": {
+            "fr": "Aucun"
+          }
+        },
+        {
+          "valeur": "clair",
+          "libelle": {
+            "fr": "Clair"
+          }
+        },
+        {
+          "valeur": "sombre",
+          "libelle": {
+            "fr": "Sombre"
+          }
+        },
+        {
+          "valeur": "action",
+          "libelle": {
+            "fr": "Action"
+          }
+        }
+      ],
+      "defaut": "clair"
+    },
+    {
+      "nom": "opaciteFond",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Opacité du fond du titre"
+      },
+      "min": 0,
+      "max": 100,
+      "pas": 5,
+      "unite": "%",
+      "defaut": 70
+    },
+    {
+      "nom": "afficherSousTitre",
+      "genre": "interrupteur",
+      "libelle": {
+        "fr": "Sous-titre de fin de course"
+      },
+      "defaut": true
+    },
+    {
+      "nom": "afficherBouton",
+      "genre": "interrupteur",
+      "libelle": {
+        "fr": "Bouton de fin de course"
+      },
+      "defaut": true
     }
   ],
   "rendu": "grand-ecran",

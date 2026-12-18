@@ -1,0 +1,77 @@
+{
+  "usage": "<ngs-titre-geant-logos\n  titre=\"Ils nous&#10;font&#10;confiance\"\n  [logos]=\"[\n    { src: '/logos/atlas.svg', alt: 'Atlas' },\n    { src: '/logos/borea.svg', alt: 'Boréa' },\n    { src: '/logos/cap.svg', alt: 'Cap Vert' },\n    { src: '/logos/delta.svg', alt: 'Delta' },\n  ]\"\n  legende=\"Plus de cent partenaires nous suivent depuis 2010.\"\n  [rangs]=\"2\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre géant ; une ligne par retour à la ligne (`\\n`), la dernière en couleur d’action. h2 par défaut, h1 si le bloc ouvre la page."
+    },
+    {
+      "nom": "logos",
+      "type": "input.required<readonly LogoTitreGeant[]>()",
+      "defaut": "—",
+      "role": "Logos des partenaires, `{ src, alt }`, répartis à tour de rôle sur les rangées. Les copies qui assurent la boucle sont cachées aux lecteurs d’écran."
+    },
+    {
+      "nom": "couleurAccent",
+      "type": "input<string>()",
+      "defaut": "'#f97316'",
+      "role": "Couleur de la dernière ligne du titre (n’importe quelle couleur CSS) ; orange par défaut, vide : couleur d’action du design."
+    },
+    {
+      "nom": "legende",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase qui apparaît sous les logos à la fin ; vide pour la masquer."
+    },
+    {
+      "nom": "rangs",
+      "type": "input<number>()",
+      "defaut": "2",
+      "role": "Nombre de rangées de logos (1 à 3), qui glissent en sens opposés."
+    },
+    {
+      "nom": "amplitude",
+      "type": "input<number>()",
+      "defaut": "20",
+      "role": "Glissement des rangées pendant la section, en pourcentage de leur largeur."
+    },
+    {
+      "nom": "reduction",
+      "type": "input<number>()",
+      "defaut": "60",
+      "role": "De combien le titre rétrécit en montant, de 0 à 90 (en %)."
+    },
+    {
+      "nom": "tailleTitre",
+      "type": "input<number>()",
+      "defaut": "100",
+      "role": "Taille du titre au départ, en pourcentage de la taille par défaut."
+    },
+    {
+      "nom": "longueur",
+      "type": "input<number>()",
+      "defaut": "3",
+      "role": "Longueur du défilement de la section en hauteurs d’écran."
+    },
+    {
+      "nom": "lissage",
+      "type": "input<number>()",
+      "defaut": "0.14",
+      "role": "Lissage de la progression (0,01 : quasi instantané)."
+    },
+    {
+      "nom": "pilotage / progression",
+      "type": "input<'defilement' | 'manuel'>() / input<number>()",
+      "defaut": "'defilement' / 0",
+      "role": "`manuel` fixe la progression (0 à 1) à `progression` : aperçu, capture, démonstration."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : pas de lissage ni de décalage (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

@@ -34,10 +34,7 @@ const TEMOINS: readonly { readonly piece: PieceVitrine; readonly ratio: string }
     ratio: '520 / 90',
   },
   { piece: { slug: 'champ-email', categorie: 'composant', type: 'champ' }, ratio: '520 / 120' },
-  {
-    piece: { slug: 'notifications', categorie: 'composant', type: 'notification' },
-    ratio: '520 / 110',
-  },
+  { piece: { slug: 'curseur', categorie: 'composant', type: 'champ' }, ratio: '520 / 110' },
 ];
 
 /**

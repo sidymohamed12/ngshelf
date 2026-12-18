@@ -6,7 +6,7 @@ import { IconeComponent } from '@shared/components/icone/icone.component';
 import { PieceVitrineComponent } from '@shared/components/piece-vitrine/piece-vitrine.component';
 import { PIECES_APESANTEUR } from '../a-propos.donnees';
 
-/** Hero : le titre, deux actions, cinq vraies pièces du catalogue « en apesanteur » et trois faits. */
+/** Hero : le titre, deux actions, quatre vraies pièces du catalogue « en apesanteur » et trois faits. */
 @Component({
   selector: 'app-hero-a-propos',
   imports: [RouterLink, IconeComponent, PieceVitrineComponent],

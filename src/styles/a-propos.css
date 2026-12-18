@@ -98,13 +98,7 @@
       width: 17.5rem;
       z-index: 3;
     }
-    .ap-piece--boutons {
-      left: 3%;
-      top: 37%;
-      width: 15rem;
-      z-index: 1;
-    }
-    .ap-piece--notif {
+    .ap-piece--champ {
       left: 6%;
       bottom: 0;
       width: 19rem;
@@ -136,8 +130,7 @@
   }
   /* Sous 1024 px : trois pièces seulement, pour garder un hero court */
   @media (max-width: 63.99rem) {
-    .ap-piece--cal,
-    .ap-piece--boutons {
+    .ap-piece--cal {
       display: none;
     }
   }
@@ -222,44 +215,54 @@
     font-size: var(--text-lead);
     font-weight: 600;
   }
-  .ap-carres {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
-    gap: 8px;
-    margin-top: 0.75rem;
-  }
   @media (min-width: 64rem) {
+    /* Nombre et libellé en haut, répartition calée en bas de la tuile (qui s'étire sur deux rangées) */
     .ap-tuile--ressources {
-      align-content: space-between;
+      grid-template-rows: auto auto 1fr;
     }
-    .ap-tuile--ressources .ap-carres {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px;
+    .ap-tuile--ressources .ap-repartition {
+      align-self: end;
     }
   }
-  .ap-carres span {
-    aspect-ratio: 1;
-    border-radius: var(--radius-chip);
-    background: var(--cat);
+  /* Répartition par famille : une barre par famille, hauteur fixe quel que soit le nombre de ressources */
+  .ap-repartition {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
   }
-  .ap-legende {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 1rem;
-    margin: 0;
+  .ap-repartition li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.4rem 1rem;
+    align-items: baseline;
+  }
+  .ap-repartition__nom {
     font-size: var(--text-label);
+    font-weight: 600;
     color: var(--color-text-muted);
   }
-  .ap-legende span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
+  .ap-repartition__nombre {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-lead);
   }
-  .ap-legende i {
-    width: 0.6rem;
-    height: 0.6rem;
-    border-radius: 2px;
+  .ap-repartition__piste {
+    grid-column: 1 / -1;
+    height: 0.75rem;
+    border-radius: var(--radius-chip);
+    background: var(--color-canvas);
+    overflow: hidden;
+  }
+  .ap-repartition__piste i {
+    display: block;
+    width: max(var(--part), 0.75rem);
+    height: 100%;
+    border-radius: inherit;
     background: var(--cat);
+    transform-origin: 0 50%;
   }
   .ap-jetons {
     list-style: none;

@@ -56,6 +56,18 @@
       "role": "Coins arrondis de la zone épinglée, selon le rayon du design."
     },
     {
+      "nom": "fondTitre",
+      "type": "input<'aucun' | 'surface' | 'action' | 'sombre' | 'clair'>()",
+      "defaut": "'sombre'",
+      "role": "Fond derrière le titre. « aucun » : pas de plaque, le texte clair et ombré se pose directement sur l’image. « action » reprend la couleur d’action du design."
+    },
+    {
+      "nom": "opaciteFond",
+      "type": "input<number>()",
+      "defaut": "60",
+      "role": "Opacité du fond du titre, de 0 (transparent) à 100 (plein). Sans effet avec « aucun »."
+    },
+    {
       "nom": "lissage",
       "type": "input<number>()",
       "defaut": "0.14",

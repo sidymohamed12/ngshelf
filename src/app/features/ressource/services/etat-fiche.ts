@@ -70,8 +70,10 @@ export class EtatFiche {
   }
 
   #designInitial(fiche: FicheRessource): string {
-    const voulu = fiche.meta.designsMisEnAvant?.[0] ?? DESIGN_PAR_DEFAUT;
-    return fiche.designs.some((d) => d.slug === voulu) ? voulu : (fiche.designs[0]?.slug ?? voulu);
+    // Plus de choix de design dans la fiche : le socle est toujours Planche, la personnalisation passe par les réglages.
+    return fiche.designs.some((d) => d.slug === DESIGN_PAR_DEFAUT)
+      ? DESIGN_PAR_DEFAUT
+      : (fiche.designs[0]?.slug ?? DESIGN_PAR_DEFAUT);
   }
 
   readonly designActif = computed<DesignContrat | null>(() => {
@@ -148,11 +150,6 @@ export class EtatFiche {
       [nom]: valeur,
     });
     this.parametres.set(resolues);
-  }
-
-  choisirDesign(slug: string): void {
-    this.design.set(slug);
-    this.reglages.set({});
   }
 
   reinitialiser(): void {

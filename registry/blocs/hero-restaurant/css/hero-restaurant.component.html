@@ -1,15 +1,31 @@
-<section class="hero" [attr.aria-labelledby]="id">
+<section
+  class="hero"
+  [attr.aria-labelledby]="id"
+  [attr.data-disposition]="disposition()"
+  [style.--ngs-k-titre]="tailleTitre() / 100"
+>
   <div class="hero__cadre">
-    <img
-      class="hero__image"
-      [ngSrc]="image()"
-      [alt]="alt()"
-      fill
-      priority
-      sizes="(min-width: 1024px) 40vw, 90vw"
-    />
+    <div class="hero__photo">
+      <img
+        class="hero__image"
+        [ngSrc]="image()"
+        [alt]="alt()"
+        fill
+        priority
+        sizes="(min-width: 1024px) 40vw, 90vw"
+      />
+    </div>
+    @if (badge()) {
+      <p class="hero__badge">
+        <span class="hero__badge-point" aria-hidden="true"></span>
+        {{ badge() }}
+      </p>
+    }
   </div>
   <div class="hero__contenu">
+    @if (surtitre()) {
+      <p class="hero__surtitre">{{ surtitre() }}</p>
+    }
     @if (niveauTitre() === 1) {
       <h1 class="hero__titre" [id]="id">{{ titre() }}</h1>
     } @else {
@@ -18,11 +34,37 @@
     <p class="hero__texte">{{ texte() }}</p>
     <div class="hero__actions">
       @if (action()) {
-        <a class="hero__action" [routerLink]="routeAction()">{{ action() }}</a>
+        <a class="hero__action" [routerLink]="routeAction()"
+          >{{ action() }}
+          <svg
+            class="hero__fleche"
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
       }
       @if (lien()) {
         <a class="hero__lien" [routerLink]="routeLien()">{{ lien() }}</a>
       }
     </div>
+    @if (faits().length > 0) {
+      <dl class="hero__faits">
+        @for (fait of faits(); track $index) {
+          <div class="hero__fait">
+            <dt class="hero__fait-libelle">{{ fait.libelle }}</dt>
+            <dd class="hero__fait-valeur">{{ fait.valeur }}</dd>
+          </div>
+        }
+      </dl>
+    }
   </div>
 </section>

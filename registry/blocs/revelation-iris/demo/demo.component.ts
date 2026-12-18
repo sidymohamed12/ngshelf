@@ -25,6 +25,8 @@ import { RevelationIrisComponent } from '../revelation-iris.component';
         [zoomDepart]="contexte.nombre('zoomDepart', 1.6)"
         [douceur]="contexte.nombre('douceur', 90)"
         [arrondi]="contexte.booleen('arrondi', false)"
+        [fondTitre]="contexte.choix('fondTitre', fonds, 'sombre')"
+        [opaciteFond]="contexte.nombre('opaciteFond', 60)"
         [pilotage]="pilotage()"
         [progression]="progression()"
         [animations]="contexte.animations()"
@@ -33,6 +35,7 @@ import { RevelationIrisComponent } from '../revelation-iris.component';
   `,
 })
 export class DemoComponent {
+  protected readonly fonds = ['aucun', 'surface', 'action', 'sombre', 'clair'] as const;
   protected readonly image = imagesDemo('revelation-iris')[0] ?? { src: '', alt: '' };
   protected readonly contexte = inject(ApercuService);
   readonly #auto = creerProgressionAuto();

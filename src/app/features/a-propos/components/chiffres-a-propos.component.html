@@ -6,16 +6,15 @@
         <span data-compte>{{ compte.ressources }}</span>
       </p>
       <p class="ap-tuile__libelle">{{ t.chiffresRessources }}</p>
-      <div class="ap-carres" aria-hidden="true" data-ap-carres>
-        @for (classe of carres; track $index) {
-          <span [class]="classe"></span>
+      <ul class="ap-repartition" data-ap-repartition>
+        @for (ligne of repartition; track ligne.classe) {
+          <li [class]="ligne.classe" [style.--part]="ligne.part">
+            <span class="ap-repartition__nom">{{ ligne.libelle }}</span>
+            <span class="ap-repartition__nombre">{{ ligne.nombre }}</span>
+            <span class="ap-repartition__piste" aria-hidden="true"><i></i></span>
+          </li>
         }
-      </div>
-      <p class="ap-legende" data-ap-legende>
-        @for (ligne of legende; track ligne.classe) {
-          <span [class]="ligne.classe"><i></i>{{ ligne.texte }}</span>
-        }
-      </p>
+      </ul>
     </article>
     <article class="ap-tuile ap-tuile--tokens" data-ap-tuile>
       <p class="ap-tuile__nombre">

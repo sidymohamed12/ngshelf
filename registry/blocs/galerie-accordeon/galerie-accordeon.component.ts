@@ -17,6 +17,8 @@ import {
 export interface ElementGalerieAccordeon {
   readonly image: string;
   readonly legende?: string;
+  /** Ligne secondaire sous la légende du panneau ouvert. */
+  readonly sousTitre?: string;
   readonly alt?: string;
 }
 
@@ -55,6 +57,16 @@ export class GalerieAccordeonComponent {
   readonly declencheur = input<'survol' | 'clic'>('survol');
   readonly legendes = input(true, { transform: booleanAttribute });
   readonly nuancesDeGris = input(true, { transform: booleanAttribute });
+  /** Fond de la légende : `aucun` (texte clair ombré, posé sur l'image), `action`, `sombre` ou `clair`. */
+  readonly fondLegende = input<'aucun' | 'action' | 'sombre' | 'clair'>('sombre');
+  /** Opacité du fond de la légende, de 0 à 100 (sans effet avec `aucun`). */
+  readonly opaciteLegende = input(70, { transform: numberAttribute });
+  /** Taille des légendes et sous-titres, en % de leur taille de base (100 = taille de base). */
+  readonly tailleTexte = input(100, { transform: numberAttribute });
+  /** Dans les panneaux fermés, écrit la légende en vertical le long de la bande ; elle se redresse à l'ouverture. */
+  readonly titresVerticaux = input(true, { transform: booleanAttribute });
+  /** Affiche le sous-titre des éléments qui en ont un, sous la légende du panneau ouvert. */
+  readonly sousTitres = input(true, { transform: booleanAttribute });
   /** Inclinaison des panneaux fermés, en degrés. */
   readonly inclinaison = input(8, { transform: numberAttribute });
   /** Décalage de l'image dans les panneaux fermés (0 = aucun, 1 = fort). */

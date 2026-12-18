@@ -146,7 +146,7 @@ export function construireLivraisons(parametres: ParametresLivraison): Livraison
     fragments.set(meta.slug, {
       fichiers: fichiersVariante(fichiers, 'css', avecMotion).map(enAffiche),
     });
-    const slugDesign = meta.designsMisEnAvant?.[0] ?? DESIGN_PAR_DEFAUT;
+    const slugDesign = DESIGN_PAR_DEFAUT;
     const design = designs.find((d) => d.slug === slugDesign) ?? designs[0];
     if (design === undefined) throw new Error('aucun design dans le registre');
     for (const variante of ['tailwind', 'css'] as const) {

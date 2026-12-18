@@ -396,6 +396,8 @@
 
   /* ---------- Contrôle segmenté ---------- */
   .ngs-seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--radius-button); background: var(--color-surface); border: 1px solid var(--color-border); }
+  .ngs-seg--grille { display: flex; flex-wrap: wrap; }
+  .ngs-seg--grille .ngs-seg__btn { flex: 1 1 auto; }
   .ngs-seg__btn {
     display: inline-flex; align-items: center; gap: 0.4rem; min-height: 38px; min-width: 44px; padding: 0 0.7rem; justify-content: center;
     border: 0; border-radius: calc(var(--radius-button) - 3px); background: transparent; color: var(--color-text-muted);
@@ -420,8 +422,8 @@
   .ngs-chip[aria-pressed="true"] .ngs-chip__count, .ngs-chip[aria-current="page"] .ngs-chip__count { color: var(--color-on-cat); }
 
   /* ---------- Interrupteur du site ---------- */
-  .ngs-switch { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 44px; cursor: pointer; font-size: var(--text-small); font-weight: 540; }
-  .ngs-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .ngs-switch { position: relative; display: inline-flex; align-items: center; gap: 0.75rem; min-height: 44px; cursor: pointer; font-size: var(--text-small); font-weight: 540; }
+  .ngs-switch input { position: absolute; top: 0; left: 0; opacity: 0; width: 1px; height: 1px; }
   .ngs-switch__track {
     position: relative; width: 2.75rem; height: 1.6rem; border-radius: var(--radius-full); background: var(--color-control-off);
     transition: background-color var(--duration-in) var(--ease-out); flex: none;
@@ -742,7 +744,6 @@
   .ngs-vitrine__flottant { position: absolute; z-index: 2; filter: var(--shadow-flottant); }
   .ngs-vitrine__flottant--cal { right: -0.5rem; bottom: -2.25rem; width: 14rem; height: 18.5rem; }
   .ngs-vitrine__flottant--cal ngs-apercu { width: 19rem; max-width: none; scale: 0.74; transform-origin: 0 0; }
-  .ngs-vitrine__flottant--toast { right: 2.5rem; top: 8.75rem; width: min(18rem, 52%); }
   .ngs-vitrine__flottant ngs-apercu { display: block; }
   .ngs-etiquette {
     position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 32px; padding: 0 0.7rem 0 0.55rem;
@@ -756,7 +757,6 @@
   @media (max-width: 47.99rem) {
     .ngs-vitrine { padding: 0.5rem 0 1.5rem; }
     .ngs-vitrine__flottant--cal { display: none; }
-    .ngs-vitrine__flottant--toast { left: 0.5rem; bottom: -0.75rem; width: min(18rem, 86%); }
   }
 
   /* ---------- Thème du site : clair / sombre / système (header) ---------- */
