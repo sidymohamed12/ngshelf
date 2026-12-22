@@ -22,7 +22,7 @@ npm ci
 npm start
 ```
 
-`npm start` lance ensemble le site (`http://localhost:4200/`) et l'application d'aperçus (`http://localhost:4201/apercu/`) : sans elle, les cases du catalogue et les fiches n'ont pas d'aperçu vivant. Les deux se rechargent à chaque modification, et Ctrl+C arrête les deux. Si le port 4200 est pris : `PORT_SITE=4210 npm start`. Pour ne lancer que l'un des deux : `npm run start:site` ou `npm run start:apercus`.
+`npm start` lance ensemble le site (`http://localhost:4200/`) et l'application d'aperçus (`http://localhost:4201/apercu/`) : sans elle, les cases du catalogue et les fiches n'ont pas d'aperçu vivant. Les deux se rechargent à chaque modification, et Ctrl+C arrête les deux. Si le port 4200 est pris : `PORT_SITE=4210 npm start`. Les aperçus y sont servis optimisés, pour que le catalogue reste léger ; `APERCUS_DEV=1 npm start` les sert avec sourcemaps, pour déboguer une ressource. Pour ne lancer que l'un des deux : `npm run start:site` ou `npm run start:apercus`.
 
 Sans le serveur des aperçus, `/apercu/*` répond une page « Aperçus indisponibles » (503, `proxy.conf.mjs`) qui dit quoi lancer ; les cases gardent leur icône et la fiche affiche son état d'erreur.
 

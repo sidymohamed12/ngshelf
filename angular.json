@@ -172,6 +172,17 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "local": {
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
+                "fonts": false
+              },
+              "extractLicenses": false
             }
           },
           "defaultConfiguration": "production"
@@ -184,6 +195,9 @@
             },
             "development": {
               "buildTarget": "apercus:build:development"
+            },
+            "local": {
+              "buildTarget": "apercus:build:local"
             }
           },
           "defaultConfiguration": "development",
