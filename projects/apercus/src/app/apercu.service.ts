@@ -29,7 +29,7 @@ import {
   vientDuSite,
 } from '@shared/apercu/protocole';
 import { suivreManipulation } from './manipulation';
-import { ORIGINES_SITE } from './origines';
+import { originesAdmises } from './origines';
 
 const CLASSE_SOMBRE = 'dark';
 const CLASSE_VIGNETTE = 'ap-vignette';
@@ -144,8 +144,9 @@ export class ApercuService {
     }
     this.#parametres.set(parametresDepuisRecherche(this.#definitions, fenetre.location.search));
     this.#demarre = true;
+    const origines = originesAdmises(fenetre.location.origin);
     const surMessage = (evenement: MessageEvent<unknown>): void => {
-      if (!vientDuSite(evenement, fenetre.parent, ORIGINES_SITE)) return;
+      if (!vientDuSite(evenement, fenetre.parent, origines)) return;
       const message = lireMessageVersApercu(evenement.data);
       if (message?.type === 'ngs-reglages') this.#appliquerReglages(message);
       if (message?.type === 'ngs-sortie') this.#jouerSortie(message, fenetre);
