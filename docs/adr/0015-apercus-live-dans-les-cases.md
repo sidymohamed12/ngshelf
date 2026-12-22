@@ -2,7 +2,7 @@
 
 ## Statut
 
-proposé (2026-11-28, phase 5). **Amendé par l'ADR 0017** : la décision 4 (pas d'interaction, la case entière est le lien) est remplacée, le plafond de la décision 2 passe à 12. **Amendé par l'ADR 0030** : une case prête qui sort du viewport garde son iframe tant que sa place n'est pas demandée (décision 3). Remplace la ligne « Accueil, grille du catalogue » du tableau de l'ADR 0003 (Shadow DOM, variante CSS) ; le reste de l'ADR 0003 et l'ADR 0010 sont inchangés.
+proposé (2026-11-28, phase 5). **Amendé par l'ADR 0017** : la décision 4 (pas d'interaction, la case entière est le lien) est remplacée, le plafond de la décision 2 passe à 12. **Amendé par l'ADR 0030** : une case prête qui sort du viewport garde son iframe tant que sa place n'est pas demandée (décision 3). **Corrigé par l'ADR 0031** : l'app d'aperçus n'est en cache que depuis une origine dédiée. Remplace la ligne « Accueil, grille du catalogue » du tableau de l'ADR 0003 (Shadow DOM, variante CSS) ; le reste de l'ADR 0003 et l'ADR 0010 sont inchangés.
 
 ## Contexte
 

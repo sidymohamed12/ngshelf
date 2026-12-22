@@ -24,7 +24,7 @@ npm start
 
 `npm start` lance ensemble le site (`http://localhost:4200/`) et l'application d'aperçus (`http://localhost:4201/apercu/`) : sans elle, les cases du catalogue et les fiches n'ont pas d'aperçu vivant. Les deux se rechargent à chaque modification, et Ctrl+C arrête les deux. Si le port 4200 est pris : `PORT_SITE=4210 npm start`. Les aperçus y sont servis optimisés, pour que le catalogue reste léger ; `APERCUS_DEV=1 npm start` les sert avec sourcemaps, pour déboguer une ressource. Pour ne lancer que l'un des deux : `npm run start:site` ou `npm run start:apercus`.
 
-Sans le serveur des aperçus, `/apercu/*` répond une page « Aperçus indisponibles » (503, `proxy.conf.mjs`) qui dit quoi lancer ; les cases gardent leur icône et la fiche affiche son état d'erreur.
+En développement, les aperçus sont chargés directement depuis `http://localhost:4201` (ADR 0031). Sans ce serveur, `/apercu/*` répond une page « Aperçus indisponibles » (503, `proxy.conf.mjs`) qui dit quoi lancer ; les cases gardent leur icône et la fiche affiche son état d'erreur.
 
 ## Scripts
 
@@ -55,7 +55,7 @@ Sorties, dans `src/generated/registre/` (non versionnées) : un index par catég
 ## Fiche et aperçus isolés
 
 - `/<categorie>/<type>/<slug>` : fiche chargée par un `ResolveFn` avant la transition de page (morph `apercu-ressource`). Aperçu à 390, 768 et 1280 px, design, mode clair ou sombre, réglages des 12 tokens `--ngs-*`, code Tailwind ou CSS (choix mémorisé dans le cookie `ngs_variante`), copie, zip.
-- L'aperçu est une application Angular séparée (`projects/apercus`, `baseHref /apercu/`) montée dans `<iframe sandbox="allow-scripts">` sans `allow-same-origin` (jamais `srcdoc`). Protocole `postMessage` typé `{ v: 1, type }` dans `src/app/shared/apercu/protocole.ts` ; source ET origine contrôlées des deux côtés. En-têtes `/apercu/*` dans `public/_headers` (non testés sur Cloudflare).
+- L'aperçu est une application Angular séparée (`projects/apercus`, `baseHref /apercu/`) montée dans `<iframe sandbox="allow-scripts">` sans `allow-same-origin` (jamais `srcdoc`), ou depuis une origine dédiée avec `allow-same-origin`, seule façon de mettre ses fichiers en cache (ADR 0031 : active en développement, à préparer en production). Protocole `postMessage` typé `{ v: 1, type }` dans `src/app/shared/apercu/protocole.ts` ; source ET origine contrôlées des deux côtés. En-têtes `/apercu/*` dans `public/_headers` (non testés sur Cloudflare).
 - `npm run registre:build` assemble les sources de l'aperçu (`projects/apercus/src/generated`, ignoré par git) depuis `registry/` : exactement les fichiers Tailwind livrés, plus `demo/` (scène non livrée), et produit fiches JSON, fragments de code CSS et zips (`src/generated/`).
 - `npm run build` construit le site, les aperçus, puis les assemble dans `dist/ngshelf/browser/apercu`. `npm run verifier:dist` refuse tout script en ligne dans `dist/`.
 - Développement : `npm start` lance le site et les aperçus (cible `serve` du projet `apercus`, port 4201) ; `proxy.conf.mjs` relaie `/apercu` et répond un 503 explicatif si les aperçus ne tournent pas. Les deux serveurs ajoutent `Access-Control-Allow-Origin: *` (option `headers` d'`angular.json`), comme `_headers` en production : l'iframe sandbox a une origine opaque et charge scripts et polices en mode CORS.
