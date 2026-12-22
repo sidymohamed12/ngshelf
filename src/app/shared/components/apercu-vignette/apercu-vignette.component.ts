@@ -105,7 +105,7 @@ let compteur = 0;
  * Aperçu vivant d'une case de la planche (ADR 0015) : une iframe `sandbox="allow-scripts"` vers
  * `/apercu/<slug>?vignette=1`, comme celle de la fiche, calée sur la case. Elle n'existe que quand la case
  * est visible (300 ms, jamais pendant un défilement rapide), dans la limite de places de `VignettesService`,
- * et disparaît quand la case sort du viewport. Pendant l'attente, un squelette ; avec « économie de données »
+ * et reste en réserve quand la case sort du viewport une fois prête (ADR 0030). Pendant l'attente, un squelette ; avec « économie de données »
  * ou après un échec, l'icône de la ressource (repli).
  *
  * `interactif` (planche, ADR 0017) : l'aperçu est manipulable (clic, glisser, saisie, survol) ; la molette et le
@@ -220,17 +220,28 @@ export class ApercuVignetteComponent {
 
   #arbitrer(voulue: boolean): void {
     if (!voulue) {
-      this.#liberer();
+      if (this.#peutResterEnReserve())
+        this.#vignettes.mettreEnReserve(this.#id, () => this.#liberer());
+      else this.#liberer();
+      return;
+    }
+    if (this.actif()) {
+      this.#vignettes.reserver(this.#id);
       return;
     }
     // Après un échec, la place rendue relance cet arbitrage : la case garde son icône tant qu'elle reste à
     // l'écran. En sortir remet l'état à « veille », et y revenir réessaie.
     if (this.etat() === 'erreur') return;
-    if (this.actif() || this.#minuteurDemarrage !== undefined) return;
+    if (this.#minuteurDemarrage !== undefined) return;
     this.#minuteurDemarrage = setTimeout(() => {
       this.#minuteurDemarrage = undefined;
       if (this.#visible() && this.#vignettes.reserver(this.#id)) this.actif.set(true);
     }, DELAI_DEMARRAGE_MS);
+  }
+
+  /** Un aperçu qui a la main est arrêté : hors écran, il garderait le clavier et la molette. */
+  #peutResterEnReserve(): boolean {
+    return this.actif() && this.etat() === 'pret' && !this.manipule() && !this.#economie();
   }
 
   #liberer(): void {
@@ -248,6 +259,11 @@ export class ApercuVignetteComponent {
     const iframe = this.iframe()?.nativeElement;
     const url = this.url();
     if (!iframe || !this.actif() || url === this.#urlChargee) return;
+    // En réserve, inutile de recharger pour un changement de mode : la case repartira de zéro à son retour.
+    if (!untracked(this.#visible)) {
+      this.#liberer();
+      return;
+    }
     this.#urlChargee = url;
     this.manipule.set(false);
     this.etat.set('chargement');

@@ -248,6 +248,31 @@ describe('ApercuVignetteComponent', () => {
     expect(fixture.nativeElement.getAttribute('data-etat')).toBe('veille');
   });
 
+  it('garde l’iframe prête hors du viewport, sans la recharger au retour', async () => {
+    demarrer();
+    const vignettes = TestBed.inject(VignettesService);
+    await visible(true);
+    const iframe = cadre();
+    window.dispatchEvent(
+      new MessageEvent('message', {
+        data: messagePret(),
+        origin: 'null',
+        source: iframe?.contentWindow ?? null,
+      }),
+    );
+    await visible(false);
+    expect(cadre()).toBe(iframe);
+    await visible(true);
+    expect(cadre()).toBe(iframe);
+    expect(fixture.nativeElement.getAttribute('data-etat')).toBe('pret');
+
+    await visible(false);
+    for (let i = 0; i < VIGNETTES_SIMULTANEES_MAX; i++) vignettes.reserver(`autre-${i}`);
+    fixture.detectChanges();
+    expect(cadre()).toBeNull();
+    expect(fixture.nativeElement.getAttribute('data-etat')).toBe('veille');
+  });
+
   it('reste sur l’icône quand toutes les places sont prises', async () => {
     demarrer();
     const vignettes = TestBed.inject(VignettesService);
