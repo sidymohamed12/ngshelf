@@ -2,7 +2,7 @@
 
 ## Statut
 
-accepté (2026-12-04, décisions de Sidy). Remplace le logo avec pieds de l'ADR 0006 (décision 4), la marque « logo + texte Shelf » (décision 6) et la forme du splash (décision 7). **Amendé par l'ADR 0030** : le splash n'est joué qu'une fois par onglet, et pas en développement. Le reste de l'ADR 0006 (préfixe `ngs`, couleurs option B, mode sombre du logo) et les ADR 0005, 0009 et 0011 restent valables.
+accepté (2026-12-04, décisions de Sidy). Remplace le logo avec pieds de l'ADR 0006 (décision 4), la marque « logo + texte Shelf » (décision 6) et la forme du splash (décision 7). L'ADR 0030 l'avait limité à une fois par onglet ; l'**ADR 0033** le rejoue à chaque chargement du document. Le reste de l'ADR 0006 (préfixe `ngs`, couleurs option B, mode sombre du logo) et les ADR 0005, 0009 et 0011 restent valables.
 
 ## Contexte
 
