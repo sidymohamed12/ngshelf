@@ -45,40 +45,32 @@
   <ul class="ngs-planche m-0 list-none p-0" [class.catalogue-grille]="avecFacettes()">
     @for (ressource of cases(); track ressource.entree.slug) {
       <li class="ngs-case" [class]="ressource.classes" [attr.data-slug]="ressource.entree.slug">
-        <div class="ngs-case__stage" [attr.aria-hidden]="ressource.apercu ? null : 'true'">
-          @if (ressource.apercu) {
-            @defer (on viewport) {
-              <app-apercu-vignette
-                [slug]="ressource.entree.slug"
-                [titre]="ressource.entree.titre.fr"
-                [icone]="ressource.icone"
-                [design]="ressource.entree.designMisEnAvant"
-                [apercuCase]="ressource.entree.apercuCase"
-                [reglages]="reglages()[ressource.entree.slug]"
-                [interactif]="true"
-              />
-            } @placeholder {
-              <app-squelette forme="plein" />
-            }
-          } @else {
-            <svg [appIcone]="ressource.icone" class="size-14 text-(--cat)"></svg>
+        <div class="ngs-case__stage">
+          @defer (on viewport) {
+            <app-apercu-vignette
+              [slug]="ressource.entree.slug"
+              [titre]="ressource.entree.titre.fr"
+              [icone]="ressource.icone"
+              [design]="ressource.entree.designMisEnAvant"
+              [apercuCase]="ressource.entree.apercuCase"
+              [reglages]="reglages()[ressource.entree.slug]"
+              [interactif]="true"
+            />
+          } @placeholder {
+            <app-squelette forme="plein" />
           }
         </div>
         <div class="ngs-case__foot">
           <div class="grid min-w-0 gap-1.5">
             <h3 class="ngs-case__title">
-              @if (ressource.chemin) {
-                <a
-                  class="ngs-case__link"
-                  [routerLink]="ressource.chemin"
-                  #lien
-                  (click)="ouvrirFiche(lien)"
-                  [attr.aria-describedby]="ressource.idDescription"
-                  >{{ ressource.entree.titre.fr }}</a
-                >
-              } @else {
-                {{ ressource.entree.titre.fr }}
-              }
+              <a
+                class="ngs-case__link"
+                [routerLink]="ressource.chemin"
+                #lien
+                (click)="ouvrirFiche(lien)"
+                [attr.aria-describedby]="ressource.idDescription"
+                >{{ ressource.entree.titre.fr }}</a
+              >
             </h3>
             <p class="sr-only" [id]="ressource.idDescription">
               {{ ressource.entree.description.fr }}
@@ -93,12 +85,10 @@
               }
             </div>
           </div>
-          @if (ressource.chemin) {
-            <span class="ngs-case__open" aria-hidden="true">
-              <span class="ngs-case__open-libelle">{{ textes.voirFiche }}</span>
-              <svg appIcone="arrow-up-right"></svg>
-            </span>
-          }
+          <span class="ngs-case__open" aria-hidden="true">
+            <span class="ngs-case__open-libelle">{{ textes.voirFiche }}</span>
+            <svg appIcone="arrow-up-right"></svg>
+          </span>
         </div>
       </li>
     }

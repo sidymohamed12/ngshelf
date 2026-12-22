@@ -35,24 +35,6 @@
                 }}</a>
               </div>
             }
-            @case ('design') {
-              <ul class="famille__designs m-0 grid list-none gap-3 p-0">
-                @for (design of pastilles(); track design.slug) {
-                  <li class="ngs-case ngs-cat-designs famille__design">
-                    <span class="flex" aria-hidden="true">
-                      @for (couleur of design.couleurs; track $index) {
-                        <span
-                          class="famille__pastille"
-                          [style.background]="couleur"
-                          [style.border-radius]="design.rayon"
-                        ></span>
-                      }
-                    </span>
-                    <span class="ml-3 font-semibold">{{ design.nom }}</span>
-                  </li>
-                }
-              </ul>
-            }
             @default {
               @if (famille.cases.length) {
                 <div class="famille__vitrine">

@@ -20,7 +20,6 @@ const IMPORTS_INDEX: Record<Categorie, () => Promise<{ default: unknown }>> = {
   composant: () => import('@generated/registre/index-composant.json'),
   bloc: () => import('@generated/registre/index-bloc.json'),
   template: () => import('@generated/registre/index-template.json'),
-  design: () => import('@generated/registre/index-design.json'),
 };
 
 /** Chargeur par défaut : les index générés, un chunk par catégorie. */

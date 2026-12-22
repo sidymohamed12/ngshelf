@@ -36,7 +36,7 @@ describe('MainLayoutComponent', () => {
     const { racine } = await monter();
     const nav = racine.querySelector('nav[aria-label="Navigation principale"]') as HTMLElement;
     const liens = [...nav.querySelectorAll('.ngs-nav-link')].map((a) => a.textContent?.trim());
-    expect(liens).toEqual(['Catalogue', 'Composants', 'Blocs', 'Designs', 'À propos']);
+    expect(liens).toEqual(['Catalogue', 'Composants', 'Blocs', 'À propos']);
   });
 
   it('montre le lien GitHub du dépôt dans le header, nommé et sûr', async () => {

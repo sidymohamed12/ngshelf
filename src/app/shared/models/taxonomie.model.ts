@@ -4,7 +4,7 @@
  */
 
 /** Catégorie telle qu'écrite dans les métadonnées d'une ressource. */
-export const CATEGORIES = ['composant', 'bloc', 'template', 'design'] as const;
+export const CATEGORIES = ['composant', 'bloc', 'template'] as const;
 export type Categorie = (typeof CATEGORIES)[number];
 
 /** Catégorie telle qu'écrite dans l'URL (/composants, /blocs/navbar…). */
@@ -12,18 +12,8 @@ export const SEGMENT_CATEGORIE = {
   composant: 'composants',
   bloc: 'blocs',
   template: 'templates',
-  design: 'designs',
 } as const satisfies Record<Categorie, string>;
 export type SegmentCategorie = (typeof SEGMENT_CATEGORIE)[Categorie];
-
-/** Catégories qui contiennent des ressources typées (un design n'a pas de type). */
-export type CategorieTypee = Exclude<Categorie, 'design'>;
-
-export const CATEGORIES_TYPEES = [
-  'composant',
-  'bloc',
-  'template',
-] as const satisfies readonly CategorieTypee[];
 
 export const TYPES_PAR_CATEGORIE = {
   composant: [
@@ -80,7 +70,7 @@ export const TYPES_PAR_CATEGORIE = {
     'boutique',
     'page-erreur',
   ],
-} as const satisfies Record<CategorieTypee, readonly string[]>;
+} as const satisfies Record<Categorie, readonly string[]>;
 
 export type TypeComposant = (typeof TYPES_PAR_CATEGORIE.composant)[number];
 export type TypeBloc = (typeof TYPES_PAR_CATEGORIE.bloc)[number];

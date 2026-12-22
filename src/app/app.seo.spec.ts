@@ -7,7 +7,7 @@ import { TEXTES_SEO } from '@core/i18n/textes-seo';
 import { RegistreService } from '@core/registre/registre.service';
 import { cheminCategorie, cheminType } from '@core/registre/chemins';
 import { TitreSeoStrategy } from '@core/seo/titre-seo.strategy';
-import { CATEGORIES, CATEGORIES_TYPEES } from '@shared/models/taxonomie.model';
+import { CATEGORIES } from '@shared/models/taxonomie.model';
 import { routes } from './app.routes';
 
 const LONGUEUR_DESCRIPTION_MAX = 160;
@@ -28,7 +28,7 @@ async function pagesIndexables(): Promise<string[]> {
   for (const categorie of CATEGORIES) {
     if (registre.compteurs.categories[categorie] > 0) pages.push(cheminCategorie(categorie));
   }
-  for (const categorie of CATEGORIES_TYPEES) {
+  for (const categorie of CATEGORIES) {
     for (const type of registre.typesNonVides(categorie)) pages.push(cheminType(categorie, type));
   }
   for (const p of await registre.parametresPrerendu()) {

@@ -5,7 +5,7 @@ import { construireMenuCatalogue } from './menu-catalogue';
 
 const COMPTEURS_TEST: Compteurs = {
   total: 5,
-  categories: { composant: 3, bloc: 2, template: 0, design: 0 },
+  categories: { composant: 3, bloc: 2, template: 0 },
   types: { carte: 2, navbar: 2, bouton: 1 },
   options: { reglables: 5, animees: 1 },
 };
@@ -13,12 +13,11 @@ const COMPTEURS_TEST: Compteurs = {
 describe('construireMenuCatalogue', () => {
   const menu = construireMenuCatalogue(COMPTEURS_TEST);
 
-  it('liste les quatre familles avec leur compteur, toujours en lien même à zéro', () => {
+  it('liste les trois familles avec leur compteur, toujours en lien même à zéro', () => {
     expect(menu.familles.map((f) => [f.libelle, f.chemin, f.compte])).toEqual([
       ['Composants', '/composants', 3],
       ['Blocs', '/blocs', 2],
       ['Templates', '/templates', 0],
-      ['Designs', '/designs', 0],
     ]);
     expect(menu.familles[0].classe).toBe('ngs-cat-composants');
   });

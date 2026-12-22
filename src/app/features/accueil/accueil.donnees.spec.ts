@@ -1,7 +1,7 @@
 import { EntreeIndex } from '@shared/models/index-catalogue.model';
 import composants from '@generated/registre/index-composant.json';
 import blocs from '@generated/registre/index-bloc.json';
-import designs from '@generated/registre/index-design.json';
+import calendrier from '@generated/registre/fiche/calendrier.json';
 import {
   DESIGNS_ACCUEIL,
   PIECES_HERO,
@@ -10,7 +10,7 @@ import {
   estDesignAccueil,
 } from './accueil.donnees';
 
-const REGISTRE = [...composants, ...blocs, ...designs] as unknown as readonly EntreeIndex[];
+const REGISTRE = [...composants, ...blocs] as unknown as readonly EntreeIndex[];
 
 describe("données de l'accueil", () => {
   it('pose dans la vitrine des pièces qui existent dans le registre, avec leur vrai type', () => {
@@ -33,10 +33,10 @@ describe("données de l'accueil", () => {
     expect(new Set(SLUGS_PLANCHE).size).toBe(12);
   });
 
-  it('reconnaît les trois designs du catalogue et eux seuls', () => {
+  it('reconnaît les trois thèmes de démonstration et eux seuls', () => {
     expect(DESIGNS_ACCUEIL.every(estDesignAccueil)).toBe(true);
     expect(estDesignAccueil('inconnu')).toBe(false);
-    const slugsDesigns = REGISTRE.filter((e) => e.categorie === 'design').map((e) => e.slug);
+    const slugsDesigns = calendrier.designs.map((d) => d.slug);
     expect([...slugsDesigns].sort()).toEqual([...DESIGNS_ACCUEIL].sort());
   });
 });

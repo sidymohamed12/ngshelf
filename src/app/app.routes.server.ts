@@ -1,10 +1,10 @@
 import { inject } from '@angular/core';
 import { RenderMode, ServerRoute } from '@angular/ssr';
 import { RegistreService } from '@core/registre/registre.service';
-import { CATEGORIES_TYPEES, SEGMENT_CATEGORIE } from '@shared/models/taxonomie.model';
+import { CATEGORIES, SEGMENT_CATEGORIE } from '@shared/models/taxonomie.model';
 
 /** Pages de type : seulement celles qui ont au moins une ressource (ADR 0004). */
-const routesTypes: ServerRoute[] = CATEGORIES_TYPEES.map((categorie) => ({
+const routesTypes: ServerRoute[] = CATEGORIES.map((categorie) => ({
   path: `${SEGMENT_CATEGORIE[categorie]}/:type`,
   renderMode: RenderMode.Prerender,
   getPrerenderParams: async () =>

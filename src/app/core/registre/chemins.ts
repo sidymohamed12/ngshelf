@@ -1,10 +1,5 @@
 import { EntreeIndex } from '@shared/models/index-catalogue.model';
-import {
-  Categorie,
-  CategorieTypee,
-  SEGMENT_CATEGORIE,
-  TypeRessource,
-} from '@shared/models/taxonomie.model';
+import { Categorie, SEGMENT_CATEGORIE, TypeRessource } from '@shared/models/taxonomie.model';
 
 /** Chemins du site (ADR 0004 décision 3) : la seule fabrique d'URL du catalogue. */
 
@@ -12,21 +7,17 @@ export function cheminCategorie(categorie: Categorie): string {
   return `/${SEGMENT_CATEGORIE[categorie]}`;
 }
 
-export function cheminType(categorie: CategorieTypee, type: TypeRessource): string {
+export function cheminType(categorie: Categorie, type: TypeRessource): string {
   return `${cheminCategorie(categorie)}/${type}`;
 }
 
-/** Chemin de la fiche d'une ressource typée : /<categorie>/<type>/<slug>. */
+/** Chemin de la fiche d'une ressource : /<categorie>/<type>/<slug>. */
 export function cheminRessource(categorie: Categorie, type: TypeRessource, slug: string): string {
   return `/${SEGMENT_CATEGORIE[categorie]}/${type}/${slug}`;
 }
 
-/**
- * Chemin de la fiche d'une ressource : /<categorie>/<type>/<slug>.
- * Un design n'a pas encore de fiche (/designs/<slug>, phase ultérieure) : null, pas de lien.
- */
-export function cheminFiche(entree: EntreeIndex): string | null {
-  if (entree.type === null) return null;
+/** Chemin de la fiche d'une entrée de l'index. */
+export function cheminFiche(entree: EntreeIndex): string {
   return cheminRessource(entree.categorie, entree.type, entree.slug);
 }
 

@@ -15,12 +15,7 @@ import { ficheResolver } from '@features/ressource/services/ressource.resolver';
 import { CLE_SEO } from '@core/seo/page-seo';
 import { ficheVitrineResolver } from '@shared/vitrine/donnees-vitrine';
 import { donneesVitrineResolver } from '@shared/vitrine/donnees-vitrine';
-import {
-  CATEGORIES,
-  CATEGORIES_TYPEES,
-  SEGMENT_CATEGORIE,
-  TYPES_PAR_CATEGORIE,
-} from '@shared/models/taxonomie.model';
+import { CATEGORIES, SEGMENT_CATEGORIE, TYPES_PAR_CATEGORIE } from '@shared/models/taxonomie.model';
 
 const titreFiche: ResolveFn<string> = async (route) => {
   const resultat = await inject(FicheService).charger({
@@ -33,7 +28,7 @@ const titreFiche: ResolveFn<string> = async (route) => {
     : TEXTES.pages.ressource.introuvableTitre;
 };
 
-/** Page d'une catégorie : /composants, /blocs, /templates, /designs. */
+/** Page d'une catégorie : /composants, /blocs, /templates. */
 const routesCategories: Route[] = CATEGORIES.map((categorie) => ({
   path: SEGMENT_CATEGORIE[categorie],
   title: TEXTES.pages.listes.titrePage(LIBELLES_CATEGORIE[categorie].pluriel),
@@ -43,7 +38,7 @@ const routesCategories: Route[] = CATEGORIES.map((categorie) => ({
 }));
 
 /** Page d'un type : /composants/modale, /blocs/navbar… Un type inconnu reçoit le titre « introuvable ». */
-const routesTypes: Route[] = CATEGORIES_TYPEES.map((categorie) => ({
+const routesTypes: Route[] = CATEGORIES.map((categorie) => ({
   path: `${SEGMENT_CATEGORIE[categorie]}/:type`,
   data: { categorie, [CLE_SEO]: seoType(categorie) },
   title: ((route) => {

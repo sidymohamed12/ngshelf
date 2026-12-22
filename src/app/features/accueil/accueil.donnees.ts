@@ -1,7 +1,7 @@
 import { OptionSegment } from '@shared/components/choix-segment/choix-segment.component';
 import { PieceVitrine } from '@shared/components/piece-vitrine/piece-vitrine.component';
 
-/** Les trois designs du catalogue : un seul endroit pour leur nom (noms propres, non traduits). */
+/** Les trois thèmes de démonstration : un seul endroit pour leur nom (noms propres, non traduits). */
 export const DESIGNS_ACCUEIL = ['planche', 'fleuve', 'laterite'] as const;
 export type DesignAccueil = (typeof DESIGNS_ACCUEIL)[number];
 export const DESIGN_PAR_DEFAUT: DesignAccueil = 'planche';
@@ -47,12 +47,12 @@ export const SLUGS_PLANCHE: readonly string[] = [
   'questions-frequentes',
   'champ-email',
   'galerie-dome',
-  'fleuve',
-  'planche',
-  'laterite',
+  'navbar-pilule',
+  'galerie-accordeon',
+  'carrousel-temoignages',
 ];
 
-/** Ressources montrées dans le panneau de chaque famille (les designs et les templates ont leur propre vue). */
+/** Ressources montrées dans le panneau de chaque famille (les templates ont leur propre vue). */
 export const SLUGS_FAMILLES = {
   composant: ['interrupteur', 'curseur'],
   bloc: ['questions-frequentes'],

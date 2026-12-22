@@ -24,7 +24,7 @@ type Gsap = Bibliotheques['gsap'];
 type TimelineVague = ReturnType<Gsap['timeline']>;
 
 /**
- * Accueil « page vitrine » (mode « Convaincre ») : hero avec la vitrine, planche, quatre familles épinglées,
+ * Accueil « page vitrine » (mode « Convaincre ») : hero avec la vitrine, planche, trois familles épinglées,
  * deux gestes, douze tokens, contribuer. Les données (index, fiche de démonstration) arrivent du resolver : le
  * HTML prérendu est complet et lisible sans JavaScript ; la mise en scène (GSAP, Lenis, ScrollTrigger) est
  * montée après le premier rendu par `MouvementPageService` et défaite à la destruction.
@@ -137,11 +137,9 @@ export class AccueilComponent {
     });
   }
 
-  /** Les cases qui montrent une pièce en vrai : un design (icône seule) n'a rien à habiller. */
+  /** Les cases de la planche qui montrent une ressource du registre. */
   #slugsHabillables(cases: readonly HTMLElement[]): { slug: string; element: HTMLElement }[] {
-    const slugs = new Set(
-      (this.entrees() ?? []).filter((e) => e.categorie !== 'design').map((e) => e.slug),
-    );
+    const slugs = new Set((this.entrees() ?? []).map((e) => e.slug));
     return cases.flatMap((element) => {
       const slug = element.dataset['slug'];
       return slug && slugs.has(slug) ? [{ slug, element }] : [];

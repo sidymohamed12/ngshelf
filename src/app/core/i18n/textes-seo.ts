@@ -7,8 +7,8 @@ const NOM = SITE.nom;
  * textes.fr.ts. Chaque description tient en 160 caractères au plus (testé) et ne dit que ce que le site fait.
  */
 export const TEXTES_SEO = {
-  accueil: $localize`:@@seo.accueil:${NOM}:nom: rassemble des composants, des blocs et des designs Angular en code ouvert (licence MIT). Essayez-les dans la page, puis copiez ou téléchargez le code.`,
-  catalogue: $localize`:@@seo.catalogue:Tout le catalogue ${NOM}:nom: : composants, blocs et designs Angular, à filtrer par famille ou par type et à essayer avant de copier leur code.`,
+  accueil: $localize`:@@seo.accueil:${NOM}:nom: rassemble des composants et des blocs Angular en code ouvert (licence MIT). Essayez-les dans la page, puis copiez ou téléchargez le code.`,
+  catalogue: $localize`:@@seo.catalogue:Tout le catalogue ${NOM}:nom: : composants et blocs Angular, à filtrer par famille ou par type et à essayer avant de copier leur code.`,
   apropos: $localize`:@@seo.apropos:${NOM}:nom: est un catalogue libre de ressources Angular, sans compte ni paiement : à essayer dans la page, à copier ou à télécharger. Code sous licence MIT.`,
   /** Page d'un type ou d'une catégorie : « Calendrier Angular : 1 ressource… ». */
   liste: (nom: string, compte: string) =>

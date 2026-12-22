@@ -173,7 +173,8 @@
     .ap-tuiles {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .ap-tuile--ressources {
+    .ap-tuile--ressources,
+    .ap-tuile--zero {
       grid-column: 1 / -1;
     }
   }
@@ -184,6 +185,9 @@
     .ap-tuile--ressources {
       grid-column: 1;
       grid-row: 1 / 3;
+    }
+    .ap-tuile--zero {
+      grid-column: 2 / -1;
     }
   }
   .ap-tuile {
@@ -287,23 +291,6 @@
   .ap-jetons li.is-on {
     color: var(--color-text);
     border-color: var(--color-border-strong);
-  }
-  .ap-pastilles {
-    display: flex;
-    gap: 0.5rem;
-  }
-  .ap-pastilles span {
-    display: grid;
-    place-items: end start;
-    width: 3.25rem;
-    height: 3.25rem;
-    padding: 0.3rem;
-    border-radius: var(--r, 12px);
-    background: var(--sw);
-    color: var(--sw-texte);
-    font-size: 0.625rem;
-    font-weight: 700;
-    box-shadow: inset 0 0 0 1px var(--color-contour);
   }
   .ap-bascule {
     position: relative;

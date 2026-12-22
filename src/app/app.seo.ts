@@ -14,12 +14,7 @@ import {
 } from '@core/seo/json-ld';
 import { FabriquePageSeo, JsonLd, PageSeo } from '@core/seo/page-seo';
 import { ResultatFiche } from '@features/ressource/services/fiche.service';
-import {
-  Categorie,
-  CategorieTypee,
-  TYPES_PAR_CATEGORIE,
-  TypeRessource,
-} from '@shared/models/taxonomie.model';
+import { Categorie, TYPES_PAR_CATEGORIE, TypeRessource } from '@shared/models/taxonomie.model';
 
 /**
  * SEO de chaque page : description, chemin, indexation et données structurées. Le titre reste celui de
@@ -114,14 +109,11 @@ export function seoCategorie(categorie: Categorie): FabriquePageSeo {
   };
 }
 
-function typeDeLaCategorie(
-  categorie: CategorieTypee,
-  valeur: string | null,
-): TypeRessource | undefined {
+function typeDeLaCategorie(categorie: Categorie, valeur: string | null): TypeRessource | undefined {
   return TYPES_PAR_CATEGORIE[categorie].find((t) => t === valeur);
 }
 
-export function seoType(categorie: CategorieTypee): FabriquePageSeo {
+export function seoType(categorie: Categorie): FabriquePageSeo {
   return (route) => {
     const type = typeDeLaCategorie(categorie, route.paramMap.get('type'));
     if (!type) return pageIntrouvableSeo();

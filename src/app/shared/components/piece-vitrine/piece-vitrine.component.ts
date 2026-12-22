@@ -4,13 +4,13 @@ import { LIBELLES_TYPE } from '@core/i18n/textes.fr';
 import { ApercuVignetteComponent } from '@shared/components/apercu-vignette/apercu-vignette.component';
 import { IconeComponent } from '@shared/components/icone/icone.component';
 import { ValeursContrat } from '@shared/livraison/livraison';
-import { CategorieTypee, SEGMENT_CATEGORIE, TypeRessource } from '@shared/models/taxonomie.model';
+import { Categorie, SEGMENT_CATEGORIE, TypeRessource } from '@shared/models/taxonomie.model';
 import { ICONE_CATEGORIE, classeCategorie } from '@shared/utils/taxonomie-affichage';
 
 /** Une ressource posée dans une page vitrine : de quoi montrer son aperçu et ouvrir sa fiche. */
 export interface PieceVitrine {
   readonly slug: string;
-  readonly categorie: CategorieTypee;
+  readonly categorie: Categorie;
   readonly type: TypeRessource;
   /** Texte de l'étiquette quand il diffère du type (ex. « Curseur » pour un champ) ; absent = le type. */
   readonly libelle?: string;

@@ -14,7 +14,7 @@ import { Categorie } from '@shared/models/taxonomie.model';
 import { classeCategorie } from '@shared/utils/taxonomie-affichage';
 
 /**
- * Page d'une catégorie (/composants, /blocs, /templates, /designs), prérendue (ADR 0004) : son titre,
+ * Page d'une catégorie (/composants, /blocs, /templates), prérendue (ADR 0004) : son titre,
  * les types qui ont une page, puis la planche filtrable. La catégorie arrive en input depuis `data`
  * de la route (withComponentInputBinding).
  */
@@ -37,7 +37,6 @@ export class CategorieComponent {
   /** Types qui ont au moins une page : ceux-là seulement sont des liens (les autres ne sont pas prérendus). */
   protected readonly types = computed(() => {
     const categorie = this.categorie();
-    if (categorie === 'design') return [];
     return this.#registre.typesNonVides(categorie).map((type) => ({
       libelle: LIBELLES_TYPE[type],
       chemin: cheminType(categorie, type),

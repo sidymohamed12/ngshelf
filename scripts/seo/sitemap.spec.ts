@@ -26,10 +26,10 @@ function entree(partiel: Partial<EntreeIndex> & Pick<EntreeIndex, 'slug'>): Entr
 }
 
 const COMPTEURS: Compteurs = {
-  total: 4,
-  categories: { composant: 2, bloc: 1, template: 0, design: 1 },
+  total: 3,
+  categories: { composant: 2, bloc: 1, template: 0 },
   types: { carte: 1, champ: 1, hero: 1 },
-  options: { reglables: 4, animees: 0 },
+  options: { reglables: 3, animees: 0 },
 };
 
 const SOURCE: SourceSitemap = {
@@ -42,7 +42,6 @@ const SOURCE: SourceSitemap = {
     ],
     bloc: [entree({ slug: 'hero-restaurant', categorie: 'bloc', type: 'hero' })],
     template: [],
-    design: [entree({ slug: 'fleuve', categorie: 'design', type: null })],
   },
 };
 
@@ -56,7 +55,6 @@ describe('cheminsSitemap', () => {
       '/a-propos',
       '/composants',
       '/blocs',
-      '/designs',
       '/composants/champ',
       '/composants/carte',
       '/blocs/hero',
@@ -66,16 +64,14 @@ describe('cheminsSitemap', () => {
     ]);
   });
 
-  it('exclut les catégories vides, les ressources dépréciées, les designs sans fiche, /apercu et les paramètres', () => {
+  it('exclut les catégories vides, les ressources dépréciées, /apercu et les paramètres', () => {
     expect(chemins).not.toContain('/templates');
     expect(chemins.join(' ')).not.toContain('ancien');
-    expect(chemins.join(' ')).not.toContain('fleuve');
     expect(chemins.join(' ')).not.toMatch(/apercu|\?|404/);
   });
 
   it('produit les mêmes chemins que core/registre/chemins.ts (la route réelle du site)', () => {
     expect(chemins).toContain(cheminCategorie('composant'));
-    expect(chemins).toContain(cheminCategorie('design'));
     expect(chemins).toContain(cheminType('composant', 'champ'));
     expect(chemins).toContain(cheminType('bloc', 'hero'));
     expect(chemins).toContain(cheminRessource('bloc', 'hero', 'hero-restaurant'));

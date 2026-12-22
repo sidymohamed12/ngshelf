@@ -64,33 +64,39 @@ describe('construireSorties', () => {
   const sorties = construireSorties(METAS);
 
   it('produit un index par catégorie, même vide, trié par titre puis slug', () => {
-    expect(Object.keys(sorties.index)).toEqual(['composant', 'bloc', 'template', 'design']);
+    expect(Object.keys(sorties.index)).toEqual(['composant', 'bloc', 'template']);
     expect(sorties.index.composant.map((e) => e.slug)).toEqual(['ancienne', 'abeille', 'zebre']);
     expect(sorties.index.template).toEqual([]);
   });
 
   it('ne garde dans l’index que les champs utiles aux listes et à la recherche', () => {
-    const [entree] = sorties.index.design;
+    const entree = sorties.index.composant.find((e) => e.slug === 'abeille');
     expect(entree).toEqual({
-      slug: 'fleuve',
-      categorie: 'design',
-      type: null,
-      titre: { fr: 'Design Fleuve' },
+      slug: 'abeille',
+      categorie: 'composant',
+      type: 'bouton',
+      titre: { fr: 'Éléphant' },
       description: { fr: 'Description' },
       tags: [],
       contratTokens: 1,
       animee: false,
-      statut: 'provisoire',
+      statut: 'publie',
       ajouteLe: '2026-11-26',
     });
   });
 
+  it('laisse les designs hors du catalogue : ni index, ni compteur (ADR 0032)', () => {
+    const slugs = Object.values(sorties.index).flatMap((liste) => liste.map((e) => e.slug));
+    expect(slugs).not.toContain('fleuve');
+    expect(Object.keys(sorties.compteurs.categories)).not.toContain('design');
+  });
+
   it('compte par catégorie et type, sans les ressources dépréciées', () => {
     expect(sorties.compteurs).toEqual({
-      total: 4,
-      categories: { composant: 2, bloc: 1, template: 0, design: 1 },
+      total: 3,
+      categories: { composant: 2, bloc: 1, template: 0 },
       types: { carte: 1, bouton: 1, navbar: 1 },
-      options: { reglables: 4, animees: 1 },
+      options: { reglables: 3, animees: 1 },
     });
   });
 
@@ -123,7 +129,7 @@ describe('construireSorties', () => {
 
   it('ne compte pas comme réglable une ressource hors contrat', () => {
     const horsContrat = ressource({ slug: 'libre', contratTokens: null });
-    expect(construireSorties([horsContrat, ...METAS]).compteurs.options.reglables).toBe(4);
+    expect(construireSorties([horsContrat, ...METAS]).compteurs.options.reglables).toBe(3);
   });
 
   it('est déterministe : même registre dans un autre ordre, mêmes sorties', () => {

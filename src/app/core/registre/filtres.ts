@@ -1,9 +1,7 @@
 import { Compteurs, EntreeIndex } from '@shared/models/index-catalogue.model';
 import {
   CATEGORIES,
-  CATEGORIES_TYPEES,
   Categorie,
-  CategorieTypee,
   SEGMENT_CATEGORIE,
   TYPES_PAR_CATEGORIE,
   TypeRessource,
@@ -71,17 +69,14 @@ const SEPARATEUR = ',';
 /** Axe qu'un compteur de facette laisse de côté : un compteur ignore son propre filtre. */
 export type AxeFiltre = 'categorie' | 'type' | 'reglables' | 'animees';
 
-export function categorieDuType(type: TypeRessource): CategorieTypee | undefined {
-  return CATEGORIES_TYPEES.find((c) =>
-    (TYPES_PAR_CATEGORIE[c] as readonly string[]).includes(type),
-  );
+export function categorieDuType(type: TypeRessource): Categorie | undefined {
+  return CATEGORIES.find((c) => (TYPES_PAR_CATEGORIE[c] as readonly string[]).includes(type));
 }
 
-/** Types proposés quand une catégorie est choisie, sinon tous (un design n'a pas de type). */
+/** Types proposés quand une catégorie est choisie, sinon tous. */
 export function typesProposes(categorie: Categorie | null): readonly TypeRessource[] {
-  if (categorie === 'design') return [];
   if (categorie !== null) return TYPES_PAR_CATEGORIE[categorie];
-  return CATEGORIES_TYPEES.flatMap((c) => TYPES_PAR_CATEGORIE[c]);
+  return CATEGORIES.flatMap((c) => TYPES_PAR_CATEGORIE[c]);
 }
 
 /** Valeurs d'une liste `a,b` qui sont valides, dans l'ordre de l'URL et sans doublon. */
@@ -262,7 +257,7 @@ export function compterFacettes(base: readonly EntreeIndex[], filtres: FiltresCa
   const options = { reglables: 0, animees: 0 };
   for (const entree of base) {
     if (correspond(entree, filtres, 'categorie')) incrementer(categories, entree.categorie);
-    if (entree.type !== null && correspond(entree, filtres, 'type')) {
+    if (correspond(entree, filtres, 'type')) {
       incrementer(types, entree.type);
     }
     if (entree.contratTokens !== null && correspond(entree, filtres, 'reglables')) {

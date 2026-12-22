@@ -5,10 +5,10 @@ import { cheminCategorie } from '@core/registre/chemins';
 import { ExplorateurComponent } from '@shared/components/explorateur/explorateur.component';
 import { IconeComponent } from '@shared/components/icone/icone.component';
 import { PageIntrouvableComponent } from '@shared/components/page-introuvable/page-introuvable.component';
-import { CategorieTypee, TYPES_PAR_CATEGORIE, TypeRessource } from '@shared/models/taxonomie.model';
+import { Categorie, TYPES_PAR_CATEGORIE, TypeRessource } from '@shared/models/taxonomie.model';
 import { classeCategorie } from '@shared/utils/taxonomie-affichage';
 
-function typeValide(categorie: CategorieTypee, type: string | undefined): type is TypeRessource {
+function typeValide(categorie: Categorie, type: string | undefined): type is TypeRessource {
   return TYPES_PAR_CATEGORIE[categorie].some((t) => t === type);
 }
 
@@ -22,7 +22,7 @@ function typeValide(categorie: CategorieTypee, type: string | undefined): type i
   templateUrl: './type.component.html',
 })
 export class TypeComponent {
-  readonly categorie = input.required<CategorieTypee>();
+  readonly categorie = input.required<Categorie>();
   readonly type = input<string>();
 
   /** Le type reconnu dans la taxonomie de cette catégorie, sinon undefined (page « introuvable »). */

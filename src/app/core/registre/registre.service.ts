@@ -4,7 +4,6 @@ import { ParametresFiche } from '@shared/models/ressource.model';
 import {
   CATEGORIES,
   Categorie,
-  CategorieTypee,
   SEGMENT_CATEGORIE,
   TYPES_PAR_CATEGORIE,
   TypeRessource,
@@ -44,14 +43,14 @@ export class RegistreService {
   }
 
   /** Ressources visibles d'un type, dans l'ordre de l'index. */
-  async duType(categorie: CategorieTypee, type: TypeRessource): Promise<readonly EntreeIndex[]> {
+  async duType(categorie: Categorie, type: TypeRessource): Promise<readonly EntreeIndex[]> {
     const index = await this.indexDe(categorie);
     return index.filter((e) => e.type === type && estVisible(e));
   }
 
   async trouver(parametres: Partial<ParametresFiche>): Promise<EntreeIndex | undefined> {
     const categorie = categorieDepuisSegment(parametres.categorie);
-    if (categorie === undefined || categorie === 'design') return undefined;
+    if (categorie === undefined) return undefined;
     const index = await this.indexDe(categorie);
     return index.find((e) => e.type === parametres.type && e.slug === parametres.slug);
   }
@@ -59,15 +58,15 @@ export class RegistreService {
   /** Paramètres de toutes les fiches à prérendre (getPrerenderParams de app.routes.server.ts). */
   async parametresPrerendu(): Promise<ParametresFiche[]> {
     const toutes = await this.toutes();
-    return toutes.flatMap((e) =>
-      e.type === null
-        ? []
-        : [{ categorie: SEGMENT_CATEGORIE[e.categorie], type: e.type, slug: e.slug }],
-    );
+    return toutes.map((e) => ({
+      categorie: SEGMENT_CATEGORIE[e.categorie],
+      type: e.type,
+      slug: e.slug,
+    }));
   }
 
   /** Types qui ont au moins une ressource : seules leurs pages sont prérendues (ADR 0004). */
-  typesNonVides(categorie: CategorieTypee): TypeRessource[] {
+  typesNonVides(categorie: Categorie): TypeRessource[] {
     return TYPES_PAR_CATEGORIE[categorie].filter((t) => (this.compteurs.types[t] ?? 0) > 0);
   }
 }

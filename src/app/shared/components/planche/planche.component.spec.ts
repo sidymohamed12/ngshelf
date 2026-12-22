@@ -17,15 +17,6 @@ const CARTE: EntreeIndex = {
   ajouteLe: '2026-11-26',
 };
 
-const DESIGN: EntreeIndex = {
-  ...CARTE,
-  slug: 'fleuve',
-  categorie: 'design',
-  type: null,
-  titre: { fr: 'Design Fleuve' },
-  statut: 'publie',
-};
-
 describe('PlancheComponent', () => {
   let fixture: ComponentFixture<PlancheComponent>;
 
@@ -121,7 +112,7 @@ describe('PlancheComponent', () => {
   });
 
   it('ne charge aucun aperçu live : pas d’iframe, de ressource embarquée ni d’image', () => {
-    const el = afficher([CARTE, DESIGN]);
+    const el = afficher([CARTE]);
     expect(el.querySelector('iframe, img, object, embed')).toBeNull();
   });
 
@@ -130,14 +121,5 @@ describe('PlancheComponent', () => {
     fixture.componentRef.setInput('avecFacettes', true);
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('ul.ngs-planche.catalogue-grille')).not.toBeNull();
-  });
-
-  it("n'ajoute aucun lien pour un design, qui n'a pas encore de fiche", () => {
-    const el = afficher([DESIGN]);
-    expect(el.querySelector('h3 a')).toBeNull();
-    expect(el.querySelector('.ngs-case__open')).toBeNull();
-    expect(el.querySelector('.ngs-case__stage')?.getAttribute('aria-hidden')).toBe('true');
-    expect(el.querySelector('h3')?.textContent).toContain('Design Fleuve');
-    expect(el.querySelector('.ngs-badge')?.textContent).toContain('Design');
   });
 });

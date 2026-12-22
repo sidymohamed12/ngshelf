@@ -90,12 +90,10 @@ describe('recherche : dialogue et déclencheur', () => {
     const titres = [...racine().querySelectorAll('[role="group"]')].map((g) =>
       document.getElementById(g.getAttribute('aria-labelledby') ?? '')?.textContent?.trim(),
     );
-    expect(titres).toEqual(['Composants', 'Blocs', 'Designs']);
+    expect(titres).toEqual(['Composants', 'Blocs']);
     // Au plus 6 ressources montrées par groupe : les suivantes sont derrière le lien « Voir tout ».
-    const { composant, bloc, design } = compteurs.categories;
-    expect(options()).toHaveLength(
-      [composant, bloc, design].reduce((n, c) => n + Math.min(c, 6), 0),
-    );
+    const { composant, bloc } = compteurs.categories;
+    expect(options()).toHaveLength([composant, bloc].reduce((n, c) => n + Math.min(c, 6), 0));
     expect(racine().querySelector('a[href="/composants"]')?.textContent).toContain(
       `(${composant})`,
     );
@@ -113,11 +111,11 @@ describe('recherche : dialogue et déclencheur', () => {
     expect(options()[0].getAttribute('href')).toBe('/composants/calendrier/calendrier');
   });
 
-  it('mène un design vers la page de sa catégorie, faute de fiche', async () => {
+  it('ne propose plus les designs, retirés du catalogue (ADR 0032)', async () => {
     await monter();
     await ouvrir();
-    await saisir('fleuve');
-    expect(options()[0].getAttribute('href')).toBe('/designs');
+    await saisir('design fleuve');
+    expect(options()).toHaveLength(0);
   });
 
   it('déplace l’option active aux flèches, en bouclant, et l’ouvre avec Entrée', async () => {

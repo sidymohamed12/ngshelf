@@ -18,6 +18,10 @@ import {
 
 export type MetaRegistre = MetaRessource | MetaDesign;
 
+/** Dossiers du registre : les catégories du catalogue, plus les designs, internes (thèmes des aperçus, ADR 0032). */
+const CATEGORIES_REGISTRE = [...CATEGORIES, 'design'] as const;
+export const DOSSIER_REGISTRE = { ...SEGMENT_CATEGORIE, design: 'designs' } as const;
+
 /** Un meta.json lu, avec son emplacement `<segment>/<dossier>` pour les messages d'erreur. */
 export interface EntreeBrute {
   readonly chemin: string;
@@ -363,9 +367,9 @@ function validerDesign(meta: Objet, rapport: Rapport): void {
 
 /** Dossier attendu : `<segment de la catégorie>/<slug>` (ex. blocs/navbar-restaurant). */
 function validerEmplacement(meta: Objet, chemin: string, rapport: Rapport): void {
-  const categorie = CATEGORIES.find((c) => c === meta['categorie']);
+  const categorie = CATEGORIES_REGISTRE.find((c) => c === meta['categorie']);
   if (categorie === undefined) return;
-  const attendu = `${SEGMENT_CATEGORIE[categorie]}/${String(meta['slug'])}`;
+  const attendu = `${DOSSIER_REGISTRE[categorie]}/${String(meta['slug'])}`;
   if (chemin !== attendu) rapport.signaler(`le dossier doit s'appeler « ${attendu} »`);
 }
 
@@ -376,8 +380,8 @@ function validerEntree(entree: EntreeBrute): readonly string[] {
     rapport.signaler('le fichier doit contenir un objet JSON');
     return rapport.erreurs;
   }
-  if (!inclus(CATEGORIES, meta['categorie'])) {
-    rapport.signaler(`« categorie » doit être l'une de : ${CATEGORIES.join(', ')}`);
+  if (!inclus(CATEGORIES_REGISTRE, meta['categorie'])) {
+    rapport.signaler(`« categorie » doit être l'une de : ${CATEGORIES_REGISTRE.join(', ')}`);
     return rapport.erreurs;
   }
   validerCommun(meta, rapport);
