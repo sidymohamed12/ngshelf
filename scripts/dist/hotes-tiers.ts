@@ -82,3 +82,20 @@ export function problemesEntetes(entetes: string, regles: ReglesHotes): readonly
   }
   return problemes;
 }
+
+/** Origine dédiée des aperçus (ADR 0031) : la CSP du site doit l'admettre, sinon aucun aperçu ne s'affiche. */
+export function problemesOrigineApercus(
+  entetes: string,
+  origine: string | null,
+): readonly string[] {
+  if (origine === null) return [];
+  const cspDuSite = /^\/\*\n(?:[ \t].*\n)*?[ \t]+Content-Security-Policy:(.*)$/m.exec(entetes)?.[1];
+  const sources =
+    /frame-src([^;]*)/
+      .exec(cspDuSite ?? '')?.[1]
+      ?.trim()
+      .split(/\s+/) ?? [];
+  return sources.includes(origine)
+    ? []
+    : [`_headers /* : frame-src n'admet pas l'origine des aperçus (${origine})`];
+}

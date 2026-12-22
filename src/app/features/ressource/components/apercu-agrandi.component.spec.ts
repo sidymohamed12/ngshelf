@@ -1,3 +1,4 @@
+import { ORIGINE_APERCUS } from '@core/apercu/origine-apercus';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { readFileSync } from 'node:fs';
 import { TEXTES_FICHE } from '@core/i18n/textes-fiche';
@@ -68,7 +69,9 @@ describe('aperçu agrandi (fenêtre modale, ADR 0022)', () => {
       addEventListener: () => undefined,
       removeEventListener: () => undefined,
     }));
-    TestBed.configureTestingModule({ providers: [EtatFiche] });
+    TestBed.configureTestingModule({
+      providers: [EtatFiche, { provide: ORIGINE_APERCUS, useValue: null }],
+    });
     TestBed.inject(EtatFiche).ouvrir(FICHE);
     fixture = TestBed.createComponent(ApercuAgrandiComponent);
     fixture.componentRef.setInput('slug', 'boutons');

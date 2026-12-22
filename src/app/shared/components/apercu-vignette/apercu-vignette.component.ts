@@ -13,6 +13,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { ORIGINE_APERCUS, chargerApercu } from '@core/apercu/origine-apercus';
 import { VignettesService } from '@core/apercu/vignettes.service';
 import { TEXTES } from '@core/i18n/textes.fr';
 import { MotionService } from '@core/motion/motion.service';
@@ -149,6 +150,7 @@ export class ApercuVignetteComponent {
   readonly #hote = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly #document = inject(DOCUMENT);
   readonly #vignettes = inject(VignettesService);
+  readonly #origine = inject(ORIGINE_APERCUS);
   readonly #mode = inject(ThemeService).mode;
   readonly #mouvementReduit = inject(MotionService).mouvementReduit;
   readonly #destroyRef = inject(DestroyRef);
@@ -269,22 +271,21 @@ export class ApercuVignetteComponent {
     this.etat.set('chargement');
     clearTimeout(this.#minuteurEchec);
     this.#minuteurEchec = setTimeout(() => this.#echouer(), DELAI_VIGNETTE_MS);
-    // Affecter src impérativement : un [src] lié à une iframe est refusé par l'assainisseur d'Angular.
-    iframe.src = url;
+    chargerApercu(iframe, this.#origine, url);
   }
 
   #pousserReglages(): void {
     const vars = this.reglages();
     const fenetre = this.iframe()?.nativeElement.contentWindow;
     if (!vars || !fenetre || this.etat() !== 'pret') return;
-    // Origine opaque (sandbox sans allow-same-origin) : '*' est le seul targetOrigin possible, rien de secret.
+    // Origine opaque : '*' est le seul targetOrigin possible, rien de secret n'est envoyé.
     fenetre.postMessage(
       messageReglages({
         vars,
         mode: this.#mode(),
         animations: this.animations() && !this.#mouvementReduit(),
       }),
-      '*',
+      this.#origine ?? '*',
     );
   }
 
@@ -329,7 +330,7 @@ export class ApercuVignetteComponent {
     if (!fenetre) return;
     const surMessage = (evenement: MessageEvent<unknown>): void => {
       const cible = this.iframe()?.nativeElement.contentWindow;
-      if (!vientDeLApercu(evenement, cible)) return;
+      if (!vientDeLApercu(evenement, cible, this.#origine)) return;
       const message = lireMessageVersSite(evenement.data);
       if (message?.type === 'ngs-pret') {
         clearTimeout(this.#minuteurEchec);

@@ -5,8 +5,8 @@ import { ParametresBruts, filtrerParametresBruts } from './parametres';
  * Protocole `postMessage` entre le site et l'aperçu isolé d'une ressource (ADR 0003 et 0010). Partagé
  * par les deux applications : un seul fichier, donc aucune dérive possible entre l'envoi et la lecture.
  *
- * L'aperçu est une iframe `sandbox="allow-scripts"` sans `allow-same-origin` : son origine est opaque
- * (`"null"`). Conséquences : l'envoi se fait avec `targetOrigin '*'` (rien de secret n'est envoyé) ; la
+ * Par défaut, l'aperçu est une iframe `sandbox="allow-scripts"` sans `allow-same-origin` : son origine est
+ * opaque (`"null"`). Servi par un hôte dédié (ADR 0031), il a l'origine de cet hôte. Conséquences : l'envoi se fait avec `targetOrigin '*'` (rien de secret n'est envoyé) ; la
  * réception est le vrai risque, donc chaque côté contrôle la source ET l'origine, puis la forme du
  * message. Un message invalide, d'un autre type ou d'une autre version est ignoré (jamais d'erreur).
  */
@@ -182,15 +182,19 @@ export interface ProvenanceMessage {
 }
 
 /**
- * Côté site : le message vient bien de la fenêtre de l'iframe d'aperçu, et l'origine est celle d'un
- * document sandboxé (`"null"`). La source seule ne suffit pas, l'origine seule non plus.
+ * Côté site : le message vient bien de la fenêtre de l'iframe d'aperçu, et l'origine est celle attendue :
+ * l'hôte dédié s'il y en a un, sinon celle d'un document sandboxé (`"null"`). La source seule ne suffit pas, l'origine seule non plus.
  */
-export function vientDeLApercu(evenement: ProvenanceMessage, fenetreApercu: unknown): boolean {
+export function vientDeLApercu(
+  evenement: ProvenanceMessage,
+  fenetreApercu: unknown,
+  origineApercus: string | null = null,
+): boolean {
   return (
     fenetreApercu !== null &&
     fenetreApercu !== undefined &&
     evenement.source === fenetreApercu &&
-    evenement.origin === ORIGINE_OPAQUE
+    evenement.origin === (origineApercus ?? ORIGINE_OPAQUE)
   );
 }
 

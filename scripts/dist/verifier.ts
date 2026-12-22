@@ -7,7 +7,9 @@ import {
   hotesInterditsDansApercus,
   hotesTemporairesHorsApercus,
   problemesEntetes,
+  problemesOrigineApercus,
 } from './hotes-tiers.ts';
+import { ORIGINE_APERCUS_CONFIGUREE } from '../../src/app/core/config/apercus.config.ts';
 import { trouverScriptsEnLigne } from './scripts-en-ligne.ts';
 import {
   HOTES_IMAGES_TEMPORAIRES,
@@ -91,8 +93,13 @@ function problemesHotesTiers(): string[] {
     }
   }
   const entetes = join(DIST, '_headers');
-  if (existsSync(entetes))
-    problemes.push(...problemesEntetes(readFileSync(entetes, 'utf8'), REGLES));
+  if (existsSync(entetes)) {
+    const texte = readFileSync(entetes, 'utf8');
+    problemes.push(
+      ...problemesEntetes(texte, REGLES),
+      ...problemesOrigineApercus(texte, ORIGINE_APERCUS_CONFIGUREE),
+    );
+  }
   return problemes;
 }
 

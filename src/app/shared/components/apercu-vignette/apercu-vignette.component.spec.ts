@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ORIGINE_APERCUS } from '@core/apercu/origine-apercus';
 import { VIGNETTES_SIMULTANEES_MAX, VignettesService } from '@core/apercu/vignettes.service';
 import { messageManipulation, messagePret } from '@shared/apercu/protocole';
 import { ValeursContrat } from '@shared/livraison/livraison';
@@ -93,8 +94,11 @@ describe('ApercuVignetteComponent', () => {
   let rappel: ((entrees: { isIntersecting: boolean }[]) => void) | undefined;
   let fixture: ComponentFixture<ApercuVignetteComponent>;
 
-  function demarrer(saveData = false): void {
+  function demarrer(saveData = false, origine: string | null = null): void {
     vi.useFakeTimers();
+    TestBed.configureTestingModule({
+      providers: [{ provide: ORIGINE_APERCUS, useValue: origine }],
+    });
     vi.stubGlobal(
       'IntersectionObserver',
       class {
@@ -156,6 +160,26 @@ describe('ApercuVignetteComponent', () => {
     expect(iframe?.getAttribute('tabindex')).toBe('-1');
     expect(iframe?.getAttribute('src')).toBe('/apercu/boutons?vignette=1');
     expect(fixture.nativeElement.getAttribute('data-etat')).toBe('chargement');
+  });
+
+  it('avec un hôte dédié, charge l’aperçu chez lui et n’écoute que lui (ADR 0031)', async () => {
+    const hote = 'https://apercus.example';
+    demarrer(false, hote);
+    await visible(true);
+    const iframe = cadre();
+    expect(iframe?.getAttribute('src')).toBe(`${hote}/apercu/boutons?vignette=1`);
+    expect(iframe?.getAttribute('sandbox')).toBe('allow-scripts allow-same-origin');
+    const source = iframe?.contentWindow ?? null;
+    window.dispatchEvent(
+      new MessageEvent('message', { data: messagePret(), origin: 'null', source }),
+    );
+    fixture.detectChanges();
+    expect(fixture.nativeElement.getAttribute('data-etat')).toBe('chargement');
+    window.dispatchEvent(
+      new MessageEvent('message', { data: messagePret(), origin: hote, source }),
+    );
+    fixture.detectChanges();
+    expect(fixture.nativeElement.getAttribute('data-etat')).toBe('pret');
   });
 
   it('montre un squelette (jamais l’icône) en attente et pendant le chargement', async () => {
