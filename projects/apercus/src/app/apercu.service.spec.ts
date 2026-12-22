@@ -47,6 +47,15 @@ describe('ApercuService', () => {
     expect(service.animations()).toBe(false);
   });
 
+  it('accepte l’hôte qui sert l’aperçu, même absent de la liste (site déployé)', () => {
+    demarrer();
+    envoyer(
+      messageReglages({ vars: { '--ngs-radius': '18px' }, mode: 'clair', animations: true }),
+      window.location.origin,
+    );
+    expect(document.documentElement.style.getPropertyValue('--ngs-radius')).toBe('18px');
+  });
+
   it('ignore une origine qui n’est pas celle du site', () => {
     demarrer();
     envoyer(
