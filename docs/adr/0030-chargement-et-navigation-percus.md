@@ -4,6 +4,8 @@
 
 accepté (2026-12-22, demande de Sidy). Amende l'ADR 0028 (décisions 7 et 8), l'ADR 0015 (décision 3) et l'ADR 0011 (durée du morph).
 
+**Amendé par l'ADR 0033** : les décisions 1 et 2 (splash une fois par onglet, absent en développement) sont annulées.
+
 ## Contexte
 
 Mesuré le 2026-12-22 (Chrome headless, 1440 × 900, `npm start` et build de production) : la page est peinte entre 0,05 et 0,23 s, mais le splash la cache jusqu'à 2,85 s, à chaque rechargement du document. En local, chaque case télécharge 5,7 Mo (application Angular non optimisée) : trois secondes de défilement du catalogue font 392 requêtes et 120 Mo.
