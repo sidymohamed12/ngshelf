@@ -16,7 +16,7 @@ Plan et ADR 0005 limitent GSAP et Lenis à l'accueil ; `DESIGN.md` les emploie a
 
 ## Décision
 
-- **Option 1.** `withViewTransitions({ skipInitialTransition: true, onViewTransitionCreated })`, nom `contenu` sur la zone principale, morph case ↔ fiche par `apercu-ressource` (480 ms), saut en mouvement réduit et si seuls les paramètres changent. Pas de règle `@view-transition`, pas de nom `root` ni `entete`.
+- **Option 1.** `withViewTransitions({ skipInitialTransition: true, onViewTransitionCreated })`, nom `contenu` sur la zone principale, morph case ↔ fiche par `apercu-ressource` (480 ms, ramenés à 250 ms par l'ADR 0030), saut en mouvement réduit et si seuls les paramètres changent. Pas de règle `@view-transition`, pas de nom `root` ni `entete`.
 - **Pas de repli GSAP (voile)** : GSAP n'anime jamais une route (ADR 0005), le morph natif suffit, le public sans View Transitions est marginal. La fiche charge ses données par `ResolveFn` avant la capture.
 - **Périmètre** : GSAP sur accueil, À propos, catalogue, fiche (chunks lazy, chargeur unique mémorisé). Lenis sur accueil et À propos, une instance, arrêtée avant une transition de page. Jamais dans une ressource.
 - **Mouvement réduit** : `prefers-reduced-motion` seulement en v1 ; **pas de bouton « Réduire les animations » ni de cookie `ngs_motion`** avant une validation ultérieure. Un seul `MotionService` (signal `mouvementReduit`) lu par GSAP, Lenis, transitions et splash. Splash : absent en mouvement réduit.
