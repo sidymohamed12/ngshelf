@@ -28,7 +28,6 @@ const FAUX_INDEX: Record<Categorie, readonly EntreeIndex[]> = {
   ],
   bloc: [entree({ slug: 'nav-a', categorie: 'bloc', type: 'navbar' })],
   template: [],
-  design: [entree({ slug: 'fleuve', categorie: 'design', type: null })],
 };
 
 describe('RegistreService', () => {
@@ -83,7 +82,7 @@ describe('RegistreService', () => {
     expect(estVisible(trouvee as EntreeIndex)).toBe(false);
   });
 
-  it('ne retrouve rien quand un segment ne correspond pas, ni pour un design', async () => {
+  it('ne retrouve rien quand un segment ne correspond pas, ni pour une ancienne catégorie', async () => {
     const registre = service();
     expect(
       await registre.trouver({ categorie: 'blocs', type: 'carte', slug: 'carte-a' }),
@@ -97,11 +96,10 @@ describe('RegistreService', () => {
     expect(await registre.trouver({})).toBeUndefined();
   });
 
-  it('donne un paramètre de prérendu par fiche typée, sans les designs', async () => {
+  it('donne un paramètre de prérendu par fiche', async () => {
     const params = await service().parametresPrerendu();
     expect(params).toHaveLength(4);
     expect(params).toContainEqual({ categorie: 'blocs', type: 'navbar', slug: 'nav-a' });
-    expect(params.some((p) => p.slug === 'fleuve')).toBe(false);
   });
 });
 
@@ -122,9 +120,5 @@ describe('chemins', () => {
     expect(cheminCategorie('composant')).toBe('/composants');
     expect(cheminType('bloc', 'navbar')).toBe('/blocs/navbar');
     expect(cheminFiche(entree({ slug: 'carte-a' }))).toBe('/composants/carte/carte-a');
-  });
-
-  it("n'a pas de fiche pour un design", () => {
-    expect(cheminFiche(entree({ slug: 'fleuve', categorie: 'design', type: null }))).toBeNull();
   });
 });

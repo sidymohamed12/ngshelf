@@ -1,6 +1,6 @@
 import { Component, computed, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LIBELLES_CATEGORIE, LIBELLES_TYPE, TEXTES, TEXTES_LISTE } from '@core/i18n/textes.fr';
+import { LIBELLES_TYPE, TEXTES, TEXTES_LISTE } from '@core/i18n/textes.fr';
 import { MorphApercuService } from '@core/motion/morph-apercu.service';
 import { cheminFiche } from '@core/registre/chemins';
 import { ApercuVignetteComponent } from '@shared/components/apercu-vignette/apercu-vignette.component';
@@ -19,11 +19,9 @@ interface CaseRessource {
   /** Classe de la case : couleur de sa famille. */
   readonly classes: string;
   readonly icone: NomIcone;
-  /** Le type de la ressource, ou sa catégorie pour un design (qui n'a pas de type). */
+  /** Le type de la ressource. */
   readonly libelle: string;
-  readonly chemin: string | null;
-  /** Vrai si la case peut montrer l'aperçu vivant de la ressource (tout sauf un design). */
-  readonly apercu: boolean;
+  readonly chemin: string;
   readonly idDescription: string;
 }
 
@@ -31,7 +29,7 @@ interface CaseRessource {
  * Planche du catalogue (DESIGN.md « Case de planche ») : la grille régulière (ADR 0026, toutes les cases de même taille) de cases `ngs-case` de toutes les
  * pages de liste (catalogue, catégorie, type). Gère tous ses états : chargement, erreur avec
  * « Réessayer », vide, planche. La vignette d'une case est l'aperçu vivant de la ressource, chargé quand la
- * case entre dans le viewport (`@defer`, ADR 0015), l'icône de sa catégorie sinon (design, hors place,
+ * case entre dans le viewport (`@defer`, ADR 0015), l'icône de sa catégorie sinon (hors place,
  * échec, économie de données) ; la case entière ouvre la fiche.
  */
 @Component({
@@ -68,11 +66,8 @@ export class PlancheComponent {
       entree,
       classes: classeCategorie(entree.categorie),
       icone: ICONE_CATEGORIE[entree.categorie],
-      libelle: entree.type
-        ? LIBELLES_TYPE[entree.type]
-        : LIBELLES_CATEGORIE[entree.categorie].singulier,
+      libelle: LIBELLES_TYPE[entree.type],
       chemin: cheminFiche(entree),
-      apercu: entree.categorie !== 'design',
       idDescription: `case-${entree.slug}-description`,
     })),
   );

@@ -25,7 +25,6 @@ export const TEXTES = {
     composants: $localize`:@@nav.composants:Composants`,
     blocs: $localize`:@@nav.blocs:Blocs`,
     templates: $localize`:@@nav.templates:Templates`,
-    designs: $localize`:@@nav.designs:Designs`,
     apropos: $localize`:@@nav.apropos:À propos`,
     github: $localize`:@@nav.github:Code source sur GitHub`,
     nouvelOnglet: $localize`:@@nav.nouvel-onglet:(s’ouvre dans un nouvel onglet)`,
@@ -120,7 +119,7 @@ export const TEXTES = {
     apropos: {
       titrePage: $localize`:@@apropos.titre-page:À propos — ${NOM}:nom:`,
       h1: $localize`:@@apropos.h1:Des pièces Angular libres, sans compte ni achat`,
-      lead: $localize`:@@apropos.lead:${NOM}:nom: rassemble des composants, des blocs et des designs Angular. Vous les essayez dans la page, puis vous copiez leur code ou vous le téléchargez. Ce code est sous licence MIT : il est à vous dès que vous le prenez.`,
+      lead: $localize`:@@apropos.lead:${NOM}:nom: rassemble des composants et des blocs Angular. Vous les essayez dans la page, puis vous copiez leur code ou vous le téléchargez. Ce code est sous licence MIT : il est à vous dès que vous le prenez.`,
     },
     /** Pages de liste prérendues : catégorie (/composants) et type (/blocs/navbar). */
     listes: {
@@ -198,7 +197,6 @@ export const TEXTES_CATALOGUE = {
     composant: $localize`:@@catalogue.h1.composants:Composants Angular`,
     bloc: $localize`:@@catalogue.h1.blocs:Blocs de page Angular`,
     template: $localize`:@@catalogue.h1.templates:Templates Angular`,
-    design: $localize`:@@catalogue.h1.designs:Designs : habillages visuels (tokens)`,
   } satisfies Record<Categorie, string>,
   titreType: (type: string) => $localize`:@@catalogue.h1.type:${type}:type: Angular`,
 } as const;
@@ -208,7 +206,6 @@ export const DESCRIPTIONS_CATEGORIE: Record<Categorie, string> = {
   composant: $localize`:@@cat.composants.texte:Des pièces d’interface autonomes : champs, interrupteurs, calendriers, notifications.`,
   bloc: $localize`:@@cat.blocs.texte:Des sections de page complètes, prêtes à recevoir votre contenu.`,
   template: $localize`:@@cat.templates.texte:Des pages entières, de la navigation au pied de page.`,
-  design: $localize`:@@cat.designs.texte:Des habillages visuels prêts à l’emploi : couleurs, rayons, densité et police (tokens), en clair et en sombre.`,
 };
 
 /** Libellés des catégories : pluriel (navigation, listes) et singulier (badges). */
@@ -224,10 +221,6 @@ export const LIBELLES_CATEGORIE: Record<Categorie, { pluriel: string; singulier:
   template: {
     pluriel: $localize`:@@cat.templates:Templates`,
     singulier: $localize`:@@cat.templates.un:Template`,
-  },
-  design: {
-    pluriel: $localize`:@@cat.designs:Designs`,
-    singulier: $localize`:@@cat.designs.un:Design`,
   },
 };
 

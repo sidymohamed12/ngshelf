@@ -1,7 +1,7 @@
 import { LIBELLES_CATEGORIE, LIBELLES_TYPE, libelleCompte } from '@core/i18n/textes.fr';
 import { cheminCategorie, cheminType } from '@core/registre/chemins';
 import { Compteurs } from '@shared/models/index-catalogue.model';
-import { CATEGORIES, CategorieTypee, TYPES_PAR_CATEGORIE } from '@shared/models/taxonomie.model';
+import { CATEGORIES, Categorie, TYPES_PAR_CATEGORIE } from '@shared/models/taxonomie.model';
 import { classeCategorie } from '@shared/utils/taxonomie-affichage';
 
 /** Une ligne du méga-menu : un libellé, son compteur, et un lien s'il existe une page. */
@@ -37,14 +37,14 @@ function ligne(
   };
 }
 
-function typesDe(categorie: CategorieTypee, compteurs: Compteurs): LienCompte[] {
+function typesDe(categorie: Categorie, compteurs: Compteurs): LienCompte[] {
   return TYPES_PAR_CATEGORIE[categorie].map((type) =>
     ligne(LIBELLES_TYPE[type], cheminType(categorie, type), compteurs.types[type] ?? 0),
   );
 }
 
 /**
- * Contenu du méga-menu : les quatre familles, tous les types de composants et de blocs,
+ * Contenu du méga-menu : les trois familles, tous les types de composants et de blocs,
  * chacun avec son compteur. Les familles restent des liens même à zéro (leur page existe
  * toujours) ; types vides sont du texte.
  */

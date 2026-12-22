@@ -222,15 +222,14 @@ export class ExplorateurComponent {
     const visibles = this.#optionsTypesVisibles();
     return {
       familles: categorie || type ? null : this.#optionsFamille(),
-      types:
-        type || filtres.categorie === 'design'
-          ? null
-          : {
-              options: visibles,
-              ouverts: this.typesOuverts(),
-              repliables: tousTypes.length > TYPES_VISIBLES,
-              caches: tousTypes.length - visibles.length,
-            },
+      types: type
+        ? null
+        : {
+            options: visibles,
+            ouverts: this.typesOuverts(),
+            repliables: tousTypes.length > TYPES_VISIBLES,
+            caches: tousTypes.length - visibles.length,
+          },
       reglables: { coche: filtres.reglables, compte: reglables },
       animees: { coche: filtres.animees, compte: animees },
     };

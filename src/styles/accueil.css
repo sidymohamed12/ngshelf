@@ -103,19 +103,6 @@
   .famille__vide {
     background: transparent;
   }
-  .famille__design {
-    flex-direction: row;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem;
-    min-height: 5rem;
-  }
-  .famille__pastille {
-    width: 2.25rem;
-    height: 2.25rem;
-    margin-right: -0.4rem;
-    box-shadow: inset 0 0 0 1px var(--color-contour);
-  }
   @media (min-width: 64rem) {
     .familles--pin .familles__piste {
       display: flex;

@@ -6,7 +6,6 @@ export const ICONE_CATEGORIE: Readonly<Record<Categorie, NomIcone>> = {
   composant: 'squares-four',
   bloc: 'rows',
   template: 'browser',
-  design: 'palette',
 };
 
 /** Classe de famille (.ngs-cat-*) qui pose la couleur du repère d'une catégorie. */

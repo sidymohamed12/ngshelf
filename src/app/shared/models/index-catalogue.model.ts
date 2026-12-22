@@ -9,13 +9,12 @@ import { StatutRessource } from './ressource.model';
 export interface EntreeIndex {
   readonly slug: string;
   readonly categorie: Categorie;
-  /** Absent pour un design (il n'a pas de type). */
-  readonly type: TypeRessource | null;
+  readonly type: TypeRessource;
   readonly titre: Texte;
   readonly description: Texte;
   readonly tags: readonly string[];
   readonly contratTokens: 1 | null;
-  /** Dérivé de `motion` du meta.json (ADR 0007) : vrai si elle a des animations propres ; faux pour un design. */
+  /** Dérivé de `motion` du meta.json (ADR 0007) : vrai si elle a des animations propres. */
   readonly animee: boolean;
   /** Dimensions de rendu de l'aperçu de la case ; absent = aperçu de 520 px de large qui remplit la zone. */
   readonly apercuCase?: ApercuCase;

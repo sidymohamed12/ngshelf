@@ -26,25 +26,19 @@ const TEMPLATES: LienNavigation = {
   libelle: TEXTES.nav.templates,
   classeFamille: 'ngs-cat-templates',
 };
-const DESIGNS: LienNavigation = {
-  chemin: '/designs',
-  libelle: TEXTES.nav.designs,
-  classeFamille: 'ngs-cat-designs',
-};
 const A_PROPOS: LienNavigation = { chemin: '/a-propos', libelle: TEXTES.nav.apropos };
 
 /** Liens du header (grands écrans), après le bouton du méga-menu « Catalogue ». */
-export const LIENS_HEADER: readonly LienNavigation[] = [COMPOSANTS, BLOCS, DESIGNS, A_PROPOS];
+export const LIENS_HEADER: readonly LienNavigation[] = [COMPOSANTS, BLOCS, A_PROPOS];
 
-/** Navigation du menu mobile : les quatre familles y sont toutes. */
+/** Navigation du menu mobile : les trois familles y sont toutes. */
 export const LIENS_MENU_MOBILE: readonly LienNavigation[] = [
   CATALOGUE,
   COMPOSANTS,
   BLOCS,
   TEMPLATES,
-  DESIGNS,
   A_PROPOS,
 ];
 
 /** Liens de familles du pied de page. */
-export const LIENS_FAMILLES: readonly LienNavigation[] = [COMPOSANTS, BLOCS, TEMPLATES, DESIGNS];
+export const LIENS_FAMILLES: readonly LienNavigation[] = [COMPOSANTS, BLOCS, TEMPLATES];

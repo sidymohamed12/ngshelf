@@ -45,10 +45,10 @@ const ENTREES: readonly EntreeIndex[] = [
     tags: ['menu'],
   }),
   entree({
-    slug: 'fleuve',
-    categorie: 'design',
-    type: null,
-    titre: { fr: 'Design Fleuve' },
+    slug: 'connexion',
+    categorie: 'template',
+    type: 'authentification',
+    titre: { fr: 'Page de connexion' },
     tags: ['mode-sombre', 'thème-visuel'],
   }),
 ];
@@ -71,12 +71,12 @@ describe('chercher', () => {
   it('renvoie tout, groupé par catégorie dans l’ordre du catalogue, pour une requête vide', () => {
     const { groupes, total } = chercher(INDEX, '   ');
     expect(total).toBe(4);
-    expect(groupes.map((g) => g.categorie)).toEqual(['composant', 'bloc', 'design']);
+    expect(groupes.map((g) => g.categorie)).toEqual(['composant', 'bloc', 'template']);
   });
 
   it('trouve sans tenir compte des accents ni de la casse', () => {
     expect(slugs('reservation')).toEqual(['calendrier']);
-    expect(slugs('THEME')).toEqual(['fleuve']);
+    expect(slugs('THEME')).toEqual(['connexion']);
   });
 
   it('cherche dans le titre, la description, les tags, le type et la catégorie', () => {
@@ -93,7 +93,7 @@ describe('chercher', () => {
   });
 
   it('trouve un mot d’un tag à tirets', () => {
-    expect(slugs('sombre')).toEqual(['fleuve']);
+    expect(slugs('sombre')).toEqual(['connexion']);
   });
 
   it('fait remonter les titres qui correspondent avant les autres', () => {

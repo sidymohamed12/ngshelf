@@ -1,4 +1,4 @@
-import { ApercuCase, CategorieTypee, RenduApercu, TypeRessource } from './taxonomie.model';
+import { ApercuCase, Categorie, RenduApercu, TypeRessource } from './taxonomie.model';
 import { Motion } from './motion.model';
 import { ParametreReglable } from './parametre.model';
 import { Texte } from './texte.model';
@@ -28,7 +28,7 @@ export interface MetaRessource {
   readonly schema: 1;
   /** kebab-case, unique dans tout le registre, immuable. */
   readonly slug: string;
-  readonly categorie: CategorieTypee;
+  readonly categorie: Categorie;
   readonly type: TypeRessource;
   readonly titre: Texte;
   /** 160 caractères au plus (meta description). */

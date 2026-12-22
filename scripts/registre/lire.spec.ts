@@ -60,6 +60,9 @@ describe('lireRegistre', () => {
     expect(erreurs).toEqual([]);
     const validation = validerRegistre(entrees);
     expect(validation.erreurs).toEqual([]);
-    expect(construireSorties(validation.metas).compteurs.total).toBe(entrees.length);
+    // Les designs sont lus et validés, mais n'entrent pas dans le catalogue (ADR 0032).
+    const ressources = entrees.filter((e) => !e.chemin.startsWith('designs/'));
+    expect(ressources.length).toBeLessThan(entrees.length);
+    expect(construireSorties(validation.metas).compteurs.total).toBe(ressources.length);
   });
 });

@@ -69,7 +69,7 @@ describe('RechercheService', () => {
     const index = await recherche.indexRecherche();
     await recherche.indexRecherche();
     expect(index.map((e) => e.entree.slug)).toEqual(['a']);
-    expect(appels).toBe(4);
+    expect(appels).toBe(3);
   });
 
   it('ne mémorise pas un échec : le nouvel essai recharge', async () => {
@@ -81,7 +81,7 @@ describe('RechercheService', () => {
 
   it('précharge sans lever d’erreur quand le chargement échoue', async () => {
     const recherche = service();
-    echecs = 4;
+    echecs = 3;
     expect(() => recherche.precharger()).not.toThrow();
     await new Promise((resolve) => setTimeout(resolve));
     echecs = 0;

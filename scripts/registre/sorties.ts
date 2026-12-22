@@ -1,4 +1,5 @@
 import type { Compteurs, EntreeIndex } from '../../src/app/shared/models/index-catalogue.model.ts';
+import type { MetaRessource } from '../../src/app/shared/models/ressource.model.ts';
 import type { MetaRegistre } from './valider.ts';
 import { DIMENSIONS_RENDU } from '../../src/app/shared/models/taxonomie.model.ts';
 import type { Categorie, TypeRessource } from '../../src/app/shared/models/taxonomie.model.ts';
@@ -13,23 +14,22 @@ export interface Sorties {
   readonly compteurs: Compteurs;
 }
 
-/** Un design n'a ni type ni animation propre. `animee` dérive de `motion` (ADR 0007). */
-function champsPropres(meta: MetaRegistre): Pick<EntreeIndex, 'type' | 'animee'> {
-  if (meta.categorie === 'design') return { type: null, animee: false };
-  return { type: meta.type, animee: meta.motion !== null };
+function estRessource(meta: MetaRegistre): meta is MetaRessource {
+  return meta.categorie !== 'design';
 }
 
-function apercuCase(meta: MetaRegistre): Pick<EntreeIndex, 'apercuCase'> {
-  if (meta.categorie === 'design') return {};
+function apercuCase(meta: MetaRessource): Pick<EntreeIndex, 'apercuCase'> {
   const dimensions = meta.rendu === undefined ? meta.apercuCase : DIMENSIONS_RENDU[meta.rendu];
   return dimensions === undefined ? {} : { apercuCase: dimensions };
 }
 
-function versEntree(meta: MetaRegistre): EntreeIndex {
+function versEntree(meta: MetaRessource): EntreeIndex {
   return {
     slug: meta.slug,
     categorie: meta.categorie,
-    ...champsPropres(meta),
+    type: meta.type,
+    // Dérivé de `motion` (ADR 0007).
+    animee: meta.motion !== null,
     ...apercuCase(meta),
     titre: meta.titre,
     description: meta.description,
@@ -50,7 +50,7 @@ function incrementer<K extends string>(table: Partial<Record<K, number>>, cle: K
 
 /** Une ressource dépréciée garde sa page mais sort des listes : elle n'est donc pas comptée. */
 export function construireCompteurs(entrees: readonly EntreeIndex[]): Compteurs {
-  const categories: Record<Categorie, number> = { composant: 0, bloc: 0, template: 0, design: 0 };
+  const categories: Record<Categorie, number> = { composant: 0, bloc: 0, template: 0 };
   const types: Partial<Record<TypeRessource, number>> = {};
   const options = { reglables: 0, animees: 0 };
   let total = 0;
@@ -59,20 +59,20 @@ export function construireCompteurs(entrees: readonly EntreeIndex[]): Compteurs 
     categories[entree.categorie] += 1;
     if (entree.contratTokens !== null) options.reglables += 1;
     if (entree.animee) options.animees += 1;
-    if (entree.type !== null) incrementer(types, entree.type);
+    incrementer(types, entree.type);
   }
   return { total, categories, types, options };
 }
 
+/** Les designs sont internes (thèmes des aperçus, ADR 0032) : ni index, ni compteur. */
 export function construireSorties(metas: readonly MetaRegistre[]): Sorties {
-  const entrees = metas.map(versEntree).sort(comparer);
+  const entrees = metas.filter(estRessource).map(versEntree).sort(comparer);
   const de = (categorie: Categorie): readonly EntreeIndex[] =>
     entrees.filter((e) => e.categorie === categorie);
   const index = {
     composant: de('composant'),
     bloc: de('bloc'),
     template: de('template'),
-    design: de('design'),
   };
   return { index, compteurs: construireCompteurs(entrees) };
 }

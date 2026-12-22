@@ -138,7 +138,7 @@ function animerApesanteur(c: ContexteMouvement, nettoyages: Nettoyages): void {
   });
 }
 
-/** 26. Chiffres : tuiles révélées, compteurs, carrés, jetons, pastilles, bascule, « Créer un compte » rayé. */
+/** 26. Chiffres : tuiles révélées, compteurs, carrés, jetons, bascule, « Créer un compte » rayé. */
 function animerChiffres(
   { gsap, ScrollTrigger, hote }: ContexteMouvement,
   nettoyages: Nettoyages,
@@ -194,11 +194,6 @@ function animerChiffres(
         stagger: 0.1,
         clearProps: 'transform',
       },
-      0.6,
-    )
-    .from(
-      '[data-ap-pastilles] > span',
-      { y: 30, rotation: -12, autoAlpha: 0, duration: 0.8, stagger: 0.1, clearProps: NETTOYER },
       0.6,
     )
     .to('[data-ap-curseur]', { xPercent: 100, duration: 0.5, ease: 'power3.inOut' }, 1.1)

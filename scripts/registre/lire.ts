@@ -1,8 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { SEGMENT_CATEGORIE } from '../../src/app/shared/models/taxonomie.model.ts';
 import type { FichiersRessource } from './sources.ts';
-import type { EntreeBrute } from './valider.ts';
+import { DOSSIER_REGISTRE, type EntreeBrute } from './valider.ts';
 
 const NOM_META = 'meta.json';
 
@@ -40,7 +39,7 @@ function lireMeta(racine: string, chemin: string): EntreeBrute | string {
  * catégorie est une erreur (faute de frappe), pas un fichier ignoré en silence.
  */
 export function lireRegistre(racine: string): { entrees: EntreeBrute[]; erreurs: string[] } {
-  const segments: readonly string[] = Object.values(SEGMENT_CATEGORIE);
+  const segments: readonly string[] = Object.values(DOSSIER_REGISTRE);
   const entrees: EntreeBrute[] = [];
   const erreurs: string[] = [];
   for (const segment of sousDossiers(racine)) {

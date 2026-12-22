@@ -46,7 +46,7 @@ function versEntreeRecherche(entree: EntreeIndex): EntreeRecherche {
   const libelles = [
     LIBELLES_CATEGORIE[entree.categorie].pluriel,
     LIBELLES_CATEGORIE[entree.categorie].singulier,
-    entree.type ? LIBELLES_TYPE[entree.type] : '',
+    LIBELLES_TYPE[entree.type],
   ];
   const texte = [entree.titre.fr, entree.description.fr, ...entree.tags, ...libelles].join(' ');
   return { entree, titre: normaliser(entree.titre.fr), texte: normaliser(texte) };

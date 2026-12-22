@@ -19,7 +19,6 @@ import { RechercheService } from '@core/recherche/recherche.service';
 import { cheminCategorie, cheminFiche } from '@core/registre/chemins';
 import { IconeComponent } from '@shared/components/icone/icone.component';
 import { SqueletteComponent } from '@shared/components/squelette/squelette.component';
-import { EntreeIndex } from '@shared/models/index-catalogue.model';
 import { Categorie } from '@shared/models/taxonomie.model';
 import { classeCategorie } from '@shared/utils/taxonomie-affichage';
 
@@ -40,15 +39,6 @@ interface GroupeAffiche {
   readonly voirTout: { readonly chemin: string; readonly libelle: string } | null;
 }
 
-/** Les designs n'ont pas encore de fiche : leur résultat mène à la page de leur catégorie. */
-function cheminResultat(entree: EntreeIndex): string {
-  return cheminFiche(entree) ?? cheminCategorie(entree.categorie);
-}
-
-function detailResultat(entree: EntreeIndex): string {
-  return entree.type ? LIBELLES_TYPE[entree.type] : LIBELLES_CATEGORIE[entree.categorie].singulier;
-}
-
 function versGroupes(resultats: Resultats, requete: string): GroupeAffiche[] {
   return resultats.groupes.map((groupe) => {
     const famille = LIBELLES_CATEGORIE[groupe.categorie].pluriel;
@@ -58,10 +48,10 @@ function versGroupes(resultats: Resultats, requete: string): GroupeAffiche[] {
       titre: famille,
       lignes: groupe.entrees.map((entree) => ({
         id: `recherche-${entree.categorie}-${entree.slug}`,
-        chemin: cheminResultat(entree),
+        chemin: cheminFiche(entree),
         classe: classeCategorie(entree.categorie),
         titre: segmenter(entree.titre.fr, requete),
-        detail: detailResultat(entree),
+        detail: LIBELLES_TYPE[entree.type],
       })),
       voirTout:
         groupe.total > groupe.entrees.length

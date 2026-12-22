@@ -1,6 +1,5 @@
 import {
   CATEGORIES,
-  CATEGORIES_TYPEES,
   SEGMENT_CATEGORIE,
   TYPES_PAR_CATEGORIE,
 } from '../../src/app/shared/models/taxonomie.model.ts';
@@ -40,7 +39,7 @@ export function cheminsSitemap({ compteurs, index }: SourceSitemap): string[] {
   for (const categorie of CATEGORIES) {
     if (compteurs.categories[categorie] > 0) chemins.push(`/${SEGMENT_CATEGORIE[categorie]}`);
   }
-  for (const categorie of CATEGORIES_TYPEES) {
+  for (const categorie of CATEGORIES) {
     for (const type of TYPES_PAR_CATEGORIE[categorie]) {
       if ((compteurs.types[type] ?? 0) > 0) {
         chemins.push(`/${SEGMENT_CATEGORIE[categorie]}/${type}`);
@@ -49,7 +48,7 @@ export function cheminsSitemap({ compteurs, index }: SourceSitemap): string[] {
   }
   for (const categorie of CATEGORIES) {
     for (const entree of index[categorie]) {
-      if (entree.type === null || entree.statut === 'deprecie') continue;
+      if (entree.statut === 'deprecie') continue;
       chemins.push(`/${SEGMENT_CATEGORIE[categorie]}/${entree.type}/${entree.slug}`);
     }
   }

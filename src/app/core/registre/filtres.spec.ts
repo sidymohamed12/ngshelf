@@ -47,7 +47,7 @@ const ENTREES: readonly EntreeIndex[] = [
     titre: { fr: 'Éclair' },
     ajouteLe: '2026-01-15',
   }),
-  entree({ slug: 'fleuve', categorie: 'design', type: null, ajouteLe: '2026-01-10' }),
+  entree({ slug: 'accueil', categorie: 'template', type: 'landing', ajouteLe: '2026-01-10' }),
 ];
 
 const lire = (requete: string, portee = {}): FiltresCatalogue =>
@@ -79,9 +79,13 @@ describe('lireFiltres', () => {
     });
   });
 
+  it('ignore l’ancienne catégorie « designs » (ADR 0032)', () => {
+    expect(lire('c=designs')).toEqual(FILTRES_VIDES);
+  });
+
   it('écarte les types qui ne sont pas de la catégorie choisie', () => {
     expect(lire('c=blocs&type=navbar,bouton').types).toEqual(['navbar']);
-    expect(lire('c=designs&type=navbar').types).toEqual([]);
+    expect(lire('c=templates&type=navbar').types).toEqual([]);
     expect(lire('type=navbar,bouton,navbar').types).toEqual(['navbar', 'bouton']);
   });
 
@@ -145,7 +149,7 @@ describe('modification des filtres', () => {
   it('retire les types d’une autre catégorie quand on change de catégorie', () => {
     const filtres = { ...FILTRES_VIDES, types: ['bouton', 'navbar'] } as const;
     expect(avecCategorie(filtres, 'bloc').types).toEqual(['navbar']);
-    expect(avecCategorie(filtres, 'design').types).toEqual([]);
+    expect(avecCategorie(filtres, 'template').types).toEqual([]);
     expect(avecCategorie({ ...filtres, categorie: 'bloc' }, null).types).toEqual([
       'bouton',
       'navbar',
@@ -195,7 +199,6 @@ describe('modification des filtres', () => {
 describe('taxonomie des filtres', () => {
   it('retrouve la catégorie d’un type et les types proposés', () => {
     expect(categorieDuType('navbar')).toBe('bloc');
-    expect(typesProposes('design')).toEqual([]);
     expect(typesProposes('bloc')).toContain('hero');
     expect(typesProposes(null)).toContain('bouton');
     expect(typesProposes(null)).toContain('landing');
@@ -222,7 +225,7 @@ describe('correspond et filtrer', () => {
     expect(reglables).toHaveLength(4);
   });
 
-  it('exclut un design dès qu’un type est choisi (il n’en a pas)', () => {
+  it('ne garde que les ressources du type choisi', () => {
     expect(slugs(filtrer(ENTREES, { ...FILTRES_VIDES, types: ['carte'] }))).toEqual([
       'carte-voyage',
     ]);
@@ -241,14 +244,14 @@ describe('correspond et filtrer', () => {
       'bouton',
       'champ-libre',
       'navbar-resto',
-      'fleuve',
+      'accueil',
     ]);
     expect(slugs(trier(ENTREES, 'az'))).toEqual([
+      'accueil',
       'bouton',
       'carte-voyage',
       'champ-libre',
       'navbar-resto',
-      'fleuve',
     ]);
   });
 

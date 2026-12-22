@@ -70,10 +70,10 @@ export const TEXTES_FICHE = {
   reglages: {
     titre: $localize`:@@ressource.reglages:Réglages`,
     aide: $localize`:@@ressource.reglages.aide:L’aperçu et le fichier tokens.css suivent vos réglages. Rien n’est enregistré.`,
-    design: $localize`:@@ressource.reglages.design:Design`,
-    designAide: $localize`:@@ressource.reglages.design.aide:Le design est l’habillage visuel (tokens). Il ne change pas le contenu de la ressource.`,
+    design: $localize`:@@ressource.reglages.design:Thème`,
+    designAide: $localize`:@@ressource.reglages.design.aide:Le thème est l’habillage visuel (tokens). Il ne change pas le contenu de la ressource.`,
     couleur: $localize`:@@ressource.reglages.couleur:Couleur d’action`,
-    couleurDesign: $localize`:@@ressource.reglages.couleur.design:Couleur du design`,
+    couleurDesign: $localize`:@@ressource.reglages.couleur.design:Couleur par défaut`,
     couleurPerso: $localize`:@@ressource.reglages.couleur.perso:Choisir une autre couleur`,
     rayon: $localize`:@@ressource.reglages.rayon:Rayon`,
     densite: $localize`:@@ressource.reglages.densite:Densité`,

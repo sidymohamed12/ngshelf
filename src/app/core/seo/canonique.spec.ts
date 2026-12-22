@@ -16,7 +16,7 @@ describe('cheminCanonique (ADR 0012)', () => {
 
   it('pointe /catalogue?c=blocs vers la page /blocs', () => {
     expect(cheminCanonique('/catalogue', filtres({ categorie: 'bloc' }))).toBe('/blocs');
-    expect(cheminCanonique('/catalogue', filtres({ categorie: 'design' }))).toBe('/designs');
+    expect(cheminCanonique('/catalogue', filtres({ categorie: 'template' }))).toBe('/templates');
   });
 
   it('pointe un type vers sa page de type', () => {
