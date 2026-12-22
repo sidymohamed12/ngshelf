@@ -223,6 +223,9 @@ export class ApercuVignetteComponent {
       this.#liberer();
       return;
     }
+    // Après un échec, la place rendue relance cet arbitrage : la case garde son icône tant qu'elle reste à
+    // l'écran. En sortir remet l'état à « veille », et y revenir réessaie.
+    if (this.etat() === 'erreur') return;
     if (this.actif() || this.#minuteurDemarrage !== undefined) return;
     this.#minuteurDemarrage = setTimeout(() => {
       this.#minuteurDemarrage = undefined;

@@ -272,6 +272,22 @@ describe('ApercuVignetteComponent', () => {
     expect(TestBed.inject(VignettesService).actives).toBe(0);
   });
 
+  it('après un échec, ne relance rien à l’écran, puis réessaie quand la case revient', async () => {
+    demarrer();
+    await visible(true);
+    await vi.advanceTimersByTimeAsync(DELAI_VIGNETTE_MS + 10);
+    fixture.detectChanges();
+    await vi.advanceTimersByTimeAsync(DELAI_DEMARRAGE_MS + 10);
+    fixture.detectChanges();
+    expect(cadre()).toBeNull();
+    expect(fixture.nativeElement.getAttribute('data-etat')).toBe('erreur');
+
+    await visible(false);
+    await visible(true);
+    expect(cadre()).not.toBeNull();
+    expect(fixture.nativeElement.getAttribute('data-etat')).toBe('chargement');
+  });
+
   describe('aperçu interactif (ADR 0017)', () => {
     function pret(): void {
       window.dispatchEvent(
