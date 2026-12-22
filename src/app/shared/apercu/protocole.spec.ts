@@ -188,6 +188,13 @@ describe('contrôle de provenance', () => {
     expect(vientDeLApercu({ source: null, origin: 'null' }, null)).toBe(false);
   });
 
+  it('site : avec un hôte dédié, seule son origine est admise', () => {
+    const hote = 'https://apercus.example';
+    expect(vientDeLApercu({ source: apercu, origin: hote }, apercu, hote)).toBe(true);
+    expect(vientDeLApercu({ source: apercu, origin: 'null' }, apercu, hote)).toBe(false);
+    expect(vientDeLApercu({ source: {}, origin: hote }, apercu, hote)).toBe(false);
+  });
+
   it('aperçu : fenêtre parente ET origine du site requises', () => {
     expect(
       vientDuSite({ source: parent, origin: 'https://ngshelf.example' }, parent, origines),

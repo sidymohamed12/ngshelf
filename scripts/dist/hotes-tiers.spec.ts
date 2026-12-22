@@ -3,6 +3,7 @@ import {
   hotesInterditsDansApercus,
   hotesTemporairesHorsApercus,
   problemesEntetes,
+  problemesOrigineApercus,
 } from './hotes-tiers.ts';
 
 const regles = { actives: true, hotesTemporaires: ['picsum.photos', 'images.unsplash.com'] };
@@ -74,5 +75,20 @@ describe('hotes-tiers', () => {
   it('refuse tout hôte dans les aperçus quand les images externes sont coupées', () => {
     const texte = entetes("'self'", "'self' https://picsum.photos");
     expect(problemesEntetes(texte, { ...regles, actives: false })).toHaveLength(1);
+  });
+});
+
+describe('problemesOrigineApercus', () => {
+  const entetes = (frameSrc: string): string =>
+    `/*\n  X-Frame-Options: SAMEORIGIN\n  Content-Security-Policy: default-src 'self'; frame-src ${frameSrc}; object-src 'none'\n`;
+
+  it('ne demande rien sans origine dédiée', () => {
+    expect(problemesOrigineApercus(entetes("'self'"), null)).toEqual([]);
+  });
+
+  it('exige l’origine dédiée dans frame-src', () => {
+    const origine = 'https://apercus.example';
+    expect(problemesOrigineApercus(entetes(`'self' ${origine}`), origine)).toEqual([]);
+    expect(problemesOrigineApercus(entetes("'self'"), origine)).toHaveLength(1);
   });
 });

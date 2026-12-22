@@ -22,7 +22,7 @@
       type="font/woff2"
       crossorigin
     />
-    <!-- Splash : marqué et animé en CSS seul (aucun script en ligne, CSP). Retiré par SplashService, filet CSS à 3,6 s. -->
+    <!-- Splash : marqué et animé en CSS seul (aucun script en ligne, CSP). Retiré par SplashService, filet CSS à 3,6 s. Une fois par onglet (data-splash, theme-init.js). -->
     <style>
       #splash {
         --sp-f: #ffffff;
@@ -45,6 +45,9 @@
         --sp-t: #eceef8;
         --sp-l: #0e1230;
         --sp-g: #343c73;
+      }
+      html[data-splash='vu'] #splash {
+        display: none;
       }
       #splash.is-sortie {
         animation: ngs-sp-sortie 0.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;

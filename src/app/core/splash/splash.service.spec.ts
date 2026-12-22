@@ -1,9 +1,11 @@
 import { DOCUMENT } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import {
+  ATTRIBUT_SPLASH_VU,
   DUREE_MINIMALE_SPLASH_MS,
   DUREE_SORTIE_SPLASH_MS,
   ID_SPLASH,
+  SPLASH_JOUE,
   SplashService,
 } from './splash.service';
 
@@ -15,10 +17,15 @@ function poserSplash(document: Document): HTMLElement {
 }
 
 describe('SplashService', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [{ provide: SPLASH_JOUE, useValue: true }] });
+  });
+
   afterEach(() => {
     vi.useRealTimers();
     vi.unstubAllGlobals();
     document.getElementById(ID_SPLASH)?.remove();
+    document.documentElement.removeAttribute(ATTRIBUT_SPLASH_VU);
   });
 
   it("ne fait rien quand le document n'a pas de splash", async () => {
@@ -41,6 +48,24 @@ describe('SplashService', () => {
     expect(document.getElementById(ID_SPLASH)).not.toBeNull();
 
     await vi.advanceTimersByTimeAsync(DUREE_SORTIE_SPLASH_MS);
+    expect(document.getElementById(ID_SPLASH)).toBeNull();
+  });
+
+  it("retire le splash sans attendre quand il a déjà été joué dans l'onglet", async () => {
+    const document = TestBed.inject(DOCUMENT);
+    poserSplash(document);
+    document.documentElement.setAttribute(ATTRIBUT_SPLASH_VU, 'vu');
+
+    await TestBed.inject(SplashService).retirer();
+    expect(document.getElementById(ID_SPLASH)).toBeNull();
+  });
+
+  it('retire le splash sans attendre en développement', async () => {
+    TestBed.overrideProvider(SPLASH_JOUE, { useValue: false });
+    const document = TestBed.inject(DOCUMENT);
+    poserSplash(document);
+
+    await TestBed.inject(SplashService).retirer();
     expect(document.getElementById(ID_SPLASH)).toBeNull();
   });
 

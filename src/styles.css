@@ -28,13 +28,13 @@
   l'animation de `root` neutralisée. Le morph case vers fiche passe par le nom « apercu-ressource »,
   posé sur la scène de la case au clic et fixe sur le cadre d'aperçu de la fiche (un seul à la fois).
   Rien de tout cela en mouvement réduit : le nom n'existe même pas, la page change sans animation.
+  Courtes (ADR 0030) : la page ne répond pas aux clics tant que la transition dure.
   Les durées des transitions de page ne sont pas des tokens du design system (DESIGN.md, HANDOFF 8.3).
 */
 :root {
-  --duration-page-out: 180ms;
-  --duration-page-in: 300ms;
-  --delay-page-in: 60ms;
-  --duration-morph: 480ms;
+  --duration-page-out: 100ms;
+  --duration-page-in: 200ms;
+  --duration-morph: 250ms;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -51,12 +51,17 @@
     mix-blend-mode: normal;
   }
 
+  /* Sans cela, chaque groupe dure 250 ms (défaut du navigateur) et retarde la fin de la transition. */
+  ::view-transition-group(*) {
+    animation-duration: var(--duration-page-in);
+  }
+
   ::view-transition-old(contenu) {
     animation: ngs-page-sortie var(--duration-page-out) var(--ease-in-out) both;
   }
 
   ::view-transition-new(contenu) {
-    animation: ngs-page-entree var(--duration-page-in) var(--ease-enter) var(--delay-page-in) both;
+    animation: ngs-page-entree var(--duration-page-in) var(--ease-enter) both;
   }
 
   /* Retour : le mouvement va dans l'autre sens. */

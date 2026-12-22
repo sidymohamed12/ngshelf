@@ -8,6 +8,9 @@ import { fileURLToPath } from 'node:url';
  * cases du catalogue et les fiches montrent leurs aperçus vivants. Le site relaie `/apercu` vers le port
  * 4201 (proxy.conf.mjs). Aucune dépendance : deux `ng serve`, sorties préfixées, arrêt commun sur Ctrl+C
  * ou dès que l'un des deux s'arrête. Le registre est déjà construit par le script `prestart`.
+ * Les aperçus sont servis optimisés (configuration `local`) : chaque case démarre sa propre application, et la
+ * version de développement pèse environ 5,7 Mo par case. `APERCUS_DEV=1` rend la version non optimisée, avec
+ * sourcemaps, pour déboguer une ressource.
  * `PORT_SITE` change le port du site si le 4200 est pris (le port des aperçus, 4201, est fixé par le proxy).
  */
 const RACINE = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -24,9 +27,13 @@ function portSite(): readonly string[] {
   return port && /^\d+$/.test(port) ? ['--port', port] : [];
 }
 
+function configurationApercus(): readonly string[] {
+  return process.env['APERCUS_DEV'] === '1' ? [] : ['--configuration', 'local'];
+}
+
 const SERVEURS: readonly Serveur[] = [
   { nom: 'site', projet: 'ngshelf', options: portSite() },
-  { nom: 'apercus', projet: 'apercus', options: [] },
+  { nom: 'apercus', projet: 'apercus', options: configurationApercus() },
 ];
 
 const enfants: ChildProcess[] = [];

@@ -12,6 +12,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { ORIGINE_APERCUS, chargerApercu } from '@core/apercu/origine-apercus';
 import { TEXTES } from '@core/i18n/textes.fr';
 import { TEXTES_FICHE } from '@core/i18n/textes-fiche';
 import { IconeComponent } from '@shared/components/icone/icone.component';
@@ -76,6 +77,7 @@ export class ApercuFrameComponent {
   private readonly iframe = viewChild<ElementRef<HTMLIFrameElement>>('cadre');
   private readonly scene = viewChild<ElementRef<HTMLElement>>('scene');
   readonly #document = inject(DOCUMENT);
+  readonly #origine = inject(ORIGINE_APERCUS);
   readonly #destroyRef = inject(DestroyRef);
 
   readonly #disponible = signal({ largeur: 0, hauteur: 0 });
@@ -150,8 +152,8 @@ export class ApercuFrameComponent {
     this.#minuteur = setTimeout(() => {
       if (this.etat() === 'chargement') this.etat.set('erreur');
     }, DELAI_APERCU_MS);
-    // Affecter src (même valeur) recharge l'iframe : l'entrée de la ressource se rejoue.
-    iframe.src = this.urlAffichee();
+    // Affecter la même adresse recharge l'iframe : l'entrée de la ressource se rejoue.
+    chargerApercu(iframe, this.#origine, this.urlAffichee());
   }
 
   #ecouter(): void {
@@ -159,7 +161,7 @@ export class ApercuFrameComponent {
     if (!fenetre) return;
     const surMessage = (evenement: MessageEvent<unknown>): void => {
       const cible = this.iframe()?.nativeElement.contentWindow;
-      if (!vientDeLApercu(evenement, cible)) return;
+      if (!vientDeLApercu(evenement, cible, this.#origine)) return;
       const message = lireMessageVersSite(evenement.data);
       if (!message) return;
       if (message.type === 'ngs-pret') this.#surPret();
@@ -185,9 +187,8 @@ export class ApercuFrameComponent {
   }
 
   #poster(message: object): void {
-    // Origine opaque (sandbox sans allow-same-origin) : '*' est le seul targetOrigin possible, et rien
-    // de secret n'est envoyé (ADR 0010).
-    this.iframe()?.nativeElement.contentWindow?.postMessage(message, '*');
+    // Origine opaque : '*' est le seul targetOrigin possible, et rien de secret n'est envoyé (ADR 0010).
+    this.iframe()?.nativeElement.contentWindow?.postMessage(message, this.#origine ?? '*');
   }
 
   #mesurer(): void {

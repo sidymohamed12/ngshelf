@@ -6,6 +6,10 @@
   sont celles de --color-canvas (src/styles/tokens.css) : le CSS n'est pas encore chargé ici.
   Le même choix est ensuite repris par ThemeService (src/app/core/theme/theme.service.ts) :
   les valeurs du cookie et des attributs doivent rester identiques dans les deux.
+
+  Splash (ADR 0030) : joué une seule fois par onglet. Le premier chargement laisse une marque dans
+  sessionStorage ; les suivants posent data-splash="vu" sur <html>, et index.html masque alors le splash
+  avant le premier rendu. Stockage refusé par le navigateur : le splash rejoue, rien d'autre ne change.
 */
 (function () {
   var racine = document.documentElement;
@@ -21,5 +25,14 @@
   var barre = document.querySelector('meta[name="theme-color"]');
   if (barre) {
     barre.setAttribute('content', sombre ? '#111113' : '#ffffff');
+  }
+  try {
+    if (sessionStorage.getItem('ngs_splash')) {
+      racine.setAttribute('data-splash', 'vu');
+    } else {
+      sessionStorage.setItem('ngs_splash', 'vu');
+    }
+  } catch (_erreur) {
+    // Stockage indisponible : le splash est joué normalement.
   }
 })();

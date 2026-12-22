@@ -2,7 +2,7 @@
 
 ## Statut
 
-accepté (2026-11-27, décisions de Sidy). Précise l'ADR 0003. Arbitrage : point 12.
+accepté (2026-11-27, décisions de Sidy). Précise l'ADR 0003. Amendé par l'ADR 0031 quand les aperçus ont une origine dédiée. Arbitrage : point 12.
 
 ## Contexte
 
