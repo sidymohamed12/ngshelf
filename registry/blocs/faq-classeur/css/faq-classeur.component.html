@@ -1,0 +1,52 @@
+<section class="fcl" [attr.aria-labelledby]="id">
+  <div class="fcl__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="fcl__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="fcl__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="fcl__texte">{{ texte() }}</p>
+    }
+  </div>
+  <div class="fcl__pile">
+    @for (item of questions(); track $index) {
+      <div
+        #dossier
+        class="fcl__dossier"
+        [style.--decal]="$index % 3"
+        [attr.data-ouvert]="ouvert() === $index ? '' : null"
+        [attr.data-pair]="$index % 2 ? '' : null"
+      >
+        <h3 class="fcl__entete">
+          <button
+            type="button"
+            class="fcl__onglet"
+            [id]="id + '-onglet-' + $index"
+            [attr.aria-expanded]="ouvert() === $index"
+            [attr.aria-controls]="id + '-reponse-' + $index"
+            (click)="basculer($index)"
+          >
+            <span class="fcl__question">{{ item.question }}</span>
+            <svg class="fcl__signe" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12h16" />
+              <path class="fcl__barre" d="M12 4v16" />
+            </svg>
+          </button>
+        </h3>
+        <div class="fcl__chemise">
+          <div
+            class="fcl__pli"
+            role="region"
+            [id]="id + '-reponse-' + $index"
+            [attr.aria-labelledby]="id + '-onglet-' + $index"
+          >
+            <div class="fcl__cache">
+              <p class="fcl__feuille">{{ item.reponse }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

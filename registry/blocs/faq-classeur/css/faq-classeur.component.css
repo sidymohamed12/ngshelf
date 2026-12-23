@@ -1,0 +1,197 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.fcl {
+  width: 100%;
+  padding: clamp(3.5rem, 7cqi, 7rem) max(1.25rem, 5cqi);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.fcl__tete {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-bottom: clamp(2rem, 4cqi, 4rem);
+}
+.fcl__titre {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 1.3rem + 4cqi, 5.5rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.fcl__texte {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: clamp(1.05rem, 1rem + 0.25cqi, 1.25rem);
+  line-height: 1.5;
+}
+@container (min-width: 64rem) {
+  .fcl__tete {
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 4rem;
+  }
+}
+.fcl__pile {
+  --r: calc(var(--ngs-radius, 10px) * 1.6);
+  max-width: 90rem;
+  margin-inline: auto;
+}
+.fcl__dossier {
+  --fond: var(--ngs-color-surface-alt, #f4f4f5);
+  --encre: var(--ngs-color-text, #0b0b0c);
+  position: relative;
+}
+/* Chaque dossier recouvre le bas du précédent. */
+.fcl__dossier:not(:first-child) {
+  margin-top: calc((var(--r) + 0.25rem) * -1);
+}
+.fcl__dossier[data-pair] {
+  --fond: color-mix(
+    in oklab,
+    var(--ngs-color-text, #0b0b0c) 11%,
+    var(--ngs-color-surface-alt, #f4f4f5)
+  );
+}
+.fcl__dossier[data-ouvert] {
+  --fond: var(--ngs-color-action, #0b0b0c);
+  --encre: var(--ngs-color-on-action, #ffffff);
+}
+.fcl__entete {
+  margin: 0;
+  font: inherit;
+}
+.fcl__onglet {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  width: 100%;
+  min-height: 4rem;
+  margin-bottom: calc(var(--r) * -1);
+  padding: 1rem clamp(1.1rem, 2.4cqi, 2rem) calc(var(--r) + 0.5rem);
+  border: 0;
+  border-radius: var(--r) var(--r) 0 0;
+  background: var(--fond);
+  color: var(--encre);
+  font: inherit;
+  text-align: left;
+  outline: none;
+  cursor: pointer;
+}
+.fcl__onglet:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -6px;
+}
+.fcl__question {
+  font-size: clamp(1.2rem, 1rem + 0.9cqi, 1.75rem);
+  font-weight: 620;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.fcl__signe {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.fcl__barre {
+  transform-origin: center;
+}
+.fcl__dossier[data-ouvert] .fcl__barre {
+  scale: 1 0;
+}
+.fcl__chemise {
+  padding: var(--r) clamp(0.75rem, 1.6cqi, 1.25rem) calc(var(--r) + 1.25rem);
+  border-radius: var(--r);
+  background: var(--fond);
+}
+.fcl__pli {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+.fcl__dossier[data-ouvert] .fcl__pli {
+  grid-template-rows: 1fr;
+}
+.fcl__cache {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.fcl__dossier[data-ouvert] .fcl__cache {
+  visibility: visible;
+}
+.fcl__feuille {
+  margin: 0.5rem 0 0;
+  padding: clamp(1.25rem, 3cqi, 2.75rem);
+  border-radius: calc(var(--r) * 0.7);
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+  font-size: clamp(1.1rem, 1rem + 0.5cqi, 1.45rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+  translate: 0 70%;
+  rotate: -2.5deg;
+}
+.fcl__dossier[data-ouvert] .fcl__feuille {
+  translate: 0 0;
+  rotate: 0deg;
+}
+@container (min-width: 48rem) {
+  .fcl__onglet {
+    width: min(56cqi, 46rem);
+    margin-left: calc(var(--decal) * 11cqi);
+  }
+}
+@media (pointer: fine) {
+  .fcl__onglet:hover {
+    translate: 0 -0.375rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fcl__onglet {
+    transition:
+      background-color 260ms,
+      color 260ms,
+      translate 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .fcl__barre {
+    transition: scale 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .fcl__chemise {
+    transition: background-color 260ms;
+  }
+  .fcl__pli {
+    transition: grid-template-rows 520ms cubic-bezier(0.2, 0.9, 0.25, 1);
+  }
+  .fcl__cache {
+    transition: visibility 520ms;
+  }
+  .fcl__feuille {
+    transition:
+      translate 620ms cubic-bezier(0.2, 1.25, 0.35, 1),
+      rotate 620ms cubic-bezier(0.2, 1.25, 0.35, 1);
+  }
+}
+:host-context(.ngs-sans-animation)
+  :is(.fcl__onglet, .fcl__barre, .fcl__chemise, .fcl__pli, .fcl__cache, .fcl__feuille) {
+  transition: none;
+}
