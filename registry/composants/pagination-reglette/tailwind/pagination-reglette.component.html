@@ -1,0 +1,91 @@
+<nav
+  class="relative grid [grid-template-columns:auto_minmax(0,_1fr)_auto] items-center gap-3 w-full max-w-136 mx-auto"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-label]="libelle()"
+>
+  <button
+    type="button"
+    class="grid place-items-center w-13 h-13 p-0 border-0 rounded-full bg-ngs-surface-alt text-ngs-text cursor-pointer hover:bg-ngs-action hover:text-ngs-on-action focus-visible:[outline:3px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3 active:[scale:.92] disabled:opacity-40 disabled:pointer-events-none motion-safe:[transition:scale_140ms,_background-color_160ms,_color_160ms] in-[.ngs-sans-animation]:transition-none!"
+    [attr.aria-label]="libellePrecedent()"
+    [disabled]="courante() === 1"
+    (click)="aller(courante() - 1)"
+  >
+    <svg
+      class="w-6 h-6 fill-none stroke-current [stroke-width:2.4] [stroke-linecap:round] [stroke-linejoin:round]"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path d="M14.5 5.5 8 12l6.5 6.5" />
+    </svg>
+  </button>
+  <div class="min-w-0">
+    <p
+      class="flex items-baseline justify-center m-0 text-[4.5rem] font-bold leading-none tracking-[-.04em] tabular-nums"
+      aria-hidden="true"
+    >
+      @for (chiffre of chiffres(); track $index) {
+        <span class="h-[1em] overflow-hidden">
+          <span
+            class="grid [translate:0_calc(var(--chiffre)_*_-1em)] motion-safe:[transition:translate_620ms_calc(var(--rang)_*_60ms)_cubic-bezier(.3,_1.1,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+            [style.--chiffre]="chiffre"
+            [style.--rang]="$index"
+          >
+            @for (n of rouleau; track n) {
+              <span class="h-[1em]">{{ n }}</span>
+            }
+          </span>
+        </span>
+      }
+      <span class="ml-2 text-ngs-text-muted text-[1.25rem] font-medium tracking-[0]"
+        >/ {{ total() }}</span
+      >
+    </p>
+    <div
+      class="h-12 mt-2 overflow-hidden [mask-image:linear-gradient(to_right,_transparent,_#000_25%,_#000_75%,_transparent)]"
+    >
+      <div
+        class="relative left-[50%] w-0 h-full [translate:calc(var(--page)_*_-1.5rem)_0] motion-safe:[transition:translate_560ms_cubic-bezier(.3,_1.1,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+        [style.--page]="courante()"
+      >
+        @for (graduation of graduations(); track graduation.page) {
+          <button
+            type="button"
+            class="group/graduation absolute top-0 left-[calc(var(--place)_*_1.5rem_-_.75rem)] grid place-items-center w-6 h-full p-0 border-0 bg-transparent cursor-pointer"
+            tabindex="-1"
+            aria-hidden="true"
+            [attr.data-page]="graduation.page"
+            [attr.data-ici]="graduation.page === courante() ? '' : null"
+            [style.--place]="graduation.page"
+            (click)="aller(graduation.page)"
+          >
+            <span
+              class="w-[.1875rem] h-9 rounded-full bg-ngs-text-muted [scale:1_var(--hauteur)] group-data-ici/graduation:bg-ngs-action group-data-ici/graduation:[scale:1.6_1] group-hover/graduation:bg-ngs-action motion-safe:[transition:scale_420ms_cubic-bezier(.3,_1.4,_.4,_1),_background-color_200ms] in-[.ngs-sans-animation]:transition-none!"
+              [style.--hauteur]="graduation.hauteur"
+            ></span>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+  <button
+    type="button"
+    class="grid place-items-center w-13 h-13 p-0 border-0 rounded-full bg-ngs-surface-alt text-ngs-text cursor-pointer hover:bg-ngs-action hover:text-ngs-on-action focus-visible:[outline:3px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3 active:[scale:.92] disabled:opacity-40 disabled:pointer-events-none motion-safe:[transition:scale_140ms,_background-color_160ms,_color_160ms] in-[.ngs-sans-animation]:transition-none!"
+    [attr.aria-label]="libelleSuivant()"
+    [disabled]="courante() === total()"
+    (click)="aller(courante() + 1)"
+  >
+    <svg
+      class="w-6 h-6 fill-none stroke-current [stroke-width:2.4] [stroke-linecap:round] [stroke-linejoin:round]"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path d="M9.5 5.5 16 12l-6.5 6.5" />
+    </svg>
+  </button>
+  <p
+    class="absolute w-[1px] h-[1px] m-0 overflow-hidden [clip-path:inset(50%)] whitespace-nowrap"
+    role="status"
+  >
+    Page {{ courante() }} sur {{ total() }}
+  </p>
+</nav>

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "slug": "pagination-reglette",
+  "categorie": "composant",
+  "type": "pagination",
+  "titre": {
+    "fr": "Pagination à réglette"
+  },
+  "description": {
+    "fr": "Un grand numéro de page dont les chiffres roulent, au-dessus d'une réglette graduée qui glisse jusqu'à la page choisie."
+  },
+  "tags": ["pagination", "page", "réglette", "chiffres", "navigation", "compteur"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les chiffres roulent comme un compteur pendant que la réglette glisse ; les graduations proches de la page se dressent en vague."
+    },
+    "moments": ["changement", "survol"],
+    "technique": "colonnes de chiffres en translate, graduations en scaleY selon leur distance, fenêtre de rendu limitée"
+  },
+  "parametres": [
+    {
+      "nom": "total",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Nombre de pages"
+      },
+      "min": 5,
+      "max": 200,
+      "pas": 5,
+      "defaut": 40
+    }
+  ],
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
