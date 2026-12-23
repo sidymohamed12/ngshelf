@@ -33,6 +33,15 @@ describe("données de l'accueil", () => {
     expect(new Set(SLUGS_PLANCHE).size).toBe(12);
   });
 
+  it('met les blocs en avant : ils ouvrent la planche et y sont majoritaires', () => {
+    const categories = SLUGS_PLANCHE.map(
+      (slug) => REGISTRE.find((e) => e.slug === slug)?.categorie,
+    );
+    const premierComposant = categories.indexOf('composant');
+    expect(premierComposant).toBeGreaterThan(categories.length / 2);
+    expect(categories.slice(premierComposant)).not.toContain('bloc');
+  });
+
   it('reconnaît les trois thèmes de démonstration et eux seuls', () => {
     expect(DESIGNS_ACCUEIL.every(estDesignAccueil)).toBe(true);
     expect(estDesignAccueil('inconnu')).toBe(false);
