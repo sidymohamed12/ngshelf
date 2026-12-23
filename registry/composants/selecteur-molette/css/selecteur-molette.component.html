@@ -1,0 +1,35 @@
+<div class="smo" role="group" [attr.aria-labelledby]="id">
+  <p class="smo__label" [id]="id">{{ label() }}</p>
+  <div class="smo__cadre">
+    <span class="smo__bande" aria-hidden="true"></span>
+    @for (colonne of colonnes(); track $index; let c = $index) {
+      <div
+        #molette
+        class="smo__molette"
+        role="listbox"
+        tabindex="0"
+        [attr.aria-label]="colonne.libelle"
+        [attr.aria-activedescendant]="id + '-' + c + '-' + rang(c)"
+        (scroll)="defiler(c, molette)"
+        (wheel)="reprendre(c, molette)"
+        (pointerdown)="saisir(c, molette, $event)"
+        (pointermove)="glisser(c, molette, $event)"
+        (pointerup)="lacher(c, molette, $event)"
+        (pointercancel)="lacher(c, molette, $event)"
+        (keydown)="touche(c, $event)"
+      >
+        @for (option of colonne.options; track $index; let o = $index) {
+          <div
+            class="smo__option"
+            role="option"
+            [id]="id + '-' + c + '-' + o"
+            [attr.aria-selected]="o === rang(c)"
+            (click)="cliquer(c, o)"
+          >
+            <span class="smo__ligne" data-ligne>{{ option }}</span>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

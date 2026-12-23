@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "slug": "selecteur-molette",
+  "categorie": "composant",
+  "type": "selection",
+  "titre": {
+    "fr": "Sélecteur à molettes"
+  },
+  "description": {
+    "fr": "Un choix sur des tambours qu'on lance du doigt ou à la souris : ils tournent, ralentissent et s'arrêtent sur un cran. Pour une heure, une date, une taille."
+  },
+  "tags": ["sélecteur", "molette", "heure", "date", "picker", "tambour"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les lignes s'enroulent autour d'un tambour ; lancé, il ralentit jusqu'au cran, et la ligne au centre grossit comme sous une loupe."
+    },
+    "moments": ["changement"],
+    "technique": "défilement natif avec scroll-snap, lignes courbées en transform au défilement, course vers le cran en requestAnimationFrame"
+  },
+  "parametres": [
+    {
+      "nom": "courbure",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Courbure"
+      },
+      "min": 8,
+      "max": 30,
+      "pas": 2,
+      "unite": "°",
+      "defaut": 20
+    }
+  ],
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
