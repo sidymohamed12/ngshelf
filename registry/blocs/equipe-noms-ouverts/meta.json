@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "slug": "equipe-noms-ouverts",
+  "categorie": "bloc",
+  "type": "equipe",
+  "titre": {
+    "fr": "Équipe en noms géants qui s'ouvrent"
+  },
+  "description": {
+    "fr": "Les noms de l'équipe en très grand : celui qu'on vise s'ouvre sur son portrait, ses lettres roulent et sa présentation glisse à sa hauteur."
+  },
+  "tags": ["équipe", "portraits", "typographie", "survol", "noms", "lettres"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les lignes montent une à une à l'entrée ; au survol, au clavier ou au doigt, le nom visé s'écarte, son portrait se déploie, ses lettres roulent et sa présentation vient se placer à côté."
+    },
+    "moments": ["entree", "survol"],
+    "technique": "transitions CSS de transform et clip-path ; lettres doublées par un text-shadow, sans texte répété ; taille calculée sur le nom le plus long"
+  },
+  "parametres": [
+    {
+      "nom": "taille",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Taille des noms"
+      },
+      "min": 50,
+      "max": 100,
+      "pas": 5,
+      "unite": "%",
+      "defaut": 100
+    },
+    {
+      "nom": "inclinaison",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Inclinaison du portrait"
+      },
+      "min": -12,
+      "max": 12,
+      "pas": 1,
+      "unite": "°",
+      "defaut": -4
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

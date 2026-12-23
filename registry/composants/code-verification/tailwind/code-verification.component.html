@@ -1,0 +1,66 @@
+<div
+  class="group/code mx-auto w-fit max-w-full [--case:min(3.75rem,(100cqi-(var(--n)-1)*var(--ecart))/var(--n))] [--ecart:clamp(.25rem,1.6cqi,.625rem)]"
+  [attr.data-etat]="etat()"
+  [style.--n]="cases().length"
+>
+  <label class="mb-4 block text-lg font-semibold" [for]="id">{{ label() }}</label>
+  <div class="relative">
+    <input
+      #champ
+      class="peer absolute inset-0 z-2 size-full cursor-text border-0 bg-transparent p-0 text-base text-transparent caret-transparent outline-none selection:bg-transparent"
+      type="text"
+      inputmode="numeric"
+      autocomplete="one-time-code"
+      spellcheck="false"
+      [id]="id"
+      [value]="code()"
+      [readOnly]="occupe()"
+      [attr.aria-invalid]="etat() === 'erreur' ? 'true' : null"
+      [attr.aria-describedby]="id + '-message'"
+      (input)="saisir()"
+      (keydown)="retenir($event)"
+      (focus)="placer()"
+      (click)="placer()"
+    />
+    <span class="group/cases flex gap-(--ecart) peer-focus:[--halo:1]" aria-hidden="true">
+      @for (chiffre of cases(); track $index) {
+        <span
+          class="group/place aspect-5/6 w-(--case) flex-none group-data-[etat=valide]/code:[transform:translateX(calc(((var(--n)-1)/2-var(--i))*(100%+var(--ecart))))] group-data-[etat=valide]/code:opacity-0 motion-safe:group-data-[etat=valide]/code:[transition:transform_460ms_cubic-bezier(.6,0,.2,1),opacity_120ms_360ms] in-[.ngs-sans-animation]:transition-none!"
+          [style.--i]="$index"
+          [attr.data-courante]="$index === code().length ? '' : null"
+          [attr.data-remplie]="chiffre ? '' : null"
+        >
+          <span
+            class="relative grid size-full place-items-center overflow-hidden rounded-ngs border-2 border-solid border-ngs-border bg-ngs-surface [perspective:12rem] group-data-remplie/place:border-ngs-text in-[:focus~*]:group-data-courante/place:border-ngs-action in-[:focus~*]:group-data-courante/place:[box-shadow:0_0_0_3px_color-mix(in_srgb,var(--color-ngs-action)_22%,transparent)] group-data-[etat=erreur]/code:border-ngs-danger! motion-safe:[transition:border-color_160ms,box-shadow_160ms] in-[.ngs-sans-animation]:transition-none!"
+            data-case
+          >
+            <span
+              class="text-[length:calc(var(--case)*.55)] leading-none font-[650] tabular-nums"
+              data-chiffre
+              >{{ chiffre }}</span
+            >
+          </span>
+        </span>
+      }
+    </span>
+    <span
+      class="absolute top-1/2 left-1/2 mt-[calc(var(--case)*-.6)] ml-[calc(var(--case)*-.6)] grid size-[calc(var(--case)*1.2)] [transform:scale(.3)] place-items-center rounded-full bg-ngs-action text-ngs-on-action opacity-0 group-data-[etat=valide]/code:[transform:none] group-data-[etat=valide]/code:opacity-100 motion-safe:group-data-[etat=valide]/code:[transition:transform_620ms_cubic-bezier(.34,1.7,.5,1)_330ms,opacity_80ms_330ms] in-[.ngs-sans-animation]:transition-none!"
+      aria-hidden="true"
+    >
+      <svg class="size-3/5" viewBox="0 0 24 24">
+        <path
+          class="fill-none stroke-current stroke-[2.5] [stroke-dasharray:1] [stroke-dashoffset:1] [stroke-linecap:round] [stroke-linejoin:round] group-data-[etat=valide]/code:[stroke-dashoffset:0] motion-safe:group-data-[etat=valide]/code:[transition:stroke-dashoffset_380ms_560ms_ease-out] in-[.ngs-sans-animation]:transition-none!"
+          pathLength="1"
+          d="m5 12.5 4.5 4.5L19 7.5"
+        />
+      </svg>
+    </span>
+  </div>
+  <p
+    class="mx-0 mt-4 mb-0 min-h-6 text-base text-ngs-text-muted group-data-[etat=erreur]/code:text-ngs-danger group-data-[etat=valide]/code:text-center group-data-[etat=valide]/code:text-inherit"
+    role="status"
+    [id]="id + '-message'"
+  >
+    {{ message() }}
+  </p>
+</div>

@@ -1,0 +1,42 @@
+<footer class="ple" [attr.data-fond]="fond()" [style.--ngs-etir]="etirement() / 100">
+  <div class="ple__haut">
+    @if (accroche()) {
+      <p class="ple__accroche">{{ accroche() }}</p>
+    }
+    @if (colonnes().length > 0) {
+      <nav class="ple__nav" aria-label="Pied de page">
+        @for (colonne of colonnes(); track $index) {
+          <div>
+            <h2 class="ple__colonne-titre">{{ colonne.titre }}</h2>
+            <ul class="ple__liste">
+              @for (lien of colonne.liens; track $index) {
+                <li>
+                  <a class="ple__lien" [routerLink]="lien.route">{{ lien.libelle }}</a>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </nav>
+    }
+  </div>
+  <p class="ple__lecture">{{ marque() }}</p>
+  <div
+    #nom
+    class="ple__nom"
+    aria-hidden="true"
+    (pointermove)="suivre($event)"
+    (pointerleave)="relacher()"
+    (pointercancel)="relacher()"
+    (click)="onduler()"
+  >
+    <span class="ple__mot">
+      @for (lettre of lettres(); track $index) {
+        <span class="ple__lettre">{{ lettre }}</span>
+      }
+    </span>
+  </div>
+  @if (mentions()) {
+    <p class="ple__mentions">{{ mentions() }}</p>
+  }
+</footer>

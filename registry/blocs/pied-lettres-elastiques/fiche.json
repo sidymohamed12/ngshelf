@@ -1,0 +1,59 @@
+{
+  "usage": "<ngs-pied-lettres-elastiques\n  marque=\"Levain\"\n  accroche=\"Du pain au levain, sorti du four à six heures.\"\n  mentions=\"© 2026 Levain\"\n  [colonnes]=\"[\n    { titre: 'La maison', liens: [\n      { libelle: 'Nos fours', route: '/fours' },\n      { libelle: 'L’équipe', route: '/equipe' },\n    ] },\n    { titre: 'Légal', liens: [{ libelle: 'Mentions légales', route: '/mentions-legales' }] },\n  ]\"\n/>",
+  "api": [
+    {
+      "nom": "marque",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom écrit en géant et en capitales, ajusté à la largeur ; 4 à 12 lettres de préférence."
+    },
+    {
+      "nom": "accroche",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Grande phrase au-dessus des liens ; vide pour la masquer."
+    },
+    {
+      "nom": "colonnes",
+      "type": "input<readonly ColonnePied[]>()",
+      "defaut": "[]",
+      "role": "Colonnes `{ titre, liens: { libelle, route }[] }`."
+    },
+    {
+      "nom": "mentions",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Ligne du bas : droits, adresse…"
+    },
+    {
+      "nom": "fond",
+      "type": "input<'action' | 'sombre' | 'clair'>()",
+      "defaut": "'action'",
+      "role": "Fond : couleur d’action du design, noir, ou surface secondaire."
+    },
+    {
+      "nom": "etirement",
+      "type": "input<number>()",
+      "defaut": "80",
+      "role": "Étirement maximal d’une lettre, en pourcentage de sa hauteur ; la place est réservée au-dessus du nom."
+    },
+    {
+      "nom": "portee",
+      "type": "input<number>()",
+      "defaut": "12",
+      "role": "Portée du pointeur, en pourcentage de la largeur du nom."
+    },
+    {
+      "nom": "vague",
+      "type": "input<'une-fois' | 'boucle' | 'non'>()",
+      "defaut": "'une-fois'",
+      "role": "Vague sans pointeur : une fois à l’entrée dans l’écran, en boucle (réserver aux démonstrations), ou jamais."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : lettres immobiles (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

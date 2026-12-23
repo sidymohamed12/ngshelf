@@ -1,0 +1,163 @@
+<section
+  class="flex w-full flex-col gap-[clamp(2.5rem,6cqi,5rem)] overflow-clip bg-ngs-surface px-[5cqi] py-[clamp(3.5rem,8cqi,7rem)] text-ngs-text"
+  [attr.aria-labelledby]="id"
+  [style.--ngs-incl.deg]="inclinaison()"
+>
+  <div class="flex flex-col items-center gap-5 text-center">
+    @if (niveauTitre() === 1) {
+      <h1
+        class="m-0 max-w-[16ch] text-[clamp(2.25rem,1.2rem+4.4cqi,5.5rem)] leading-[.98] font-[680] tracking-[-.04em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="m-0 max-w-[16ch] text-[clamp(2.25rem,1.2rem+4.4cqi,5.5rem)] leading-[.98] font-[680] tracking-[-.04em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="m-0 max-w-[44ch] text-[clamp(1.05rem,.95rem+.35cqi,1.3rem)] leading-normal text-ngs-text-muted"
+      >
+        {{ texte() }}
+      </p>
+    }
+    <fieldset
+      class="m-0 mt-3 flex min-w-0 rounded-[calc(var(--ngs-radius)*1.4)] border-0 bg-ngs-surface-alt p-1"
+    >
+      <legend class="sr-only">Période de paiement</legend>
+      <label class="relative cursor-pointer">
+        <input
+          class="peer absolute inset-0 m-0 size-full cursor-pointer opacity-0"
+          type="radio"
+          [name]="id + '-periode'"
+          [checked]="!annuel()"
+          (change)="annuel.set(false)"
+        />
+        <span
+          class="flex min-h-11 items-center rounded-ngs px-5 font-semibold text-ngs-text-muted motion-safe:transition-colors motion-safe:duration-(--ngs-duration) in-[.ngs-sans-animation]:transition-none! peer-checked:bg-ngs-action peer-checked:text-ngs-on-action peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ngs-action"
+          >{{ libelleMensuel() }}</span
+        >
+      </label>
+      <label class="relative cursor-pointer">
+        <input
+          class="peer absolute inset-0 m-0 size-full cursor-pointer opacity-0"
+          type="radio"
+          [name]="id + '-periode'"
+          [checked]="annuel()"
+          (change)="annuel.set(true)"
+        />
+        <span
+          class="flex min-h-11 items-center rounded-ngs px-5 font-semibold text-ngs-text-muted motion-safe:transition-colors motion-safe:duration-(--ngs-duration) in-[.ngs-sans-animation]:transition-none! peer-checked:bg-ngs-action peer-checked:text-ngs-on-action peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ngs-action"
+          >{{ libelleAnnuel() }}</span
+        >
+      </label>
+    </fieldset>
+  </div>
+  <ul
+    class="mx-auto my-0 grid w-full max-w-[30rem] list-none gap-6 p-0 @min-[56rem]:max-w-[calc(var(--n)*27rem)] @min-[56rem]:grid-cols-[repeat(var(--n),minmax(0,1fr))] @min-[56rem]:gap-4"
+    [style.--n]="cartes().length"
+  >
+    @for (carte of cartes(); track carte.nom; let i = $index) {
+      <li
+        #carte
+        class="group/place min-w-0 hover:z-1 focus-within:z-1 motion-safe:transition-transform motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(.2,1.1,.3,1)] in-[.ngs-sans-animation]:transition-none! @min-[56rem]:delay-[calc(var(--i)*130ms+200ms)] data-paquet:transition-none @min-[56rem]:data-paquet:[transform:translate(calc(var(--c)*-100%),3rem)_rotate(calc(var(--c)*-2*var(--ngs-incl)))]"
+        [style.--i]="i"
+        [style.--c]="carte.centre"
+        [attr.data-paquet]="enPaquet().has(i) ? '' : null"
+      >
+        <div
+          class="h-full motion-safe:transition-transform motion-safe:duration-[380ms] motion-safe:ease-[cubic-bezier(.22,1,.36,1)] in-[.ngs-sans-animation]:transition-none! @min-[56rem]:[transform:translateY(calc(var(--c)*var(--c)*1.4rem))_rotate(calc(var(--c)*var(--ngs-incl)))] @min-[56rem]:group-hover/place:[transform:translateY(-.75rem)] @min-[56rem]:group-focus-within/place:[transform:translateY(-.75rem)]"
+        >
+          <div
+            class="relative h-full [transform-style:preserve-3d] [transform:perspective(1400px)_rotateY(0deg)] group-data-paquet/place:transition-none group-data-paquet/place:[transform:perspective(1400px)_rotateY(180deg)] motion-safe:transition-transform motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(.3,.9,.3,1)] in-[.ngs-sans-animation]:transition-none! @min-[56rem]:delay-[calc(var(--i)*130ms+380ms)]"
+          >
+            <article
+              class="group/face flex h-full flex-col gap-4 rounded-[calc(var(--ngs-radius)*2.4)] bg-ngs-surface-alt p-[clamp(1.5rem,2.4cqi,2.5rem)] backface-hidden data-vedette:bg-ngs-action data-vedette:text-ngs-on-action @min-[56rem]:shadow-[0_18px_40px_-24px_rgb(0_0_0/.45)]"
+              [attr.data-vedette]="carte.vedette ? '' : null"
+              [attr.aria-labelledby]="id + '-formule-' + i"
+            >
+              <div class="flex min-h-8 items-center justify-between gap-3">
+                <h3
+                  class="m-0 text-xl font-semibold tracking-[-.015em]"
+                  [id]="id + '-formule-' + i"
+                >
+                  {{ carte.nom }}
+                </h3>
+                @if (carte.mention) {
+                  <span class="rounded-full border border-current px-3 py-1 text-sm font-medium">{{
+                    carte.mention
+                  }}</span>
+                }
+              </div>
+              <p class="m-0">
+                <span class="sr-only">{{ carte.prix }} {{ devise() }}</span>
+                <span
+                  class="flex items-baseline text-[clamp(3.25rem,2rem+3.6cqi,6rem)] leading-[1.1] font-[680] tracking-[-.04em] tabular-nums"
+                  aria-hidden="true"
+                >
+                  @for (caractere of carte.caracteres; track caractere.rang) {
+                    @if (caractere.chiffre === null) {
+                      <span class="whitespace-pre">{{ caractere.texte }}</span>
+                    } @else {
+                      <span class="inline-block h-[1.1em] overflow-hidden">
+                        <span
+                          class="flex flex-col [transform:translateY(calc(var(--d)*-10%))] motion-safe:transition-transform motion-safe:duration-[800ms] motion-safe:ease-[cubic-bezier(.22,1,.36,1)] motion-safe:delay-[calc(var(--k)*60ms)] in-[.ngs-sans-animation]:transition-none!"
+                          [style.--d]="caractere.chiffre"
+                          [style.--k]="caractere.rang"
+                        >
+                          @for (chiffre of chiffres; track chiffre) {
+                            <span class="block h-[1.1em]">{{ chiffre }}</span>
+                          }
+                        </span>
+                      </span>
+                    }
+                  }
+                  <span class="ml-[.12em] text-[.5em] font-semibold">{{ devise() }}</span>
+                </span>
+              </p>
+              <p class="m-0 text-[.95rem] text-ngs-text-muted group-data-vedette/face:text-inherit">
+                {{ annuel() ? noteAnnuel() : noteMensuel() }}
+              </p>
+              @if (carte.description) {
+                <p class="m-0 leading-normal">{{ carte.description }}</p>
+              }
+              <ul
+                class="m-0 mb-4 grid list-none gap-3 border-0 border-t border-solid border-current/20 p-0 pt-5"
+              >
+                @for (avantage of carte.avantages; track avantage) {
+                  <li class="flex items-start gap-3 leading-snug">
+                    <svg
+                      class="mt-[.1em] size-[1.15em] flex-none"
+                      viewBox="0 0 256 256"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"
+                      />
+                    </svg>
+                    {{ avantage }}
+                  </li>
+                }
+              </ul>
+              <a
+                class="mt-auto inline-flex min-h-13 items-center justify-center rounded-ngs bg-ngs-action px-6 font-semibold text-ngs-on-action no-underline group-data-vedette/face:bg-ngs-on-action group-data-vedette/face:text-ngs-action active:scale-[.985] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ngs-action group-data-vedette/face:focus-visible:outline-ngs-on-action"
+                [routerLink]="carte.route"
+                >{{ carte.action }}</a
+              >
+            </article>
+            <div
+              class="absolute inset-0 rounded-[calc(var(--ngs-radius)*2.4)] border-[.7rem] border-solid border-ngs-action bg-ngs-action bg-[repeating-linear-gradient(45deg,transparent_0_9px,var(--color-ngs-on-action)_9px_10px),repeating-linear-gradient(-45deg,transparent_0_9px,var(--color-ngs-on-action)_9px_10px)] [background-clip:padding-box,padding-box] [transform:rotateY(180deg)] backface-hidden"
+              aria-hidden="true"
+            ></div>
+          </div>
+        </div>
+      </li>
+    }
+  </ul>
+</section>

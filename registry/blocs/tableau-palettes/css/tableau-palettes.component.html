@@ -1,0 +1,76 @@
+<section
+  class="tpl"
+  [attr.aria-labelledby]="id"
+  [attr.data-fond]="fond()"
+  [style.--ngs-accent]="couleurAccent() || null"
+  [style.--cl]="largeurLibelle()"
+  [style.--cv]="largeurValeur()"
+>
+  <div class="tpl__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="tpl__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="tpl__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (pages().length > 1) {
+      <div class="tpl__choix" role="group" [attr.aria-labelledby]="id">
+        @for (p of pages(); track $index) {
+          <button
+            class="tpl__bouton"
+            type="button"
+            [attr.aria-pressed]="$index === page()"
+            (click)="choisir($index)"
+          >
+            {{ p.nom }}
+          </button>
+        }
+      </div>
+    }
+  </div>
+  <dl class="tpl__lecture" aria-live="polite">
+    @for (ligne of courante()?.lignes; track $index) {
+      <div>
+        <dt>{{ ligne.libelle }}</dt>
+        <dd>{{ ligne.valeur }}</dd>
+      </div>
+    }
+  </dl>
+  <div #tableau class="tpl__tableau" aria-hidden="true">
+    @for (ligne of depart(); track $index) {
+      <div class="tpl__ligne">
+        <div class="tpl__groupe">
+          @for (lettre of ligne.libelle; track $index) {
+            <span class="tpl__cellule" data-cellule>
+              <span class="tpl__moitie tpl__moitie--haut" [textContent]="lettre"></span>
+              <span class="tpl__moitie tpl__moitie--bas" [textContent]="lettre"></span>
+              <span
+                class="tpl__moitie tpl__moitie--haut tpl__volet-haut"
+                [textContent]="lettre"
+              ></span>
+              <span
+                class="tpl__moitie tpl__moitie--bas tpl__volet-bas"
+                [textContent]="lettre"
+              ></span>
+            </span>
+          }
+        </div>
+        <div class="tpl__groupe tpl__groupe--valeur">
+          @for (lettre of ligne.valeur; track $index) {
+            <span class="tpl__cellule" data-cellule>
+              <span class="tpl__moitie tpl__moitie--haut" [textContent]="lettre"></span>
+              <span class="tpl__moitie tpl__moitie--bas" [textContent]="lettre"></span>
+              <span
+                class="tpl__moitie tpl__moitie--haut tpl__volet-haut"
+                [textContent]="lettre"
+              ></span>
+              <span
+                class="tpl__moitie tpl__moitie--bas tpl__volet-bas"
+                [textContent]="lettre"
+              ></span>
+            </span>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</section>

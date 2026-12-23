@@ -1,0 +1,130 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.nvi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  text-align: center;
+}
+.nvi__label {
+  width: 100%;
+  padding: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: calc(1.75 / 1.125);
+}
+.nvi__visage {
+  width: min(11rem, 60cqi);
+  aspect-ratio: 1;
+  margin-top: 1.25rem;
+}
+.nvi__dessin {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.nvi__peau {
+  fill: var(--ngs-color-action, #0b0b0c);
+}
+.nvi__plein,
+.nvi__ligne {
+  stroke: var(--ngs-color-on-action, #ffffff);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nvi__plein {
+  fill: var(--ngs-color-on-action, #ffffff);
+}
+.nvi__plein--bouche {
+  stroke-width: 4;
+}
+.nvi__ligne {
+  fill: none;
+}
+.nvi__mot {
+  margin: 1rem 0 0;
+  font-size: 1.875rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.nvi__notes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 1rem;
+}
+.nvi__cran {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  cursor: pointer;
+}
+.nvi__radio {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.nvi__pastille {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--ngs-color-border, #8a8a93);
+  border-radius: 50%;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .nvi__cran:hover .nvi__pastille {
+    border-color: var(--ngs-color-text, #0b0b0c);
+    transform: scale(1.12);
+  }
+}
+.nvi__radio:checked + .nvi__pastille {
+  border-color: var(--ngs-color-action, #0b0b0c);
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+}
+.nvi__radio:focus-visible + .nvi__pastille {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nvi__pastille {
+    transition:
+      transform 320ms cubic-bezier(0.34, 1.7, 0.5, 1),
+      background-color 160ms,
+      border-color 160ms,
+      color 160ms;
+  }
+}
+:host-context(.ngs-sans-animation) .nvi__pastille {
+  transition: none;
+}

@@ -1,0 +1,47 @@
+{
+  "usage": "<ngs-equipe-noms-ouverts\n  titre=\"Six personnes, un seul fournil.\"\n  texte=\"Chacun signe ses pains.\"\n  [membres]=\"[\n    { prenom: 'Awa', nom: 'Ndiaye', role: 'Fondatrice, levains', photo: '/images/awa.webp', presentation: 'Elle nourrit le même levain depuis douze ans.' },\n    { prenom: 'Moussa', nom: 'Diop', role: 'Chef de fournée', photo: '/images/moussa.webp' },\n  ]\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section : h2 par défaut, h1 si le bloc ouvre la page."
+    },
+    {
+      "nom": "texte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase d’introduction ; vide pour la masquer."
+    },
+    {
+      "nom": "membres",
+      "type": "input.required<readonly MembreEquipe[]>()",
+      "defaut": "—",
+      "role": "Membres `{ prenom, nom, role, photo, presentation?, lien? }` ; portraits verticaux, visage centré. Avec une présentation ou un lien `{ libelle, url }`, une colonne de côté suit le nom ouvert."
+    },
+    {
+      "nom": "actif",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Rang du membre ouvert, -1 pour aucun. Liaison bidirectionnelle `[(actif)]`."
+    },
+    {
+      "nom": "taille",
+      "type": "input<number>()",
+      "defaut": "100",
+      "role": "Taille des noms en pourcentage de la taille calculée ; au-delà de 100, un nom long peut déborder."
+    },
+    {
+      "nom": "inclinaison",
+      "type": "input<number>()",
+      "defaut": "-4",
+      "role": "Inclinaison du portrait, en degrés."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : ouverture immédiate, sans mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

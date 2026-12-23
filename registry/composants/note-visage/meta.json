@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "slug": "note-visage",
+  "categorie": "composant",
+  "type": "champ",
+  "titre": {
+    "fr": "Note par visage"
+  },
+  "description": {
+    "fr": "Une note de satisfaction portée par un visage qui passe de la déception au grand sourire avec du ressort, et suit le pointeur du regard."
+  },
+  "tags": ["note", "avis", "satisfaction", "visage", "radio", "formulaire"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le visage change d'expression avec un léger rebond quand on survole ou choisit une note, s'étire dans l'élan et regarde le pointeur ; le mot glisse à sa place."
+    },
+    "moments": ["survol", "changement"],
+    "technique": "tracés SVG calculés depuis une seule valeur, ressort à pas fixe en requestAnimationFrame arrêté au repos ; boutons radio natifs"
+  },
+  "parametres": [
+    {
+      "nom": "elasticite",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Rebond"
+      },
+      "min": 0,
+      "max": 100,
+      "pas": 10,
+      "unite": "%",
+      "defaut": 60
+    }
+  ],
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

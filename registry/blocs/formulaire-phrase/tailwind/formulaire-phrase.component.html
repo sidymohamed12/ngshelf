@@ -1,0 +1,107 @@
+<section
+  class="group/bloc w-full overflow-clip bg-ngs-surface px-[5cqi] py-[clamp(3.5rem,8cqi,7rem)] text-ngs-text"
+  [attr.aria-labelledby]="id"
+  [attr.data-attend]="attend() ? '' : null"
+  [attr.data-recu]="recu() ? '' : null"
+  [style.--cadence.ms]="cadence()"
+>
+  @if (niveauTitre() === 1) {
+    <h1
+      class="m-0 mb-[clamp(2rem,4cqi,3.5rem)] text-[clamp(1.15rem,1rem+.5cqi,1.6rem)] leading-tight font-semibold tracking-[-.015em]"
+      [id]="id"
+    >
+      {{ titre() }}
+    </h1>
+  } @else {
+    <h2
+      class="m-0 mb-[clamp(2rem,4cqi,3.5rem)] text-[clamp(1.15rem,1rem+.5cqi,1.6rem)] leading-tight font-semibold tracking-[-.015em]"
+      [id]="id"
+    >
+      {{ titre() }}
+    </h2>
+  }
+  <div class="grid *:[grid-area:1/1]">
+    <form
+      #formulaire
+      class="m-0 flex min-w-0 flex-col items-start gap-8 group-data-recu/bloc:invisible"
+      novalidate
+      [attr.inert]="recu() ? '' : null"
+      (submit)="envoyer($event)"
+    >
+      <div
+        class="max-w-[26em] text-[clamp(1.7rem,.9rem+3.7cqi,5rem)] leading-[1.42] font-[620] tracking-[-.035em]"
+      >
+        @for (morceau of morceaux(); track $index) {
+          <span
+            class="inline-block max-w-full whitespace-nowrap motion-safe:transition-[transform,opacity] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(.22,1,.36,1)] motion-safe:delay-[calc(var(--i)*var(--cadence))] in-[.ngs-sans-animation]:transition-none! group-data-attend/bloc:[transform:translateY(.7em)_rotate(5deg)] group-data-attend/bloc:opacity-0 group-data-attend/bloc:transition-none"
+            data-mot
+            [style.--i]="$index"
+          >
+            @if (morceau.champ; as champ) {
+              <span
+                class="relative inline-block max-w-[90cqi] align-baseline after:absolute after:inset-x-0 after:bottom-[.08em] after:h-[.07em] after:origin-left after:bg-ngs-action after:content-[''] data-manque:after:bg-ngs-danger focus-within:after:[transform:scaleY(2)] group-data-attend/bloc:after:[transform:scaleX(0)] motion-safe:after:transition-transform motion-safe:after:duration-500 motion-safe:after:ease-[cubic-bezier(.22,1,.36,1)] group-data-attend/bloc:after:transition-none in-[.ngs-sans-animation]:after:transition-none!"
+                [attr.data-manque]="manquants().has(champ.nom) ? '' : null"
+              >
+                @if (champ.options; as options) {
+                  <select
+                    class="[field-sizing:content] m-0 max-w-full cursor-text appearance-none rounded-none border-0 bg-transparent p-0 px-[.06em] font-[inherit] text-[length:inherit] leading-[inherit] [letter-spacing:inherit] text-inherit caret-ngs-action placeholder:text-ngs-text-muted placeholder:opacity-100 focus:outline-none [select&]:cursor-pointer"
+                    [name]="champ.nom"
+                    [attr.aria-label]="champ.libelle"
+                    [attr.aria-invalid]="manquants().has(champ.nom)"
+                    [attr.aria-describedby]="id + '-alerte'"
+                    [required]="!champ.facultatif"
+                    (change)="saisir(champ, $event)"
+                  >
+                    <option value="" [selected]="!valeurs()[champ.nom]">{{ champ.exemple }}</option>
+                    @for (option of options; track option) {
+                      <option [value]="option" [selected]="valeurs()[champ.nom] === option">
+                        {{ option }}
+                      </option>
+                    }
+                  </select>
+                } @else {
+                  <input
+                    class="[field-sizing:content] m-0 max-w-full cursor-text appearance-none rounded-none border-0 bg-transparent p-0 px-[.06em] font-[inherit] text-[length:inherit] leading-[inherit] [letter-spacing:inherit] text-inherit caret-ngs-action placeholder:text-ngs-text-muted placeholder:opacity-100 focus:outline-none [select&]:cursor-pointer"
+                    [type]="champ.type ?? 'text'"
+                    [name]="champ.nom"
+                    [value]="valeurs()[champ.nom] ?? ''"
+                    [size]="taille(champ)"
+                    [placeholder]="champ.exemple"
+                    [attr.autocomplete]="champ.saisieAuto"
+                    [attr.aria-label]="champ.libelle"
+                    [attr.aria-invalid]="manquants().has(champ.nom)"
+                    [attr.aria-describedby]="id + '-alerte'"
+                    [required]="!champ.facultatif"
+                    (input)="saisir(champ, $event)"
+                  />
+                }
+              </span>
+            }
+            <span>{{ morceau.texte }}</span></span
+          >{{ ' ' }}
+        }
+      </div>
+      <p
+        class="m-0 text-lg font-medium text-ngs-danger empty:hidden"
+        role="alert"
+        [id]="id + '-alerte'"
+        [textContent]="alerte()"
+      ></p>
+      <button
+        class="min-h-14 cursor-pointer rounded-ngs border-0 bg-ngs-action px-8 font-[inherit] text-lg font-semibold text-ngs-on-action motion-safe:transition-[transform,opacity] motion-safe:duration-700 motion-safe:delay-[calc(var(--i)*var(--cadence))] motion-safe:ease-[cubic-bezier(.22,1,.36,1)] in-[.ngs-sans-animation]:transition-none! group-data-attend/bloc:[transform:translateY(1rem)] group-data-attend/bloc:opacity-0 group-data-attend/bloc:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ngs-action"
+        type="submit"
+        data-mot
+        [style.--i]="morceaux().length"
+      >
+        {{ etat() === 'envoi' ? libelleEnvoi() : action() }}
+      </button>
+    </form>
+    <p
+      #reponse
+      class="invisible m-0 max-w-[14ch] self-center text-[clamp(2.6rem,1rem+7cqi,8.5rem)] leading-[.98] font-[680] tracking-[-.045em] text-balance opacity-0 outline-none [transform:translateY(40%)_rotate(3deg)] origin-left motion-safe:transition-[transform,opacity] motion-safe:duration-[800ms] motion-safe:ease-[cubic-bezier(.22,1,.36,1)] in-[.ngs-sans-animation]:transition-none! group-data-recu/bloc:visible group-data-recu/bloc:[transform:none] group-data-recu/bloc:opacity-100"
+      tabindex="-1"
+    >
+      {{ merci() }}
+    </p>
+  </div>
+</section>

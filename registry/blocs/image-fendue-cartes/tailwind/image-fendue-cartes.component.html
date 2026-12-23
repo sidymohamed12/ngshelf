@@ -1,0 +1,79 @@
+<section
+  #racine
+  class="relative h-[calc(var(--ngs-longueur)*100svh)] w-full bg-ngs-surface text-ngs-text [--ngs-p:0] [--rayon:calc(var(--ngs-radius)*2.2)] [--s0:clamp(0,(var(--ngs-p)_-_.1)/.25,1)] [--s:calc(var(--s0)*var(--s0)*(3_-_2*var(--s0)))]"
+  [attr.aria-labelledby]="id"
+  [style.--ngs-longueur]="hauteurs()"
+  [style.--ngs-ecart.px]="ecart()"
+  [style.--ngs-incl.deg]="inclinaison()"
+  [style.--n]="panneaux().length"
+>
+  <div
+    #scene
+    class="sticky top-0 flex h-svh w-full flex-col justify-center gap-[clamp(1.5rem,5cqb,3.5rem)] overflow-hidden px-[6cqi] py-[clamp(1.5rem,6cqb,4rem)] [container-type:size] [@media(max-height:44rem)]:gap-4 [@media(max-height:44rem)]:py-5"
+  >
+    <div
+      class="mx-auto flex w-full max-w-[max(84rem,68cqi)] flex-none flex-wrap items-end justify-between gap-x-12 gap-y-4"
+    >
+      @if (niveauTitre() === 1) {
+        <h1
+          class="m-0 max-w-[16ch] text-[clamp(1.9rem,1rem+3.4cqi,4.25rem)] leading-[1.02] font-[650] tracking-[-.035em] text-balance"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h1>
+      } @else {
+        <h2
+          class="m-0 max-w-[16ch] text-[clamp(1.9rem,1rem+3.4cqi,4.25rem)] leading-[1.02] font-[650] tracking-[-.035em] text-balance"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h2>
+      }
+      @if (texte()) {
+        <p class="m-0 max-w-[34ch] text-[1.05rem] leading-normal text-ngs-text-muted">
+          {{ texte() }}
+        </p>
+      }
+    </div>
+    <ul
+      class="mx-auto my-0 flex min-h-0 w-full max-w-[max(84rem,68cqi)] flex-[0_1_max(34rem,56cqb)] list-none p-0 [perspective:1600px] [transform:scale(calc(1_-_.05*var(--s)))] @max-[44rem]:flex-[1_1_0] @max-[44rem]:flex-col"
+    >
+      @for (panneau of panneaux(); track $index) {
+        <li
+          class="group relative min-w-0 flex-[1_1_0] [--f0:clamp(0,(var(--ngs-p)_-_.38_-_.1*var(--i))/.28,1)] [--f:calc(var(--f0)*var(--f0)*(3_-_2*var(--f0)))] [--v:calc(4*var(--f)*(1_-_var(--f)))] [transform-style:preserve-3d] [transform:translate3d(calc(var(--c)*var(--ngs-ecart)*var(--s)),calc(var(--c)*var(--c)*1.4cqb*var(--f)),calc(var(--v)*160px))_rotateZ(calc(var(--c)*var(--ngs-incl)*var(--f)))_rotateY(calc(var(--f)*180deg))] @max-[44rem]:[transform:translate3d(0,calc(var(--c)*var(--ngs-ecart)*.6*var(--s)),calc(var(--v)*60px))_rotateX(calc(var(--f)*180deg))]"
+          [style.--i]="$index"
+          [style.--c]="panneau.centre"
+        >
+          <div
+            class="absolute inset-[calc(-1px*(1_-_var(--s)))] overflow-hidden rounded-[calc(var(--rayon)*var(--s))] backface-hidden group-first:rounded-l-(--rayon) group-last:rounded-r-(--rayon) @max-[44rem]:group-first:rounded-[var(--rayon)_var(--rayon)_calc(var(--rayon)*var(--s))_calc(var(--rayon)*var(--s))] @max-[44rem]:group-last:rounded-[calc(var(--rayon)*var(--s))_calc(var(--rayon)*var(--s))_var(--rayon)_var(--rayon)]"
+          >
+            <img
+              class="absolute top-0 left-[calc(var(--i)*-100%)] h-full w-[calc(var(--n)*100%)] max-w-none [-webkit-user-drag:none] object-cover select-none @max-[44rem]:top-[calc(var(--i)*-100%)] @max-[44rem]:left-0 @max-[44rem]:h-[calc(var(--n)*100%)] @max-[44rem]:w-full"
+              [src]="image()"
+              [alt]="$first ? alt() : ''"
+              draggable="false"
+            />
+          </div>
+          <div
+            class="absolute inset-0 flex [transform:rotateY(180deg)] flex-col justify-end gap-3 overflow-hidden rounded-[calc(var(--rayon)*var(--s))] bg-ngs-surface-alt p-[clamp(1rem,2.2cqi,2.25rem)] backface-hidden group-even:bg-ngs-action group-even:text-ngs-on-action @max-[44rem]:[transform:rotateX(180deg)] @max-[44rem]:justify-center @max-[44rem]:gap-[.35rem] @max-[44rem]:py-2"
+          >
+            @if (panneau.etiquette) {
+              <span
+                class="mb-auto text-[.95rem] font-[550] @max-[44rem]:mb-0 @max-[44rem]:text-[.8rem]"
+                >{{ panneau.etiquette }}</span
+              >
+            }
+            <h3
+              class="m-0 text-[clamp(1.25rem,.7rem+1.7cqi,2.4rem)] leading-[1.05] font-[650] tracking-[-.025em] text-balance"
+            >
+              {{ panneau.titre }}
+            </h3>
+            <p class="m-0 max-w-[34ch] text-[clamp(.9rem,.8rem+.25cqi,1.1rem)] leading-[1.45]">
+              {{ panneau.texte }}
+            </p>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

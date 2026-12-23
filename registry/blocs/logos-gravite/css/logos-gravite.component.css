@@ -1,0 +1,152 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+}
+.lgr {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  width: 100%;
+  padding: clamp(3rem, 6cqi, 5.5rem) 5cqi;
+  overflow: hidden;
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.lgr[data-actif] {
+  min-height: max(40rem, 92svh);
+  padding-inline: 0;
+}
+/* Les pastilles passent derrière le titre et restent attrapables à travers lui. */
+.lgr__tete {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  pointer-events: none;
+}
+.lgr[data-actif] .lgr__tete {
+  padding-inline: 5cqi;
+}
+.lgr__titre {
+  margin: 0;
+  max-width: 13ch;
+  font-size: clamp(2.4rem, 1.2rem + 5cqi, 6.5rem);
+  font-weight: 680;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.lgr__cote {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  max-width: 34ch;
+}
+.lgr__texte {
+  margin: 0;
+  font-size: clamp(1.05rem, 0.95rem + 0.35cqi, 1.3rem);
+  line-height: 1.5;
+  color: var(--ngs-color-text-muted, #5f5f66);
+}
+.lgr__secouer {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.lgr__secouer:active {
+  scale: 0.97;
+}
+.lgr__secouer:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 4px;
+}
+.lgr__tas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lgr[data-actif] .lgr__tas {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+/* --r : le rayon, mesuré par le moteur ; ici, celui des pastilles rangées en lignes. */
+.lgr__pastille {
+  --r: clamp(2.6rem, 6cqi, 5rem);
+  display: grid;
+  place-items: center;
+  width: calc(2 * var(--r));
+  height: calc(2 * var(--r));
+  border-radius: 50%;
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  color: var(--ngs-color-text, #0b0b0c);
+  user-select: none;
+  touch-action: pan-y;
+}
+.lgr[data-actif] .lgr__pastille {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: grab;
+  will-change: transform;
+}
+.lgr[data-actif] .lgr__pastille:active {
+  cursor: grabbing;
+}
+.lgr__pastille:nth-child(3n + 1) {
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+}
+.lgr__pastille:nth-child(5n + 3) {
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+  box-shadow: inset 0 0 0 1.5px var(--ngs-color-text, #0b0b0c);
+}
+.lgr__logo {
+  display: block;
+  max-width: 68%;
+  max-height: 45%;
+  pointer-events: none;
+}
+.lgr__nom {
+  font-size: min(calc(var(--r) * 0.56), calc(var(--r) * 2.9 / var(--len)));
+  font-weight: 680;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+@container (min-width: 52rem) {
+  .lgr__tete {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+  .lgr__cote {
+    padding-top: 0.75rem;
+  }
+}

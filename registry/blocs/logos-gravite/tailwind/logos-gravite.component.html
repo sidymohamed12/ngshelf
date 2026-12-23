@@ -1,0 +1,73 @@
+<section
+  #arene
+  class="group/bloc relative isolate flex w-full flex-col gap-12 overflow-hidden bg-ngs-surface px-[5cqi] py-[clamp(3rem,6cqi,5.5rem)] text-ngs-text data-actif:min-h-[max(40rem,92svh)] data-actif:px-0"
+  [attr.aria-labelledby]="id"
+  [attr.data-actif]="actif() ? '' : null"
+>
+  <div
+    class="pointer-events-none relative z-1 flex flex-col gap-6 group-data-actif/bloc:px-[5cqi] @min-[52rem]:flex-row @min-[52rem]:items-start @min-[52rem]:justify-between @min-[52rem]:gap-12"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="m-0 max-w-[13ch] text-[clamp(2.4rem,1.2rem+5cqi,6.5rem)] leading-[.95] font-[680] tracking-[-.04em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="m-0 max-w-[13ch] text-[clamp(2.4rem,1.2rem+5cqi,6.5rem)] leading-[.95] font-[680] tracking-[-.04em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    <div class="flex max-w-[34ch] flex-col items-start gap-5 @min-[52rem]:pt-3">
+      @if (texte()) {
+        <p
+          class="m-0 text-[clamp(1.05rem,.95rem+.35cqi,1.3rem)] leading-normal text-ngs-text-muted"
+        >
+          {{ texte() }}
+        </p>
+      }
+      @if (libelleSecouer() && actif()) {
+        <button
+          class="pointer-events-auto inline-flex min-h-12 cursor-pointer items-center rounded-ngs border-0 bg-ngs-action px-6 font-[inherit] text-base font-semibold text-ngs-on-action active:scale-[.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ngs-action"
+          type="button"
+          (click)="secouer()"
+        >
+          {{ libelleSecouer() }}
+        </button>
+      }
+    </div>
+  </div>
+  <ul
+    class="m-0 flex list-none flex-wrap gap-4 p-0 group-data-actif/bloc:absolute group-data-actif/bloc:inset-0 group-data-actif/bloc:block"
+  >
+    @for (logo of pastilles(); track logo.nom; let i = $index) {
+      <li
+        #pastille
+        class="grid size-[calc(2*var(--r))] touch-pan-y place-items-center rounded-full bg-ngs-surface-alt text-ngs-text select-none [--r:clamp(2.6rem,6cqi,5rem)] group-data-actif/bloc:absolute group-data-actif/bloc:top-0 group-data-actif/bloc:left-0 group-data-actif/bloc:cursor-grab group-data-actif/bloc:will-change-transform active:cursor-grabbing [&:nth-child(3n+1)]:bg-ngs-action [&:nth-child(3n+1)]:text-ngs-on-action [&:nth-child(5n+3)]:bg-ngs-surface [&:nth-child(5n+3)]:text-ngs-text [&:nth-child(5n+3)]:shadow-[inset_0_0_0_1.5px_var(--color-ngs-text)]"
+        [style.--len]="logo.longueur"
+        (pointerdown)="attraper($event, i)"
+        (pointermove)="deplacer($event)"
+        (pointerup)="lacher($event)"
+        (pointercancel)="lacher($event)"
+      >
+        @if (logo.src) {
+          <img
+            class="pointer-events-none block max-h-[45%] max-w-[68%]"
+            [src]="logo.src"
+            [alt]="logo.nom"
+            draggable="false"
+          />
+        } @else {
+          <span
+            class="text-[length:min(calc(var(--r)*.56),calc(var(--r)*2.9/var(--len)))] font-[680] tracking-[-.03em] whitespace-nowrap"
+            >{{ logo.nom }}</span
+          >
+        }
+      </li>
+    }
+  </ul>
+</section>

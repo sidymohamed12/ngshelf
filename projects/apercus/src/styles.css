@@ -1,12 +1,14 @@
 /*
   Aperçu isolé d'une ressource (ADR 0003 et 0008). Ni les styles du site ni son thème : seulement Tailwind,
   le pont ngshelf-theme.css et le tokens.css livrés avec la ressource, donc l'aperçu prouve ce qui est copié.
-  Les classes des ressources viennent des gabarits Tailwind du registre, générés dans ./generated/.
+  Les classes d'une ressource sont dans la feuille de sa scène (generated/<slug>/scene.component.css), chargée
+  avec elle ; ici, seulement le socle. « static » : toutes les variables du thème et du pont, car les scènes les lisent.
 */
-@import 'tailwindcss';
-@import './generated/ngshelf-theme.css';
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme) theme(static);
+@import 'tailwindcss/preflight.css' layer(base);
+@import './generated/ngshelf-theme.css' theme(static);
 @import './generated/tokens.css';
-@source './generated';
 
 html {
   background: var(--ngs-color-surface);

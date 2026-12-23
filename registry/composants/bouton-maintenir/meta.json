@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "slug": "bouton-maintenir",
+  "categorie": "composant",
+  "type": "bouton",
+  "titre": {
+    "fr": "Bouton à maintenir"
+  },
+  "description": {
+    "fr": "Pour une action qui ne s'annule pas : un liquide remplit le bouton tant qu'on appuie, se vide si on relâche, éclabousse et confirme une fois plein."
+  },
+  "tags": ["bouton", "confirmation", "maintenir", "suppression", "liquide", "sécurité"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le bouton se remplit d'un liquide au bord ondulant pendant l'appui et s'enfonce ; relâché, il se vide ; plein, il rebondit, projette des gouttes et la coche se dessine."
+    },
+    "moments": ["survol", "changement"],
+    "technique": "clip-path: polygon() recalculé en requestAnimationFrame, gouttes et rebond en Web Animations API, coche en stroke-dashoffset"
+  },
+  "parametres": [
+    {
+      "nom": "ton",
+      "genre": "choix",
+      "libelle": {
+        "fr": "Ton"
+      },
+      "options": [
+        {
+          "valeur": "danger",
+          "libelle": {
+            "fr": "Danger"
+          }
+        },
+        {
+          "valeur": "action",
+          "libelle": {
+            "fr": "Action"
+          }
+        }
+      ],
+      "defaut": "danger"
+    },
+    {
+      "nom": "duree",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Durée d'appui"
+      },
+      "min": 600,
+      "max": 3000,
+      "pas": 100,
+      "unite": "ms",
+      "defaut": 1400
+    }
+  ],
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

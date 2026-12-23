@@ -1,0 +1,326 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+}
+/* --rangee : hauteur d'une ligne. --corps : taille des noms, pour que le plus long (--car lettres) tienne avec son portrait ouvert. */
+.eno {
+  --corps: calc(var(--ngs-taille) * min(9rem, 90cqi / (var(--car) * 0.56 + 1.5)));
+  --rangee: calc(var(--corps) * 1.32);
+  width: 100%;
+  padding: clamp(3.5rem, 8cqi, 7rem) 5cqi;
+  overflow: clip;
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.eno__tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  margin-bottom: clamp(2rem, 5cqi, 4rem);
+}
+.eno__titre {
+  margin: 0;
+  max-width: 20ch;
+  font-size: clamp(1.5rem, 1.1rem + 1.5cqi, 2.75rem);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.eno__texte {
+  margin: 0;
+  max-width: 38ch;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--ngs-color-text-muted, #5f5f66);
+}
+.eno__zone {
+  margin-top: 2rem;
+}
+/* Du haut de la zone au premier nom à son bas au dernier : la présentation ne dépasse jamais. */
+.eno__cote {
+  display: grid;
+  align-items: start;
+  transform: translateY(calc(var(--glisse, 0) * max(0px, 100cqb - 100%)));
+}
+/* Toutes les présentations dans la même cellule : la plus longue fixe la hauteur, rien ne saute. */
+.eno__propos {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(1rem);
+}
+.eno__propos[data-ouvert] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+.eno__phrase {
+  margin: 0;
+  max-width: 40ch;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.eno__lien {
+  display: inline-block;
+  width: fit-content;
+  padding-block: 0.5rem;
+  border-radius: calc(var(--ngs-radius, 10px) * 0.4);
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline 2px;
+  text-underline-offset: 0.3em;
+}
+.eno__lien:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 4px;
+}
+.eno__liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.eno__ligne {
+  position: relative;
+  border-top: 1px solid color-mix(in srgb, var(--ngs-color-border, #8a8a93) 45%, transparent);
+}
+.eno__ligne::after {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 2px;
+  background: var(--ngs-color-text, #0b0b0c);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.eno__ligne[data-ouvert]::after {
+  transform: scaleX(1);
+}
+.eno__ligne[data-ouvert] {
+  z-index: 1;
+}
+.eno__levee {
+  display: flex;
+  flex-direction: column;
+}
+.eno[data-attend] .eno__levee {
+  opacity: 0;
+  transform: translateY(80%) rotate(2deg);
+}
+.eno__nom {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--ngs-radius, 10px) * 0.4);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--corps);
+  font-weight: 680;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+}
+.eno__liste[data-choix] .eno__nom {
+  color: var(--ngs-color-text-muted, #5f5f66);
+}
+.eno__ligne[data-ouvert] .eno__nom {
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.eno__nom:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 4px;
+}
+.eno__mot {
+  display: flex;
+  overflow: clip;
+}
+/* L'ombre est une copie de la lettre, une ligne plus bas : elle prend sa place quand la lettre monte. */
+.eno__lettre {
+  display: block;
+  white-space: pre;
+  text-shadow: 0 1.2em currentColor;
+}
+.eno__ligne[data-ouvert] .eno__lettre {
+  transform: translateY(-1.2em);
+}
+.eno__breche {
+  position: relative;
+  align-self: stretch;
+  width: 0.24em;
+}
+.eno__cadre {
+  position: absolute;
+  top: 50%;
+  left: 0.12em;
+  display: block;
+  width: 1.08em;
+  height: 1.42em;
+  overflow: hidden;
+  border-radius: 0.1em;
+  clip-path: inset(0 50% round 0.1em);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.eno__ligne[data-ouvert] .eno__cadre {
+  clip-path: inset(0 0 round 0.1em);
+  transform: translateY(-50%) rotate(var(--ngs-incl));
+}
+.eno__photo {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.7);
+}
+.eno__ligne[data-ouvert] .eno__photo {
+  transform: scale(1.02);
+}
+.eno__suite {
+  display: block;
+}
+.eno__ligne[data-ouvert] .eno__suite {
+  transform: translateX(1.12em);
+}
+.eno__role {
+  margin: 0;
+  padding-bottom: 0.75rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--ngs-color-text-muted, #5f5f66);
+}
+.eno__ligne[data-ouvert] .eno__role {
+  color: var(--ngs-color-text, #0b0b0c);
+}
+@container (min-width: 52rem) {
+  .eno {
+    --corps: calc(var(--ngs-taille) * min(10rem, (90cqi - 14rem) / (var(--car) * 0.56 + 1.5)));
+  }
+  .eno__levee {
+    flex-direction: row;
+    height: var(--rangee);
+    align-items: center;
+    justify-content: space-between;
+  }
+  .eno__role {
+    max-width: 13rem;
+    padding-bottom: 0;
+    font-size: 1.125rem;
+    line-height: calc(1.75 / 1.125);
+    text-align: right;
+  }
+}
+@container (min-width: 52rem) {
+  .eno[data-detaille] {
+    --corps: calc(var(--ngs-taille) * min(11rem, (63cqi - 9rem) / (var(--car) * 0.56 + 1.5)));
+  }
+  .eno[data-detaille] .eno__corps {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: clamp(15rem, 23cqi, 28rem) minmax(0, 1fr);
+    column-gap: 4cqi;
+  }
+  .eno[data-detaille] .eno__tete {
+    flex-flow: column nowrap;
+    align-items: start;
+    justify-content: start;
+    margin-bottom: 2.5rem;
+  }
+  .eno[data-detaille] .eno__liste {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+  .eno__zone {
+    --glisse: var(--part);
+    container-type: size;
+    grid-row: 2;
+    grid-column: 1;
+    min-height: 10rem;
+    margin-top: 0;
+  }
+  .eno[data-detaille] .eno__role {
+    max-width: 8.5rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eno__cote,
+  .eno__ligne::after {
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .eno__propos {
+    transition:
+      opacity 160ms,
+      transform 160ms,
+      visibility 160ms;
+  }
+  .eno__propos[data-ouvert] {
+    transition:
+      opacity 420ms 180ms,
+      transform 620ms cubic-bezier(0.22, 1, 0.36, 1) 180ms,
+      visibility 0s;
+  }
+  .eno__levee {
+    transition:
+      transform 900ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 80ms),
+      opacity 900ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 80ms);
+  }
+  /* La position de départ se pose d'un coup ; seule la montée est animée. */
+  .eno[data-attend] .eno__levee {
+    transition: none;
+  }
+  .eno__nom,
+  .eno__role {
+    transition: color 300ms;
+  }
+  .eno__lettre {
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--j) * 16ms);
+  }
+  .eno__cadre {
+    transition:
+      clip-path 620ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .eno__suite {
+    transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .eno__photo {
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+:host-context(.ngs-sans-animation)
+  :is(
+    .eno__levee,
+    .eno__nom,
+    .eno__role,
+    .eno__lettre,
+    .eno__cadre,
+    .eno__suite,
+    .eno__photo,
+    .eno__cote,
+    .eno__propos,
+    .eno__ligne
+  ),
+:host-context(.ngs-sans-animation) .eno__ligne::after {
+  transition: none;
+}

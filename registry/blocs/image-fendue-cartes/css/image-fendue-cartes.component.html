@@ -1,0 +1,38 @@
+<section
+  #racine
+  class="ifc"
+  [attr.aria-labelledby]="id"
+  [style.--ngs-longueur]="hauteurs()"
+  [style.--ngs-ecart.px]="ecart()"
+  [style.--ngs-incl.deg]="inclinaison()"
+  [style.--n]="panneaux().length"
+>
+  <div #scene class="ifc__scene">
+    <div class="ifc__tete">
+      @if (niveauTitre() === 1) {
+        <h1 class="ifc__titre" [id]="id">{{ titre() }}</h1>
+      } @else {
+        <h2 class="ifc__titre" [id]="id">{{ titre() }}</h2>
+      }
+      @if (texte()) {
+        <p class="ifc__texte">{{ texte() }}</p>
+      }
+    </div>
+    <ul class="ifc__jeu">
+      @for (panneau of panneaux(); track $index) {
+        <li class="ifc__panneau" [style.--i]="$index" [style.--c]="panneau.centre">
+          <div class="ifc__face">
+            <img class="ifc__image" [src]="image()" [alt]="$first ? alt() : ''" draggable="false" />
+          </div>
+          <div class="ifc__dos">
+            @if (panneau.etiquette) {
+              <span class="ifc__etiquette">{{ panneau.etiquette }}</span>
+            }
+            <h3 class="ifc__carte-titre">{{ panneau.titre }}</h3>
+            <p class="ifc__carte-texte">{{ panneau.texte }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,72 @@
+<section
+  class="fph"
+  [attr.aria-labelledby]="id"
+  [attr.data-attend]="attend() ? '' : null"
+  [attr.data-recu]="recu() ? '' : null"
+  [style.--cadence.ms]="cadence()"
+>
+  @if (niveauTitre() === 1) {
+    <h1 class="fph__titre" [id]="id">{{ titre() }}</h1>
+  } @else {
+    <h2 class="fph__titre" [id]="id">{{ titre() }}</h2>
+  }
+  <div class="fph__pile">
+    <form
+      #formulaire
+      class="fph__formulaire"
+      novalidate
+      [attr.inert]="recu() ? '' : null"
+      (submit)="envoyer($event)"
+    >
+      <div class="fph__phrase">
+        @for (morceau of morceaux(); track $index) {
+          <span class="fph__mot" data-mot [style.--i]="$index">
+            @if (morceau.champ; as champ) {
+              <span class="fph__trou" [attr.data-manque]="manquants().has(champ.nom) ? '' : null">
+                @if (champ.options; as options) {
+                  <select
+                    class="fph__champ"
+                    [name]="champ.nom"
+                    [attr.aria-label]="champ.libelle"
+                    [attr.aria-invalid]="manquants().has(champ.nom)"
+                    [attr.aria-describedby]="id + '-alerte'"
+                    [required]="!champ.facultatif"
+                    (change)="saisir(champ, $event)"
+                  >
+                    <option value="" [selected]="!valeurs()[champ.nom]">{{ champ.exemple }}</option>
+                    @for (option of options; track option) {
+                      <option [value]="option" [selected]="valeurs()[champ.nom] === option">
+                        {{ option }}
+                      </option>
+                    }
+                  </select>
+                } @else {
+                  <input
+                    class="fph__champ"
+                    [type]="champ.type ?? 'text'"
+                    [name]="champ.nom"
+                    [value]="valeurs()[champ.nom] ?? ''"
+                    [size]="taille(champ)"
+                    [placeholder]="champ.exemple"
+                    [attr.autocomplete]="champ.saisieAuto"
+                    [attr.aria-label]="champ.libelle"
+                    [attr.aria-invalid]="manquants().has(champ.nom)"
+                    [attr.aria-describedby]="id + '-alerte'"
+                    [required]="!champ.facultatif"
+                    (input)="saisir(champ, $event)"
+                  />
+                }
+              </span>
+            }
+            <span>{{ morceau.texte }}</span></span
+          >{{ ' ' }}
+        }
+      </div>
+      <p class="fph__alerte" role="alert" [id]="id + '-alerte'" [textContent]="alerte()"></p>
+      <button class="fph__action" type="submit" data-mot [style.--i]="morceaux().length">
+        {{ etat() === 'envoi' ? libelleEnvoi() : action() }}
+      </button>
+    </form>
+    <p #reponse class="fph__reponse" tabindex="-1">{{ merci() }}</p>
+  </div>
+</section>

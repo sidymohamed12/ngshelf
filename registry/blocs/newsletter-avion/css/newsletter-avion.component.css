@@ -1,0 +1,255 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+}
+.nav {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: clamp(5rem, 12cqi, 10rem) 5cqi;
+  overflow: hidden;
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+}
+.nav__lettre {
+  position: relative;
+  width: 100%;
+  max-width: 56rem;
+  perspective: 1600px;
+}
+/*
+  La feuille : deux pans qui se plient sur l'axe central, chacun avec un rabat. Le pan du bas est celui du
+  haut, en miroir. À plat, les pans forment la lettre ; --retrait est posé au moment du pliage.
+*/
+.nav__feuille {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.nav__haut,
+.nav__bas {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 50%;
+  transform-style: preserve-3d;
+}
+.nav__haut {
+  top: 0;
+}
+.nav__bas {
+  bottom: 0;
+  transform: scaleY(-1);
+}
+.nav__pan {
+  position: absolute;
+  inset: 0;
+  transform-origin: bottom;
+  transform-style: preserve-3d;
+}
+.nav__corps {
+  position: absolute;
+  inset: 0 0 -1px;
+  border-radius: calc(var(--ngs-radius, 10px) * 1.2) calc(var(--ngs-radius, 10px) * 1.2) 0 0;
+  background: var(--ngs-color-surface, #ffffff);
+}
+.nav__rabat {
+  position: absolute;
+  inset: 0;
+  background: var(--ngs-color-surface, #ffffff);
+  clip-path: polygon(calc(100% - var(--retrait, 0px)) 0, 100% 0, 100% 100%);
+  transform-origin: 100% 100%;
+  visibility: hidden;
+}
+.nav__lettre[data-plie] .nav__corps {
+  clip-path: polygon(0 0, calc(100% - var(--retrait)) 0, 100% 100%, 0 100%);
+}
+.nav__lettre[data-plie] .nav__rabat {
+  visibility: visible;
+}
+.nav__contenu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 0;
+  padding: clamp(1.5rem, 5cqi, 4rem);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.nav[data-phase='parti'] :is(.nav__feuille, .nav__contenu) {
+  visibility: hidden;
+}
+.nav__titre {
+  margin: 0;
+  max-width: 15ch;
+  font-size: clamp(2.2rem, 1.2rem + 4.2cqi, 4.75rem);
+  font-weight: 680;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.nav__texte {
+  margin: 0;
+  max-width: 46ch;
+  font-size: clamp(1.05rem, 0.95rem + 0.35cqi, 1.25rem);
+  line-height: 1.5;
+  color: var(--ngs-color-text-muted, #5f5f66);
+}
+.nav__saisie {
+  display: grid;
+  gap: 0.5rem 0.75rem;
+  margin-top: 1rem;
+}
+.nav__libelle {
+  font-weight: 600;
+  line-height: 1.5;
+}
+.nav__champ {
+  width: 100%;
+  min-width: 0;
+  min-height: 56px;
+  padding: 0 1rem;
+  border: 1.5px solid var(--ngs-color-border, #8a8a93);
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-surface, #ffffff);
+  color: inherit;
+  caret-color: var(--ngs-color-action, #0b0b0c);
+  font: inherit;
+  font-size: 1.125rem;
+  line-height: calc(1.75 / 1.125);
+}
+.nav__champ::placeholder {
+  color: var(--ngs-color-text-muted, #5f5f66);
+  opacity: 1;
+}
+.nav__champ:focus {
+  border-color: var(--ngs-color-action, #0b0b0c);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ngs-color-action, #0b0b0c) 20%, transparent);
+}
+.nav__champ[aria-invalid='true'] {
+  border-color: var(--ngs-color-danger, #b42318);
+}
+.nav__action {
+  min-height: 56px;
+  padding: 0 1.75rem;
+  border: 0;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: calc(1.75 / 1.125);
+  cursor: pointer;
+}
+.nav__action:active {
+  scale: 0.985;
+}
+.nav__action:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 4px;
+}
+.nav__alerte {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ngs-color-danger, #b42318);
+}
+.nav__alerte:empty {
+  display: none;
+}
+.nav__mentions {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ngs-color-text-muted, #5f5f66);
+}
+.nav__trace {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+.nav__trace path {
+  opacity: 0;
+}
+.nav__avion {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(9rem, 16cqi, 15rem);
+  margin: calc(-1 * clamp(2.25rem, 4cqi, 3.75rem)) 0 0 calc(-1 * clamp(4.5rem, 8cqi, 7.5rem));
+  opacity: 0;
+  pointer-events: none;
+}
+.nav__voilure {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.nav__aile {
+  fill: var(--ngs-color-surface, #ffffff);
+}
+.nav__quille {
+  fill: color-mix(in srgb, var(--ngs-color-surface, #ffffff) 68%, var(--ngs-color-text, #0b0b0c));
+}
+.nav__merci {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  outline: none;
+  text-align: center;
+  visibility: hidden;
+}
+.nav[data-phase='parti'] .nav__merci {
+  visibility: visible;
+}
+.nav__parti {
+  margin: 0;
+  font-size: clamp(3rem, 1rem + 9cqi, 9rem);
+  font-weight: 680;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.nav__suite {
+  margin: 0;
+  max-width: 36ch;
+  font-size: clamp(1.1rem, 1rem + 0.5cqi, 1.5rem);
+  line-height: 1.5;
+}
+@container (min-width: 40rem) {
+  .nav__saisie {
+    grid-template-columns: 1fr auto;
+  }
+  .nav__libelle {
+    grid-column: span 2;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav__champ {
+    transition:
+      border-color var(--ngs-duration, 160ms),
+      box-shadow var(--ngs-duration, 160ms);
+  }
+}
+:host-context(.ngs-sans-animation) .nav__champ {
+  transition: none;
+}

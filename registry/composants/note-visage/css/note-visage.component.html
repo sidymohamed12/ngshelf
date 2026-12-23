@@ -1,0 +1,31 @@
+<fieldset class="nvi" (pointermove)="regarder($event)" (pointerleave)="quitter()">
+  <legend class="nvi__label">{{ label() }}</legend>
+  <div #visage class="nvi__visage" aria-hidden="true" [style.transform]="elan()">
+    <svg class="nvi__dessin" viewBox="0 0 100 100">
+      <circle class="nvi__peau" cx="50" cy="50" r="48" />
+      <g [attr.transform]="regard()">
+        <path class="nvi__plein" [attr.d]="traits().gauche" />
+        <path class="nvi__plein" [attr.d]="traits().droit" />
+        <path class="nvi__ligne" [attr.d]="traits().sourcils" />
+        <path class="nvi__plein nvi__plein--bouche" [attr.d]="traits().bouche" />
+      </g>
+    </svg>
+  </div>
+  <p #texte class="nvi__mot" aria-hidden="true">{{ mot() }}</p>
+  <div class="nvi__notes">
+    @for (libelle of libelles(); track $index; let i = $index) {
+      <label class="nvi__cran" (pointerenter)="survol.set(i + 1)" (pointerleave)="survol.set(null)">
+        <input
+          class="nvi__radio"
+          type="radio"
+          [name]="id"
+          [value]="i + 1"
+          [checked]="note() === i + 1"
+          [attr.aria-label]="i + 1 + ', ' + libelle"
+          (change)="note.set(i + 1)"
+        />
+        <span class="nvi__pastille">{{ i + 1 }}</span>
+      </label>
+    }
+  </div>
+</fieldset>

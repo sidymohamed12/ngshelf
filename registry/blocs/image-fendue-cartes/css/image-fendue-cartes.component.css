@@ -1,0 +1,203 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+}
+/*
+  Lu dans --ngs-p (0 à 1) : de 10 à 35 % (--s), la photo se fend et les panneaux s'écartent ; dès 38 %,
+  chaque panneau (--i) se retourne (--f) avec 10 % de retard sur le précédent. --v vaut 1 au milieu du
+  retournement et 0 aux deux bouts : le panneau s'avance vers nous puis se repose.
+*/
+.ifc {
+  --ngs-p: 0;
+  --s0: clamp(0, (var(--ngs-p) - 0.1) / 0.25, 1);
+  --s: calc(var(--s0) * var(--s0) * (3 - 2 * var(--s0)));
+  --rayon: calc(var(--ngs-radius, 10px) * 2.2);
+  position: relative;
+  width: 100%;
+  height: calc(var(--ngs-longueur) * 100svh);
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.ifc__scene {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1.5rem, 5cqb, 3.5rem);
+  width: 100%;
+  height: 100svh;
+  padding: clamp(1.5rem, 6cqb, 4rem) 6cqi;
+  overflow: hidden;
+  container-type: size;
+}
+.ifc__tete {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  width: 100%;
+  max-width: max(84rem, 68cqi);
+  margin: 0 auto;
+}
+.ifc__titre {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(1.9rem, 1rem + 3.4cqi, 4.25rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.ifc__texte {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--ngs-color-text-muted, #5f5f66);
+}
+.ifc__jeu {
+  display: flex;
+  flex: 0 1 max(34rem, 56cqb);
+  width: 100%;
+  max-width: max(84rem, 68cqi);
+  min-height: 0;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  perspective: 1600px;
+  transform: scale(calc(1 - 0.05 * var(--s)));
+}
+.ifc__panneau {
+  --f0: clamp(0, (var(--ngs-p) - 0.38 - 0.1 * var(--i)) / 0.28, 1);
+  --f: calc(var(--f0) * var(--f0) * (3 - 2 * var(--f0)));
+  --v: calc(4 * var(--f) * (1 - var(--f)));
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  transform: translate3d(
+      calc(var(--c) * var(--ngs-ecart) * var(--s)),
+      calc(var(--c) * var(--c) * 1.4cqb * var(--f)),
+      calc(var(--v) * 160px)
+    )
+    rotateZ(calc(var(--c) * var(--ngs-incl) * var(--f))) rotateY(calc(var(--f) * 180deg));
+  transform-style: preserve-3d;
+}
+.ifc__face,
+.ifc__dos {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(var(--rayon) * var(--s));
+  backface-visibility: hidden;
+}
+/* Fermée, la photo se recouvre d'un pixel d'un panneau à l'autre : aucune couture visible. */
+.ifc__face {
+  inset: calc(-1px * (1 - var(--s)));
+}
+/* Tant que la photo est entière, seuls ses coins extérieurs sont arrondis. */
+.ifc__panneau:first-child .ifc__face {
+  border-top-left-radius: var(--rayon);
+  border-bottom-left-radius: var(--rayon);
+}
+.ifc__panneau:last-child .ifc__face {
+  border-top-right-radius: var(--rayon);
+  border-bottom-right-radius: var(--rayon);
+}
+.ifc__image {
+  position: absolute;
+  top: 0;
+  left: calc(var(--i) * -100%);
+  width: calc(var(--n) * 100%);
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.ifc__dos {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: clamp(1rem, 2.2cqi, 2.25rem);
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  transform: rotateY(180deg);
+}
+.ifc__panneau:nth-child(even) .ifc__dos {
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+}
+.ifc__etiquette {
+  margin-bottom: auto;
+  font-size: 0.95rem;
+  font-weight: 550;
+}
+.ifc__carte-titre {
+  margin: 0;
+  font-size: clamp(1.25rem, 0.7rem + 1.7cqi, 2.4rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.ifc__carte-texte {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(0.9rem, 0.8rem + 0.25cqi, 1.1rem);
+  line-height: 1.45;
+}
+/* Écran bas : la place va aux cartes. */
+@media (max-height: 44rem) {
+  .ifc__scene {
+    gap: 1rem;
+    padding-block: 1.25rem;
+  }
+}
+/* Étroit : la photo se fend en bandes horizontales, qui basculent vers l'avant. */
+@container (max-width: 44rem) {
+  .ifc__jeu {
+    flex: 1 1 0;
+    flex-direction: column;
+  }
+  .ifc__panneau {
+    transform: translate3d(
+        0,
+        calc(var(--c) * var(--ngs-ecart) * 0.6 * var(--s)),
+        calc(var(--v) * 60px)
+      )
+      rotateX(calc(var(--f) * 180deg));
+  }
+  .ifc__panneau:first-child .ifc__face {
+    border-radius: var(--rayon) var(--rayon) calc(var(--rayon) * var(--s))
+      calc(var(--rayon) * var(--s));
+  }
+  .ifc__panneau:last-child .ifc__face {
+    border-radius: calc(var(--rayon) * var(--s)) calc(var(--rayon) * var(--s)) var(--rayon)
+      var(--rayon);
+  }
+  .ifc__image {
+    top: calc(var(--i) * -100%);
+    left: 0;
+    width: 100%;
+    height: calc(var(--n) * 100%);
+  }
+  .ifc__dos {
+    justify-content: center;
+    gap: 0.35rem;
+    padding-block: 0.5rem;
+    transform: rotateX(180deg);
+  }
+  .ifc__etiquette {
+    margin-bottom: 0;
+    font-size: 0.8rem;
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-note-visage label=\"Comment était votre commande ?\" [(note)]=\"note\" />",
+  "api": [
+    {
+      "nom": "label",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Question posée, lue comme titre du groupe."
+    },
+    {
+      "nom": "libelles",
+      "type": "input<readonly string[]>()",
+      "defaut": "'Très déçu' … 'Ravi'",
+      "role": "Un mot par note, de la plus basse à la plus haute ; leur nombre fixe celui des notes."
+    },
+    {
+      "nom": "invite",
+      "type": "input<string>()",
+      "defaut": "'Choisissez une note'",
+      "role": "Texte tant que rien n’est choisi."
+    },
+    {
+      "nom": "note",
+      "type": "model<number | null>()",
+      "defaut": "null",
+      "role": "Note choisie, à partir de 1. Liaison `[(note)]`."
+    },
+    {
+      "nom": "elasticite",
+      "type": "input<number>()",
+      "defaut": "60",
+      "role": "Rebond de l’expression, de 0 (aucun) à 100."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

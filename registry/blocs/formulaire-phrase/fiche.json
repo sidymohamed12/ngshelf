@@ -1,0 +1,65 @@
+{
+  "usage": "<ngs-formulaire-phrase\n  titre=\"Parlons de votre projet\"\n  [phrase]=\"[\n    'Bonjour, je m’appelle',\n    { nom: 'prenom', libelle: 'votre prénom', exemple: 'Awa', saisieAuto: 'given-name' },\n    'et je cherche',\n    { nom: 'besoin', libelle: 'ce que vous cherchez', exemple: 'un site', options: ['un site', 'une identité'] },\n    '. Écrivez-moi à',\n    { nom: 'email', libelle: 'votre e-mail', exemple: 'awa@exemple.sn', type: 'email', saisieAuto: 'email' },\n    '.',\n  ]\"\n  [(etat)]=\"etat\"\n  (envoi)=\"envoyer($event)\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section : h2 par défaut, h1 si le bloc ouvre la page."
+    },
+    {
+      "nom": "phrase",
+      "type": "input.required<readonly (string | ChampPhrase)[]>()",
+      "defaut": "—",
+      "role": "La phrase dans l’ordre : du texte et des champs `{ nom, libelle, exemple, type?, options?, saisieAuto?, facultatif? }`. Une ponctuation en tête de texte reste collée au champ qui précède."
+    },
+    {
+      "nom": "valeurs",
+      "type": "model<ValeursPhrase>()",
+      "defaut": "{}",
+      "role": "Valeurs par nom de champ, à liaison bidirectionnelle `[(valeurs)]`."
+    },
+    {
+      "nom": "etat",
+      "type": "model<EtatFormulairePhrase>()",
+      "defaut": "'repos'",
+      "role": "`repos`, `envoi`, `envoye` ou `erreur`, à liaison bidirectionnelle `[(etat)]`. Le composant pose `envoi` ; à vous de poser la suite quand la requête répond."
+    },
+    {
+      "nom": "envoi",
+      "type": "output<ValeursPhrase>()",
+      "defaut": "—",
+      "role": "Valeurs du formulaire, quand tous les champs obligatoires sont remplis."
+    },
+    {
+      "nom": "action / libelleEnvoi",
+      "type": "input<string>()",
+      "defaut": "'Envoyer' / 'Envoi…'",
+      "role": "Bouton, au repos puis pendant la requête."
+    },
+    {
+      "nom": "merci",
+      "type": "input<string>()",
+      "defaut": "'Merci, votre message est arrivé.'",
+      "role": "Réponse affichée une fois la phrase envolée."
+    },
+    {
+      "nom": "messageErreur",
+      "type": "input<string>()",
+      "defaut": "texte français",
+      "role": "Message quand la requête a échoué."
+    },
+    {
+      "nom": "cadence",
+      "type": "input<number>()",
+      "defaut": "45",
+      "role": "Écart entre deux mots à l’entrée, en millisecondes."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

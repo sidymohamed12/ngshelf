@@ -10,8 +10,8 @@ export const routes: Routes = [
     path: slug,
     canActivate: [
       premiereNavigationSeulement,
-      () => {
-        inject(ApercuService).ouvrir(slug);
+      async () => {
+        await inject(ApercuService).ouvrir(slug);
         return true;
       },
     ],

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "slug": "curseur-corde",
+  "categorie": "composant",
+  "type": "champ",
+  "titre": {
+    "fr": "Curseur à corde"
+  },
+  "description": {
+    "fr": "Un curseur dont la piste est une corde : elle ploie sous le doigt pendant le réglage, puis vibre comme une corde de guitare quand on la lâche."
+  },
+  "tags": ["curseur", "slider", "range", "corde", "ressort", "réglage"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La corde suit le pointeur vers le haut ou le bas et résiste de plus en plus ; lâchée, elle vibre et s'amortit. Au clavier, chaque pas la pince légèrement."
+    },
+    "moments": ["survol", "changement"],
+    "technique": "deux courbes de Bézier SVG et un ressort amorti à pas fixe en requestAnimationFrame, arrêté au repos ; valeur portée par un <input type=\"range\"> natif"
+  },
+  "parametres": [
+    {
+      "nom": "resonance",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Résonance"
+      },
+      "min": 20,
+      "max": 300,
+      "pas": 20,
+      "unite": "%",
+      "defaut": 100
+    }
+  ],
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

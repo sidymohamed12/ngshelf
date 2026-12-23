@@ -1,0 +1,41 @@
+<div class="bma">
+  <button
+    #bouton
+    class="bma__bouton"
+    type="button"
+    [disabled]="inactif()"
+    [attr.data-ton]="ton()"
+    [attr.data-fait]="fait() ? '' : null"
+    [attr.aria-describedby]="id"
+    (pointerdown)="appuyer($event)"
+    (pointerup)="relacher()"
+    (pointerleave)="relacher()"
+    (pointercancel)="relacher()"
+    (keydown)="touche($event)"
+    (keyup)="relacherTouche($event)"
+    (blur)="relacher()"
+    (click)="activer($event)"
+    (contextmenu)="$event.preventDefault()"
+  >
+    <span class="bma__textes">
+      <span class="bma__avant">{{ libelle() }}</span>
+      <span class="bma__reserve" aria-hidden="true">{{ libelleFait() }}</span>
+    </span>
+    <span #plein class="bma__plein" aria-hidden="true">
+      <span class="bma__textes">
+        <span class="bma__avant bma__avant--plein">{{ libelle() }}</span>
+        <span class="bma__apres">
+          <svg class="bma__coche" viewBox="0 0 24 24">
+            <path class="bma__trait" pathLength="1" d="m5 12.5 4.5 4.5L19 7.5" />
+          </svg>
+          {{ libelleFait() }}
+        </span>
+      </span>
+    </span>
+  </button>
+  @for (goutte of gouttes; track goutte) {
+    <span class="bma__goutte" data-goutte aria-hidden="true" [attr.data-ton]="ton()"></span>
+  }
+  <span class="bma__cache" [id]="id">{{ aide() }}</span>
+  <span class="bma__cache" role="status">{{ fait() ? libelleFait() : '' }}</span>
+</div>

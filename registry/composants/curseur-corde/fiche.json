@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-curseur-corde label=\"Volume de la salle\" unite=\"%\" [(valeur)]=\"volume\" />",
+  "api": [
+    {
+      "nom": "label",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Libellé lié au champ."
+    },
+    {
+      "nom": "unite",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Unité affichée après la valeur."
+    },
+    {
+      "nom": "min / max / pas",
+      "type": "input<number>()",
+      "defaut": "0 / 100 / 1",
+      "role": "Bornes et pas."
+    },
+    {
+      "nom": "valeur",
+      "type": "model<number>()",
+      "defaut": "50",
+      "role": "Valeur, à liaison bidirectionnelle `[(valeur)]`."
+    },
+    {
+      "nom": "resonance",
+      "type": "input<number>()",
+      "defaut": "100",
+      "role": "Durée de la vibration, en pourcentage."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

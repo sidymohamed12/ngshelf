@@ -1,0 +1,331 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+}
+.tev {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 6cqi, 5rem);
+  width: 100%;
+  padding: clamp(3.5rem, 8cqi, 7rem) 5cqi;
+  overflow: clip;
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.tev__tete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+.tev__titre {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(2.25rem, 1.2rem + 4.4cqi, 5.5rem);
+  font-weight: 680;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.tev__texte {
+  margin: 0;
+  max-width: 44ch;
+  font-size: clamp(1.05rem, 0.95rem + 0.35cqi, 1.3rem);
+  line-height: 1.5;
+  color: var(--ngs-color-text-muted, #5f5f66);
+}
+.tev__periodes {
+  display: flex;
+  min-width: 0;
+  margin: 0.75rem 0 0;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: calc(var(--ngs-radius, 10px) * 1.4);
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+}
+.tev__legende,
+.tev__lu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.tev__periode {
+  position: relative;
+  cursor: pointer;
+}
+.tev__radio {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.tev__choix {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: var(--ngs-radius, 10px);
+  font-weight: 600;
+  color: var(--ngs-color-text-muted, #5f5f66);
+}
+.tev__radio:checked + .tev__choix {
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+}
+.tev__radio:focus-visible + .tev__choix {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 2px;
+}
+.tev__jeu {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+/* Trois couches par carte : la place (distribution), le geste (éventail, survol), la carte (retournement). */
+.tev__place {
+  min-width: 0;
+}
+.tev__place:hover,
+.tev__place:focus-within {
+  z-index: 1;
+}
+.tev__geste {
+  height: 100%;
+}
+.tev__carte {
+  position: relative;
+  height: 100%;
+  transform: perspective(1400px) rotateY(0deg);
+  transform-style: preserve-3d;
+}
+.tev__place[data-paquet] .tev__carte {
+  transform: perspective(1400px) rotateY(180deg);
+}
+.tev__face {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  padding: clamp(1.5rem, 2.4cqi, 2.5rem);
+  border-radius: calc(var(--ngs-radius, 10px) * 2.4);
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  backface-visibility: hidden;
+}
+.tev__face[data-vedette] {
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+}
+.tev__entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2rem;
+}
+.tev__nom {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+.tev__mention {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.43;
+}
+.tev__prix {
+  margin: 0;
+}
+.tev__compteur {
+  display: flex;
+  align-items: baseline;
+  font-size: clamp(3.25rem, 2rem + 3.6cqi, 6rem);
+  font-weight: 680;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.tev__signe {
+  white-space: pre;
+}
+.tev__roue {
+  display: inline-block;
+  height: 1.1em;
+  overflow: hidden;
+}
+/* Dix chiffres empilés : la bande monte d'un dixième par chiffre. */
+.tev__bande {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--d) * -10%));
+}
+.tev__chiffre {
+  display: block;
+  height: 1.1em;
+}
+.tev__devise {
+  margin-left: 0.12em;
+  font-size: 0.5em;
+  font-weight: 600;
+}
+.tev__note {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ngs-color-text-muted, #5f5f66);
+}
+.tev__face[data-vedette] .tev__note {
+  color: inherit;
+}
+.tev__description {
+  margin: 0;
+  line-height: 1.5;
+}
+.tev__avantages {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  list-style: none;
+}
+.tev__avantage {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  line-height: 1.375;
+}
+.tev__coche {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  margin-top: 0.1em;
+}
+.tev__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  margin-top: auto;
+  padding: 0 1.5rem;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  font-weight: 600;
+  text-decoration: none;
+}
+.tev__action:active {
+  scale: 0.985;
+}
+.tev__action:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 4px;
+}
+.tev__face[data-vedette] .tev__action {
+  background: var(--ngs-color-on-action, #ffffff);
+  color: var(--ngs-color-action, #0b0b0c);
+  outline-color: var(--ngs-color-on-action, #ffffff);
+}
+.tev__dos {
+  position: absolute;
+  inset: 0;
+  border: 0.7rem solid var(--ngs-color-action, #0b0b0c);
+  border-radius: calc(var(--ngs-radius, 10px) * 2.4);
+  background:
+    repeating-linear-gradient(
+        45deg,
+        transparent 0 9px,
+        var(--ngs-color-on-action, #ffffff) 9px 10px
+      )
+      padding-box,
+    repeating-linear-gradient(
+        -45deg,
+        transparent 0 9px,
+        var(--ngs-color-on-action, #ffffff) 9px 10px
+      )
+      padding-box,
+    var(--ngs-color-action, #0b0b0c);
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+}
+@container (min-width: 56rem) {
+  .tev__jeu {
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 1rem;
+    max-width: calc(var(--n) * 27rem);
+  }
+  .tev__place[data-paquet] {
+    transform: translate(calc(var(--c) * -100%), 3rem) rotate(calc(var(--c) * -2 * var(--ngs-incl)));
+  }
+  .tev__geste {
+    transform: translateY(calc(var(--c) * var(--c) * 1.4rem))
+      rotate(calc(var(--c) * var(--ngs-incl)));
+  }
+  .tev__place:hover .tev__geste,
+  .tev__place:focus-within .tev__geste {
+    transform: translateY(-0.75rem);
+  }
+  .tev__face {
+    box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.45);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tev__choix {
+    transition:
+      color var(--ngs-duration, 160ms),
+      background-color var(--ngs-duration, 160ms);
+  }
+  .tev__place {
+    transition: transform 900ms cubic-bezier(0.2, 1.1, 0.3, 1);
+  }
+  .tev__geste {
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tev__carte {
+    transition: transform 900ms cubic-bezier(0.3, 0.9, 0.3, 1);
+  }
+  .tev__bande {
+    transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--k) * 60ms);
+  }
+  /* Le paquet se pose d'un coup ; seule sa distribution est animée. */
+  .tev__place[data-paquet],
+  .tev__place[data-paquet] .tev__carte {
+    transition: none;
+  }
+}
+@container (min-width: 56rem) {
+  .tev__place {
+    transition-delay: calc(var(--i) * 130ms + 200ms);
+  }
+  .tev__carte {
+    transition-delay: calc(var(--i) * 130ms + 380ms);
+  }
+}
+:host-context(.ngs-sans-animation)
+  :is(.tev__choix, .tev__place, .tev__geste, .tev__carte, .tev__bande) {
+  transition: none;
+}

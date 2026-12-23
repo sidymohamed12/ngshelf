@@ -8,7 +8,7 @@
  * images externes sont coupées).
  */
 
-/** Hôtes présents dans les bundles sans charger de ressource (espaces de noms, liens). */
+/** Hôtes présents dans les bundles sans charger de ressource (espaces de noms, liens, licences). */
 export const HOTES_NEUTRES: readonly string[] = [
   'www.w3.org',
   'angular.dev',
@@ -20,6 +20,8 @@ export const HOTES_NEUTRES: readonly string[] = [
   'www.linkedin.com',
   'www.instagram.com',
   'sidy-mohamed-saizonou.netlify.app',
+  // Commentaire de licence en tête des feuilles Tailwind, intégrées à chaque page d'aperçu.
+  'tailwindcss.com',
 ];
 
 const URL_HOTE = /https?:\/\/([a-z0-9.-]+)/gi;

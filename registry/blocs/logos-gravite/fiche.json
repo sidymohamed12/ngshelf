@@ -1,0 +1,53 @@
+{
+  "usage": "<ngs-logos-gravite\n  titre=\"Ils nous confient leur pain.\"\n  texte=\"Restaurants, écoles et épiceries livrés chaque matin.\"\n  [logos]=\"[\n    { nom: 'Atlas', src: '/logos/atlas.svg' },\n    { nom: 'Boréa', src: '/logos/borea.svg' },\n    { nom: 'Kora' },\n  ]\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section : h2 par défaut, h1 si le bloc ouvre la page."
+    },
+    {
+      "nom": "texte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase d’introduction ; vide pour la masquer."
+    },
+    {
+      "nom": "logos",
+      "type": "input.required<readonly LogoGravite[]>()",
+      "defaut": "—",
+      "role": "Logos `{ nom, src? }`, huit à vingt ; sans `src`, le nom est écrit dans la pastille. Une pastille sur trois environ prend la couleur d’action : prévoir des logos lisibles sur les deux fonds."
+    },
+    {
+      "nom": "libelleSecouer",
+      "type": "input<string>()",
+      "defaut": "'Secouer'",
+      "role": "Bouton qui secoue le tas ; vide pour le masquer."
+    },
+    {
+      "nom": "gravite",
+      "type": "input<number>()",
+      "defaut": "100",
+      "role": "Force de la gravité, en pourcentage."
+    },
+    {
+      "nom": "rebond",
+      "type": "input<number>()",
+      "defaut": "45",
+      "role": "Rebond sur le sol et les murs, de 0 à 100."
+    },
+    {
+      "nom": "remplissage",
+      "type": "input<number>()",
+      "defaut": "34",
+      "role": "Part de la section occupée par les pastilles, en pourcentage."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : pastilles rangées en lignes, immobiles (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

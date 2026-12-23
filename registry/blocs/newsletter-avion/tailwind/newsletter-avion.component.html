@@ -1,0 +1,139 @@
+<section
+  class="group/bloc relative grid w-full place-items-center overflow-hidden bg-ngs-action px-[5cqi] py-[clamp(5rem,12cqi,10rem)] text-ngs-on-action"
+  [attr.aria-labelledby]="id"
+  [attr.data-phase]="phase()"
+>
+  <div
+    #lettre
+    class="group/lettre relative w-full max-w-[56rem] [perspective:1600px]"
+    [attr.data-plie]="phase() === 'avion' && plie() ? '' : null"
+  >
+    <div
+      #feuille
+      class="absolute inset-0 [transform-style:preserve-3d] group-data-[phase=parti]/bloc:invisible"
+      aria-hidden="true"
+    >
+      <div class="absolute inset-x-0 top-0 h-1/2 [transform-style:preserve-3d]">
+        <div class="absolute inset-0 origin-bottom [transform-style:preserve-3d]" data-pan>
+          <div
+            class="absolute inset-0 -bottom-px rounded-t-[calc(var(--ngs-radius)*1.2)] bg-ngs-surface group-data-plie/lettre:[clip-path:polygon(0_0,calc(100%_-_var(--retrait))_0,100%_100%,0_100%)]"
+          ></div>
+          <div
+            class="invisible absolute inset-0 origin-[100%_100%] bg-ngs-surface [clip-path:polygon(calc(100%_-_var(--retrait,0px))_0,100%_0,100%_100%)] group-data-plie/lettre:visible"
+            data-rabat
+          ></div>
+        </div>
+      </div>
+      <div
+        class="absolute inset-x-0 bottom-0 h-1/2 [transform:scaleY(-1)] [transform-style:preserve-3d]"
+      >
+        <div class="absolute inset-0 origin-bottom [transform-style:preserve-3d]" data-pan>
+          <div
+            class="absolute inset-0 -bottom-px rounded-t-[calc(var(--ngs-radius)*1.2)] bg-ngs-surface group-data-plie/lettre:[clip-path:polygon(0_0,calc(100%_-_var(--retrait))_0,100%_100%,0_100%)]"
+          ></div>
+          <div
+            class="invisible absolute inset-0 origin-[100%_100%] bg-ngs-surface [clip-path:polygon(calc(100%_-_var(--retrait,0px))_0,100%_0,100%_100%)] group-data-plie/lettre:visible"
+            data-rabat
+          ></div>
+        </div>
+      </div>
+    </div>
+    <form
+      #contenu
+      class="relative m-0 flex flex-col gap-5 p-[clamp(1.5rem,5cqi,4rem)] text-ngs-text group-data-[phase=parti]/bloc:invisible"
+      novalidate
+      [attr.inert]="phase() === 'lettre' ? null : ''"
+      (submit)="envoyer($event)"
+    >
+      @if (niveauTitre() === 1) {
+        <h1
+          class="m-0 max-w-[15ch] text-[clamp(2.2rem,1.2rem+4.2cqi,4.75rem)] leading-[.98] font-[680] tracking-[-.04em] text-balance"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h1>
+      } @else {
+        <h2
+          class="m-0 max-w-[15ch] text-[clamp(2.2rem,1.2rem+4.2cqi,4.75rem)] leading-[.98] font-[680] tracking-[-.04em] text-balance"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h2>
+      }
+      @if (texte()) {
+        <p
+          class="m-0 max-w-[46ch] text-[clamp(1.05rem,.95rem+.35cqi,1.25rem)] leading-normal text-ngs-text-muted"
+        >
+          {{ texte() }}
+        </p>
+      }
+      <div class="mt-4 grid gap-x-3 gap-y-2 @min-[40rem]:grid-cols-[1fr_auto]">
+        <label class="font-semibold @min-[40rem]:col-span-2" [for]="id + '-champ'">{{
+          libelleChamp()
+        }}</label>
+        <input
+          #champ
+          class="min-h-14 w-full min-w-0 rounded-ngs border-[1.5px] border-solid border-ngs-border bg-ngs-surface px-4 font-[inherit] text-lg text-inherit caret-ngs-action placeholder:text-ngs-text-muted placeholder:opacity-100 focus:border-ngs-action focus:ring-3 focus:ring-ngs-action/20 focus:outline-none aria-invalid:border-ngs-danger motion-safe:transition-[border-color,box-shadow] motion-safe:duration-(--ngs-duration) in-[.ngs-sans-animation]:transition-none!"
+          type="email"
+          name="email"
+          autocomplete="email"
+          required
+          [id]="id + '-champ'"
+          [placeholder]="exemple()"
+          [attr.aria-invalid]="invalide()"
+          [attr.aria-describedby]="id + '-alerte'"
+          (input)="invalide.set(false)"
+        />
+        <button
+          class="min-h-14 cursor-pointer rounded-ngs border-0 bg-ngs-action px-7 font-[inherit] text-lg font-semibold text-ngs-on-action active:scale-[.985] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ngs-action"
+          type="submit"
+        >
+          {{ etat() === 'envoi' ? libelleEnvoi() : action() }}
+        </button>
+      </div>
+      <p
+        class="m-0 font-medium text-ngs-danger empty:hidden"
+        role="alert"
+        [id]="id + '-alerte'"
+        [textContent]="alerte()"
+      ></p>
+      @if (mentions()) {
+        <p class="m-0 text-[.95rem] text-ngs-text-muted">{{ mentions() }}</p>
+      }
+    </form>
+    <svg
+      class="pointer-events-none absolute top-1/2 left-1/2 size-px overflow-visible [&_path]:opacity-0"
+      aria-hidden="true"
+    >
+      <path #trace fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </svg>
+    <div
+      #avion
+      class="pointer-events-none absolute top-1/2 left-1/2 -mt-[clamp(2.25rem,4cqi,3.75rem)] -ml-[clamp(4.5rem,8cqi,7.5rem)] w-[clamp(9rem,16cqi,15rem)] opacity-0"
+      aria-hidden="true"
+    >
+      <svg #voilure class="block h-auto w-full overflow-visible" viewBox="0 0 220 110">
+        <path class="fill-ngs-surface" d="M218 40 0 4 72 58Z" />
+        <path
+          class="fill-[color-mix(in_srgb,var(--color-ngs-surface)_68%,var(--color-ngs-text))]"
+          d="M218 40 72 58 84 106 104 70Z"
+        />
+        <path class="fill-ngs-surface" d="M218 40 104 70 158 98Z" />
+      </svg>
+    </div>
+    <div
+      #merci
+      class="invisible absolute inset-0 flex flex-col items-center justify-center gap-4 text-center outline-none group-data-[phase=parti]/bloc:visible"
+      tabindex="-1"
+    >
+      <p
+        class="m-0 text-[clamp(3rem,1rem+9cqi,9rem)] leading-[.95] font-[680] tracking-[-.045em] text-balance"
+      >
+        {{ titreMerci() }}
+      </p>
+      <p class="m-0 max-w-[36ch] text-[clamp(1.1rem,1rem+.5cqi,1.5rem)] leading-normal">
+        {{ texteMerci() }}
+      </p>
+    </div>
+  </div>
+</section>

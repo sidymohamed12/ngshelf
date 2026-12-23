@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "slug": "trainee-images",
+  "categorie": "bloc",
+  "type": "appel-a-l-action",
+  "titre": {
+    "fr": "Appel à l'action à traînée d'images"
+  },
+  "description": {
+    "fr": "Un titre géant et des photos qui jaillissent dans le sillage du pointeur, s'inclinent selon la vitesse du geste, puis retombent. Marche aussi au doigt."
+  },
+  "tags": ["cta", "traînée", "pointeur", "images", "survol", "tactile"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le pointeur ou le doigt sème des photos qui jaillissent, s'inclinent puis retombent ; à l'entrée dans l'écran, la traînée se dessine une fois toute seule."
+    },
+    "moments": ["entree", "survol"],
+    "technique": "Web Animations API sur un petit jeu d'images réutilisées (transform et opacity), position du pointeur lissée en requestAnimationFrame"
+  },
+  "parametres": [
+    {
+      "nom": "automatique",
+      "genre": "choix",
+      "libelle": {
+        "fr": "Traînée automatique"
+      },
+      "options": [
+        {
+          "valeur": "une-fois",
+          "libelle": {
+            "fr": "Une fois"
+          }
+        },
+        {
+          "valeur": "boucle",
+          "libelle": {
+            "fr": "En boucle"
+          }
+        },
+        {
+          "valeur": "non",
+          "libelle": {
+            "fr": "Aucune"
+          }
+        }
+      ],
+      "defaut": "une-fois"
+    },
+    {
+      "nom": "distance",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Distance entre deux images"
+      },
+      "min": 50,
+      "max": 250,
+      "pas": 10,
+      "unite": "px",
+      "defaut": 110
+    },
+    {
+      "nom": "duree",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Durée de vie d'une image"
+      },
+      "min": 600,
+      "max": 3000,
+      "pas": 100,
+      "unite": "ms",
+      "defaut": 1300
+    },
+    {
+      "nom": "taille",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Taille des images"
+      },
+      "min": 50,
+      "max": 160,
+      "pas": 10,
+      "unite": "%",
+      "defaut": 100
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

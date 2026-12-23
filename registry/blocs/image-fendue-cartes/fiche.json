@@ -1,0 +1,65 @@
+{
+  "usage": "<ngs-image-fendue-cartes\n  titre=\"La vallée se découvre à pied.\"\n  texte=\"Trois temps pour un voyage de dix jours.\"\n  image=\"/images/vallee.webp\"\n  alt=\"Une rivière au fond d’une vallée\"\n  [cartes]=\"[\n    { etiquette: 'Avant', titre: 'Un itinéraire tracé avec vous', texte: 'Un guide vous appelle.' },\n    { etiquette: 'Pendant', titre: 'Des hôtes, pas des hôtels', texte: 'Vous dormez chez l’habitant.' },\n    { etiquette: 'Après', titre: 'Un carnet qui reste', texte: 'Relié et envoyé chez vous.' },\n  ]\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section : h2 par défaut, h1 si le bloc ouvre la page."
+    },
+    {
+      "nom": "texte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase d’introduction à côté du titre ; vide pour la masquer."
+    },
+    {
+      "nom": "image / alt",
+      "type": "input.required<string>() / input<string>()",
+      "defaut": "— / ''",
+      "role": "Photo fendue (format paysage large) et son texte alternatif, vide si elle est décorative."
+    },
+    {
+      "nom": "cartes",
+      "type": "input.required<readonly CarteFendue[]>()",
+      "defaut": "—",
+      "role": "Deux à quatre cartes `{ etiquette?, titre, texte }`, une par panneau."
+    },
+    {
+      "nom": "ecart",
+      "type": "input<number>()",
+      "defaut": "20",
+      "role": "Écart entre les panneaux une fois la photo fendue, en pixels."
+    },
+    {
+      "nom": "inclinaison",
+      "type": "input<number>()",
+      "defaut": "4",
+      "role": "Inclinaison des cartes de côté, en degrés (sans effet sous 44 rem)."
+    },
+    {
+      "nom": "longueur",
+      "type": "input<number>()",
+      "defaut": "4",
+      "role": "Longueur du défilement de la section en hauteurs d’écran."
+    },
+    {
+      "nom": "lissage",
+      "type": "input<number>()",
+      "defaut": "0.12",
+      "role": "Lissage de la progression (0,01 : quasi instantané)."
+    },
+    {
+      "nom": "pilotage / progression",
+      "type": "input<'defilement' | 'manuel'>() / input<number>()",
+      "defaut": "'defilement' / 0",
+      "role": "`manuel` fixe la progression (0 à 1) à `progression` : aperçu, capture, démonstration."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : cartes montrées tout de suite, sans épinglage (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

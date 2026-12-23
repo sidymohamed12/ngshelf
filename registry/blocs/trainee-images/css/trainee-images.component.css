@@ -1,0 +1,128 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+}
+.tri {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(3rem, 8cqi, 7rem);
+  width: 100%;
+  min-height: max(34rem, 86svh);
+  padding: clamp(2.5rem, 6cqi, 5.5rem) clamp(1.25rem, 5cqi, 5rem);
+  overflow: hidden;
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+  touch-action: pan-y;
+}
+.tri__calque {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+/* Invisibles au repos : le composant les place et les anime une à une. */
+.tri__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(clamp(7.5rem, 17cqi, 17rem) * var(--ngs-taille));
+  aspect-ratio: 4 / 5;
+  border-radius: calc(var(--ngs-radius, 10px) * 1.4);
+  object-fit: cover;
+  opacity: 0;
+  user-select: none;
+  will-change: transform;
+}
+.tri__titre {
+  margin: 0;
+  max-width: 11ch;
+  font-size: clamp(3rem, 1rem + 10.5cqi, 12.5rem);
+  font-weight: 680;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  pointer-events: none;
+}
+.tri__pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem 3rem;
+}
+.tri__texte {
+  margin: 0;
+  max-width: 36ch;
+  font-size: clamp(1.05rem, 0.9rem + 0.5cqi, 1.4rem);
+  line-height: 1.5;
+}
+/* Les petits textes gardent leur fond : ils restent lisibles quand une photo passe dessous. */
+.tri__texte,
+.tri__lien {
+  border-radius: calc(var(--ngs-radius, 10px) * 0.4);
+  background: var(--ngs-color-surface, #ffffff);
+  box-shadow: 0 0 0 0.5rem var(--ngs-color-surface, #ffffff);
+}
+.tri__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--ngs-density, 1) * 24px);
+}
+.tri__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 calc(var(--ngs-density, 1) * 32px);
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.tri__action:hover {
+  translate: 0 -1px;
+}
+.tri__action:active {
+  scale: 0.985;
+}
+.tri__lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+.tri__lien:hover {
+  text-decoration-thickness: 2px;
+}
+.tri__action:focus-visible,
+.tri__lien:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tri__action {
+    transition:
+      translate var(--ngs-duration, 160ms),
+      scale var(--ngs-duration, 160ms);
+  }
+}
+:host-context(.ngs-sans-animation) .tri__action {
+  transition: none;
+}

@@ -1,0 +1,129 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+}
+.ple {
+  --fond: var(--ngs-color-action, #0b0b0c);
+  --encre: var(--ngs-color-on-action, #ffffff);
+  position: relative;
+  width: 100%;
+  padding: clamp(3rem, 7cqi, 6rem) clamp(1.25rem, 4cqi, 4rem) clamp(1.25rem, 2.5cqi, 2.5rem);
+  overflow: hidden;
+  background: var(--fond);
+  color: var(--encre);
+}
+.ple[data-fond='sombre'] {
+  --fond: #0c0c0f;
+  --encre: #f5f5f0;
+}
+.ple[data-fond='clair'] {
+  --fond: var(--ngs-color-surface-alt, #f4f4f5);
+  --encre: var(--ngs-color-text, #0b0b0c);
+}
+.ple__haut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 3rem 4rem;
+}
+.ple__accroche {
+  margin: 0;
+  max-width: 17ch;
+  font-size: clamp(1.75rem, 1rem + 2.6cqi, 3.75rem);
+  font-weight: 620;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.ple__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem clamp(2.5rem, 5cqi, 6rem);
+}
+.ple__colonne-titre {
+  margin: 0 0 calc(var(--ngs-density, 1) * 8px);
+  font-size: 1rem;
+  font-weight: 650;
+}
+.ple__liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ple__lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  background: linear-gradient(currentColor, currentColor) 0 72% / 0% 1px no-repeat;
+  color: inherit;
+  text-decoration: none;
+}
+.ple__lien:hover {
+  background-size: 100% 1px;
+}
+.ple__lien:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ple__lien {
+    transition: background-size calc(var(--ngs-duration, 160ms) * 1.6);
+  }
+}
+:host-context(.ngs-sans-animation) .ple__lien {
+  transition: none;
+}
+.ple__lecture {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* --taille est mesurée par le composant ; la zone réserve la hauteur d'une lettre étirée au maximum. */
+.ple__nom {
+  --taille: 18cqi;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: calc(var(--taille) * 0.74 * (1 + var(--ngs-etir)));
+  margin-top: clamp(1rem, 3cqi, 3rem);
+  cursor: pointer;
+  user-select: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.ple__mot {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  width: max-content;
+  font-size: var(--taille);
+  font-weight: 750;
+  line-height: 0.74;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: pre;
+}
+.ple__lettre {
+  --e: 0;
+  display: block;
+  transform: scaleY(calc(1 + var(--ngs-etir) * var(--e)));
+  transform-origin: bottom;
+  will-change: transform;
+}
+.ple__mentions {
+  margin: clamp(1.25rem, 2.5cqi, 2.5rem) 0 0;
+  font-size: 0.95rem;
+}

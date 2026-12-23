@@ -1,0 +1,71 @@
+<section class="nav" [attr.aria-labelledby]="id" [attr.data-phase]="phase()">
+  <div #lettre class="nav__lettre" [attr.data-plie]="phase() === 'avion' && plie() ? '' : null">
+    <div #feuille class="nav__feuille" aria-hidden="true">
+      <div class="nav__haut">
+        <div class="nav__pan" data-pan>
+          <div class="nav__corps"></div>
+          <div class="nav__rabat" data-rabat></div>
+        </div>
+      </div>
+      <div class="nav__bas">
+        <div class="nav__pan" data-pan>
+          <div class="nav__corps"></div>
+          <div class="nav__rabat" data-rabat></div>
+        </div>
+      </div>
+    </div>
+    <form
+      #contenu
+      class="nav__contenu"
+      novalidate
+      [attr.inert]="phase() === 'lettre' ? null : ''"
+      (submit)="envoyer($event)"
+    >
+      @if (niveauTitre() === 1) {
+        <h1 class="nav__titre" [id]="id">{{ titre() }}</h1>
+      } @else {
+        <h2 class="nav__titre" [id]="id">{{ titre() }}</h2>
+      }
+      @if (texte()) {
+        <p class="nav__texte">{{ texte() }}</p>
+      }
+      <div class="nav__saisie">
+        <label class="nav__libelle" [for]="id + '-champ'">{{ libelleChamp() }}</label>
+        <input
+          #champ
+          class="nav__champ"
+          type="email"
+          name="email"
+          autocomplete="email"
+          required
+          [id]="id + '-champ'"
+          [placeholder]="exemple()"
+          [attr.aria-invalid]="invalide()"
+          [attr.aria-describedby]="id + '-alerte'"
+          (input)="invalide.set(false)"
+        />
+        <button class="nav__action" type="submit">
+          {{ etat() === 'envoi' ? libelleEnvoi() : action() }}
+        </button>
+      </div>
+      <p class="nav__alerte" role="alert" [id]="id + '-alerte'" [textContent]="alerte()"></p>
+      @if (mentions()) {
+        <p class="nav__mentions">{{ mentions() }}</p>
+      }
+    </form>
+    <svg class="nav__trace" aria-hidden="true">
+      <path #trace fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </svg>
+    <div #avion class="nav__avion" aria-hidden="true">
+      <svg #voilure class="nav__voilure" viewBox="0 0 220 110">
+        <path class="nav__aile" d="M218 40 0 4 72 58Z" />
+        <path class="nav__quille" d="M218 40 72 58 84 106 104 70Z" />
+        <path class="nav__aile" d="M218 40 104 70 158 98Z" />
+      </svg>
+    </div>
+    <div #merci class="nav__merci" tabindex="-1">
+      <p class="nav__parti">{{ titreMerci() }}</p>
+      <p class="nav__suite">{{ texteMerci() }}</p>
+    </div>
+  </div>
+</section>

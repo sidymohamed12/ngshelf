@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "slug": "badges-suspendus",
+  "categorie": "bloc",
+  "type": "equipe",
+  "titre": {
+    "fr": "Badges d'intervenants suspendus"
+  },
+  "description": {
+    "fr": "Une rangée de badges pendus à leur cordon : ils se balancent au défilement, s'ouvrent en plein écran, s'attrapent et se lancent pour passer au suivant."
+  },
+  "tags": [
+    "équipe",
+    "intervenants",
+    "événement",
+    "badge",
+    "photo",
+    "défilement",
+    "pendule",
+    "fiche"
+  ],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les badges tombent au bout de leur cordon, avancent avec le défilement et se balancent ; le pointeur les pousse. Au clic, le badge s'ouvre en plein écran : on l'attrape, on le lance, le suivant descend."
+    },
+    "moments": ["entree", "survol", "ouverture"],
+    "technique": "pendules doubles amortis à pas fixe en requestAnimationFrame, arrêtés au repos ; section épinglée en position: sticky ; fiche en <dialog> et Web Animations API, aucune bibliothèque d'animation"
+  },
+  "parametres": [
+    {
+      "nom": "visuel",
+      "genre": "choix",
+      "libelle": {
+        "fr": "Image des badges"
+      },
+      "options": [
+        {
+          "valeur": "motif",
+          "libelle": {
+            "fr": "Pictogrammes"
+          }
+        },
+        {
+          "valeur": "photo",
+          "libelle": {
+            "fr": "Photos"
+          }
+        }
+      ],
+      "defaut": "motif"
+    },
+    {
+      "nom": "pilotage",
+      "genre": "choix",
+      "libelle": {
+        "fr": "Pilotage"
+      },
+      "options": [
+        {
+          "valeur": "defilement",
+          "libelle": {
+            "fr": "Défilement"
+          }
+        },
+        {
+          "valeur": "libre",
+          "libelle": {
+            "fr": "Libre"
+          }
+        },
+        {
+          "valeur": "manuel",
+          "libelle": {
+            "fr": "Manuel"
+          }
+        }
+      ],
+      "defaut": "defilement"
+    },
+    {
+      "nom": "progression",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Progression (pilotage manuel)"
+      },
+      "min": 0,
+      "max": 1,
+      "pas": 0.05,
+      "defaut": 0.5
+    },
+    {
+      "nom": "balancement",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Balancement"
+      },
+      "min": 0,
+      "max": 200,
+      "pas": 10,
+      "unite": "%",
+      "defaut": 100
+    },
+    {
+      "nom": "cordon",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Longueur des cordons"
+      },
+      "min": 50,
+      "max": 130,
+      "pas": 10,
+      "unite": "%",
+      "defaut": 100
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

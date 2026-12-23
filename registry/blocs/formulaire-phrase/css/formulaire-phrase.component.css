@@ -1,0 +1,189 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+}
+.fph {
+  width: 100%;
+  padding: clamp(3.5rem, 8cqi, 7rem) 5cqi;
+  overflow: clip;
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.fph__titre {
+  margin: 0 0 clamp(2rem, 4cqi, 3.5rem);
+  font-size: clamp(1.15rem, 1rem + 0.5cqi, 1.6rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+/* La phrase et la réponse occupent la même case : la page ne bouge pas quand l'une remplace l'autre. */
+.fph__pile {
+  display: grid;
+}
+.fph__pile > * {
+  grid-area: 1 / 1;
+}
+.fph__formulaire {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+  min-width: 0;
+  margin: 0;
+}
+.fph[data-recu] .fph__formulaire {
+  visibility: hidden;
+}
+.fph__phrase {
+  max-width: 26em;
+  font-size: clamp(1.7rem, 0.9rem + 3.7cqi, 5rem);
+  font-weight: 620;
+  line-height: 1.42;
+  letter-spacing: -0.035em;
+}
+.fph__mot {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+}
+.fph[data-attend] .fph__mot {
+  opacity: 0;
+  transform: translateY(0.7em) rotate(5deg);
+}
+.fph__trou {
+  position: relative;
+  display: inline-block;
+  max-width: 90cqi;
+  vertical-align: baseline;
+}
+.fph__trou::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0.08em;
+  left: 0;
+  height: 0.07em;
+  background: var(--ngs-color-action, #0b0b0c);
+  transform-origin: left;
+}
+.fph__trou[data-manque]::after {
+  background: var(--ngs-color-danger, #b42318);
+}
+.fph__trou:focus-within::after {
+  transform: scaleY(2);
+}
+.fph[data-attend] .fph__trou::after {
+  transform: scaleX(0);
+}
+.fph__champ {
+  field-sizing: content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 0.06em;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  caret-color: var(--ngs-color-action, #0b0b0c);
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: text;
+  appearance: none;
+}
+select.fph__champ {
+  cursor: pointer;
+}
+.fph__champ::placeholder {
+  color: var(--ngs-color-text-muted, #5f5f66);
+  opacity: 1;
+}
+.fph__champ:focus {
+  outline: none;
+}
+.fph__alerte {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: calc(1.75 / 1.125);
+  color: var(--ngs-color-danger, #b42318);
+}
+.fph__alerte:empty {
+  display: none;
+}
+.fph__action {
+  min-height: 56px;
+  padding: 0 2rem;
+  border: 0;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: calc(1.75 / 1.125);
+  cursor: pointer;
+}
+.fph[data-attend] .fph__action {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+.fph__action:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 4px;
+}
+.fph__reponse {
+  align-self: center;
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(2.6rem, 1rem + 7cqi, 8.5rem);
+  font-weight: 680;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  outline: none;
+  opacity: 0;
+  transform: translateY(40%) rotate(3deg);
+  transform-origin: left;
+  visibility: hidden;
+}
+.fph[data-recu] .fph__reponse {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fph__mot {
+    transition:
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * var(--cadence)),
+      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * var(--cadence));
+  }
+  .fph__action {
+    transition:
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * var(--cadence)),
+      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * var(--cadence));
+  }
+  .fph__trou::after {
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fph__reponse {
+    transition:
+      transform 800ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* La position de départ se pose d'un coup ; seule l'entrée est animée. */
+  .fph[data-attend] :is(.fph__mot, .fph__action),
+  .fph[data-attend] .fph__trou::after {
+    transition: none;
+  }
+}
+:host-context(.ngs-sans-animation) :is(.fph__mot, .fph__action, .fph__reponse),
+:host-context(.ngs-sans-animation) .fph__trou::after {
+  transition: none;
+}

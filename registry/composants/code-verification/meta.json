@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "slug": "code-verification",
+  "categorie": "composant",
+  "type": "champ",
+  "titre": {
+    "fr": "Code de vérification"
+  },
+  "description": {
+    "fr": "Un code reçu par SMS : les chiffres basculent dans leurs cases, un code juste les réunit en une pastille cochée, un code faux les fait tomber."
+  },
+  "tags": ["code", "otp", "vérification", "sms", "connexion", "champ"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Chaque chiffre bascule dans sa case ; une vague passe pendant le contrôle ; les cases fusionnent en une pastille cochée, ou tremblent et laissent tomber les chiffres."
+    },
+    "moments": ["changement"],
+    "technique": "Web Animations API pour les chiffres, la vague et la secousse ; transitions CSS (transform, opacity, stroke-dashoffset) pour la fusion ; un seul <input> natif"
+  },
+  "parametres": [
+    {
+      "nom": "longueur",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Nombre de chiffres"
+      },
+      "min": 4,
+      "max": 8,
+      "pas": 1,
+      "defaut": 6
+    }
+  ],
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
