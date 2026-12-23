@@ -92,6 +92,28 @@ describe('EquipeNomsOuvertsComponent', () => {
     expect(fixture.componentInstance.actif()).toBe(0);
   });
 
+  it('ajoute la colonne de présentation seulement si un membre en a une, et n’en montre qu’une', async () => {
+    await monter();
+    expect(racine.querySelector('[data-detaille]')).toBeNull();
+    const membres = MEMBRES.map((membre) => ({
+      ...membre,
+      presentation: `À propos de ${membre.prenom}`,
+      lien: { libelle: 'Écrire', url: 'mailto:a@exemple.sn' },
+    }));
+    fixture.componentRef.setInput('membres', membres);
+    fixture.componentRef.setInput('actif', 1);
+    await fixture.whenStable();
+    const section = racine.querySelector('section');
+    expect(section?.hasAttribute('data-detaille')).toBe(true);
+    expect(section?.style.getPropertyValue('--part')).toBe('1');
+    const libres = [...racine.querySelectorAll('ul + div > div > div')].filter(
+      (d) => !d.hasAttribute('inert'),
+    );
+    expect(libres.map((d) => d.querySelector('p')?.textContent?.trim())).toEqual([
+      'À propos de Ibrahima',
+    ]);
+  });
+
   it('calcule la taille sur le nom le plus long', async () => {
     await monter();
     expect(racine.querySelector('section')?.style.getPropertyValue('--car')).toBe('15');

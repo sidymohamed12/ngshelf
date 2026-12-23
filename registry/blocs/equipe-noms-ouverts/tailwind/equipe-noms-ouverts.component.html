@@ -1,95 +1,136 @@
 <section
-  class="group/bloc w-full overflow-clip bg-ngs-surface px-[5cqi] py-[clamp(3.5rem,8cqi,7rem)] text-ngs-text [--corps:calc(var(--ngs-taille)*min(9rem,90cqi/(var(--car)*.56+1.5)))] @min-[52rem]:[--corps:calc(var(--ngs-taille)*min(10rem,(90cqi_-_14rem)/(var(--car)*.56+1.5)))]"
+  class="group/bloc w-full overflow-clip bg-ngs-surface px-[5cqi] py-[clamp(3.5rem,8cqi,7rem)] text-ngs-text [--corps:calc(var(--ngs-taille)*min(9rem,90cqi/(var(--car)*.56+1.5)))] [--rangee:calc(var(--corps)*1.32)] data-detaille:@min-[52rem]:[--corps:calc(var(--ngs-taille)*min(11rem,(63cqi_-_9rem)/(var(--car)*.56+1.5)))]! @min-[52rem]:[--corps:calc(var(--ngs-taille)*min(10rem,(90cqi_-_14rem)/(var(--car)*.56+1.5)))]"
   [attr.aria-labelledby]="id"
   [style.--car]="longueur()"
   [style.--ngs-taille]="taille() / 100"
   [style.--ngs-incl.deg]="inclinaison()"
+  [style.--part]="part()"
+  [attr.data-detaille]="detaille() ? '' : null"
   [attr.data-attend]="attend() ? '' : null"
 >
-  <div class="mb-[clamp(2rem,5cqi,4rem)] flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
-    @if (niveauTitre() === 1) {
-      <h1
-        class="m-0 max-w-[20ch] text-[clamp(1.5rem,1.1rem+1.5cqi,2.75rem)] leading-[1.08] font-[650] tracking-[-.025em] text-balance"
-        [id]="id"
-      >
-        {{ titre() }}
-      </h1>
-    } @else {
-      <h2
-        class="m-0 max-w-[20ch] text-[clamp(1.5rem,1.1rem+1.5cqi,2.75rem)] leading-[1.08] font-[650] tracking-[-.025em] text-balance"
-        [id]="id"
-      >
-        {{ titre() }}
-      </h2>
-    }
-    @if (texte()) {
-      <p class="m-0 max-w-[38ch] text-[1.05rem] leading-normal text-ngs-text-muted">
-        {{ texte() }}
-      </p>
-    }
-  </div>
-  <ul class="group/liste m-0 list-none p-0" [attr.data-choix]="actif() >= 0 ? '' : null">
-    @for (ligne of lignes(); track ligne.complet; let i = $index) {
-      <li
-        class="group/ligne relative data-ouvert:z-1"
-        [style.--i]="i"
-        [attr.data-ouvert]="actif() === i ? '' : null"
-      >
-        <div
-          class="flex flex-col motion-safe:transition-[transform,opacity] motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(.22,1,.36,1)] motion-safe:delay-[calc(var(--i)*80ms)] in-[.ngs-sans-animation]:transition-none! group-data-attend/bloc:[transform:translateY(80%)_rotate(2deg)] group-data-attend/bloc:opacity-0 group-data-attend/bloc:transition-none @min-[52rem]:flex-row @min-[52rem]:items-center @min-[52rem]:justify-between"
+  <div
+    class="group-data-detaille/bloc:@min-[52rem]:grid group-data-detaille/bloc:@min-[52rem]:grid-cols-[clamp(15rem,23cqi,28rem)_minmax(0,1fr)] group-data-detaille/bloc:@min-[52rem]:grid-rows-[auto_1fr] group-data-detaille/bloc:@min-[52rem]:gap-x-[4cqi]"
+  >
+    <div
+      class="mb-[clamp(2rem,5cqi,4rem)] flex flex-wrap items-end justify-between gap-x-12 gap-y-4 group-data-detaille/bloc:@min-[52rem]:mb-10 group-data-detaille/bloc:@min-[52rem]:flex-col group-data-detaille/bloc:@min-[52rem]:flex-nowrap group-data-detaille/bloc:@min-[52rem]:items-start group-data-detaille/bloc:@min-[52rem]:justify-start"
+    >
+      @if (niveauTitre() === 1) {
+        <h1
+          class="m-0 max-w-[20ch] text-[clamp(1.5rem,1.1rem+1.5cqi,2.75rem)] leading-[1.08] font-[650] tracking-[-.025em] text-balance"
+          [id]="id"
         >
-          <button
-            class="flex w-fit cursor-pointer appearance-none items-center rounded-[calc(var(--ngs-radius)*.4)] border-0 bg-transparent p-0 text-left font-[inherit] text-[length:var(--corps)] leading-[1.2] font-[680] tracking-[-.045em] whitespace-nowrap text-inherit motion-safe:transition-colors motion-safe:duration-300 in-[.ngs-sans-animation]:transition-none! group-data-choix/liste:text-ngs-text-muted group-data-ouvert/ligne:text-ngs-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ngs-action"
-            type="button"
-            [attr.aria-label]="ligne.complet"
-            [attr.aria-pressed]="actif() === i"
-            (pointerenter)="survoler($event, i)"
-            (focus)="actif.set(i)"
-            (click)="actif.set(i)"
+          {{ titre() }}
+        </h1>
+      } @else {
+        <h2
+          class="m-0 max-w-[20ch] text-[clamp(1.5rem,1.1rem+1.5cqi,2.75rem)] leading-[1.08] font-[650] tracking-[-.025em] text-balance"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h2>
+      }
+      @if (texte()) {
+        <p class="m-0 max-w-[38ch] text-[1.05rem] leading-normal text-ngs-text-muted">
+          {{ texte() }}
+        </p>
+      }
+    </div>
+    <ul
+      class="group/liste m-0 list-none p-0 group-data-detaille/bloc:@min-[52rem]:col-start-2 group-data-detaille/bloc:@min-[52rem]:row-span-2 group-data-detaille/bloc:@min-[52rem]:row-start-1"
+      [attr.data-choix]="actif() >= 0 ? '' : null"
+    >
+      @for (ligne of lignes(); track ligne.complet; let i = $index) {
+        <li
+          class="group/ligne relative border-0 border-t border-solid border-ngs-border/45 after:absolute after:inset-x-0 after:-top-px after:h-0.5 after:origin-left after:[transform:scaleX(0)] after:bg-ngs-text after:content-[''] motion-safe:after:transition-transform motion-safe:after:duration-[700ms] motion-safe:after:ease-[cubic-bezier(.22,1,.36,1)] in-[.ngs-sans-animation]:after:transition-none! data-ouvert:z-1 data-ouvert:after:[transform:scaleX(1)]"
+          [style.--i]="i"
+          [attr.data-ouvert]="actif() === i ? '' : null"
+        >
+          <div
+            class="flex flex-col motion-safe:transition-[transform,opacity] motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(.22,1,.36,1)] motion-safe:delay-[calc(var(--i)*80ms)] in-[.ngs-sans-animation]:transition-none! group-data-attend/bloc:[transform:translateY(80%)_rotate(2deg)] group-data-attend/bloc:opacity-0 group-data-attend/bloc:transition-none @min-[52rem]:h-(--rangee) @min-[52rem]:flex-row @min-[52rem]:items-center @min-[52rem]:justify-between"
           >
-            <span class="flex overflow-clip">
-              @for (lettre of ligne.mots[0]; track $index) {
-                <span
-                  class="block whitespace-pre [text-shadow:0_1.2em_currentColor] motion-safe:transition-transform motion-safe:duration-[520ms] motion-safe:ease-[cubic-bezier(.22,1,.36,1)] motion-safe:delay-[calc(var(--j)*16ms)] in-[.ngs-sans-animation]:transition-none! group-data-ouvert/ligne:[transform:translateY(-1.2em)]"
-                  [style.--j]="$index"
-                  >{{ lettre }}</span
-                >
-              }
-            </span>
-            <span class="relative w-[.24em] self-stretch">
-              <span
-                class="pointer-events-none absolute top-1/2 left-[.12em] block h-[1.42em] w-[1.08em] overflow-hidden rounded-[.1em] [clip-path:inset(0_50%_round_.1em)] [transform:translateY(-50%)] motion-safe:transition-[clip-path,transform] motion-safe:duration-[620ms] motion-safe:ease-[cubic-bezier(.22,1,.36,1)] in-[.ngs-sans-animation]:transition-none! group-data-ouvert/ligne:[clip-path:inset(0_0_round_.1em)] group-data-ouvert/ligne:[transform:translateY(-50%)_rotate(var(--ngs-incl))]"
-              >
-                <img
-                  class="block size-full max-w-none object-cover [transform:scale(1.7)] motion-safe:transition-transform motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(.22,1,.36,1)] in-[.ngs-sans-animation]:transition-none! group-data-ouvert/ligne:[transform:scale(1.02)]"
-                  [src]="ligne.photo"
-                  alt=""
-                  decoding="async"
-                  draggable="false"
-                />
-              </span>
-            </span>
-            <span
-              class="block motion-safe:transition-transform motion-safe:duration-[620ms] motion-safe:ease-[cubic-bezier(.22,1,.36,1)] in-[.ngs-sans-animation]:transition-none! group-data-ouvert/ligne:[transform:translateX(1.12em)]"
+            <button
+              class="flex w-fit cursor-pointer appearance-none items-center rounded-[calc(var(--ngs-radius)*.4)] border-0 bg-transparent p-0 text-left font-[inherit] text-[length:var(--corps)] leading-[1.2] font-[680] tracking-[-.045em] whitespace-nowrap text-inherit motion-safe:transition-colors motion-safe:duration-300 in-[.ngs-sans-animation]:transition-none! group-data-choix/liste:text-ngs-text-muted group-data-ouvert/ligne:text-ngs-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ngs-action"
+              type="button"
+              [attr.aria-label]="ligne.complet"
+              [attr.aria-pressed]="actif() === i"
+              (pointerenter)="survoler($event, i)"
+              (focus)="actif.set(i)"
+              (click)="actif.set(i)"
             >
               <span class="flex overflow-clip">
-                @for (lettre of ligne.mots[1]; track $index) {
+                @for (lettre of ligne.mots[0]; track $index) {
                   <span
                     class="block whitespace-pre [text-shadow:0_1.2em_currentColor] motion-safe:transition-transform motion-safe:duration-[520ms] motion-safe:ease-[cubic-bezier(.22,1,.36,1)] motion-safe:delay-[calc(var(--j)*16ms)] in-[.ngs-sans-animation]:transition-none! group-data-ouvert/ligne:[transform:translateY(-1.2em)]"
-                    [style.--j]="$index + ligne.mots[0].length"
+                    [style.--j]="$index"
                     >{{ lettre }}</span
                   >
                 }
               </span>
-            </span>
-          </button>
-          <p
-            class="m-0 pb-3 text-[1.05rem] text-ngs-text-muted motion-safe:transition-colors motion-safe:duration-300 in-[.ngs-sans-animation]:transition-none! group-data-ouvert/ligne:text-ngs-text @min-[52rem]:max-w-[13rem] @min-[52rem]:pb-0 @min-[52rem]:text-right @min-[52rem]:text-lg"
-          >
-            {{ ligne.role }}
-          </p>
+              <span class="relative w-[.24em] self-stretch">
+                <span
+                  class="pointer-events-none absolute top-1/2 left-[.12em] block h-[1.42em] w-[1.08em] overflow-hidden rounded-[.1em] [clip-path:inset(0_50%_round_.1em)] [transform:translateY(-50%)] motion-safe:transition-[clip-path,transform] motion-safe:duration-[620ms] motion-safe:ease-[cubic-bezier(.22,1,.36,1)] in-[.ngs-sans-animation]:transition-none! group-data-ouvert/ligne:[clip-path:inset(0_0_round_.1em)] group-data-ouvert/ligne:[transform:translateY(-50%)_rotate(var(--ngs-incl))]"
+                >
+                  <img
+                    class="block size-full max-w-none object-cover [transform:scale(1.7)] motion-safe:transition-transform motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(.22,1,.36,1)] in-[.ngs-sans-animation]:transition-none! group-data-ouvert/ligne:[transform:scale(1.02)]"
+                    [src]="ligne.photo"
+                    alt=""
+                    decoding="async"
+                    draggable="false"
+                  />
+                </span>
+              </span>
+              <span
+                class="block motion-safe:transition-transform motion-safe:duration-[620ms] motion-safe:ease-[cubic-bezier(.22,1,.36,1)] in-[.ngs-sans-animation]:transition-none! group-data-ouvert/ligne:[transform:translateX(1.12em)]"
+              >
+                <span class="flex overflow-clip">
+                  @for (lettre of ligne.mots[1]; track $index) {
+                    <span
+                      class="block whitespace-pre [text-shadow:0_1.2em_currentColor] motion-safe:transition-transform motion-safe:duration-[520ms] motion-safe:ease-[cubic-bezier(.22,1,.36,1)] motion-safe:delay-[calc(var(--j)*16ms)] in-[.ngs-sans-animation]:transition-none! group-data-ouvert/ligne:[transform:translateY(-1.2em)]"
+                      [style.--j]="$index + ligne.mots[0].length"
+                      >{{ lettre }}</span
+                    >
+                  }
+                </span>
+              </span>
+            </button>
+            <p
+              class="m-0 pb-3 text-[1.05rem] text-ngs-text-muted motion-safe:transition-colors motion-safe:duration-300 in-[.ngs-sans-animation]:transition-none! group-data-ouvert/ligne:text-ngs-text @min-[52rem]:max-w-[13rem] @min-[52rem]:pb-0 @min-[52rem]:text-right @min-[52rem]:text-lg group-data-detaille/bloc:@min-[52rem]:max-w-[8.5rem] group-data-detaille/bloc:@min-[52rem]:text-base"
+            >
+              {{ ligne.role }}
+            </p>
+          </div>
+        </li>
+      }
+    </ul>
+    @if (detaille()) {
+      <div
+        class="mt-8 @min-[52rem]:col-start-1 @min-[52rem]:row-start-2 @min-[52rem]:mt-0 @min-[52rem]:min-h-40 @min-[52rem]:[--glisse:var(--part)] @min-[52rem]:[container-type:size]"
+      >
+        <div
+          class="grid items-start [transform:translateY(calc(var(--glisse,0)*max(0px,100cqb_-_100%)))] motion-safe:transition-transform motion-safe:duration-[700ms] motion-safe:ease-[cubic-bezier(.22,1,.36,1)] in-[.ngs-sans-animation]:transition-none!"
+        >
+          @for (ligne of lignes(); track ligne.complet; let i = $index) {
+            <div
+              class="invisible flex flex-col gap-3 opacity-0 [grid-area:1/1] [transform:translateY(1rem)] motion-safe:[transition:opacity_160ms,transform_160ms,visibility_160ms] in-[.ngs-sans-animation]:transition-none! data-ouvert:visible data-ouvert:[transform:none] data-ouvert:opacity-100 motion-safe:data-ouvert:[transition:opacity_420ms_180ms,transform_620ms_cubic-bezier(.22,1,.36,1)_180ms,visibility_0s]"
+              [attr.data-ouvert]="actif() === i ? '' : null"
+              [attr.inert]="actif() === i ? null : ''"
+            >
+              @if (ligne.presentation) {
+                <p class="m-0 max-w-[40ch] text-xl leading-[1.4] text-pretty">
+                  {{ ligne.presentation }}
+                </p>
+              }
+              @if (ligne.lien; as lien) {
+                <a
+                  class="inline-block w-fit rounded-[calc(var(--ngs-radius)*.4)] py-2 font-semibold text-inherit underline decoration-2 underline-offset-[.3em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ngs-action"
+                  [href]="lien.url"
+                  >{{ lien.libelle }}</a
+                >
+              }
+            </div>
+          }
         </div>
-      </li>
+      </div>
     }
-  </ul>
+  </div>
 </section>

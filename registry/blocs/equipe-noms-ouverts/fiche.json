@@ -1,5 +1,5 @@
 {
-  "usage": "<ngs-equipe-noms-ouverts\n  titre=\"Six personnes, un seul fournil.\"\n  texte=\"Chacun signe ses pains.\"\n  [membres]=\"[\n    { prenom: 'Awa', nom: 'Ndiaye', role: 'Fondatrice, levains', photo: '/images/awa.webp' },\n    { prenom: 'Moussa', nom: 'Diop', role: 'Chef de fournée', photo: '/images/moussa.webp' },\n  ]\"\n/>",
+  "usage": "<ngs-equipe-noms-ouverts\n  titre=\"Six personnes, un seul fournil.\"\n  texte=\"Chacun signe ses pains.\"\n  [membres]=\"[\n    { prenom: 'Awa', nom: 'Ndiaye', role: 'Fondatrice, levains', photo: '/images/awa.webp', presentation: 'Elle nourrit le même levain depuis douze ans.' },\n    { prenom: 'Moussa', nom: 'Diop', role: 'Chef de fournée', photo: '/images/moussa.webp' },\n  ]\"\n/>",
   "api": [
     {
       "nom": "titre / niveauTitre",
@@ -17,7 +17,7 @@
       "nom": "membres",
       "type": "input.required<readonly MembreEquipe[]>()",
       "defaut": "—",
-      "role": "Membres `{ prenom, nom, role, photo }` ; portraits verticaux, visage centré."
+      "role": "Membres `{ prenom, nom, role, photo, presentation?, lien? }` ; portraits verticaux, visage centré. Avec une présentation ou un lien `{ libelle, url }`, une colonne de côté suit le nom ouvert."
     },
     {
       "nom": "actif",

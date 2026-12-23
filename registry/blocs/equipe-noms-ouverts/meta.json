@@ -7,13 +7,13 @@
     "fr": "Équipe en noms géants qui s'ouvrent"
   },
   "description": {
-    "fr": "Les noms de l'équipe en très grand : celui qu'on vise s'ouvre entre prénom et nom, son portrait surgit dans la brèche et ses lettres roulent."
+    "fr": "Les noms de l'équipe en très grand : celui qu'on vise s'ouvre sur son portrait, ses lettres roulent et sa présentation glisse à sa hauteur."
   },
   "tags": ["équipe", "portraits", "typographie", "survol", "noms", "lettres"],
   "contratTokens": 1,
   "motion": {
     "resume": {
-      "fr": "Les lignes montent une à une à l'entrée ; au survol, au clavier ou au doigt, le nom visé s'écarte, son portrait se déploie dans la brèche et ses lettres roulent."
+      "fr": "Les lignes montent une à une à l'entrée ; au survol, au clavier ou au doigt, le nom visé s'écarte, son portrait se déploie, ses lettres roulent et sa présentation vient se placer à côté."
     },
     "moments": ["entree", "survol"],
     "technique": "transitions CSS de transform et clip-path ; lettres doublées par un text-shadow, sans texte répété ; taille calculée sur le nom le plus long"

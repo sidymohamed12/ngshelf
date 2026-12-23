@@ -6,17 +6,54 @@ import { EquipeNomsOuvertsComponent, MembreEquipe } from '../equipe-noms-ouverts
 
 /** Même ordre que les portraits de démonstration. */
 const PERSONNES = [
-  ['Moussa', 'Diop', 'Chef de fournée'],
-  ['Cheikh', 'Fall', 'Livraisons du matin'],
-  ['Aminata', 'Sarr', 'Fondatrice, levains'],
-  ['Ibrahima', 'Ba', 'Meunier'],
-  ['Khady', 'Ndiaye', 'Viennoiseries'],
-  ['Fatou', 'Sy', 'Boutique et commandes'],
+  [
+    'Moussa',
+    'Diop',
+    'Chef de fournée',
+    'Il allume le four à trois heures et ne quitte la pelle qu’au dernier pain.',
+  ],
+  [
+    'Cheikh',
+    'Fall',
+    'Livraisons du matin',
+    'Quarante adresses avant sept heures, à vélo, et un mot pour chacun.',
+  ],
+  [
+    'Aminata',
+    'Sarr',
+    'Fondatrice, levains',
+    'Elle nourrit le même levain depuis douze ans. Toutes nos recettes partent de lui.',
+  ],
+  [
+    'Ibrahima',
+    'Ba',
+    'Meunier',
+    'Il choisit le mil et le blé chez les paysans, puis les moud sur place, à la pierre.',
+  ],
+  [
+    'Khady',
+    'Ndiaye',
+    'Viennoiseries',
+    'Vingt-sept couches de beurre, pas une de plus. Elle compte à voix basse.',
+  ],
+  [
+    'Fatou',
+    'Sy',
+    'Boutique et commandes',
+    'Elle connaît votre pain habituel, et vous met de côté le dernier.',
+  ],
 ] as const;
 
 const MEMBRES: readonly MembreEquipe[] = imagesDemo('equipe-noms-ouverts').map((image, i) => {
-  const [prenom, nom, role] = PERSONNES[i] ?? PERSONNES[0];
-  return { prenom, nom, role, photo: image.src };
+  const [prenom, nom, role, presentation] = PERSONNES[i] ?? PERSONNES[0];
+  return {
+    prenom,
+    nom,
+    role,
+    presentation,
+    photo: image.src,
+    lien: { libelle: `Écrire à ${prenom}`, url: `mailto:${prenom.toLowerCase()}@exemple.sn` },
+  };
 });
 
 /** Scène de l'aperçu : l'équipe d'un fournil fictif. Dans une case, les noms s'ouvrent l'un après l'autre. */

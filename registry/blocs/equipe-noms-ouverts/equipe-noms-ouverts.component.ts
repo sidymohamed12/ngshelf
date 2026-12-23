@@ -23,6 +23,10 @@ export interface MembreEquipe {
   readonly role: string;
   /** Adresse du portrait ; format vertical, visage centré. */
   readonly photo: string;
+  /** Une ou deux phrases, montrées à côté du nom ouvert. */
+  readonly presentation?: string;
+  /** Lien montré sous la présentation. */
+  readonly lien?: { readonly libelle: string; readonly url: string };
 }
 
 function mouvementPermis(hote: HTMLElement, animations: boolean): boolean {
@@ -34,7 +38,8 @@ function mouvementPermis(hote: HTMLElement, animations: boolean): boolean {
  * Équipe en noms géants : le nom visé s'ouvre entre le prénom et le nom de famille, et le portrait apparaît
  * dans la brèche pendant que ses lettres roulent. Au survol, au clavier ou au doigt. La taille des lettres est
  * calculée sur le nom le plus long : aucun nom ne déborde. À l'entrée dans l'écran, les lignes montent une à
- * une. Uniquement des transitions CSS (transform, clip-path) ; mouvement coupé ou réduit : ouverture immédiate.
+ * une. Si les membres ont une présentation, elle glisse le long de la liste jusqu'à la hauteur du nom ouvert
+ * (sous la liste quand la place manque). Uniquement des transitions CSS (transform, clip-path) ; mouvement coupé ou réduit : ouverture immédiate.
  */
 @Component({
   selector: 'ngs-equipe-noms-ouverts',
@@ -65,6 +70,14 @@ export class EquipeNomsOuvertsComponent {
       complet: `${membre.prenom} ${membre.nom}`,
       mots: [[...membre.prenom], [...membre.nom]] as const,
     })),
+  );
+  /** Vrai si au moins un membre a une présentation ou un lien : la colonne de côté apparaît. */
+  protected readonly detaille = computed(() =>
+    this.membres().some((membre) => membre.presentation || membre.lien),
+  );
+  /** Place du nom ouvert dans la liste, de 0 (premier) à 1 (dernier). */
+  protected readonly part = computed(
+    () => Math.max(0, this.actif()) / Math.max(1, this.membres().length - 1),
   );
   /** Longueur du nom le plus long : elle fixe la taille des lettres. */
   protected readonly longueur = computed(() =>
