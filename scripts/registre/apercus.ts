@@ -39,7 +39,7 @@ function infos(ressources: readonly RessourceApercu[]): string[] {
     });
 }
 
-/** Retire ce que l'aperçu ne lit pas (libellés, pas, unité) : ces définitions sont dans son lot initial. */
+/** Retire ce que l'aperçu ne lit pas (libellés, pas, unité) : seule la fiche s'en sert. */
 function definition(p: ParametreReglable): DefinitionParametre {
   if (p.genre === 'interrupteur') return { nom: p.nom, genre: p.genre, defaut: p.defaut };
   if (p.genre === 'nombre') {
@@ -51,10 +51,6 @@ function definition(p: ParametreReglable): DefinitionParametre {
 
 function scenes(ressources: readonly RessourceApercu[], designs: readonly DesignApercu[]): string {
   const slugs = ressources.map((r) => r.slug).sort();
-  const parametres = ressources
-    .filter((r) => (r.parametres?.length ?? 0) > 0)
-    .sort((a, b) => a.slug.localeCompare(b.slug))
-    .map((r) => `  '${r.slug}': ${JSON.stringify(r.parametres?.map(definition))},`);
   const entrees = slugs.map(
     (slug) =>
       `  '${slug}': () => import('./${slug}/demo/demo.component').then((m) => m.DemoComponent),`,
@@ -63,7 +59,6 @@ function scenes(ressources: readonly RessourceApercu[], designs: readonly Design
     '// Généré par scripts/registre : ne pas modifier.',
     "import type { Type } from '@angular/core';",
     "import type { DesignContrat } from '@shared/livraison/livraison';",
-    "import type { DefinitionParametre } from '@shared/models/parametre.model';",
     '',
     `export const SLUGS_APERCUS = [${slugs.map((s) => `'${s}'`).join(', ')}] as const;`,
     '',
@@ -72,6 +67,23 @@ function scenes(ressources: readonly RessourceApercu[], designs: readonly Design
     'export const SCENES_APERCUS: Record<SlugApercu, () => Promise<Type<unknown>>> = {',
     ...entrees,
     '};',
+    '',
+    "/** Les designs du registre : valeurs relues de l'URL (design de la case). */",
+    'export const DESIGNS_APERCUS: readonly (DesignContrat & { slug: string })[] = ' +
+      `${JSON.stringify(designs)};`,
+    '',
+  ].join('\n');
+}
+
+/** Réglages et titres : hors de scenes.ts, donc hors du lot initial, qui sinon grossit à chaque ressource. */
+function reglages(ressources: readonly RessourceApercu[]): string {
+  const parametres = ressources
+    .filter((r) => (r.parametres?.length ?? 0) > 0)
+    .sort((a, b) => a.slug.localeCompare(b.slug))
+    .map((r) => `  '${r.slug}': ${JSON.stringify(r.parametres?.map(definition))},`);
+  return [
+    '// Généré par scripts/registre : ne pas modifier.',
+    "import type { DefinitionParametre } from '@shared/models/parametre.model';",
     '',
     '/** Paramètres réglables par ressource (meta.json) : la liste blanche des réglages reçus. */',
     'export const PARAMETRES_APERCUS: Readonly<Record<string, readonly DefinitionParametre[]>> = {',
@@ -82,10 +94,6 @@ function scenes(ressources: readonly RessourceApercu[], designs: readonly Design
     'export const INFOS_APERCUS: Readonly<Record<string, { titre: string }>> = {',
     ...infos(ressources),
     '};',
-    '',
-    "/** Les designs du registre : valeurs relues de l'URL (design de la case). */",
-    'export const DESIGNS_APERCUS: readonly (DesignContrat & { slug: string })[] = ' +
-      `${JSON.stringify(designs)};`,
     '',
   ].join('\n');
 }
@@ -113,6 +121,7 @@ export function construireApercus(
     }
   }
   sorties.set('scenes.ts', scenes(ressources, designs));
+  sorties.set('reglages.ts', reglages(ressources));
   sorties.set('ngshelf-theme.css', pont);
   sorties.set('tokens.css', genererTokensCss({ nomSite, titreRessource: 'aperçu', design }));
   return sorties;

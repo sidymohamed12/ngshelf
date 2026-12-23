@@ -51,6 +51,7 @@ describe('construireApercus', () => {
       'barre/barre.component.ts',
       'barre/demo/demo.component.ts',
       'ngshelf-theme.css',
+      'reglages.ts',
       'scenes.ts',
       'tokens.css',
     ]);
@@ -89,12 +90,12 @@ describe('construireApercus', () => {
       ],
       { design: DESIGN, pont: '', nomSite: 'NgShelf' },
     );
-    const scenes = avec.get('scenes.ts') ?? '';
-    expect(scenes).toContain('export const PARAMETRES_APERCUS');
-    expect(scenes).toContain('\'barre\': [{"nom":"legendes"');
-    expect(scenes).not.toContain("'autre': [{");
-    expect(scenes, 'les libellés ne servent qu’à la fiche').not.toContain('Légendes');
-    expect(sorties.get('scenes.ts')).toContain('PARAMETRES_APERCUS');
+    const reglages = avec.get('reglages.ts') ?? '';
+    expect(reglages).toContain('export const PARAMETRES_APERCUS');
+    expect(reglages).toContain('\'barre\': [{"nom":"legendes"');
+    expect(reglages).not.toContain("'autre': [{");
+    expect(reglages, 'les libellés ne servent qu’à la fiche').not.toContain('Légendes');
+    expect(avec.get('scenes.ts'), 'le lot initial ne grossit pas').not.toContain('legendes');
   });
 
   it('charge le même tokens.css et le même pont que ceux livrés', () => {

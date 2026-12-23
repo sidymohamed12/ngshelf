@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { DESIGNS_APERCUS, INFOS_APERCUS, PARAMETRES_APERCUS } from '@generated-apercus/scenes';
+import { DESIGNS_APERCUS } from '@generated-apercus/scenes';
 import { TOKENS_CONTRAT, valeursDuDesign } from '@shared/livraison/livraison';
 import { ReglagesVisiteur, lireRechercheApercu, versSurcharges } from '@shared/apercu/reglages-url';
 import {
@@ -88,8 +88,12 @@ export class ApercuService {
     afterNextRender(() => this.#demarrer());
   }
 
-  /** Appelé par la route de la scène : fixe la liste blanche des paramètres et leurs valeurs de départ. */
-  ouvrir(slug: string): void {
+  /**
+   * Appelé par la route de la scène, qui attend la fin : fixe la liste blanche des paramètres et leurs valeurs
+   * de départ. Les réglages sont chargés à la demande : ils ne pèsent pas sur le lot initial.
+   */
+  async ouvrir(slug: string): Promise<void> {
+    const { INFOS_APERCUS, PARAMETRES_APERCUS } = await import('@generated-apercus/reglages');
     this.#definitions = PARAMETRES_APERCUS[slug] ?? [];
     this.#parametres.set(
       this.#demarre

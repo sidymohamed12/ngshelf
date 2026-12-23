@@ -136,9 +136,9 @@ describe('ApercuService', () => {
   describe('paramètres propres de la ressource', () => {
     const SLUG = 'galerie-accordeon';
 
-    it('démarre sur les défauts de la ressource et expose des lecteurs sûrs', () => {
+    it('démarre sur les défauts de la ressource et expose des lecteurs sûrs', async () => {
       const service = demarrer();
-      service.ouvrir(SLUG);
+      await service.ouvrir(SLUG);
       expect(Object.keys(service.parametres())).toContain('orientation');
       expect(service.choix('orientation', ['horizontal', 'vertical'], 'vertical')).toBe(
         'horizontal',
@@ -149,10 +149,10 @@ describe('ApercuService', () => {
       expect(service.choix('orientation', ['a', 'b'], 'b')).toBe('b');
     });
 
-    it('relit les paramètres de l’URL, même quand la route s’ouvre après le premier rendu', () => {
+    it('relit les paramètres de l’URL, même quand la route s’ouvre après le premier rendu', async () => {
       window.history.pushState({}, '', '/?p.orientation=vertical&p.hauteur=300&p.legendes=0');
       const service = demarrer();
-      service.ouvrir(SLUG);
+      await service.ouvrir(SLUG);
       expect(service.parametres()).toMatchObject({
         orientation: 'vertical',
         hauteur: 300,
@@ -161,9 +161,9 @@ describe('ApercuService', () => {
       window.history.pushState({}, '', '/');
     });
 
-    it('applique les paramètres du message du site, sur la liste blanche de la ressource', () => {
+    it('applique les paramètres du message du site, sur la liste blanche de la ressource', async () => {
       const service = demarrer();
-      service.ouvrir(SLUG);
+      await service.ouvrir(SLUG);
       envoyer(
         messageReglages({
           vars: {},
@@ -180,9 +180,9 @@ describe('ApercuService', () => {
       expect('intrus' in service.parametres()).toBe(false);
     });
 
-    it('n’a aucun paramètre pour une ressource qui n’en déclare pas', () => {
+    it('n’a aucun paramètre pour une ressource qui n’en déclare pas', async () => {
       const service = demarrer();
-      service.ouvrir('boutons');
+      await service.ouvrir('boutons');
       expect(service.parametres()).toEqual({});
     });
   });
