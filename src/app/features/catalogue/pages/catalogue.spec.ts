@@ -150,6 +150,7 @@ describe('page catalogue', () => {
       'curseur-corde',
       'curseur',
       'dock-loupe',
+      'etapes-bille',
       'infobulle-pendule',
       'interrupteur',
       'liste-raturee',
@@ -163,7 +164,6 @@ describe('page catalogue', () => {
       'navbar-plein-ecran',
       'navbar-pilule',
       'nav-mobile-action',
-      'nav-mobile-creation',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });

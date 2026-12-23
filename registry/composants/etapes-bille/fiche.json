@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-etapes-bille\n  libelle=\"Avancement de la commande\"\n  [etapes]=\"['Panier', 'Livraison', 'Paiement']\"\n  [(actuelle)]=\"rang\"\n/>",
+  "api": [
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom de la liste pour les lecteurs d’écran."
+    },
+    {
+      "nom": "etapes",
+      "type": "input.required<readonly string[]>()",
+      "defaut": "—",
+      "role": "Nom de chaque étape, trois à six."
+    },
+    {
+      "nom": "actuelle",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Rang de l’étape en cours. Liaison `[(actuelle)]`."
+    },
+    {
+      "nom": "navigable",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "Vrai : un clic revient à une étape déjà faite."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}
