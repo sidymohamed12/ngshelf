@@ -140,6 +140,7 @@ describe('page catalogue', () => {
   it('trie de A à Z', async () => {
     await ouvrir('/catalogue?c=composants&tri=az');
     expect(slugs()).toEqual([
+      'avatars-ressort',
       'chargement-bulle',
       'bouton-maintenir',
       'calendrier',
@@ -163,7 +164,6 @@ describe('page catalogue', () => {
       'navbar-masquee',
       'navbar-plein-ecran',
       'navbar-pilule',
-      'nav-mobile-action',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });

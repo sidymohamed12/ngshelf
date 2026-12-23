@@ -1,0 +1,42 @@
+<ul
+  class="are"
+  role="list"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-label]="libelle()"
+  (pointerleave)="vise.set(-1)"
+>
+  @for (personne of montrees(); track $index) {
+    <li
+      class="are__place"
+      [attr.data-vise]="vise() === $index ? '' : null"
+      [style.--decalage.px]="personne.decalage"
+      [style.--retard.ms]="personne.retard"
+      [attr.data-ajoute]="$index >= visibles() ? '' : null"
+    >
+      <button
+        type="button"
+        class="are__bouton"
+        [attr.aria-label]="personne.nom"
+        (pointerenter)="vise.set($index)"
+        (focus)="vise.set($index)"
+        (blur)="vise.set(-1)"
+        (click)="vise.set($index); choisie.emit($index)"
+      >
+        <img class="are__image" [src]="personne.image" alt="" />
+      </button>
+      <span class="are__nom" aria-hidden="true">{{ personne.nom }}</span>
+    </li>
+  }
+  @if (reste()) {
+    <li class="are__place" [style.--decalage.px]="decalageReste()">
+      <button
+        type="button"
+        class="are__plus"
+        [attr.aria-label]="'Montrer ' + reste() + ' de plus'"
+        (click)="deplie.set(true)"
+      >
+        +{{ reste() }}
+      </button>
+    </li>
+  }
+</ul>

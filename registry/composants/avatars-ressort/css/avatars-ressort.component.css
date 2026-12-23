@@ -1,0 +1,110 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.are {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 0.75rem;
+  margin: 0;
+  padding: 3.25rem 1rem 0.5rem;
+  list-style: none;
+}
+.are__place {
+  position: relative;
+  margin-inline: -0.4375rem;
+  translate: var(--decalage, 0) 0;
+}
+.are__place[data-vise] {
+  z-index: 2;
+  translate: 0 -0.5rem;
+  scale: 1.22;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .are__place {
+    transition:
+      translate 420ms cubic-bezier(0.2, 1.7, 0.4, 1),
+      scale 420ms cubic-bezier(0.2, 1.7, 0.4, 1);
+  }
+}
+.are__bouton {
+  display: block;
+  width: 3.75rem;
+  height: 3.75rem;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid var(--ngs-color-surface, #ffffff);
+  border-radius: 50%;
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  cursor: pointer;
+}
+.are__bouton:focus-visible {
+  outline: 3px solid var(--ngs-color-action, #0b0b0c);
+}
+.are__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.are__nom {
+  position: absolute;
+  bottom: calc(100% + 0.375rem);
+  left: 50%;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-text, #0b0b0c);
+  color: var(--ngs-color-surface, #ffffff);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  translate: -50% 0;
+  opacity: 0;
+  scale: 0.5;
+  transform-origin: 50% 130%;
+}
+.are__place[data-vise] .are__nom {
+  opacity: 1;
+  scale: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .are__nom {
+    transition:
+      opacity 120ms,
+      scale 320ms cubic-bezier(0.2, 1.7, 0.4, 1);
+  }
+}
+.are__plus {
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  padding: 0;
+  border: 3px solid var(--ngs-color-surface, #ffffff);
+  border-radius: 50%;
+  background: var(--ngs-color-text, #0b0b0c);
+  color: var(--ngs-color-surface, #ffffff);
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 650;
+  line-height: 1;
+  cursor: pointer;
+}
+.are__plus:focus-visible {
+  outline: 3px solid var(--ngs-color-action, #0b0b0c);
+}
+:host-context(.ngs-sans-animation) .are__place,
+:host-context(.ngs-sans-animation) .are__nom {
+  transition: none;
+}

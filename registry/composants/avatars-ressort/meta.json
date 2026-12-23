@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "slug": "avatars-ressort",
+  "categorie": "composant",
+  "type": "avatar",
+  "titre": {
+    "fr": "Avatars à ressort"
+  },
+  "description": {
+    "fr": "Une rangée d'avatars serrés qui s'écartent sous le pointeur pour laisser monter le visage choisi et son nom."
+  },
+  "tags": ["avatar", "équipe", "présence", "groupe", "ressort", "survol"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "L'avatar visé grandit et monte, ses voisins s'écartent de moins en moins loin, et son nom jaillit au-dessus ; le reste du groupe se déplie d'un clic."
+    },
+    "moments": ["survol", "ouverture"],
+    "technique": "décalages calculés par rang et transitions CSS à courbe de ressort"
+  },
+  "parametres": [
+    {
+      "nom": "ecart",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Écartement"
+      },
+      "min": 0,
+      "max": 32,
+      "pas": 2,
+      "unite": "px",
+      "defaut": 16
+    }
+  ],
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
