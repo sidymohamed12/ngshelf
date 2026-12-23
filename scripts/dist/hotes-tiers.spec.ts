@@ -25,6 +25,11 @@ describe('hotes-tiers', () => {
     expect(hotesInterditsDansApercus(texte, regles)).toEqual(['pbs.twimg.com']);
   });
 
+  it('admet la licence de Tailwind, présente dans les styles de chaque aperçu', () => {
+    const texte = '/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */';
+    expect(hotesInterditsDansApercus(texte, regles)).toEqual([]);
+  });
+
   it('refuse les hôtes temporaires dès que les images externes sont coupées', () => {
     const coupees = { ...regles, actives: false };
     expect(hotesInterditsDansApercus('https://picsum.photos/id/1/8/8', coupees)).toEqual([
