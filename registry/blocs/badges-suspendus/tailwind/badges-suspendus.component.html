@@ -1,0 +1,252 @@
+<section
+  #racine
+  class="group/bloc relative w-full bg-ngs-surface text-ngs-text [--chute:calc(clamp(4rem,15svh,11rem)*var(--ngs-cordon))] [--encre:var(--ngs-encre,var(--color-ngs-on-action))] [--l:clamp(12.5rem,min(31svh,66cqi),22rem)] [--teinte:var(--ngs-couleur,var(--color-ngs-action))] data-epingle:h-[calc(100svh+var(--ngs-course,0px))]"
+  [attr.aria-labelledby]="id"
+  [attr.data-epingle]="epingle() ? '' : null"
+  [attr.data-attend]="attend() ? '' : null"
+  [style.--ngs-cordon]="cordon() / 100"
+  [style.--ngs-couleur]="couleur() || null"
+  [style.--ngs-encre]="couleurTexte() || null"
+>
+  <div
+    #scene
+    class="flex w-full flex-col gap-[clamp(1.25rem,4svh,3rem)] overflow-clip py-[clamp(1.5rem,5svh,4rem)] group-data-epingle/bloc:sticky group-data-epingle/bloc:top-0 group-data-epingle/bloc:h-svh group-data-epingle/bloc:justify-center"
+  >
+    <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-3 px-[5cqi]">
+      @if (niveauTitre() === 1) {
+        <h1
+          class="m-0 max-w-[18ch] text-[clamp(1.9rem,1.2rem+2.6cqi,4rem)] leading-[1.04] font-[650] tracking-[-.035em] text-balance"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h1>
+      } @else {
+        <h2
+          class="m-0 max-w-[18ch] text-[clamp(1.9rem,1.2rem+2.6cqi,4rem)] leading-[1.04] font-[650] tracking-[-.035em] text-balance"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h2>
+      }
+      @if (texte()) {
+        <p class="m-0 max-w-[36ch] text-[1.05rem] leading-normal text-ngs-text-muted">
+          {{ texte() }}
+        </p>
+      }
+    </div>
+    <div
+      #cadre
+      class="w-full overflow-x-auto overscroll-x-contain border-0 border-t-2 border-solid border-ngs-text select-none group-data-epingle/bloc:overflow-visible group-data-epingle/bloc:[clip-path:inset(0_0_-100svh)]"
+    >
+      <ul
+        #piste
+        class="relative m-0 flex w-max min-w-full list-none justify-center gap-[calc(var(--l)*.15)] px-[5cqi] pt-0 pb-10"
+      >
+        @for (fiche of fiches(); track fiche.rang) {
+          <li
+            class="group/place w-(--l) flex-none motion-safe:[transition:transform_1000ms_cubic-bezier(.22,1,.36,1)_calc(var(--i)*70ms),opacity_200ms_calc(var(--i)*70ms)] in-[.ngs-sans-animation]:transition-none! group-data-attend/bloc:[transform:translateY(-110%)] group-data-attend/bloc:opacity-0 group-data-attend/bloc:transition-none!"
+            [style.--i]="fiche.rang"
+            [style.--decalage.rem]="fiche.decalage"
+            [attr.data-ouvert]="montre() === fiche.rang ? '' : null"
+          >
+            <div #fil class="flex origin-top flex-col items-center">
+              <span
+                class="relative block h-[calc(var(--chute)+var(--decalage,0rem))] w-6 overflow-hidden bg-(--teinte) text-(--encre)"
+                aria-hidden="true"
+              >
+                <span
+                  class="absolute bottom-3 left-0 flex w-full items-center gap-5 text-xs leading-none font-semibold whitespace-nowrap [writing-mode:vertical-rl]"
+                >
+                  @for (mot of bande(); track $index) {
+                    <span>{{ mot }}</span>
+                  }
+                </span>
+              </span>
+              <button
+                #carte
+                class="relative flex h-[calc(var(--l)*1.52)] w-(--l) origin-top cursor-pointer appearance-none flex-col items-stretch rounded-[calc(var(--ngs-radius)*.6)] border-0 bg-ngs-text px-[1.1em] pt-[1.25em] pb-[1.1em] text-left font-[inherit] text-[length:calc(var(--l)/15)] leading-[1.3] text-ngs-surface group-data-ouvert/place:invisible focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-(--teinte)"
+                type="button"
+                aria-haspopup="dialog"
+                (click)="ouvert.set(fiche.rang)"
+                (focus)="amenerSiCache(fiche.rang)"
+                (pointerenter)="survoler($event, fiche.rang)"
+                (pointermove)="pousser($event, fiche.rang)"
+                (pointerleave)="quitter()"
+              >
+                <ng-container *ngTemplateOutlet="badge; context: { $implicit: fiche }" />
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+
+  <dialog
+    #fenetre
+    class="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 text-ngs-text [--chute:24svh] [--l:min(36rem,43svh,62vw)] backdrop:bg-transparent max-[52rem]:[--chute:21svh] max-[52rem]:[--l:min(62vw,30svh)]"
+    [attr.aria-labelledby]="id + '-sujet'"
+    (cancel)="annuler($event)"
+    (close)="fermee()"
+    (keydown.arrowleft)="passer(-1)"
+    (keydown.arrowright)="passer(1)"
+  >
+    <div #fond class="absolute inset-0 bg-ngs-surface-alt">
+      @for (fiche of courantes(); track fiche.rang) {
+        <svg
+          class="absolute top-1/2 left-[65%] h-[82svh] w-[min(58vw,118svh)] [transform:translate(-50%,-50%)] overflow-visible text-ngs-text/13 max-[52rem]:top-[32%] max-[52rem]:left-1/2 max-[52rem]:h-[60svh] max-[52rem]:w-[92vw]"
+          [attr.viewBox]="fiche.cadre"
+          aria-hidden="true"
+        >
+          @for (point of fiche.points; track $index) {
+            <circle
+              class="origin-center fill-current [transform-box:fill-box] data-vif:fill-(--teinte)"
+              [attr.cx]="point.x"
+              [attr.cy]="point.y"
+              r="0.42"
+              [attr.data-vif]="point.vif ? '' : null"
+            />
+          }
+        </svg>
+        <div
+          class="absolute top-1/2 left-[5vw] w-[min(32rem,24vw)] [transform:translateY(-50%)] max-[52rem]:top-[calc(8svh+var(--l)*1.52)] max-[52rem]:right-[5vw] max-[52rem]:bottom-22 max-[52rem]:w-auto max-[52rem]:[transform:none] max-[52rem]:overflow-y-auto"
+        >
+          <h2
+            class="m-0 text-[clamp(1.6rem,1rem+1.9vw,3.25rem)] leading-[1.05] font-[650] tracking-[-.03em] text-balance"
+            [id]="id + '-sujet'"
+            data-ligne
+          >
+            {{ fiche.sujet }}
+          </h2>
+          <p
+            class="mx-0 mt-5 mb-0 text-[clamp(1.125rem,.35rem+.75vw,1.5rem)] leading-[calc(1.75/1.125)] max-[52rem]:mt-3 max-[52rem]:text-base max-[52rem]:leading-normal"
+            data-ligne
+          >
+            {{ fiche.texte }}
+          </p>
+          @if (fiche.precision) {
+            <p class="mx-0 mt-4 mb-0 text-base text-ngs-text-muted max-[52rem]:mt-2" data-ligne>
+              {{ fiche.precision }}
+            </p>
+          }
+        </div>
+      }
+    </div>
+    <div
+      #vol
+      class="pointer-events-none absolute top-[-16svh] left-[calc(65%-var(--l)/2)] w-(--l) origin-top max-[52rem]:left-[calc(50%-var(--l)/2)]"
+    >
+      <div #grandFil class="flex origin-top flex-col items-center">
+        <span
+          #grandCordon
+          class="relative block h-[calc(var(--chute)+var(--decalage,0rem))] w-6 overflow-hidden bg-(--teinte) text-(--encre)"
+          aria-hidden="true"
+        >
+          <span
+            class="absolute bottom-3 left-0 flex w-full items-center gap-5 text-xs leading-none font-semibold whitespace-nowrap [writing-mode:vertical-rl]"
+          >
+            @for (mot of bande(); track $index) {
+              <span>{{ mot }}</span>
+            }
+          </span>
+        </span>
+        <div
+          #grandeCarte
+          class="pointer-events-auto relative flex h-[calc(var(--l)*1.52)] w-(--l) origin-top cursor-grab touch-none flex-col items-stretch rounded-[calc(var(--ngs-radius)*.6)] bg-ngs-text px-[1.1em] pt-[1.25em] pb-[1.1em] text-left text-[length:calc(var(--l)/15)] leading-[1.3] text-ngs-surface select-none active:cursor-grabbing"
+          (pointerdown)="attraper($event)"
+          (pointermove)="deplacer($event)"
+          (pointerup)="lacher($event)"
+          (pointercancel)="lacher($event)"
+        >
+          @for (fiche of courantes(); track fiche.rang) {
+            <ng-container *ngTemplateOutlet="badge; context: { $implicit: fiche }" />
+          }
+        </div>
+      </div>
+    </div>
+    <div
+      class="pointer-events-none absolute right-[5vw] bottom-[clamp(1rem,4svh,2.5rem)] left-[5vw] flex items-center justify-between gap-4"
+    >
+      <p class="m-0 text-[.95rem] leading-normal tabular-nums" aria-live="polite">
+        @for (fiche of courantes(); track fiche.rang) {
+          {{ fiche.rang + 1 }} sur {{ fiches().length }}, {{ fiche.nom }}
+        }
+      </p>
+      <div class="pointer-events-auto flex flex-none gap-2">
+        @if (fiches().length > 1) {
+          <button
+            class="grid h-11 min-w-11 cursor-pointer place-items-center rounded-ngs border-[1.5px] border-solid border-ngs-text bg-ngs-surface p-0 font-[inherit] text-base font-semibold text-inherit hover:bg-ngs-text hover:text-ngs-surface focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--teinte) motion-safe:transition-colors motion-safe:duration-150 in-[.ngs-sans-animation]:transition-none!"
+            type="button"
+            [attr.aria-label]="libellePrecedent()"
+            (click)="passer(-1)"
+          >
+            <svg
+              class="size-5 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="m14.5 5.5-6.5 6.5 6.5 6.5" />
+            </svg>
+          </button>
+          <button
+            class="grid h-11 min-w-11 cursor-pointer place-items-center rounded-ngs border-[1.5px] border-solid border-ngs-text bg-ngs-surface p-0 font-[inherit] text-base font-semibold text-inherit hover:bg-ngs-text hover:text-ngs-surface focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--teinte) motion-safe:transition-colors motion-safe:duration-150 in-[.ngs-sans-animation]:transition-none!"
+            type="button"
+            [attr.aria-label]="libelleSuivant()"
+            (click)="passer(1)"
+          >
+            <svg
+              class="size-5 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="m9.5 5.5 6.5 6.5-6.5 6.5" />
+            </svg>
+          </button>
+        }
+        <button
+          #fermeture
+          class="grid h-11 min-w-11 cursor-pointer place-items-center rounded-ngs border-[1.5px] border-solid border-ngs-text bg-ngs-surface px-[1.1rem] py-0 font-[inherit] text-base font-semibold text-inherit hover:bg-ngs-text hover:text-ngs-surface focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--teinte) motion-safe:transition-colors motion-safe:duration-150 in-[.ngs-sans-animation]:transition-none!"
+          type="button"
+          (click)="ouvert.set(-1)"
+        >
+          {{ libelleFermer() }}
+        </button>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<ng-template #badge let-fiche>
+  <span
+    class="absolute top-[-.45em] left-1/2 h-[.9em] w-[2.6em] [transform:translateX(-50%)] rounded-[.2em] border border-solid border-ngs-surface bg-[color-mix(in_srgb,var(--color-ngs-text)_35%,var(--color-ngs-surface))]"
+    aria-hidden="true"
+  ></span>
+  <span class="flex justify-between gap-[1em] text-[.8em] tabular-nums opacity-75">
+    <span>{{ evenement() }}</span>
+    <span>{{ fiche.numero }}</span>
+  </span>
+  <span
+    class="mt-[.8em] mb-[1em] block rounded-[.3em] bg-[radial-gradient(circle,color-mix(in_srgb,currentColor_26%,transparent)_.075em,transparent_.095em)] bg-size-[.36em_.36em] p-[.7em]"
+    aria-hidden="true"
+  >
+    <svg class="block h-[6.6em] w-full overflow-visible" [attr.viewBox]="fiche.cadre">
+      @for (point of fiche.points; track $index) {
+        <circle
+          class="origin-center fill-current [transform-box:fill-box] data-vif:fill-(--teinte)"
+          [attr.cx]="point.x"
+          [attr.cy]="point.y"
+          r="0.42"
+          [attr.data-vif]="point.vif ? '' : null"
+        />
+      }
+    </svg>
+  </span>
+  @if (fiche.etiquette) {
+    <span class="text-[.8em] opacity-75">{{ fiche.etiquette }}</span>
+  }
+  <span class="mt-[.1em] text-[1.55em] leading-[1.05] font-bold tracking-[-.03em] text-balance">{{
+    fiche.nom
+  }}</span>
+  <span class="mt-[.45em] text-[.9em]">{{ fiche.role }}</span>
+  <span class="mt-auto text-[.8em] opacity-75">{{ fiche.sujet }}</span>
+</ng-template>

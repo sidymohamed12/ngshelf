@@ -1,0 +1,408 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+}
+/* --l : largeur d'un badge ; tout son contenu est en em, le grand badge n'a donc qu'à changer --l. */
+.bsu {
+  --teinte: var(--ngs-couleur, var(--ngs-color-action, #0b0b0c));
+  --encre: var(--ngs-encre, var(--ngs-color-on-action, #ffffff));
+  --l: clamp(12.5rem, min(31svh, 66cqi), 22rem);
+  --chute: calc(clamp(4rem, 15svh, 11rem) * var(--ngs-cordon));
+  position: relative;
+  width: 100%;
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.bsu[data-epingle] {
+  height: calc(100svh + var(--ngs-course, 0px));
+}
+.bsu__scene {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 4svh, 3rem);
+  width: 100%;
+  padding-block: clamp(1.5rem, 5svh, 4rem);
+  overflow: clip;
+}
+.bsu[data-epingle] .bsu__scene {
+  position: sticky;
+  top: 0;
+  justify-content: center;
+  height: 100svh;
+}
+.bsu__tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem 3rem;
+  padding-inline: 5cqi;
+}
+.bsu__titre {
+  margin: 0;
+  max-width: 18ch;
+  font-size: clamp(1.9rem, 1.2rem + 2.6cqi, 4rem);
+  font-weight: 650;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.bsu__texte {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--ngs-color-text-muted, #5f5f66);
+}
+.bsu__cadre {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-top: 2px solid var(--ngs-color-text, #0b0b0c);
+  user-select: none;
+}
+/* Rien ne dépasse au-dessus de la tringle pendant la chute. */
+.bsu[data-epingle] .bsu__cadre {
+  overflow: visible;
+  clip-path: inset(0 0 -100svh);
+}
+.bsu__piste {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--l) * 0.15);
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 0 5cqi 2.5rem;
+  list-style: none;
+}
+.bsu__place {
+  flex: none;
+  width: var(--l);
+}
+.bsu[data-attend] .bsu__place {
+  opacity: 0;
+  transform: translateY(-110%);
+}
+.bsu__place[data-ouvert] .bsu__carte {
+  visibility: hidden;
+}
+.bsu__fil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+}
+.bsu__cordon {
+  position: relative;
+  display: block;
+  width: 1.5rem;
+  height: calc(var(--chute) + var(--decalage, 0rem));
+  overflow: hidden;
+  background: var(--teinte);
+  color: var(--encre);
+}
+.bsu__bande {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+}
+.bsu__carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: var(--l);
+  height: calc(var(--l) * 1.52);
+  padding: 1.25em 1.1em 1.1em;
+  border: 0;
+  border-radius: calc(var(--ngs-radius, 10px) * 0.6);
+  background: var(--ngs-color-text, #0b0b0c);
+  color: var(--ngs-color-surface, #ffffff);
+  font: inherit;
+  font-size: calc(var(--l) / 15);
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  transform-origin: 50% 0;
+}
+.bsu__carte:focus-visible {
+  outline: 3px solid var(--teinte);
+  outline-offset: 4px;
+}
+.bsu__pince {
+  position: absolute;
+  top: -0.45em;
+  left: 50%;
+  width: 2.6em;
+  height: 0.9em;
+  border: 1px solid var(--ngs-color-surface, #ffffff);
+  border-radius: 0.2em;
+  background: color-mix(
+    in srgb,
+    var(--ngs-color-text, #0b0b0c) 35%,
+    var(--ngs-color-surface, #ffffff)
+  );
+  transform: translateX(-50%);
+}
+.bsu__entete {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+.bsu__motif {
+  display: block;
+  margin-block: 0.8em 1em;
+  padding: 0.7em;
+  border-radius: 0.3em;
+  background: radial-gradient(
+      circle,
+      color-mix(in srgb, currentColor 26%, transparent) 0.075em,
+      transparent 0.095em
+    )
+    0 0 / 0.36em 0.36em;
+}
+.bsu__dessin {
+  display: block;
+  width: 100%;
+  height: 6.6em;
+  overflow: visible;
+}
+.bsu__point {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.bsu__point[data-vif] {
+  fill: var(--teinte);
+}
+.bsu__etiquette {
+  font-size: 0.8em;
+  opacity: 0.75;
+}
+.bsu__nom {
+  margin-top: 0.1em;
+  font-size: 1.55em;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.bsu__role {
+  margin-top: 0.45em;
+  font-size: 0.9em;
+}
+.bsu__bas {
+  margin-top: auto;
+  font-size: 0.8em;
+  opacity: 0.75;
+}
+.bsu__fenetre {
+  --l: min(36rem, 43svh, 62vw);
+  --chute: 24svh;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.bsu__fenetre::backdrop {
+  background: none;
+}
+.bsu__fond {
+  position: absolute;
+  inset: 0;
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+}
+.bsu__geant {
+  position: absolute;
+  top: 50%;
+  left: 65%;
+  width: min(58vw, 118svh);
+  height: 82svh;
+  overflow: visible;
+  color: color-mix(in srgb, var(--ngs-color-text, #0b0b0c) 13%, transparent);
+  transform: translate(-50%, -50%);
+}
+.bsu__propos {
+  position: absolute;
+  top: 50%;
+  left: 5vw;
+  width: min(32rem, 24vw);
+  transform: translateY(-50%);
+}
+.bsu__sujet {
+  margin: 0;
+  font-size: clamp(1.6rem, 1rem + 1.9vw, 3.25rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.bsu__presentation {
+  margin: 1.25rem 0 0;
+  font-size: clamp(1.125rem, 0.35rem + 0.75vw, 1.5rem);
+  line-height: calc(1.75 / 1.125);
+}
+.bsu__precision {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ngs-color-text-muted, #5f5f66);
+}
+/* Le haut du cordon, hors de l'écran, est le pivot du grand badge. */
+.bsu__vol {
+  position: absolute;
+  top: -16svh;
+  left: calc(65% - var(--l) / 2);
+  width: var(--l);
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+.bsu__carte--grande {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.bsu__carte--grande:active {
+  cursor: grabbing;
+}
+.bsu__pied {
+  position: absolute;
+  right: 5vw;
+  bottom: clamp(1rem, 4svh, 2.5rem);
+  left: 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  pointer-events: none;
+}
+.bsu__rang {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.bsu__commandes {
+  display: flex;
+  flex: none;
+  gap: 0.5rem;
+  pointer-events: auto;
+}
+.bsu__bouton {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1.5px solid var(--ngs-color-text, #0b0b0c);
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-surface, #ffffff);
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.bsu__bouton--icone {
+  padding: 0;
+}
+.bsu__bouton:hover {
+  background: var(--ngs-color-text, #0b0b0c);
+  color: var(--ngs-color-surface, #ffffff);
+}
+.bsu__bouton:focus-visible {
+  outline: 3px solid var(--teinte);
+  outline-offset: 3px;
+}
+.bsu__icone {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Écran étroit : le badge en haut, le texte dessous. */
+@media (max-width: 52rem) {
+  .bsu__fenetre {
+    --l: min(62vw, 30svh);
+    --chute: 21svh;
+  }
+  .bsu__geant {
+    top: 32%;
+    left: 50%;
+    width: 92vw;
+    height: 60svh;
+  }
+  .bsu__vol {
+    left: calc(50% - var(--l) / 2);
+  }
+  .bsu__propos {
+    top: calc(8svh + var(--l) * 1.52);
+    right: 5vw;
+    bottom: 5.5rem;
+    width: auto;
+    overflow-y: auto;
+    transform: none;
+  }
+  .bsu__presentation {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .bsu__precision {
+    margin-top: 0.5rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bsu__place {
+    transition:
+      transform 1000ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 70ms),
+      opacity 200ms calc(var(--i) * 70ms);
+  }
+  /* La position de départ se pose d'un coup ; seule la chute est animée. */
+  .bsu[data-attend] .bsu__place {
+    transition: none;
+  }
+  .bsu__bouton {
+    transition:
+      background-color 150ms,
+      color 150ms;
+  }
+}
+:host-context(.ngs-sans-animation) :is(.bsu__place, .bsu__bouton) {
+  transition: none;
+}

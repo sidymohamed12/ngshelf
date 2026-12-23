@@ -69,6 +69,8 @@ describe('pages de liste', () => {
     echec = false;
     page.querySelector<HTMLButtonElement>('[role="alert"] button')?.click();
     await TestBed.inject(ApplicationRef).whenStable();
-    expect(page.querySelectorAll('li.ngs-case')).toHaveLength(compteurs.categories.bloc);
+    expect(page.querySelectorAll('li.ngs-case')).toHaveLength(
+      Math.min(compteurs.categories.bloc, TAILLE_LOT),
+    );
   });
 });

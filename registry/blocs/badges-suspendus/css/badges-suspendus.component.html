@@ -1,0 +1,175 @@
+<section
+  #racine
+  class="bsu"
+  [attr.aria-labelledby]="id"
+  [attr.data-epingle]="epingle() ? '' : null"
+  [attr.data-attend]="attend() ? '' : null"
+  [style.--ngs-cordon]="cordon() / 100"
+  [style.--ngs-couleur]="couleur() || null"
+  [style.--ngs-encre]="couleurTexte() || null"
+>
+  <div #scene class="bsu__scene">
+    <div class="bsu__tete">
+      @if (niveauTitre() === 1) {
+        <h1 class="bsu__titre" [id]="id">{{ titre() }}</h1>
+      } @else {
+        <h2 class="bsu__titre" [id]="id">{{ titre() }}</h2>
+      }
+      @if (texte()) {
+        <p class="bsu__texte">{{ texte() }}</p>
+      }
+    </div>
+    <div #cadre class="bsu__cadre">
+      <ul #piste class="bsu__piste">
+        @for (fiche of fiches(); track fiche.rang) {
+          <li
+            class="bsu__place"
+            [style.--i]="fiche.rang"
+            [style.--decalage.rem]="fiche.decalage"
+            [attr.data-ouvert]="montre() === fiche.rang ? '' : null"
+          >
+            <div #fil class="bsu__fil">
+              <span class="bsu__cordon" aria-hidden="true">
+                <span class="bsu__bande">
+                  @for (mot of bande(); track $index) {
+                    <span>{{ mot }}</span>
+                  }
+                </span>
+              </span>
+              <button
+                #carte
+                class="bsu__carte"
+                type="button"
+                aria-haspopup="dialog"
+                (click)="ouvert.set(fiche.rang)"
+                (focus)="amenerSiCache(fiche.rang)"
+                (pointerenter)="survoler($event, fiche.rang)"
+                (pointermove)="pousser($event, fiche.rang)"
+                (pointerleave)="quitter()"
+              >
+                <ng-container *ngTemplateOutlet="badge; context: { $implicit: fiche }" />
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+
+  <dialog
+    #fenetre
+    class="bsu__fenetre"
+    [attr.aria-labelledby]="id + '-sujet'"
+    (cancel)="annuler($event)"
+    (close)="fermee()"
+    (keydown.arrowleft)="passer(-1)"
+    (keydown.arrowright)="passer(1)"
+  >
+    <div #fond class="bsu__fond">
+      @for (fiche of courantes(); track fiche.rang) {
+        <svg class="bsu__geant" [attr.viewBox]="fiche.cadre" aria-hidden="true">
+          @for (point of fiche.points; track $index) {
+            <circle
+              class="bsu__point"
+              [attr.cx]="point.x"
+              [attr.cy]="point.y"
+              r="0.42"
+              [attr.data-vif]="point.vif ? '' : null"
+            />
+          }
+        </svg>
+        <div class="bsu__propos">
+          <h2 class="bsu__sujet" [id]="id + '-sujet'" data-ligne>{{ fiche.sujet }}</h2>
+          <p class="bsu__presentation" data-ligne>{{ fiche.texte }}</p>
+          @if (fiche.precision) {
+            <p class="bsu__precision" data-ligne>{{ fiche.precision }}</p>
+          }
+        </div>
+      }
+    </div>
+    <div #vol class="bsu__vol">
+      <div #grandFil class="bsu__fil">
+        <span #grandCordon class="bsu__cordon" aria-hidden="true">
+          <span class="bsu__bande">
+            @for (mot of bande(); track $index) {
+              <span>{{ mot }}</span>
+            }
+          </span>
+        </span>
+        <div
+          #grandeCarte
+          class="bsu__carte bsu__carte--grande"
+          (pointerdown)="attraper($event)"
+          (pointermove)="deplacer($event)"
+          (pointerup)="lacher($event)"
+          (pointercancel)="lacher($event)"
+        >
+          @for (fiche of courantes(); track fiche.rang) {
+            <ng-container *ngTemplateOutlet="badge; context: { $implicit: fiche }" />
+          }
+        </div>
+      </div>
+    </div>
+    <div class="bsu__pied">
+      <p class="bsu__rang" aria-live="polite">
+        @for (fiche of courantes(); track fiche.rang) {
+          {{ fiche.rang + 1 }} sur {{ fiches().length }}, {{ fiche.nom }}
+        }
+      </p>
+      <div class="bsu__commandes">
+        @if (fiches().length > 1) {
+          <button
+            class="bsu__bouton bsu__bouton--icone"
+            type="button"
+            [attr.aria-label]="libellePrecedent()"
+            (click)="passer(-1)"
+          >
+            <svg class="bsu__icone" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m14.5 5.5-6.5 6.5 6.5 6.5" />
+            </svg>
+          </button>
+          <button
+            class="bsu__bouton bsu__bouton--icone"
+            type="button"
+            [attr.aria-label]="libelleSuivant()"
+            (click)="passer(1)"
+          >
+            <svg class="bsu__icone" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9.5 5.5 6.5 6.5-6.5 6.5" />
+            </svg>
+          </button>
+        }
+        <button #fermeture class="bsu__bouton" type="button" (click)="ouvert.set(-1)">
+          {{ libelleFermer() }}
+        </button>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<ng-template #badge let-fiche>
+  <span class="bsu__pince" aria-hidden="true"></span>
+  <span class="bsu__entete">
+    <span>{{ evenement() }}</span>
+    <span>{{ fiche.numero }}</span>
+  </span>
+  <span class="bsu__motif" aria-hidden="true">
+    <svg class="bsu__dessin" [attr.viewBox]="fiche.cadre">
+      @for (point of fiche.points; track $index) {
+        <circle
+          class="bsu__point"
+          [attr.cx]="point.x"
+          [attr.cy]="point.y"
+          r="0.42"
+          [attr.data-vif]="point.vif ? '' : null"
+        />
+      }
+    </svg>
+  </span>
+  @if (fiche.etiquette) {
+    <span class="bsu__etiquette">{{ fiche.etiquette }}</span>
+  }
+  <span class="bsu__nom">{{ fiche.nom }}</span>
+  <span class="bsu__role">{{ fiche.role }}</span>
+  <span class="bsu__bas">{{ fiche.sujet }}</span>
+</ng-template>

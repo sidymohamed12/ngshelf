@@ -1,0 +1,77 @@
+{
+  "usage": "<ngs-badges-suspendus\n  titre=\"Huit voix, une seule journée.\"\n  evenement=\"Rencontres du fleuve\"\n  couleur=\"#3157ff\"\n  couleurTexte=\"#ffffff\"\n  [badges]=\"[\n    {\n      nom: 'Mariama Ba',\n      role: 'Responsable qualité',\n      sujet: 'Tests',\n      texte: 'Écrire des tests qui protègent vraiment.',\n      precision: 'À 14 h, salle Fleuve',\n      motif: ['......@', '#....#.', '.#..#..', '..##...'],\n    },\n  ]\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section : h2 par défaut, h1 si le bloc ouvre la page."
+    },
+    {
+      "nom": "texte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase d’introduction ; vide pour la masquer."
+    },
+    {
+      "nom": "evenement",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom de l’événement, imprimé sur les cordons et en tête des badges."
+    },
+    {
+      "nom": "badges",
+      "type": "input.required<readonly BadgeSuspendu[]>()",
+      "defaut": "—",
+      "role": "Badges `{ nom, role, sujet, texte, precision?, etiquette?, motif }`. Le motif dessine le pictogramme, une chaîne par ligne : `#` pour un point, `@` pour un point de la couleur du cordon."
+    },
+    {
+      "nom": "ouvert",
+      "type": "model<number>()",
+      "defaut": "-1",
+      "role": "Rang du badge ouvert en plein écran, -1 pour aucun. Liaison bidirectionnelle `[(ouvert)]`."
+    },
+    {
+      "nom": "couleur / couleurTexte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Couleurs du cordon et de son texte ; vides : couleurs d’action du design."
+    },
+    {
+      "nom": "pilotage",
+      "type": "input<'defilement' | 'libre' | 'manuel'>()",
+      "defaut": "'defilement'",
+      "role": "`defilement` : section épinglée, la page fait avancer la rangée ; `libre` : défilement horizontal ; `manuel` : position donnée par `progression`."
+    },
+    {
+      "nom": "progression",
+      "type": "input<number>()",
+      "defaut": "0",
+      "role": "Position de la rangée, de 0 à 1, quand le pilotage est manuel."
+    },
+    {
+      "nom": "balancement",
+      "type": "input<number>()",
+      "defaut": "100",
+      "role": "Ampleur du balancement, en pourcentage ; 0 : badges droits."
+    },
+    {
+      "nom": "cordon",
+      "type": "input<number>()",
+      "defaut": "100",
+      "role": "Longueur des cordons, en pourcentage."
+    },
+    {
+      "nom": "libellePrecedent / libelleSuivant / libelleFermer",
+      "type": "input<string>()",
+      "defaut": "'Badge précédent' / 'Badge suivant' / 'Fermer'",
+      "role": "Textes des boutons de la fiche ouverte."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : rangée droite qui défile à l’horizontale, fiche ouverte sans mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}
