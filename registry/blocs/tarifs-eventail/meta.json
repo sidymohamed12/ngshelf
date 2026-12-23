@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "slug": "tarifs-eventail",
+  "categorie": "bloc",
+  "type": "pricing",
+  "titre": {
+    "fr": "Tarifs en éventail de cartes"
+  },
+  "description": {
+    "fr": "Vos formules distribuées comme des cartes à jouer : le paquet s'ouvre en éventail, chaque carte se retourne, et les prix roulent au changement de période."
+  },
+  "tags": ["tarifs", "pricing", "cartes", "éventail", "3d", "compteur", "abonnement"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "À l'entrée dans l'écran, le paquet s'ouvre et chaque carte se retourne ; la carte visée se redresse ; au changement de période, les chiffres roulent comme un compteur."
+    },
+    "moments": ["entree", "survol", "changement"],
+    "technique": "transitions CSS de transform (translation, rotation, rotateY à deux faces) décalées par carte ; roues de chiffres en translateY ; IntersectionObserver pour l'entrée"
+  },
+  "parametres": [
+    {
+      "nom": "inclinaison",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Inclinaison de l'éventail"
+      },
+      "min": 0,
+      "max": 10,
+      "pas": 1,
+      "unite": "°",
+      "defaut": 4
+    },
+    {
+      "nom": "annuel",
+      "genre": "interrupteur",
+      "libelle": {
+        "fr": "Prix à l'année"
+      },
+      "defaut": false
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

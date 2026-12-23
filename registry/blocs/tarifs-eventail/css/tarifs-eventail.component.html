@@ -1,0 +1,109 @@
+<section class="tev" [attr.aria-labelledby]="id" [style.--ngs-incl.deg]="inclinaison()">
+  <div class="tev__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="tev__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="tev__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="tev__texte">{{ texte() }}</p>
+    }
+    <fieldset class="tev__periodes">
+      <legend class="tev__legende">Période de paiement</legend>
+      <label class="tev__periode">
+        <input
+          class="tev__radio"
+          type="radio"
+          [name]="id + '-periode'"
+          [checked]="!annuel()"
+          (change)="annuel.set(false)"
+        />
+        <span class="tev__choix">{{ libelleMensuel() }}</span>
+      </label>
+      <label class="tev__periode">
+        <input
+          class="tev__radio"
+          type="radio"
+          [name]="id + '-periode'"
+          [checked]="annuel()"
+          (change)="annuel.set(true)"
+        />
+        <span class="tev__choix">{{ libelleAnnuel() }}</span>
+      </label>
+    </fieldset>
+  </div>
+  <ul class="tev__jeu" [style.--n]="cartes().length">
+    @for (carte of cartes(); track carte.nom; let i = $index) {
+      <li
+        #carte
+        class="tev__place"
+        [style.--i]="i"
+        [style.--c]="carte.centre"
+        [attr.data-paquet]="enPaquet().has(i) ? '' : null"
+      >
+        <div class="tev__geste">
+          <div class="tev__carte">
+            <article
+              class="tev__face"
+              [attr.data-vedette]="carte.vedette ? '' : null"
+              [attr.aria-labelledby]="id + '-formule-' + i"
+            >
+              <div class="tev__entete">
+                <h3 class="tev__nom" [id]="id + '-formule-' + i">{{ carte.nom }}</h3>
+                @if (carte.mention) {
+                  <span class="tev__mention">{{ carte.mention }}</span>
+                }
+              </div>
+              <p class="tev__prix">
+                <span class="tev__lu">{{ carte.prix }} {{ devise() }}</span>
+                <span class="tev__compteur" aria-hidden="true">
+                  @for (caractere of carte.caracteres; track caractere.rang) {
+                    @if (caractere.chiffre === null) {
+                      <span class="tev__signe">{{ caractere.texte }}</span>
+                    } @else {
+                      <span class="tev__roue">
+                        <span
+                          class="tev__bande"
+                          [style.--d]="caractere.chiffre"
+                          [style.--k]="caractere.rang"
+                        >
+                          @for (chiffre of chiffres; track chiffre) {
+                            <span class="tev__chiffre">{{ chiffre }}</span>
+                          }
+                        </span>
+                      </span>
+                    }
+                  }
+                  <span class="tev__devise">{{ devise() }}</span>
+                </span>
+              </p>
+              <p class="tev__note">{{ annuel() ? noteAnnuel() : noteMensuel() }}</p>
+              @if (carte.description) {
+                <p class="tev__description">{{ carte.description }}</p>
+              }
+              <ul class="tev__avantages">
+                @for (avantage of carte.avantages; track avantage) {
+                  <li class="tev__avantage">
+                    <svg
+                      class="tev__coche"
+                      viewBox="0 0 256 256"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"
+                      />
+                    </svg>
+                    {{ avantage }}
+                  </li>
+                }
+              </ul>
+              <a class="tev__action" [routerLink]="carte.route">{{ carte.action }}</a>
+            </article>
+            <div class="tev__dos" aria-hidden="true"></div>
+          </div>
+        </div>
+      </li>
+    }
+  </ul>
+</section>

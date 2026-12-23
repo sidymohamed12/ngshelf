@@ -1,0 +1,59 @@
+{
+  "usage": "<ngs-tarifs-eventail\n  titre=\"Choisissez votre atelier.\"\n  [(annuel)]=\"annuel\"\n  [formules]=\"[\n    { nom: 'Curieux', prixMensuel: 19, prixAnnuel: 15, avantages: ['Un cours par semaine'], action: 'Choisir Curieux', route: '/inscription/curieux' },\n    { nom: 'Assidu', prixMensuel: 49, prixAnnuel: 39, vedette: true, mention: 'Le plus choisi', avantages: ['Accès libre au four'], action: 'Choisir Assidu', route: '/inscription/assidu' },\n    { nom: 'Atelier', prixMensuel: 120, prixAnnuel: 98, avantages: ['Un poste à vous'], action: 'Choisir Atelier', route: '/inscription/atelier' },\n  ]\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section : h2 par défaut, h1 si le bloc ouvre la page."
+    },
+    {
+      "nom": "texte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase d’introduction ; vide pour la masquer."
+    },
+    {
+      "nom": "formules",
+      "type": "input.required<readonly FormuleTarif[]>()",
+      "defaut": "—",
+      "role": "Deux à quatre formules `{ nom, description?, prixMensuel, prixAnnuel?, avantages, action, route, vedette?, mention? }`."
+    },
+    {
+      "nom": "annuel",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Vrai : prix à l’année. Liaison bidirectionnelle `[(annuel)]`."
+    },
+    {
+      "nom": "devise",
+      "type": "input<string>()",
+      "defaut": "'€'",
+      "role": "Symbole écrit après le prix."
+    },
+    {
+      "nom": "libelleMensuel / libelleAnnuel",
+      "type": "input<string>()",
+      "defaut": "'Au mois' / 'À l’année'",
+      "role": "Les deux choix de période."
+    },
+    {
+      "nom": "noteMensuel / noteAnnuel",
+      "type": "input<string>()",
+      "defaut": "'par mois, sans engagement' / 'par mois, payé à l’année'",
+      "role": "Ligne sous le prix, selon la période : à adapter à vos conditions."
+    },
+    {
+      "nom": "inclinaison",
+      "type": "input<number>()",
+      "defaut": "4",
+      "role": "Inclinaison des cartes de l’éventail, en degrés (sans effet sous 56 rem)."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : cartes en place et prix changés d’un coup (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}
