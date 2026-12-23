@@ -1,0 +1,71 @@
+{
+  "usage": "<ngs-newsletter-avion\n  titre=\"Une lettre par mois, écrite au fournil.\"\n  texte=\"Une recette, un levain, une rencontre.\"\n  mentions=\"Désinscription en un clic.\"\n  [(etat)]=\"etat\"\n  (inscription)=\"inscrire($event)\"\n/>\n\n// Dans votre composant :\n// etat = signal<EtatNewsletter>('repos');\n// inscrire(adresse: string) {\n//   this.api.inscrire(adresse).subscribe({\n//     next: () => this.etat.set('envoye'),\n//     error: () => this.etat.set('erreur'),\n//   });\n// }",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section : h2 par défaut, h1 si le bloc ouvre la page."
+    },
+    {
+      "nom": "texte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase d’introduction ; vide pour la masquer."
+    },
+    {
+      "nom": "etat",
+      "type": "model<EtatNewsletter>()",
+      "defaut": "'repos'",
+      "role": "`repos`, `envoi`, `envoye` ou `erreur`, à liaison bidirectionnelle `[(etat)]`. Le composant pose `envoi` ; à vous de poser la suite quand la requête répond."
+    },
+    {
+      "nom": "inscription",
+      "type": "output<string>()",
+      "defaut": "—",
+      "role": "Adresse valide envoyée par le visiteur."
+    },
+    {
+      "nom": "libelleChamp / exemple",
+      "type": "input<string>()",
+      "defaut": "'Adresse e-mail' / 'awa@exemple.sn'",
+      "role": "Étiquette du champ et exemple montré quand il est vide."
+    },
+    {
+      "nom": "action / libelleEnvoi",
+      "type": "input<string>()",
+      "defaut": "'S’abonner' / 'Envoi…'",
+      "role": "Bouton, au repos puis pendant la requête."
+    },
+    {
+      "nom": "mentions",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Ligne sous le champ ; vide pour la masquer."
+    },
+    {
+      "nom": "titreMerci / texteMerci",
+      "type": "input<string>()",
+      "defaut": "'C’est parti.' / 'Surveillez votre boîte…'",
+      "role": "Message après l’envol."
+    },
+    {
+      "nom": "messageInvalide / messageErreur",
+      "type": "input<string>()",
+      "defaut": "textes français",
+      "role": "Adresse incomplète ; requête échouée."
+    },
+    {
+      "nom": "lenteur",
+      "type": "input<number>()",
+      "defaut": "100",
+      "role": "Durée des mouvements en pourcentage : 200 pour deux fois plus lent."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun pliage ni vol, le message remplace la lettre (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

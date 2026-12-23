@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "newsletter-avion",
+  "categorie": "bloc",
+  "type": "newsletter",
+  "titre": {
+    "fr": "Newsletter en avion de papier"
+  },
+  "description": {
+    "fr": "Le formulaire est une feuille : à l'envoi, elle se plie en avion de papier, plane pendant la requête, fait une boucle et s'envole."
+  },
+  "tags": ["newsletter", "e-mail", "papier", "avion", "pliage", "3d", "envoi"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "À l'envoi, les coins se rabattent, la feuille se plie et devient un avion qui plane pendant la requête, puis fait une boucle et s'envole ; en cas d'erreur, la lettre revient."
+    },
+    "moments": ["changement"],
+    "technique": "Web Animations API : rabats en rotate3d le long du pli, pans en rotateX, vol échantillonné sur un tracé SVG"
+  },
+  "parametres": [
+    {
+      "nom": "lenteur",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Durée des mouvements"
+      },
+      "min": 50,
+      "max": 300,
+      "pas": 10,
+      "unite": "%",
+      "defaut": 100
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
