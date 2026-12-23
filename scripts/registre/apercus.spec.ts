@@ -93,6 +93,7 @@ describe('construireApercus', () => {
     expect(scenes).toContain('export const PARAMETRES_APERCUS');
     expect(scenes).toContain('\'barre\': [{"nom":"legendes"');
     expect(scenes).not.toContain("'autre': [{");
+    expect(scenes, 'les libellés ne servent qu’à la fiche').not.toContain('Légendes');
     expect(sorties.get('scenes.ts')).toContain('PARAMETRES_APERCUS');
   });
 

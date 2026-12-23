@@ -1,4 +1,7 @@
-import type { ParametreReglable } from '../../src/app/shared/models/parametre.model.ts';
+import type {
+  DefinitionParametre,
+  ParametreReglable,
+} from '../../src/app/shared/models/parametre.model.ts';
 import { genererTokensCss } from '../../src/app/shared/livraison/livraison.ts';
 import type { DesignContrat } from '../../src/app/shared/livraison/livraison.ts';
 import type { FichiersRessource } from './sources.ts';
@@ -13,9 +16,8 @@ import { fichiersVariante } from './sources.ts';
 
 export interface RessourceApercu {
   readonly slug: string;
-  /** Titre français (titre de l'aperçu) et chemin de la fiche. */
+  /** Titre français (titre de l'aperçu). */
   readonly titre?: string;
-  readonly cheminFiche?: string;
   readonly avecMotion: boolean;
   /** Paramètres réglables du meta.json (ADR 0014) : la liste blanche de l'aperçu. */
   readonly parametres?: readonly ParametreReglable[];
@@ -32,13 +34,19 @@ function infos(ressources: readonly RessourceApercu[]): string[] {
   return [...ressources]
     .sort((a, b) => a.slug.localeCompare(b.slug))
     .map((r) => {
-      const info = {
-        titre: r.titre ?? r.slug,
-        fiche: r.cheminFiche ?? '/catalogue',
-        animee: r.avecMotion,
-      };
+      const info = { titre: r.titre ?? r.slug };
       return `  '${r.slug}': ${JSON.stringify(info)},`;
     });
+}
+
+/** Retire ce que l'aperçu ne lit pas (libellés, pas, unité) : ces définitions sont dans son lot initial. */
+function definition(p: ParametreReglable): DefinitionParametre {
+  if (p.genre === 'interrupteur') return { nom: p.nom, genre: p.genre, defaut: p.defaut };
+  if (p.genre === 'nombre') {
+    return { nom: p.nom, genre: p.genre, min: p.min, max: p.max, defaut: p.defaut };
+  }
+  const options = p.options.map(({ valeur }) => ({ valeur }));
+  return { nom: p.nom, genre: p.genre, options, defaut: p.defaut };
 }
 
 function scenes(ressources: readonly RessourceApercu[], designs: readonly DesignApercu[]): string {
@@ -46,7 +54,7 @@ function scenes(ressources: readonly RessourceApercu[], designs: readonly Design
   const parametres = ressources
     .filter((r) => (r.parametres?.length ?? 0) > 0)
     .sort((a, b) => a.slug.localeCompare(b.slug))
-    .map((r) => `  '${r.slug}': ${JSON.stringify(r.parametres)},`);
+    .map((r) => `  '${r.slug}': ${JSON.stringify(r.parametres?.map(definition))},`);
   const entrees = slugs.map(
     (slug) =>
       `  '${slug}': () => import('./${slug}/demo/demo.component').then((m) => m.DemoComponent),`,
@@ -55,7 +63,7 @@ function scenes(ressources: readonly RessourceApercu[], designs: readonly Design
     '// Généré par scripts/registre : ne pas modifier.',
     "import type { Type } from '@angular/core';",
     "import type { DesignContrat } from '@shared/livraison/livraison';",
-    "import type { ParametreReglable } from '@shared/models/parametre.model';",
+    "import type { DefinitionParametre } from '@shared/models/parametre.model';",
     '',
     `export const SLUGS_APERCUS = [${slugs.map((s) => `'${s}'`).join(', ')}] as const;`,
     '',
@@ -66,12 +74,12 @@ function scenes(ressources: readonly RessourceApercu[], designs: readonly Design
     '};',
     '',
     '/** Paramètres réglables par ressource (meta.json) : la liste blanche des réglages reçus. */',
-    'export const PARAMETRES_APERCUS: Readonly<Record<string, readonly ParametreReglable[]>> = {',
+    'export const PARAMETRES_APERCUS: Readonly<Record<string, readonly DefinitionParametre[]>> = {',
     ...parametres,
     '};',
     '',
-    '/** Titre et fiche de chaque ressource : titre de la page de l’aperçu. */',
-    'export const INFOS_APERCUS: Readonly<Record<string, { titre: string; fiche: string; animee: boolean }>> = {',
+    '/** Titre de chaque ressource : titre de la page de l’aperçu. */',
+    'export const INFOS_APERCUS: Readonly<Record<string, { titre: string }>> = {',
     ...infos(ressources),
     '};',
     '',

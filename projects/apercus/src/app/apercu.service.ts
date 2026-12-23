@@ -16,7 +16,7 @@ import {
   parametresParDefaut,
   resoudreParametres,
 } from '@shared/apercu/parametres';
-import type { ParametreReglable, ValeursParametres } from '@shared/models/parametre.model';
+import type { DefinitionParametre, ValeursParametres } from '@shared/models/parametre.model';
 import {
   MessageReglages,
   MessageSortie,
@@ -52,7 +52,7 @@ export class ApercuService {
   readonly #destroyRef = inject(DestroyRef);
   readonly #animations = signal(true);
   readonly #mode = signal<ModeApercu>('clair');
-  #definitions: readonly ParametreReglable[] = [];
+  #definitions: readonly DefinitionParametre[] = [];
   /** Vrai une fois l'URL lue (après le premier rendu) : une route qui s'ouvre ensuite relit l'URL elle-même. */
   #demarre = false;
   readonly #parametres = signal<ValeursParametres>({});

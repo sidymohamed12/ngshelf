@@ -39,4 +39,15 @@ export interface ParametreInterrupteur extends ParametreBase {
  */
 export type ParametreReglable = ParametreChoix | ParametreNombre | ParametreInterrupteur;
 
+/**
+ * Ce que l'aperçu garde d'un paramètre : de quoi contrôler une valeur reçue. Les libellés, le pas et
+ * l'unité ne servent qu'aux curseurs de la fiche ; les embarquer alourdirait le chargement de chaque aperçu.
+ */
+export type DefinitionParametre =
+  | (Pick<ParametreChoix, 'nom' | 'genre' | 'defaut'> & {
+      readonly options: readonly { readonly valeur: string }[];
+    })
+  | Pick<ParametreNombre, 'nom' | 'genre' | 'min' | 'max' | 'defaut'>
+  | Pick<ParametreInterrupteur, 'nom' | 'genre' | 'defaut'>;
+
 export type ValeursParametres = Readonly<Record<string, ValeurParametre>>;

@@ -1,5 +1,5 @@
 import type {
-  ParametreReglable,
+  DefinitionParametre,
   ValeurParametre,
   ValeursParametres,
 } from '../models/parametre.model';
@@ -43,7 +43,7 @@ function borner(valeur: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, valeur));
 }
 
-function resoudreUn(definition: ParametreReglable, brut: unknown): ValeurParametre {
+function resoudreUn(definition: DefinitionParametre, brut: unknown): ValeurParametre {
   if (definition.genre === 'interrupteur') {
     return typeof brut === 'boolean' ? brut : definition.defaut;
   }
@@ -56,7 +56,9 @@ function resoudreUn(definition: ParametreReglable, brut: unknown): ValeurParamet
 }
 
 /** Valeurs de départ : le défaut de chaque paramètre. */
-export function parametresParDefaut(definitions: readonly ParametreReglable[]): ValeursParametres {
+export function parametresParDefaut(
+  definitions: readonly DefinitionParametre[],
+): ValeursParametres {
   return Object.fromEntries(definitions.map((d) => [d.nom, d.defaut]));
 }
 
@@ -65,7 +67,7 @@ export function parametresParDefaut(definitions: readonly ParametreReglable[]): 
  * liste ou hors bornes retombe sur le défaut (nombre : borné ; le pas est celui du curseur de la fiche, il n'arrondit pas).
  */
 export function resoudreParametres(
-  definitions: readonly ParametreReglable[],
+  definitions: readonly DefinitionParametre[],
   brut: unknown,
 ): ValeursParametres {
   const source = estObjet(brut) ? brut : {};
@@ -74,7 +76,7 @@ export function resoudreParametres(
 
 /** Les mêmes valeurs lues dans les paramètres d'URL `p.<nom>=…` (texte brut : types reconstitués ici). */
 export function parametresDepuisRecherche(
-  definitions: readonly ParametreReglable[],
+  definitions: readonly DefinitionParametre[],
   recherche: string,
 ): ValeursParametres {
   const url = new URLSearchParams(recherche);
@@ -96,7 +98,7 @@ function enTexte(valeur: ValeurParametre): string {
 
 /** Ajoute à une URL les paramètres qui diffèrent du défaut (`p.<nom>`), pour la page d'aperçu autonome. */
 export function parametresVersRecherche(
-  definitions: readonly ParametreReglable[],
+  definitions: readonly DefinitionParametre[],
   valeurs: ValeursParametres,
   vers: URLSearchParams,
 ): void {
