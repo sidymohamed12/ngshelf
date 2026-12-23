@@ -1,0 +1,113 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.cli {
+  width: 100%;
+  padding: clamp(3.5rem, 7cqi, 7rem) max(1.25rem, 5cqi);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.cli__tete {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-bottom: clamp(2rem, 4cqi, 4rem);
+}
+.cli__titre {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 1.3rem + 4cqi, 5.5rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.cli__texte {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: clamp(1.05rem, 1rem + 0.25cqi, 1.25rem);
+  line-height: 1.5;
+}
+@container (min-width: 64rem) {
+  .cli__tete {
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 4rem;
+  }
+}
+.cli__liste {
+  display: grid;
+  gap: clamp(2.5rem, 5cqi, 5rem) 4cqi;
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.cli__chiffre {
+  min-width: 0;
+}
+.cli__valeur {
+  position: relative;
+  width: max-content;
+  margin: 0;
+  font-size: clamp(6rem, 30cqi, 10rem);
+  font-weight: 760;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+/* Le verre : le chiffre vide, dont seul le contour se voit. */
+.cli__verre {
+  display: block;
+  padding-right: 0.06em;
+  color: var(--ngs-color-surface-alt, #f4f4f5);
+  -webkit-text-stroke: max(1.5px, 0.012em) var(--ngs-color-text, #0b0b0c);
+  paint-order: stroke fill;
+}
+/* Le liquide : le même chiffre, découpé à la surface. Niveau posé en CSS tant que le script n'a pas pris la main. */
+.cli__liquide {
+  position: absolute;
+  inset: 0;
+  padding-right: 0.06em;
+  color: var(--ngs-color-action, #0b0b0c);
+  clip-path: inset(calc(13% + 74% * (1 - var(--niveau))) 0 0 0);
+}
+.cli__libelle {
+  max-width: 26ch;
+  margin: 0.75rem 0 0;
+  font-size: clamp(1.15rem, 1rem + 0.6cqi, 1.6rem);
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+@container (min-width: 48rem) {
+  .cli__liste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cli__valeur {
+    font-size: min(17cqi, 16rem);
+  }
+  .cli__chiffre:first-child {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    gap: 4cqi;
+  }
+  .cli__chiffre:first-child .cli__valeur {
+    font-size: min(31cqi, 29rem);
+  }
+  .cli__chiffre:first-child .cli__libelle {
+    margin-bottom: 3cqi;
+  }
+}

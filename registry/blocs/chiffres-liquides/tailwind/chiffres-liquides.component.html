@@ -1,0 +1,58 @@
+<section class="w-full bg-ngs-surface px-[max(1.25rem,5cqi)] py-[clamp(3.5rem,7cqi,7rem)]">
+  <div
+    class="mx-auto grid max-w-[90rem] gap-5 pb-[clamp(2rem,4cqi,4rem)] @[64rem]:grid-cols-[3fr_2fr] @[64rem]:items-end @[64rem]:gap-16"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="m-0 max-w-[16ch] text-[clamp(2.25rem,1.3rem+4cqi,5.5rem)] leading-[1.02] font-[650] tracking-[-.035em] text-balance"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="m-0 max-w-[16ch] text-[clamp(2.25rem,1.3rem+4cqi,5.5rem)] leading-[1.02] font-[650] tracking-[-.035em] text-balance"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="m-0 max-w-[42ch] text-[clamp(1.05rem,1rem+.25cqi,1.25rem)] leading-normal text-ngs-text-muted"
+      >
+        {{ texte() }}
+      </p>
+    }
+  </div>
+  <ul
+    class="m-0 mx-auto grid max-w-[90rem] list-none gap-x-[4cqi] gap-y-[clamp(2.5rem,5cqi,5rem)] p-0 @[48rem]:grid-cols-2"
+    role="list"
+  >
+    @for (chiffre of chiffres(); track $index) {
+      <li
+        class="group/chiffre min-w-0 @[48rem]:first:col-span-2 @[48rem]:first:grid @[48rem]:first:grid-cols-[auto_minmax(0,1fr)] @[48rem]:first:items-end @[48rem]:first:gap-[4cqi]"
+        (pointermove)="remuer($event, $index)"
+      >
+        <p
+          class="relative m-0 w-max text-[clamp(6rem,30cqi,10rem)] leading-none font-[760] tracking-[-.055em] whitespace-nowrap @[48rem]:text-[min(17cqi,16rem)] @[48rem]:group-first/chiffre:text-[min(31cqi,29rem)]"
+        >
+          <span
+            class="block pr-[.06em] text-ngs-surface-alt [-webkit-text-stroke:max(1.5px,.012em)_var(--color-ngs-text)] [paint-order:stroke_fill]"
+            >{{ chiffre.valeur }}</span
+          >
+          <span
+            #liquide
+            class="absolute inset-0 pr-[.06em] text-ngs-action [clip-path:inset(calc(13%+74%*(1-var(--niveau)))_0_0_0)]"
+            aria-hidden="true"
+            [style.--niveau]="chiffre.niveau / 100"
+            >{{ chiffre.valeur }}</span
+          >
+        </p>
+        <p
+          class="m-0 mt-3 max-w-[26ch] text-[clamp(1.15rem,1rem+.6cqi,1.6rem)] leading-[1.35] font-medium text-pretty @[48rem]:group-first/chiffre:mb-[3cqi]"
+        >
+          {{ chiffre.libelle }}
+        </p>
+      </li>
+    }
+  </ul>
+</section>
