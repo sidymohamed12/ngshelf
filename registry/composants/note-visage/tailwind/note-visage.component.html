@@ -1,0 +1,65 @@
+<fieldset
+  class="m-0 flex min-w-0 flex-col items-center border-0 p-0 text-center"
+  (pointermove)="regarder($event)"
+  (pointerleave)="quitter()"
+>
+  <legend class="w-full p-0 text-lg font-semibold">{{ label() }}</legend>
+  <div
+    #visage
+    class="mt-5 aspect-square w-[min(11rem,60cqi)]"
+    aria-hidden="true"
+    [style.transform]="elan()"
+  >
+    <svg class="block size-full overflow-visible" viewBox="0 0 100 100">
+      <circle class="fill-ngs-action" cx="50" cy="50" r="48" />
+      <g [attr.transform]="regard()">
+        <path
+          class="fill-ngs-on-action stroke-ngs-on-action stroke-3 [stroke-linecap:round] [stroke-linejoin:round]"
+          [attr.d]="traits().gauche"
+        />
+        <path
+          class="fill-ngs-on-action stroke-ngs-on-action stroke-3 [stroke-linecap:round] [stroke-linejoin:round]"
+          [attr.d]="traits().droit"
+        />
+        <path
+          class="fill-none stroke-ngs-on-action stroke-3 [stroke-linecap:round] [stroke-linejoin:round]"
+          [attr.d]="traits().sourcils"
+        />
+        <path
+          class="fill-ngs-on-action stroke-ngs-on-action stroke-4 [stroke-linecap:round] [stroke-linejoin:round]"
+          [attr.d]="traits().bouche"
+        />
+      </g>
+    </svg>
+  </div>
+  <p
+    #texte
+    class="mx-0 mt-4 mb-0 text-3xl leading-[1.2] font-[650] tracking-[-.025em]"
+    aria-hidden="true"
+  >
+    {{ mot() }}
+  </p>
+  <div class="mt-4 flex flex-wrap justify-center gap-1">
+    @for (libelle of libelles(); track $index; let i = $index) {
+      <label
+        class="group/cran relative grid size-12 cursor-pointer place-items-center"
+        (pointerenter)="survol.set(i + 1)"
+        (pointerleave)="survol.set(null)"
+      >
+        <input
+          class="peer absolute inset-0 m-0 size-full cursor-pointer opacity-0"
+          type="radio"
+          [name]="id"
+          [value]="i + 1"
+          [checked]="note() === i + 1"
+          [attr.aria-label]="i + 1 + ', ' + libelle"
+          (change)="note.set(i + 1)"
+        />
+        <span
+          class="pointer-events-none grid size-10 place-items-center rounded-full border border-solid border-ngs-border text-base font-semibold tabular-nums group-hover/cran:[transform:scale(1.12)] group-hover/cran:border-ngs-text peer-checked:border-ngs-action peer-checked:bg-ngs-action peer-checked:text-ngs-on-action peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-ngs-action motion-safe:[transition:transform_320ms_cubic-bezier(.34,1.7,.5,1),background-color_160ms,border-color_160ms,color_160ms] in-[.ngs-sans-animation]:transition-none!"
+          >{{ i + 1 }}</span
+        >
+      </label>
+    }
+  </div>
+</fieldset>

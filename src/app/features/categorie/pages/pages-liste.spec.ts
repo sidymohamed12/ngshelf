@@ -48,7 +48,7 @@ describe('pages de liste', () => {
     await ouvrir('/composants/champ');
     const page = principal();
     expect(page.querySelector('h1')?.textContent).toBe('Champ de formulaire');
-    expect(page.querySelectorAll('li.ngs-case')).toHaveLength(2);
+    expect(page.querySelectorAll('li.ngs-case')).toHaveLength(5);
     expect(page.querySelector('a.ngs-link')?.getAttribute('href')).toBe('/composants');
   });
 

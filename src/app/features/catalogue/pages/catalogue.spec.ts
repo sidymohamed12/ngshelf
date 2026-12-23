@@ -140,9 +140,12 @@ describe('page catalogue', () => {
   it('trie de A à Z', async () => {
     await ouvrir('/catalogue?c=composants&tri=az');
     expect(slugs()).toEqual([
+      'bouton-maintenir',
       'calendrier',
       'carte-sejour',
       'champ-email',
+      'code-verification',
+      'curseur-corde',
       'curseur',
       'interrupteur',
       'navbar-mega-menu',
@@ -161,9 +164,6 @@ describe('page catalogue', () => {
       'nav-mobile-point',
       'nav-mobile-capsule',
       'nav-mobile-repliable',
-      'sidebar-double-rail',
-      'sidebar-sections',
-      'sidebar-arborescente',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });
