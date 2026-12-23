@@ -1,0 +1,65 @@
+{
+  "usage": "<ngs-billet-detachable\n  titre=\"Nuit des lucioles\"\n  image=\"concert.jpg\"\n  [mentions]=\"[{ libelle: 'Date', valeur: 'Samedi 20 juin' }]\"\n  action=\"Réserver\"\n  (reserve)=\"reserver()\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "texte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase d’introduction ; vide pour la masquer."
+    },
+    {
+      "nom": "image",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Photo du billet, décorative."
+    },
+    {
+      "nom": "mentions",
+      "type": "input<readonly MentionBillet[]>()",
+      "defaut": "[]",
+      "role": "Date, heure, lieu… : `{ libelle, valeur }`."
+    },
+    {
+      "nom": "action / aide",
+      "type": "input<string>()",
+      "defaut": "'Réserver' / 'Tirez pour détacher'",
+      "role": "Textes du talon."
+    },
+    {
+      "nom": "confirmation / confirmationTexte",
+      "type": "input<string>()",
+      "defaut": "'Place réservée' / ''",
+      "role": "Message découvert sous le talon."
+    },
+    {
+      "nom": "detache",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Vrai une fois le talon détaché ; remettez-le à faux pour un billet neuf. Liaison `[(detache)]`."
+    },
+    {
+      "nom": "reserve",
+      "type": "output<void>()",
+      "defaut": "—",
+      "role": "Émis quand le visiteur détache le talon."
+    },
+    {
+      "nom": "resistance",
+      "type": "input<number>()",
+      "defaut": "100",
+      "role": "Effort pour déchirer le talon, en pourcentage."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+<section
+  class="w-full overflow-clip bg-ngs-surface px-[max(1.25rem,5cqi)] py-[clamp(4rem,9cqi,9rem)]"
+  [attr.aria-labelledby]="id"
+>
+  <div
+    class="mx-auto grid max-w-[84rem] [--pas:22px] [--trou:6px] @[48rem]:grid-cols-[1fr_clamp(15rem,24cqi,22rem)]"
+  >
+    <div
+      class="relative isolate flex min-h-[clamp(26rem,42cqi,38rem)] items-end overflow-hidden rounded-t-[calc(var(--ngs-radius)*2.2)] bg-ngs-text text-ngs-surface [mask:radial-gradient(circle_at_50%_100%,transparent_var(--trou),#000_calc(var(--trou)+.6px))_50%_100%/var(--pas)_100%_round] @[48rem]:rounded-l-[calc(var(--ngs-radius)*2.2)] @[48rem]:rounded-r-none @[48rem]:[mask:radial-gradient(circle_at_100%_50%,transparent_var(--trou),#000_calc(var(--trou)+.6px))_100%_50%/100%_var(--pas)_round]"
+    >
+      @if (image()) {
+        <img class="absolute inset-0 -z-2 size-full object-cover" [src]="image()" alt="" />
+      }
+      <div
+        class="w-full p-[clamp(1.5rem,4cqi,3.5rem)] text-white before:absolute before:inset-0 before:-z-1 before:bg-[linear-gradient(to_top,rgb(0_0_0/.86),rgb(0_0_0/.55)_55%,rgb(0_0_0/.12))] before:content-['']"
+      >
+        @if (niveauTitre() === 1) {
+          <h1
+            class="m-0 max-w-[12ch] text-[clamp(2.5rem,1.2rem+5cqi,6.5rem)] leading-[.98] font-[680] tracking-[-.04em] text-balance"
+            [id]="id"
+          >
+            {{ titre() }}
+          </h1>
+        } @else {
+          <h2
+            class="m-0 max-w-[12ch] text-[clamp(2.5rem,1.2rem+5cqi,6.5rem)] leading-[.98] font-[680] tracking-[-.04em] text-balance"
+            [id]="id"
+          >
+            {{ titre() }}
+          </h2>
+        }
+        @if (texte()) {
+          <p class="m-0 mt-4 max-w-[44ch] text-[clamp(1.05rem,1rem+.25cqi,1.25rem)] leading-normal">
+            {{ texte() }}
+          </p>
+        }
+        @if (mentions().length) {
+          <dl
+            class="m-0 mt-[clamp(1.5rem,3cqi,2.5rem)] flex flex-wrap gap-x-[clamp(1.75rem,4cqi,3.5rem)] gap-y-4"
+          >
+            @for (mention of mentions(); track $index) {
+              <div class="min-w-0">
+                <dt class="text-base">{{ mention.libelle }}</dt>
+                <dd
+                  class="m-0 text-[clamp(1.2rem,1rem+.8cqi,1.75rem)] leading-[1.2] font-semibold tracking-[-.015em]"
+                >
+                  {{ mention.valeur }}
+                </dd>
+              </div>
+            }
+          </dl>
+        }
+      </div>
+    </div>
+    <div class="relative grid min-h-56">
+      <div
+        #recu
+        class="relative grid content-center justify-items-center gap-4 p-6 text-center outline-none [grid-area:1/1] group/recu"
+        tabindex="-1"
+        [attr.data-visible]="detache() ? '' : null"
+      >
+        <svg
+          class="size-16 -rotate-90 opacity-0 group-data-visible/recu:opacity-100"
+          viewBox="0 0 48 48"
+          aria-hidden="true"
+        >
+          <circle
+            class="fill-none stroke-ngs-action stroke-3 [stroke-dasharray:1] [stroke-dashoffset:1] group-data-visible/recu:[stroke-dashoffset:0] motion-safe:[transition:stroke-dashoffset_520ms_ease-out] in-[.ngs-sans-animation]:transition-none!"
+            cx="24"
+            cy="24"
+            r="21"
+            pathLength="1"
+          />
+          <path
+            class="origin-center rotate-90 fill-none stroke-ngs-action stroke-4 [stroke-dasharray:1] [stroke-dashoffset:1] [stroke-linecap:round] [stroke-linejoin:round] group-data-visible/recu:[stroke-dashoffset:0] motion-safe:[transition:stroke-dashoffset_380ms_320ms_ease-out] in-[.ngs-sans-animation]:transition-none!"
+            d="m15 24.5 6.5 6.5L34 18"
+            pathLength="1"
+          />
+        </svg>
+        <div role="status">
+          @if (detache()) {
+            <p
+              class="m-0 text-[clamp(1.4rem,1.1rem+1cqi,2rem)] leading-[1.15] font-[650] tracking-[-.02em]"
+            >
+              {{ confirmation() }}
+            </p>
+            @if (confirmationTexte()) {
+              <p class="m-0 mt-2 text-base text-ngs-text-muted">{{ confirmationTexte() }}</p>
+            }
+          }
+        </div>
+        @for (confetti of confettis; track confetti) {
+          <span
+            class="pointer-events-none absolute size-2 rounded-full bg-ngs-action opacity-0"
+            data-confetti
+            aria-hidden="true"
+          ></span>
+        }
+      </div>
+      <button
+        #talon
+        type="button"
+        class="relative grid cursor-grab touch-none content-center justify-items-center gap-1 rounded-b-[calc(var(--ngs-radius)*2.2)] border-0 bg-ngs-action p-6 font-[inherit] text-ngs-on-action outline-none select-none [grid-area:1/1] [mask:radial-gradient(circle_at_50%_0,transparent_var(--trou),#000_calc(var(--trou)+.6px))_50%_0/var(--pas)_100%_round] [transform-origin:100%_0] active:cursor-grabbing data-detache:invisible @[48rem]:rounded-l-none @[48rem]:rounded-r-[calc(var(--ngs-radius)*2.2)] @[48rem]:[mask:radial-gradient(circle_at_0_50%,transparent_var(--trou),#000_calc(var(--trou)+.6px))_0_50%/100%_var(--pas)_round] @[48rem]:[transform-origin:0_100%] group/talon"
+        [attr.data-detache]="detache() ? '' : null"
+        (pointerdown)="saisir($event)"
+        (pointermove)="tirer($event)"
+        (pointerup)="lacher()"
+        (pointercancel)="lacher()"
+        (click)="activer($event)"
+      >
+        <span
+          class="rounded-ngs px-3 text-[clamp(1.6rem,1.1rem+1.6cqi,2.75rem)] leading-[1.15] font-[680] tracking-[-.03em] group-focus-visible/talon:outline-3 group-focus-visible/talon:outline-offset-4 group-focus-visible/talon:outline-current"
+          >{{ action() }}</span
+        >
+        <span class="text-base">{{ aide() }}</span>
+        <svg
+          class="mt-4 h-6 w-12 rotate-90 fill-none stroke-current stroke-[2.5] [stroke-linecap:round] [stroke-linejoin:round] motion-safe:[transition:translate_260ms_cubic-bezier(.2,.8,.2,1)] in-[.ngs-sans-animation]:transition-none! @[48rem]:rotate-0 @[48rem]:group-hover/talon:translate-x-2"
+          viewBox="0 0 48 24"
+          aria-hidden="true"
+        >
+          <path d="M3 12h40M34 4l9 8-9 8" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
