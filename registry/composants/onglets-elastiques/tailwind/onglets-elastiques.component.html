@@ -1,0 +1,55 @@
+<div class="w-full [overflow-x:clip] max-w-136 mx-auto">
+  <div
+    class="relative w-[max-content] max-w-full overflow-x-auto rounded-full bg-ngs-surface-alt [scrollbar-width:none]"
+  >
+    <div
+      class="flex w-[max-content] p-1"
+      role="tablist"
+      [attr.aria-label]="libelle()"
+      (keydown)="clavier($event)"
+    >
+      @for (onglet of onglets(); track $index) {
+        <button
+          #bouton
+          type="button"
+          role="tab"
+          class="flex-none min-h-11 py-0 px-5 border-0 rounded-full bg-transparent text-ngs-text font-[inherit] text-[1rem] font-medium leading-[1.5] cursor-pointer data-simple:bg-ngs-action data-simple:text-ngs-on-action focus-visible:[outline:3px_solid_var(--color-ngs-action)] focus-visible:[outline-offset:-3px]"
+          [id]="id + '-onglet-' + $index"
+          [attr.aria-selected]="actif() === $index"
+          [attr.aria-controls]="id + '-panneau-' + $index"
+          [attr.data-simple]="actif() === $index && !mesure() ? '' : null"
+          [tabindex]="actif() === $index ? 0 : -1"
+          (click)="actif.set($index)"
+        >
+          {{ onglet.libelle }}
+        </button>
+      }
+    </div>
+    <div
+      #calque
+      class="absolute top-0 left-0 flex w-[max-content] p-1 bg-ngs-action text-ngs-on-action pointer-events-none invisible data-mesure:visible"
+      aria-hidden="true"
+      [attr.data-mesure]="mesure() ? '' : null"
+    >
+      @for (onglet of onglets(); track $index) {
+        <span class="flex-none min-h-11 py-0 px-5 text-[1rem] font-medium leading-[2.75rem]">{{
+          onglet.libelle
+        }}</span>
+      }
+    </div>
+  </div>
+  <div class="grid mt-6">
+    @for (onglet of onglets(); track $index) {
+      <div
+        role="tabpanel"
+        class="[grid-area:1/1] p-1 rounded-ngs text-[1.0625rem] leading-[1.6] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:[outline-offset:-2px] data-cote:opacity-0 data-cote:invisible data-[cote=avant]:[translate:-2.5rem_0] data-[cote=apres]:[translate:2.5rem_0] motion-safe:[transition:opacity_260ms,_translate_420ms_cubic-bezier(.22,_1,_.36,_1),_visibility_260ms] in-[.ngs-sans-animation]:transition-none!"
+        [id]="id + '-panneau-' + $index"
+        [attr.aria-labelledby]="id + '-onglet-' + $index"
+        [attr.data-cote]="$index < actif() ? 'avant' : $index > actif() ? 'apres' : null"
+        [tabindex]="actif() === $index ? 0 : -1"
+      >
+        {{ onglet.contenu }}
+      </div>
+    }
+  </div>
+</div>

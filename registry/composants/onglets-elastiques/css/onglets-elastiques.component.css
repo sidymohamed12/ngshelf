@@ -1,0 +1,114 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.oel {
+  width: 100%;
+  overflow-x: clip;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+.oel__rail {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 999px;
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  scrollbar-width: none;
+}
+.oel__liste {
+  display: flex;
+  width: max-content;
+  padding: 0.25rem;
+}
+.oel__onglet {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ngs-color-text, #0b0b0c);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.oel__onglet[data-simple] {
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+}
+.oel__onglet:focus-visible {
+  outline: 3px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: -3px;
+}
+/* Mêmes libellés, aux mêmes places, en couleurs inversées : seule la pastille en laisse voir une part. */
+.oel__calque {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: max-content;
+  padding: 0.25rem;
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  pointer-events: none;
+  visibility: hidden;
+}
+.oel__calque[data-mesure] {
+  visibility: visible;
+}
+.oel__double {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 2.75rem;
+}
+.oel__panneaux {
+  display: grid;
+  margin-top: 1.5rem;
+}
+.oel__panneau {
+  grid-area: 1 / 1;
+  padding: 0.25rem;
+  border-radius: var(--ngs-radius, 10px);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.oel__panneau:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: -2px;
+}
+.oel__panneau[data-cote] {
+  opacity: 0;
+  visibility: hidden;
+}
+.oel__panneau[data-cote='avant'] {
+  translate: -2.5rem 0;
+}
+.oel__panneau[data-cote='apres'] {
+  translate: 2.5rem 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .oel__panneau {
+    transition:
+      opacity 260ms,
+      translate 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 260ms;
+  }
+}
+:host-context(.ngs-sans-animation) .oel__panneau {
+  transition: none;
+}

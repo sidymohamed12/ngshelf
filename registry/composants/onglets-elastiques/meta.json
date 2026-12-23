@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "onglets-elastiques",
+  "categorie": "composant",
+  "type": "onglets",
+  "titre": {
+    "fr": "Onglets à pastille élastique"
+  },
+  "description": {
+    "fr": "Des onglets dont la pastille s'étire jusqu'à l'onglet choisi avant de se resserrer ; les libellés changent de couleur là où elle passe."
+  },
+  "tags": ["onglets", "tabs", "pastille", "élastique", "navigation", "clavier"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La pastille s'étire d'un onglet à l'autre puis se resserre, en retournant la couleur du texte sous elle ; le panneau glisse dans le sens du choix."
+    },
+    "moments": ["changement"],
+    "technique": "calque découpé en clip-path: inset(), animé en Web Animations API d'après la place réelle des onglets"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
