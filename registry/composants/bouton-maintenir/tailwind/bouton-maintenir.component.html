@@ -1,0 +1,67 @@
+<div class="relative grid place-items-center">
+  <button
+    #bouton
+    class="group/bouton relative z-1 min-h-15 max-w-full cursor-pointer touch-manipulation overflow-clip rounded-[calc(var(--ngs-radius)*1.4)] border-0 bg-ngs-surface-alt p-0 font-[inherit] text-lg font-semibold text-inherit select-none [-webkit-touch-callout:none] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ngs-action disabled:cursor-not-allowed disabled:opacity-50"
+    type="button"
+    [disabled]="inactif()"
+    [attr.data-ton]="ton()"
+    [attr.data-fait]="fait() ? '' : null"
+    [attr.aria-describedby]="id"
+    (pointerdown)="appuyer($event)"
+    (pointerup)="relacher()"
+    (pointerleave)="relacher()"
+    (pointercancel)="relacher()"
+    (keydown)="touche($event)"
+    (keyup)="relacherTouche($event)"
+    (blur)="relacher()"
+    (click)="activer($event)"
+    (contextmenu)="$event.preventDefault()"
+  >
+    <span class="grid h-full min-h-15 place-items-center px-8 py-3">
+      <span class="[grid-area:1/1]">{{ libelle() }}</span>
+      <span class="invisible px-4 [grid-area:1/1]" aria-hidden="true">{{ libelleFait() }}</span>
+    </span>
+    <span
+      #plein
+      class="absolute inset-0 bg-ngs-action text-ngs-on-action [clip-path:inset(0_100%_0_0)] group-data-[ton=danger]/bouton:bg-ngs-danger group-data-[ton=danger]/bouton:text-ngs-surface"
+      aria-hidden="true"
+    >
+      <span class="grid h-full min-h-15 place-items-center px-8 py-3">
+        <span
+          class="[grid-area:1/1] motion-safe:[transition:transform_420ms_cubic-bezier(.22,1,.36,1),opacity_200ms] in-[.ngs-sans-animation]:transition-none! group-data-fait/bouton:[transform:translateY(-1.5rem)] group-data-fait/bouton:opacity-0"
+          >{{ libelle() }}</span
+        >
+        <span
+          class="flex [transform:translateY(1.5rem)] items-center gap-2 opacity-0 [grid-area:1/1] motion-safe:[transition:transform_420ms_cubic-bezier(.22,1,.36,1),opacity_200ms] in-[.ngs-sans-animation]:transition-none! group-data-fait/bouton:[transform:none] group-data-fait/bouton:opacity-100"
+        >
+          <svg class="size-6 flex-none" viewBox="0 0 24 24">
+            <path
+              class="fill-none stroke-current stroke-[2.5] [stroke-dasharray:1] [stroke-dashoffset:1] [stroke-linecap:round] [stroke-linejoin:round] motion-safe:[transition:stroke-dashoffset_380ms_160ms_ease-out] in-[.ngs-sans-animation]:transition-none! group-data-fait/bouton:[stroke-dashoffset:0]"
+              pathLength="1"
+              d="m5 12.5 4.5 4.5L19 7.5"
+            />
+          </svg>
+          {{ libelleFait() }}
+        </span>
+      </span>
+    </span>
+  </button>
+  @for (goutte of gouttes; track goutte) {
+    <span
+      class="pointer-events-none absolute top-[calc(50%-.3rem)] left-[calc(50%-.3rem)] size-[.6rem] rounded-full bg-ngs-action opacity-0 data-[ton=danger]:bg-ngs-danger"
+      data-goutte
+      aria-hidden="true"
+      [attr.data-ton]="ton()"
+    ></span>
+  }
+  <span
+    class="absolute size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]"
+    [id]="id"
+    >{{ aide() }}</span
+  >
+  <span
+    class="absolute size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]"
+    role="status"
+    >{{ fait() ? libelleFait() : '' }}</span
+  >
+</div>

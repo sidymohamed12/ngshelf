@@ -1,0 +1,53 @@
+{
+  "usage": "<ngs-bouton-maintenir\n  libelle=\"Maintenir pour supprimer\"\n  libelleFait=\"Supprimé\"\n  ton=\"danger\"\n  [(fait)]=\"supprime\"\n  (confirme)=\"supprimer()\"\n/>",
+  "api": [
+    {
+      "nom": "libelle / libelleFait",
+      "type": "input.required<string>() / input<string>()",
+      "defaut": "— / 'C’est fait'",
+      "role": "Texte du bouton, avant et après la confirmation."
+    },
+    {
+      "nom": "aide",
+      "type": "input<string>()",
+      "defaut": "'Maintenez le bouton pour confirmer.'",
+      "role": "Consigne lue par les lecteurs d’écran."
+    },
+    {
+      "nom": "duree",
+      "type": "input<number>()",
+      "defaut": "1400",
+      "role": "Durée d’appui, en millisecondes."
+    },
+    {
+      "nom": "ton",
+      "type": "input<'action' | 'danger'>()",
+      "defaut": "'action'",
+      "role": "Couleur du remplissage."
+    },
+    {
+      "nom": "fait",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Vrai une fois l’action confirmée ; remettez-le à faux pour réarmer. Liaison `[(fait)]`."
+    },
+    {
+      "nom": "inactif",
+      "type": "input<boolean>()",
+      "defaut": "false",
+      "role": "Désactive le bouton."
+    },
+    {
+      "nom": "confirme",
+      "type": "output<void>()",
+      "defaut": "—",
+      "role": "Émis quand le bouton est plein."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

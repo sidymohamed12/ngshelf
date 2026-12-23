@@ -1,0 +1,141 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.bma {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.bma__bouton {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  min-height: 3.75rem;
+  padding: 0;
+  overflow: clip;
+  border: 0;
+  border-radius: calc(var(--ngs-radius, 10px) * 1.4);
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  color: inherit;
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: calc(1.75 / 1.125);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+}
+.bma__bouton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.bma__bouton:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 4px;
+}
+/* Les deux textes dans la même cellule : la largeur ne bouge pas quand ils s'échangent. */
+.bma__textes {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 3.75rem;
+  padding: 0.75rem 2rem;
+}
+.bma__avant,
+.bma__reserve,
+.bma__apres {
+  grid-area: 1 / 1;
+}
+.bma__reserve {
+  visibility: hidden;
+  padding-inline: 1rem;
+}
+.bma__plein {
+  position: absolute;
+  inset: 0;
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  clip-path: inset(0 100% 0 0);
+}
+.bma__bouton[data-ton='danger'] .bma__plein {
+  background: var(--ngs-color-danger, #b42318);
+  color: var(--ngs-color-surface, #ffffff);
+}
+.bma__bouton[data-fait] .bma__avant--plein {
+  opacity: 0;
+  transform: translateY(-1.5rem);
+}
+.bma__apres {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+.bma__bouton[data-fait] .bma__apres {
+  opacity: 1;
+  transform: none;
+}
+.bma__coche {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.bma__trait {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.bma__bouton[data-fait] .bma__trait {
+  stroke-dashoffset: 0;
+}
+.bma__goutte {
+  position: absolute;
+  top: calc(50% - 0.3rem);
+  left: calc(50% - 0.3rem);
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--ngs-color-action, #0b0b0c);
+  opacity: 0;
+  pointer-events: none;
+}
+.bma__goutte[data-ton='danger'] {
+  background: var(--ngs-color-danger, #b42318);
+}
+.bma__cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bma__avant--plein,
+  .bma__apres {
+    transition:
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 200ms;
+  }
+  .bma__trait {
+    transition: stroke-dashoffset 380ms 160ms ease-out;
+  }
+}
+:host-context(.ngs-sans-animation) :is(.bma__avant--plein, .bma__apres, .bma__trait) {
+  transition: none;
+}
