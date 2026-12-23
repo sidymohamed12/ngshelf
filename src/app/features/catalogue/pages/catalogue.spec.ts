@@ -100,7 +100,7 @@ describe('page catalogue', () => {
     await stabiliser();
     expect(url()).toBe('/catalogue?type=carte');
     expect(history.length).toBe(avant);
-    expect(slugs()).toEqual(['carte-sejour']);
+    expect(slugs()).toEqual(['carte-gratter', 'carte-sejour']);
     cocher('input[name="famille"][value="composant"]');
     await stabiliser();
     expect(url()).toBe('/catalogue?c=composants&type=carte');
@@ -142,6 +142,7 @@ describe('page catalogue', () => {
     expect(slugs()).toEqual([
       'bouton-maintenir',
       'calendrier',
+      'carte-gratter',
       'carte-sejour',
       'champ-email',
       'code-verification',
@@ -163,7 +164,6 @@ describe('page catalogue', () => {
       'nav-mobile-ligne',
       'nav-mobile-etiree',
       'nav-mobile-point',
-      'nav-mobile-capsule',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });

@@ -1,0 +1,41 @@
+<div class="mx-auto grid w-full max-w-[26rem] justify-items-center gap-3">
+  <div
+    #carte
+    class="relative w-full rounded-[calc(var(--ngs-radius)*1.8)] bg-ngs-surface-alt"
+    (pointerdown)="commencer($event)"
+    (pointermove)="gratter($event)"
+    (pointerup)="finir()"
+    (pointercancel)="finir()"
+    (pointerleave)="finir()"
+  >
+    <div
+      #contenu
+      class="grid min-h-52 place-items-center p-6 text-center outline-none"
+      tabindex="-1"
+      [attr.inert]="grattee() ? null : ''"
+      [attr.aria-hidden]="grattee() ? null : 'true'"
+    >
+      <ng-content />
+    </div>
+    <canvas
+      #pellicule
+      class="absolute inset-0 size-full cursor-crosshair touch-none rounded-[inherit] bg-ngs-border data-otee:pointer-events-none data-otee:opacity-0 data-peinte:bg-transparent"
+      aria-hidden="true"
+      [attr.data-peinte]="peinte() ? '' : null"
+      [attr.data-otee]="grattee() ? '' : null"
+    ></canvas>
+    <canvas
+      #copeaux
+      class="pointer-events-none absolute inset-x-0 top-0 z-1 h-[calc(100%+5rem)] w-full"
+      aria-hidden="true"
+    ></canvas>
+  </div>
+  <button
+    type="button"
+    class="min-h-11 cursor-pointer rounded-ngs border-0 bg-transparent px-4 text-base font-medium text-ngs-text underline decoration-ngs-border underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ngs-action data-otee:invisible"
+    [attr.data-otee]="grattee() ? '' : null"
+    (click)="decouvrir()"
+  >
+    {{ libelleBouton() }}
+  </button>
+</div>
