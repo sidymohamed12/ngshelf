@@ -36,24 +36,25 @@ export const PIECES_HERO = {
 /**
  * Pièces de la planche de l'accueil, dans l'ordre d'affichage : la même grille uniforme que le catalogue
  * (ADR 0026). Douze, pour que la dernière rangée soit pleine à 1, 2, 3 et 4 colonnes. Le contenu vient du registre.
+ * Les blocs d'abord (neuf), puis trois composants : ceux que cite la phrase d'aide (basculer, choisir une date, glisser).
  */
 export const SLUGS_PLANCHE: readonly string[] = [
+  'galerie-dome',
+  'media-vers-detail',
+  'titre-geant-logos',
+  'carrousel-temoignages',
+  'mur-images',
+  'galerie-accordeon',
+  'galerie-roue',
+  'hero-grille-defilante',
+  'questions-frequentes',
   'calendrier',
   'interrupteur',
-  'carte-sejour',
   'curseur',
-  'sidebar-flottante',
-  'nav-mobile-repliable',
-  'questions-frequentes',
-  'champ-email',
-  'galerie-dome',
-  'navbar-pilule',
-  'galerie-accordeon',
-  'carrousel-temoignages',
 ];
 
 /** Ressources montrées dans le panneau de chaque famille (les templates ont leur propre vue). */
 export const SLUGS_FAMILLES = {
   composant: ['interrupteur', 'curseur'],
-  bloc: ['questions-frequentes'],
+  bloc: ['galerie-accordeon', 'questions-frequentes'],
 } as const;
