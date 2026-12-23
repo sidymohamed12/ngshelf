@@ -67,17 +67,27 @@
   >
     <div #fond class="bsu__fond">
       @for (fiche of courantes(); track fiche.rang) {
-        <svg class="bsu__geant" [attr.viewBox]="fiche.cadre" aria-hidden="true">
-          @for (point of fiche.points; track $index) {
-            <circle
-              class="bsu__point"
-              [attr.cx]="point.x"
-              [attr.cy]="point.y"
-              r="0.42"
-              [attr.data-vif]="point.vif ? '' : null"
-            />
-          }
-        </svg>
+        @if (fiche.image) {
+          <img
+            class="bsu__geant bsu__geant--photo"
+            data-photo
+            [src]="fiche.image"
+            alt=""
+            draggable="false"
+          />
+        } @else {
+          <svg class="bsu__geant" [attr.viewBox]="fiche.cadre" aria-hidden="true">
+            @for (point of fiche.points; track $index) {
+              <circle
+                class="bsu__point"
+                [attr.cx]="point.x"
+                [attr.cy]="point.y"
+                r="0.42"
+                [attr.data-vif]="point.vif ? '' : null"
+              />
+            }
+          </svg>
+        }
         <div class="bsu__propos">
           <h2 class="bsu__sujet" [id]="id + '-sujet'" data-ligne>{{ fiche.sujet }}</h2>
           <p class="bsu__presentation" data-ligne>{{ fiche.texte }}</p>
@@ -153,19 +163,31 @@
     <span>{{ evenement() }}</span>
     <span>{{ fiche.numero }}</span>
   </span>
-  <span class="bsu__motif" aria-hidden="true">
-    <svg class="bsu__dessin" [attr.viewBox]="fiche.cadre">
-      @for (point of fiche.points; track $index) {
-        <circle
-          class="bsu__point"
-          [attr.cx]="point.x"
-          [attr.cy]="point.y"
-          r="0.42"
-          [attr.data-vif]="point.vif ? '' : null"
-        />
-      }
-    </svg>
-  </span>
+  @if (fiche.image) {
+    <span class="bsu__photo"
+      ><img
+        class="bsu__portrait"
+        data-photo
+        [src]="fiche.image"
+        alt=""
+        decoding="async"
+        draggable="false"
+    /></span>
+  } @else if (fiche.points.length) {
+    <span class="bsu__motif" aria-hidden="true">
+      <svg class="bsu__dessin" [attr.viewBox]="fiche.cadre">
+        @for (point of fiche.points; track $index) {
+          <circle
+            class="bsu__point"
+            [attr.cx]="point.x"
+            [attr.cy]="point.y"
+            r="0.42"
+            [attr.data-vif]="point.vif ? '' : null"
+          />
+        }
+      </svg>
+    </span>
+  }
   @if (fiche.etiquette) {
     <span class="bsu__etiquette">{{ fiche.etiquette }}</span>
   }

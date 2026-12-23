@@ -197,6 +197,22 @@
 .bsu__point[data-vif] {
   fill: var(--teinte);
 }
+/* La photo prend toute la hauteur que le texte laisse libre. */
+.bsu__photo {
+  display: block;
+  flex: 1 1 0;
+  min-height: 0;
+  margin-block: 0.8em 1em;
+  overflow: hidden;
+  border-radius: 0.3em;
+}
+.bsu__portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
 .bsu__etiquette {
   font-size: 0.8em;
   opacity: 0.75;
@@ -215,6 +231,7 @@
 }
 .bsu__bas {
   margin-top: auto;
+  padding-top: 0.6em;
   font-size: 0.8em;
   opacity: 0.75;
 }
@@ -251,6 +268,15 @@
   overflow: visible;
   color: color-mix(in srgb, var(--ngs-color-text, #0b0b0c) 13%, transparent);
   transform: translate(-50%, -50%);
+}
+/* Photo ouverte : la même en très grand, imprimée en points comme les pictogrammes. */
+.bsu__geant--photo {
+  object-fit: cover;
+  object-position: 50% 25%;
+  opacity: 0.45;
+  filter: grayscale(1);
+  mask-image: radial-gradient(circle, #000 44%, transparent 46%);
+  mask-size: clamp(0.75rem, 1.5vw, 1.75rem) clamp(0.75rem, 1.5vw, 1.75rem);
 }
 .bsu__propos {
   position: absolute;
@@ -366,6 +392,14 @@
     left: 50%;
     width: 92vw;
     height: 60svh;
+  }
+  /* La trame s'arrête au-dessus du texte. */
+  .bsu__geant--photo {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(6.5svh + var(--l) * 1.52);
+    transform: none;
   }
   .bsu__vol {
     left: calc(50% - var(--l) / 2);

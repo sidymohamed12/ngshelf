@@ -1,5 +1,5 @@
 {
-  "usage": "<ngs-badges-suspendus\n  titre=\"Huit voix, une seule journée.\"\n  evenement=\"Rencontres du fleuve\"\n  couleur=\"#3157ff\"\n  couleurTexte=\"#ffffff\"\n  [badges]=\"[\n    {\n      nom: 'Mariama Ba',\n      role: 'Responsable qualité',\n      sujet: 'Tests',\n      texte: 'Écrire des tests qui protègent vraiment.',\n      precision: 'À 14 h, salle Fleuve',\n      motif: ['......@', '#....#.', '.#..#..', '..##...'],\n    },\n  ]\"\n/>",
+  "usage": "<ngs-badges-suspendus\n  titre=\"Huit voix, une seule journée.\"\n  evenement=\"Rencontres du fleuve\"\n  couleur=\"#3157ff\"\n  couleurTexte=\"#ffffff\"\n  visuel=\"photo\"\n  [badges]=\"[\n    {\n      nom: 'Mariama Ba',\n      role: 'Responsable qualité',\n      sujet: 'Tests',\n      texte: 'Écrire des tests qui protègent vraiment.',\n      precision: 'À 14 h, salle Fleuve',\n      photo: '/images/mariama.webp',\n      motif: ['......@', '#....#.', '.#..#..', '..##...'],\n    },\n  ]\"\n/>",
   "api": [
     {
       "nom": "titre / niveauTitre",
@@ -23,7 +23,13 @@
       "nom": "badges",
       "type": "input.required<readonly BadgeSuspendu[]>()",
       "defaut": "—",
-      "role": "Badges `{ nom, role, sujet, texte, precision?, etiquette?, motif }`. Le motif dessine le pictogramme, une chaîne par ligne : `#` pour un point, `@` pour un point de la couleur du cordon."
+      "role": "Badges `{ nom, role, sujet, texte, precision?, etiquette?, motif?, photo? }`. Le motif dessine le pictogramme, une chaîne par ligne : `#` pour un point, `@` pour un point de la couleur du cordon. La photo est l’adresse d’un portrait."
+    },
+    {
+      "nom": "visuel",
+      "type": "input<'motif' | 'photo'>()",
+      "defaut": "'motif'",
+      "role": "Image des badges : pictogramme en points ou photo. Un badge qui n’a pas l’image demandée montre l’autre."
     },
     {
       "nom": "ouvert",

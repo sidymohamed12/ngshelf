@@ -70,7 +70,9 @@ export interface BadgeSuspendu {
   /** Petite ligne au-dessus du nom, par exemple « Atelier ». */
   readonly etiquette?: string;
   /** Pictogramme en points, une chaîne par ligne : `#` point plein, `@` point de la couleur du cordon. */
-  readonly motif: readonly string[];
+  readonly motif?: readonly string[];
+  /** Adresse de la photo ; format portrait, visage dans la moitié haute. */
+  readonly photo?: string;
 }
 
 interface Point {
@@ -113,6 +115,11 @@ function lirePoints(motif: readonly string[]): readonly Point[] {
   );
 }
 
+function cadrer(motif: readonly string[]): string {
+  const largeur = Math.max(1, ...motif.map((ligne) => ligne.length));
+  return `-0.5 -0.5 ${largeur} ${Math.max(1, motif.length)}`;
+}
+
 function creerPendule(fil: HTMLElement, carte: HTMLElement, pulsation: number): Pendule {
   return { fil, carte, pulsation, angle: 0, vitesse: 0, angleCarte: 0, vitesseCarte: 0 };
 }
@@ -138,6 +145,8 @@ export class BadgesSuspendusComponent {
   /** Nom de l'événement, imprimé sur les cordons et en tête des badges. */
   readonly evenement = input.required<string>();
   readonly badges = input.required<readonly BadgeSuspendu[]>();
+  /** Image des badges : `motif` ou `photo`. Un badge qui n'a pas l'image demandée montre l'autre. */
+  readonly visuel = input<'motif' | 'photo'>('motif');
   /** Rang du badge ouvert en grand, -1 pour aucun. Liaison bidirectionnelle `[(ouvert)]`. */
   readonly ouvert = model(-1);
   /** Couleur du cordon et des points `@` ; vide : couleur d'action du design. */
@@ -167,11 +176,12 @@ export class BadgesSuspendusComponent {
   protected readonly fiches = computed(() =>
     this.badges().map((badge, rang) => ({
       ...badge,
+      image: (this.visuel() === 'photo' || !badge.motif?.length) && badge.photo,
       rang,
       numero: String(rang + 1).padStart(2, '0'),
       decalage: DECALAGES[rang % DECALAGES.length] ?? 0,
-      points: lirePoints(badge.motif),
-      cadre: `-0.5 -0.5 ${Math.max(1, ...badge.motif.map((ligne) => ligne.length))} ${Math.max(1, badge.motif.length)}`,
+      points: lirePoints(badge.motif ?? []),
+      cadre: cadrer(badge.motif ?? []),
     })),
   );
   /** Zéro ou une fiche : une boucle, pour que chaque badge ouvert ait ses propres éléments. */
@@ -708,6 +718,14 @@ export class BadgesSuspendusComponent {
         false,
       );
     });
+    fond.querySelectorAll('[data-photo]').forEach((photo) => {
+      void this.#animer(
+        photo,
+        [{ opacity: 0, scale: 1.25 }, { scale: 1 }],
+        { duration: 900, delay: delai, easing: COURBE_VOL, fill: 'backwards' },
+        false,
+      );
+    });
     fond.querySelectorAll('circle').forEach((point, i) => {
       void this.#animer(
         point,
@@ -723,9 +741,18 @@ export class BadgesSuspendusComponent {
     });
   }
 
-  /** Points du pictogramme : dispersés autour de leur place, ils y reviennent chacun à son heure. */
+  /** Points du pictogramme : dispersés autour de leur place, ils y reviennent chacun à son heure ; photo : elle recule. */
   #rassembler(carte: HTMLElement | undefined, force: number, delai = 0): void {
     if (!this.#permis) return;
+    const photo = carte?.querySelector('[data-photo]');
+    if (photo) {
+      void this.#animer(
+        photo,
+        [{ transform: `scale(${1 + force * 0.4})` }, { transform: 'none' }],
+        { duration: 900, delay: delai, easing: COURBE_VOL, fill: 'backwards' },
+        false,
+      );
+    }
     carte?.querySelectorAll('circle').forEach((point, i) => {
       const angle = i * DISPERSION * Math.PI * 2;
       const rayon = (2 + ((i * DISPERSION * 7) % 1) * 4) * force;

@@ -14,9 +14,9 @@
     "intervenants",
     "événement",
     "badge",
+    "photo",
     "défilement",
     "pendule",
-    "physique",
     "fiche"
   ],
   "contratTokens": 1,
@@ -28,6 +28,28 @@
     "technique": "pendules doubles amortis à pas fixe en requestAnimationFrame, arrêtés au repos ; section épinglée en position: sticky ; fiche en <dialog> et Web Animations API, aucune bibliothèque d'animation"
   },
   "parametres": [
+    {
+      "nom": "visuel",
+      "genre": "choix",
+      "libelle": {
+        "fr": "Image des badges"
+      },
+      "options": [
+        {
+          "valeur": "motif",
+          "libelle": {
+            "fr": "Pictogrammes"
+          }
+        },
+        {
+          "valeur": "photo",
+          "libelle": {
+            "fr": "Photos"
+          }
+        }
+      ],
+      "defaut": "motif"
+    },
     {
       "nom": "pilotage",
       "genre": "choix",

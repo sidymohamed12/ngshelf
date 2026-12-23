@@ -116,6 +116,25 @@ describe('BadgesSuspendusComponent', () => {
     expect(cartes()[0]?.querySelector('svg')?.getAttribute('viewBox')).toBe('-0.5 -0.5 3 2');
   });
 
+  it('montre la photo à la place du motif sur demande, et l’autre image quand elle manque', async () => {
+    const badges = [
+      { ...badge('Awa Sy', 'Tests'), photo: 'awa.webp' },
+      badge('Omar Ba', 'Données'),
+      { ...badge('Khady Fall', 'Web'), motif: undefined, photo: 'khady.webp' },
+    ];
+    await monter({ badges });
+    const images = (): (string | null | undefined)[] =>
+      cartes().map((carte) => carte.querySelector('img')?.getAttribute('src'));
+    expect(images()).toEqual([undefined, undefined, 'khady.webp']);
+    fixture.componentRef.setInput('visuel', 'photo');
+    await fixture.whenStable();
+    expect(images()).toEqual(['awa.webp', undefined, 'khady.webp']);
+    expect(cartes()[1]?.querySelectorAll('circle')).toHaveLength(3);
+    cartes()[0]?.click();
+    await fixture.whenStable();
+    expect(dialogue().querySelectorAll('img')).toHaveLength(2);
+  });
+
   it('ouvre la fiche au clic, bloque la page, puis rend le focus au badge', async () => {
     await monter();
     cartes()[1]?.click();

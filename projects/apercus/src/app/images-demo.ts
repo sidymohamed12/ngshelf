@@ -39,7 +39,8 @@ export type CleImages =
   | 'texte-revele-cartes'
   | 'image-fendue-cartes'
   | 'trainee-images'
-  | 'equipe-noms-ouverts';
+  | 'equipe-noms-ouverts'
+  | 'badges-suspendus';
 
 const PHOTO = (numero: number): string => `Photographie de démonstration ${numero}`;
 
@@ -65,11 +66,23 @@ const PORTRAITS_UNSPLASH: readonly string[] = [
   '1580489944761-15a19d654956',
   '1472099645785-5658abf4ff4e',
   '1494790108377-be9c29b29330',
-  '1531427186611-ecfd6d936c79',
+  '1544005313-94ddf0286df2',
 ];
 
-function portraitsExternes(): readonly ImageDemo[] {
-  return PORTRAITS_UNSPLASH.map((photo) => ({
+/** Ordre : Awa, Cheikh, Fatou, Ibrahima, Mariama, Ousmane, Khady, Moussa (même ordre que la démo). */
+const PORTRAITS_BADGES: readonly string[] = [
+  '1494790108377-be9c29b29330',
+  '1500648767791-00dcc994a43e',
+  '1580489944761-15a19d654956',
+  '1506794778202-cad84cf45f1d',
+  '1438761681033-6461ffad8d80',
+  '1507003211169-0a1dd7228f2d',
+  '1544005313-94ddf0286df2',
+  '1472099645785-5658abf4ff4e',
+];
+
+function portraitsExternes(photos: readonly string[]): readonly ImageDemo[] {
+  return photos.map((photo) => ({
     src: `https://images.unsplash.com/photo-${photo}?q=80&w=600&h=800&auto=format&fit=crop&crop=faces`,
     alt: "Portrait d'illustration (photo libre de droits, personnage fictif)",
   }));
@@ -130,8 +143,9 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
     picsum(1018, 1000, 800),
   ]),
   // Portraits illustrés et fictifs, créés pour NgShelf : jamais d'hôte tiers, quel que soit l'interrupteur.
-  'carrousel-temoignages': portraitsExternes(),
-  'equipe-noms-ouverts': portraitsExternes(),
+  'carrousel-temoignages': portraitsExternes(PORTRAITS_UNSPLASH),
+  'equipe-noms-ouverts': portraitsExternes(PORTRAITS_UNSPLASH),
+  'badges-suspendus': portraitsExternes(PORTRAITS_BADGES),
 };
 
 const ILLUSTRATIONS: Readonly<Record<string, string>> = {
@@ -199,6 +213,7 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'galerie-incurvee': locales(HUIT),
   'carrousel-temoignages': portraitsLocaux(),
   'equipe-noms-ouverts': portraitsLocaux(),
+  'badges-suspendus': [...portraitsLocaux(), ...portraitsLocaux()].slice(0, 8),
 };
 
 /** Images de la scène `cle` : externes tant que le retour au local n'est pas fait. */

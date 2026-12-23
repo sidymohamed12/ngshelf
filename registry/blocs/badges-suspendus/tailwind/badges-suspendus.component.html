@@ -93,21 +93,31 @@
   >
     <div #fond class="absolute inset-0 bg-ngs-surface-alt">
       @for (fiche of courantes(); track fiche.rang) {
-        <svg
-          class="absolute top-1/2 left-[65%] h-[82svh] w-[min(58vw,118svh)] [transform:translate(-50%,-50%)] overflow-visible text-ngs-text/13 max-[52rem]:top-[32%] max-[52rem]:left-1/2 max-[52rem]:h-[60svh] max-[52rem]:w-[92vw]"
-          [attr.viewBox]="fiche.cadre"
-          aria-hidden="true"
-        >
-          @for (point of fiche.points; track $index) {
-            <circle
-              class="origin-center fill-current [transform-box:fill-box] data-vif:fill-(--teinte)"
-              [attr.cx]="point.x"
-              [attr.cy]="point.y"
-              r="0.42"
-              [attr.data-vif]="point.vif ? '' : null"
-            />
-          }
-        </svg>
+        @if (fiche.image) {
+          <img
+            class="absolute top-1/2 left-[65%] h-[82svh] w-[min(58vw,118svh)] [transform:translate(-50%,-50%)] [mask-image:radial-gradient(circle,#000_44%,transparent_46%)] [mask-size:clamp(.75rem,1.5vw,1.75rem)_clamp(.75rem,1.5vw,1.75rem)] object-cover object-[50%_25%] opacity-45 grayscale max-[52rem]:top-0 max-[52rem]:left-0 max-[52rem]:h-[calc(6.5svh+var(--l)*1.52)] max-[52rem]:w-full max-[52rem]:[transform:none]"
+            data-photo
+            [src]="fiche.image"
+            alt=""
+            draggable="false"
+          />
+        } @else {
+          <svg
+            class="absolute top-1/2 left-[65%] h-[82svh] w-[min(58vw,118svh)] [transform:translate(-50%,-50%)] overflow-visible text-ngs-text/13 max-[52rem]:top-[32%] max-[52rem]:left-1/2 max-[52rem]:h-[60svh] max-[52rem]:w-[92vw]"
+            [attr.viewBox]="fiche.cadre"
+            aria-hidden="true"
+          >
+            @for (point of fiche.points; track $index) {
+              <circle
+                class="origin-center fill-current [transform-box:fill-box] data-vif:fill-(--teinte)"
+                [attr.cx]="point.x"
+                [attr.cy]="point.y"
+                r="0.42"
+                [attr.data-vif]="point.vif ? '' : null"
+              />
+            }
+          </svg>
+        }
         <div
           class="absolute top-1/2 left-[5vw] w-[min(32rem,24vw)] [transform:translateY(-50%)] max-[52rem]:top-[calc(8svh+var(--l)*1.52)] max-[52rem]:right-[5vw] max-[52rem]:bottom-22 max-[52rem]:w-auto max-[52rem]:[transform:none] max-[52rem]:overflow-y-auto"
         >
@@ -225,22 +235,34 @@
     <span>{{ evenement() }}</span>
     <span>{{ fiche.numero }}</span>
   </span>
-  <span
-    class="mt-[.8em] mb-[1em] block rounded-[.3em] bg-[radial-gradient(circle,color-mix(in_srgb,currentColor_26%,transparent)_.075em,transparent_.095em)] bg-size-[.36em_.36em] p-[.7em]"
-    aria-hidden="true"
-  >
-    <svg class="block h-[6.6em] w-full overflow-visible" [attr.viewBox]="fiche.cadre">
-      @for (point of fiche.points; track $index) {
-        <circle
-          class="origin-center fill-current [transform-box:fill-box] data-vif:fill-(--teinte)"
-          [attr.cx]="point.x"
-          [attr.cy]="point.y"
-          r="0.42"
-          [attr.data-vif]="point.vif ? '' : null"
-        />
-      }
-    </svg>
-  </span>
+  @if (fiche.image) {
+    <span class="mt-[.8em] mb-[1em] block min-h-0 flex-[1_1_0] overflow-hidden rounded-[.3em]"
+      ><img
+        class="block size-full object-cover object-[50%_25%]"
+        data-photo
+        [src]="fiche.image"
+        alt=""
+        decoding="async"
+        draggable="false"
+    /></span>
+  } @else if (fiche.points.length) {
+    <span
+      class="mt-[.8em] mb-[1em] block rounded-[.3em] bg-[radial-gradient(circle,color-mix(in_srgb,currentColor_26%,transparent)_.075em,transparent_.095em)] bg-size-[.36em_.36em] p-[.7em]"
+      aria-hidden="true"
+    >
+      <svg class="block h-[6.6em] w-full overflow-visible" [attr.viewBox]="fiche.cadre">
+        @for (point of fiche.points; track $index) {
+          <circle
+            class="origin-center fill-current [transform-box:fill-box] data-vif:fill-(--teinte)"
+            [attr.cx]="point.x"
+            [attr.cy]="point.y"
+            r="0.42"
+            [attr.data-vif]="point.vif ? '' : null"
+          />
+        }
+      </svg>
+    </span>
+  }
   @if (fiche.etiquette) {
     <span class="text-[.8em] opacity-75">{{ fiche.etiquette }}</span>
   }
@@ -248,5 +270,5 @@
     fiche.nom
   }}</span>
   <span class="mt-[.45em] text-[.9em]">{{ fiche.role }}</span>
-  <span class="mt-auto text-[.8em] opacity-75">{{ fiche.sujet }}</span>
+  <span class="mt-auto pt-[.6em] text-[.8em] opacity-75">{{ fiche.sujet }}</span>
 </ng-template>

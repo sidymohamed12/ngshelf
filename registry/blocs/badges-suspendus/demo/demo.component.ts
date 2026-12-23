@@ -1,9 +1,10 @@
 import { Component, computed, inject } from '@angular/core';
 import { ApercuService } from '@apercus/apercu.service';
+import { imagesDemo } from '@apercus/images-demo';
 import { creerProgressionAuto } from '@apercus/progression-auto';
 import { BadgeSuspendu, BadgesSuspendusComponent } from '../badges-suspendus.component';
 
-const BADGES: readonly BadgeSuspendu[] = [
+const PERSONNES: readonly BadgeSuspendu[] = [
   {
     nom: 'Awa Ndiaye',
     role: 'Ingénieure web, Studio Baobab',
@@ -164,6 +165,12 @@ const BADGES: readonly BadgeSuspendu[] = [
   },
 ];
 
+/** Même ordre que les portraits de démonstration. */
+const BADGES: readonly BadgeSuspendu[] = PERSONNES.map((personne, i) => ({
+  ...personne,
+  photo: imagesDemo('badges-suspendus')[i]?.src,
+}));
+
 /**
  * Scène de l'aperçu : une journée d'ateliers fictive. Dans une case que le visiteur n'a pas activée, la rangée
  * va et vient d'elle-même (non livré) ; activée, la page défile pour de vrai.
@@ -181,6 +188,7 @@ const BADGES: readonly BadgeSuspendu[] = [
         couleur="#3157ff"
         couleurTexte="#ffffff"
         [badges]="badges"
+        [visuel]="visuel()"
         [cordon]="contexte.nombre('cordon', 100)"
         [balancement]="contexte.nombre('balancement', 100)"
         [pilotage]="pilotage()"
@@ -196,6 +204,9 @@ export class DemoComponent {
   readonly #auto = creerProgressionAuto();
   /** Case de la planche que le visiteur n'a pas activée : boucle automatique ; activée : vrai défilement. */
   readonly #enBoucle = computed(() => this.contexte.vignette() && !this.contexte.manipulation());
+  protected readonly visuel = computed(() =>
+    this.contexte.choix<'motif' | 'photo'>('visuel', ['motif', 'photo'], 'motif'),
+  );
   protected readonly pilotage = computed(() =>
     this.#enBoucle()
       ? ('manuel' as const)
