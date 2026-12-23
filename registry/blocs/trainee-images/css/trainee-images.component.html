@@ -1,0 +1,31 @@
+<section
+  #racine
+  class="tri"
+  [attr.aria-labelledby]="id"
+  [style.--ngs-taille]="taille() / 100"
+  (pointermove)="suivre($event)"
+>
+  <div #calque class="tri__calque" aria-hidden="true">
+    @for (src of images(); track $index) {
+      <img class="tri__image" [src]="src" alt="" decoding="async" draggable="false" />
+    }
+  </div>
+  @if (niveauTitre() === 1) {
+    <h1 class="tri__titre" [id]="id">{{ titre() }}</h1>
+  } @else {
+    <h2 class="tri__titre" [id]="id">{{ titre() }}</h2>
+  }
+  <div class="tri__pied">
+    @if (texte()) {
+      <p class="tri__texte">{{ texte() }}</p>
+    }
+    <div class="tri__actions">
+      @if (action()) {
+        <a class="tri__action" [routerLink]="routeAction()">{{ action() }}</a>
+      }
+      @if (lien()) {
+        <a class="tri__lien" [routerLink]="routeLien()">{{ lien() }}</a>
+      }
+    </div>
+  </div>
+</section>

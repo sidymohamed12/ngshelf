@@ -1,0 +1,59 @@
+<section
+  #racine
+  class="relative isolate flex min-h-[max(34rem,86svh)] w-full touch-pan-y flex-col justify-between gap-[clamp(3rem,8cqi,7rem)] overflow-hidden bg-ngs-surface px-[clamp(1.25rem,5cqi,5rem)] py-[clamp(2.5rem,6cqi,5.5rem)] text-ngs-text"
+  [attr.aria-labelledby]="id"
+  [style.--ngs-taille]="taille() / 100"
+  (pointermove)="suivre($event)"
+>
+  <div #calque class="pointer-events-none absolute inset-0 -z-1" aria-hidden="true">
+    @for (src of images(); track $index) {
+      <img
+        class="absolute top-0 left-0 aspect-[4/5] w-[calc(clamp(7.5rem,17cqi,17rem)*var(--ngs-taille))] rounded-[calc(var(--ngs-radius)*1.4)] object-cover opacity-0 will-change-transform select-none"
+        [src]="src"
+        alt=""
+        decoding="async"
+        draggable="false"
+      />
+    }
+  </div>
+  @if (niveauTitre() === 1) {
+    <h1
+      class="pointer-events-none m-0 max-w-[11ch] text-[clamp(3rem,1rem+10.5cqi,12.5rem)] leading-[.9] font-[680] tracking-[-.04em] text-balance"
+      [id]="id"
+    >
+      {{ titre() }}
+    </h1>
+  } @else {
+    <h2
+      class="pointer-events-none m-0 max-w-[11ch] text-[clamp(3rem,1rem+10.5cqi,12.5rem)] leading-[.9] font-[680] tracking-[-.04em] text-balance"
+      [id]="id"
+    >
+      {{ titre() }}
+    </h2>
+  }
+  <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
+    @if (texte()) {
+      <p
+        class="m-0 max-w-[36ch] rounded-[calc(var(--ngs-radius)*.4)] bg-ngs-surface shadow-[0_0_0_.5rem_var(--color-ngs-surface)] text-[clamp(1.05rem,.9rem+.5cqi,1.4rem)] leading-normal"
+      >
+        {{ texte() }}
+      </p>
+    }
+    <div class="flex flex-wrap items-center gap-ngs-6">
+      @if (action()) {
+        <a
+          class="inline-flex min-h-14 items-center justify-center rounded-ngs bg-ngs-action px-ngs-8 text-lg font-semibold text-ngs-on-action no-underline active:scale-[.985] motion-safe:transition-[translate,scale] motion-safe:duration-(--ngs-duration) hover:-translate-y-px in-[.ngs-sans-animation]:transition-none! focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ngs-action"
+          [routerLink]="routeAction()"
+          >{{ action() }}</a
+        >
+      }
+      @if (lien()) {
+        <a
+          class="inline-flex min-h-11 items-center rounded-[calc(var(--ngs-radius)*.4)] bg-ngs-surface shadow-[0_0_0_.5rem_var(--color-ngs-surface)] font-semibold text-ngs-text underline decoration-1 underline-offset-[.3em] hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ngs-action"
+          [routerLink]="routeLien()"
+          >{{ lien() }}</a
+        >
+      }
+    </div>
+  </div>
+</section>
