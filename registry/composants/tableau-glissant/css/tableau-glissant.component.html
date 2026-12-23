@@ -1,0 +1,40 @@
+<div class="tgl" role="region" tabindex="0" [attr.aria-label]="legende()">
+  <table class="tgl__tableau">
+    <caption class="tgl__legende">
+      {{
+        legende()
+      }}
+    </caption>
+    <thead>
+      <tr>
+        @for (colonne of colonnes(); track colonne.cle) {
+          <th scope="col" class="tgl__entete" [attr.aria-sort]="sens(colonne.cle)">
+            <button
+              type="button"
+              class="tgl__bouton"
+              [attr.data-nombre]="colonne.nombre ? '' : null"
+              [attr.data-sens]="sens(colonne.cle)"
+              (click)="trier(colonne)"
+            >
+              {{ colonne.libelle }}
+              <svg class="tgl__fleche" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M6 13l6 6 6-6" />
+              </svg>
+            </button>
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (rangee of triees(); track rangee.cle) {
+        <tr #rang class="tgl__rang">
+          @for (colonne of colonnes(); track colonne.cle) {
+            <td class="tgl__cellule" [attr.data-nombre]="colonne.nombre ? '' : null">
+              {{ ecrire(rangee.ligne, colonne) }}
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
