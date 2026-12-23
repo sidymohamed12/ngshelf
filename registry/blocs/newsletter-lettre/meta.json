@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "slug": "newsletter-lettre",
+  "categorie": "bloc",
+  "type": "newsletter",
+  "titre": {
+    "fr": "Newsletter en lettre"
+  },
+  "description": {
+    "fr": "Le formulaire est écrit sur une lettre : à l'inscription, elle se plie, glisse dans son enveloppe, qui se ferme, se retourne et reçoit son timbre."
+  },
+  "tags": ["newsletter", "inscription", "lettre", "enveloppe", "timbre", "courriel"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La lettre se plie en deux et glisse dans l'enveloppe ; le rabat se ferme, l'enveloppe se retourne sur l'adresse saisie et le timbre s'y pose."
+    },
+    "moments": ["changement"],
+    "technique": "transformations 3D enchaînées par délais de transition CSS, sans bibliothèque"
+  },
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

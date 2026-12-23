@@ -1,0 +1,64 @@
+<section class="nle" [class.ngs-sans-animation]="!animations()" [attr.aria-labelledby]="id">
+  <div class="nle__grille">
+    <div class="nle__propos">
+      @if (niveauTitre() === 1) {
+        <h1 class="nle__titre" [id]="id">{{ titre() }}</h1>
+      } @else {
+        <h2 class="nle__titre" [id]="id">{{ titre() }}</h2>
+      }
+      @if (texte()) {
+        <p class="nle__texte">{{ texte() }}</p>
+      }
+    </div>
+    <div class="nle__scene">
+      <div class="nle__envoi" [attr.data-postee]="adresse() ? '' : null">
+        <form
+          class="nle__lettre"
+          novalidate
+          [attr.inert]="adresse() ? '' : null"
+          (submit)="poster($event)"
+        >
+          <div class="nle__haut">
+            <p class="nle__apercu">{{ apercu() }}</p>
+          </div>
+          <div class="nle__bas">
+            <label class="nle__libelle" [attr.for]="id + '-champ'">{{ libelle() }}</label>
+            <input
+              #champ
+              class="nle__champ"
+              type="email"
+              autocomplete="email"
+              [id]="id + '-champ'"
+              [placeholder]="exemple()"
+              [attr.aria-invalid]="erreur() ? 'true' : null"
+              [attr.aria-describedby]="id + '-erreur'"
+              (input)="erreur.set('')"
+            />
+            <p class="nle__erreur" role="alert" [id]="id + '-erreur'">{{ erreur() }}</p>
+            <button type="submit" class="nle__action">{{ action() }}</button>
+          </div>
+        </form>
+        <div class="nle__enveloppe">
+          <div class="nle__dos" aria-hidden="true"></div>
+          <div class="nle__rabat" aria-hidden="true"></div>
+          <div class="nle__poche" aria-hidden="true"></div>
+          <div class="nle__face">
+            <span class="nle__timbre" aria-hidden="true">
+              <svg class="nle__dessin" viewBox="0 0 24 24">
+                <path
+                  d="M12 21V11M12 14c-4.5 0-6.5-2.5-6.5-6.5C10 7.5 12 10 12 14zM12 11c0-4.5 2-7 6.5-7 0 4.5-2 7-6.5 7z"
+                />
+              </svg>
+            </span>
+            <p #message class="nle__message" role="status" tabindex="-1">
+              @if (adresse()) {
+                <span class="nle__merci">{{ merci() }}</span>
+                <span class="nle__adresse">{{ adresse() }}</span>
+              }
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
