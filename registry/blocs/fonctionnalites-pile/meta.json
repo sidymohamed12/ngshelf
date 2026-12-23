@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "fonctionnalites-pile",
+  "categorie": "bloc",
+  "type": "fonctionnalites",
+  "titre": {
+    "fr": "Fiches qui s’empilent"
+  },
+  "description": {
+    "fr": "De grandes fiches illustrées qui s'empilent en défilant : chacune arrive de travers, se redresse en se posant et repousse les précédentes au fond."
+  },
+  "tags": ["fonctionnalités", "fiches", "pile", "défilement", "sticky", "images"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La fiche monte inclinée, se redresse en se posant, et son image se recadre ; les fiches recouvertes reculent en gardant un léger travers."
+    },
+    "moments": ["entree", "ouverture"],
+    "technique": "position: sticky, inclinaison et recul posés en variables CSS à chaque défilement"
+  },
+  "parametres": [
+    {
+      "nom": "inclinaison",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Inclinaison à l’arrivée"
+      },
+      "min": 0,
+      "max": 14,
+      "pas": 1,
+      "unite": "°",
+      "defaut": 7
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
