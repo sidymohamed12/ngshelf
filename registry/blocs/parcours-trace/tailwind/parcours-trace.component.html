@@ -1,0 +1,103 @@
+<section
+  class="w-full bg-ngs-surface px-[max(1.25rem,5cqi)] py-[clamp(4rem,9cqi,9rem)]"
+  [attr.aria-labelledby]="id"
+  [style.--ondulation.px]="ondulation()"
+>
+  <div
+    class="mx-auto grid max-w-[80rem] gap-5 pb-[clamp(6rem,10cqi,9rem)] @[64rem]:grid-cols-[3fr_2fr] @[64rem]:items-end @[64rem]:gap-16"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="m-0 max-w-[14ch] text-[clamp(2.25rem,1.3rem+4cqi,5.5rem)] leading-[1.02] font-[650] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="m-0 max-w-[14ch] text-[clamp(2.25rem,1.3rem+4cqi,5.5rem)] leading-[1.02] font-[650] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="m-0 max-w-[42ch] text-[clamp(1.05rem,1rem+.25cqi,1.25rem)] leading-normal text-ngs-text-muted"
+      >
+        {{ texte() }}
+      </p>
+    }
+  </div>
+  <div #piste class="relative mx-auto max-w-[80rem]">
+    <svg class="absolute inset-0 size-full overflow-visible" aria-hidden="true">
+      <path
+        #fond
+        class="fill-none stroke-ngs-border/50 stroke-2 [stroke-dasharray:2_10] [stroke-linecap:round]"
+      />
+      <path #plein class="fill-none stroke-ngs-action stroke-4 [stroke-linecap:round]" />
+    </svg>
+    <span
+      #tete
+      class="absolute top-0 left-0 z-1 -mt-4 -ml-4 grid size-8 place-items-center rounded-full bg-ngs-action text-ngs-on-action"
+      aria-hidden="true"
+    >
+      <svg
+        class="size-4.5 fill-none stroke-current stroke-[2.5] [stroke-linecap:round] [stroke-linejoin:round]"
+        viewBox="0 0 24 24"
+      >
+        <path d="M12 5v14M6 13l6 6 6-6" />
+      </svg>
+    </span>
+    <ol class="relative m-0 grid list-none gap-[clamp(3.5rem,7cqi,6rem)] p-0">
+      @for (etape of etapes(); track $index; let i = $index) {
+        <li
+          class="group/etape grid grid-cols-[2.75rem_1fr] gap-x-[clamp(1.25rem,4cqi,2.5rem)] @[48rem]:grid-cols-[1fr_11rem_1fr] @[48rem]:items-center @[48rem]:gap-x-0"
+          [attr.data-atteinte]="i < atteintes() ? '' : null"
+        >
+          <span
+            class="grid size-11 place-items-center rounded-full border-2 border-ngs-border bg-ngs-surface text-base font-semibold tabular-nums @[48rem]:col-start-2 @[48rem]:row-start-1 @[48rem]:size-14 @[48rem]:justify-self-center @[48rem]:text-xl @[48rem]:group-odd/etape:-translate-x-(--ondulation) @[48rem]:group-even/etape:translate-x-(--ondulation) motion-safe:[transition:border-color_240ms,background-color_240ms,color_240ms] in-[.ngs-sans-animation]:transition-none! group-data-atteinte/etape:border-ngs-action group-data-atteinte/etape:bg-ngs-action group-data-atteinte/etape:text-ngs-on-action"
+            data-borne
+            aria-hidden="true"
+          >
+            <span class="block">{{ i + 1 }}</span>
+          </span>
+          <div
+            class="grid min-w-0 gap-5 opacity-0 [transform:translateY(2.5rem)] @[48rem]:row-start-1 @[48rem]:group-odd/etape:col-start-3 @[48rem]:group-even/etape:col-start-1 motion-safe:[transition:opacity_420ms,transform_760ms_cubic-bezier(.22,1,.36,1)] in-[.ngs-sans-animation]:transition-none! group-data-atteinte/etape:opacity-100 group-data-atteinte/etape:[transform:none]"
+          >
+            @if (etape.image) {
+              <div
+                class="aspect-[16/10] overflow-hidden rounded-[calc(var(--ngs-radius)*1.6)] bg-ngs-surface-alt [clip-path:inset(18%_12%_round_calc(var(--ngs-radius)*1.6))] motion-safe:[transition:clip-path_900ms_cubic-bezier(.22,1,.36,1)] in-[.ngs-sans-animation]:transition-none! group-data-atteinte/etape:[clip-path:inset(0_round_calc(var(--ngs-radius)*1.6))]"
+              >
+                <img
+                  class="block size-full object-cover [transform:scale(1.18)] motion-safe:[transition:transform_1100ms_cubic-bezier(.22,1,.36,1)] in-[.ngs-sans-animation]:transition-none! group-data-atteinte/etape:[transform:none]"
+                  [src]="etape.image"
+                  [alt]="etape.alt ?? ''"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            }
+            <div class="max-w-[34rem]">
+              @if (etape.repere) {
+                <p class="m-0 mb-1.5 text-base font-medium text-ngs-text-muted">
+                  {{ etape.repere }}
+                </p>
+              }
+              <h3
+                class="m-0 text-[clamp(1.5rem,1.1rem+1.4cqi,2.5rem)] leading-[1.1] font-[650] tracking-[-.025em] text-balance"
+              >
+                {{ etape.titre }}
+              </h3>
+              <p
+                class="m-0 mt-3 text-[clamp(1rem,.95rem+.2cqi,1.15rem)] leading-normal text-ngs-text-muted text-pretty"
+              >
+                {{ etape.texte }}
+              </p>
+            </div>
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

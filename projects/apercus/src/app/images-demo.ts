@@ -40,7 +40,8 @@ export type CleImages =
   | 'image-fendue-cartes'
   | 'trainee-images'
   | 'equipe-noms-ouverts'
-  | 'badges-suspendus';
+  | 'badges-suspendus'
+  | 'parcours-trace';
 
 const PHOTO = (numero: number): string => `Photographie de démonstration ${numero}`;
 
@@ -146,6 +147,7 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'carrousel-temoignages': portraitsExternes(PORTRAITS_UNSPLASH),
   'equipe-noms-ouverts': portraitsExternes(PORTRAITS_UNSPLASH),
   'badges-suspendus': portraitsExternes(PORTRAITS_BADGES),
+  'parcours-trace': externes([425, 766, 1060, 431].map((id) => picsum(id, 960, 600))),
 };
 
 const ILLUSTRATIONS: Readonly<Record<string, string>> = {
@@ -213,6 +215,7 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'galerie-incurvee': locales(HUIT),
   'carrousel-temoignages': portraitsLocaux(),
   'equipe-noms-ouverts': portraitsLocaux(),
+  'parcours-trace': locales(['aube-ocre', 'foret-verte', 'nuit-bleue', 'or-chaud']),
   'badges-suspendus': [...portraitsLocaux(), ...portraitsLocaux()].slice(0, 8),
 };
 

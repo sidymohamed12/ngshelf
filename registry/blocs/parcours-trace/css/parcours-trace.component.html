@@ -1,0 +1,52 @@
+<section class="ptr" [attr.aria-labelledby]="id" [style.--ondulation.px]="ondulation()">
+  <div class="ptr__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="ptr__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="ptr__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="ptr__texte">{{ texte() }}</p>
+    }
+  </div>
+  <div #piste class="ptr__piste">
+    <svg class="ptr__trace" aria-hidden="true">
+      <path #fond class="ptr__fond" />
+      <path #plein class="ptr__plein" />
+    </svg>
+    <span #tete class="ptr__curseur" aria-hidden="true">
+      <svg class="ptr__fleche" viewBox="0 0 24 24">
+        <path d="M12 5v14M6 13l6 6 6-6" />
+      </svg>
+    </span>
+    <ol class="ptr__liste">
+      @for (etape of etapes(); track $index; let i = $index) {
+        <li class="ptr__etape" [attr.data-atteinte]="i < atteintes() ? '' : null">
+          <span class="ptr__borne" data-borne aria-hidden="true">
+            <span class="ptr__numero">{{ i + 1 }}</span>
+          </span>
+          <div class="ptr__carte">
+            @if (etape.image) {
+              <div class="ptr__cadre">
+                <img
+                  class="ptr__image"
+                  [src]="etape.image"
+                  [alt]="etape.alt ?? ''"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            }
+            <div class="ptr__corps">
+              @if (etape.repere) {
+                <p class="ptr__repere">{{ etape.repere }}</p>
+              }
+              <h3 class="ptr__nom">{{ etape.titre }}</h3>
+              <p class="ptr__detail">{{ etape.texte }}</p>
+            </div>
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
