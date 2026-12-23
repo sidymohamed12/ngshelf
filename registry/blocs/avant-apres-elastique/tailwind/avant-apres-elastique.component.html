@@ -1,0 +1,93 @@
+<section
+  class="w-full bg-ngs-surface px-[max(1.25rem,5cqi)] py-[clamp(3.5rem,7cqi,7rem)]"
+  [attr.aria-labelledby]="id"
+>
+  <div
+    class="mx-auto grid max-w-[90rem] gap-5 pb-[clamp(2rem,4cqi,4rem)] @[64rem]:grid-cols-[3fr_2fr] @[64rem]:items-end @[64rem]:gap-16"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="m-0 max-w-[16ch] text-[clamp(2.25rem,1.3rem+4cqi,5.5rem)] leading-[1.02] font-[650] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="m-0 max-w-[16ch] text-[clamp(2.25rem,1.3rem+4cqi,5.5rem)] leading-[1.02] font-[650] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="m-0 max-w-[42ch] text-[clamp(1.05rem,1rem+.25cqi,1.25rem)] leading-normal text-ngs-text-muted"
+      >
+        {{ texte() }}
+      </p>
+    }
+  </div>
+  <div
+    #cadre
+    class="relative isolate mx-auto aspect-[4/5] max-h-[80svh] w-full max-w-[90rem] overflow-hidden rounded-[calc(var(--ngs-radius)*2.2)] bg-ngs-surface-alt select-none @[40rem]:aspect-[16/9]"
+    [style.--part]="valeur() + '%'"
+    (pointermove)="viser($event)"
+    (pointerdown)="viser($event)"
+  >
+    <img
+      class="absolute inset-0 size-full object-cover"
+      [src]="apres().src"
+      [alt]="apres().alt"
+      draggable="false"
+    />
+    <div #dessus class="absolute inset-0 [clip-path:inset(0_calc(100%-var(--part))_0_0)]">
+      <img
+        class="absolute inset-0 size-full object-cover"
+        [src]="avant().src"
+        [alt]="avant().alt"
+        draggable="false"
+      />
+    </div>
+    <span
+      class="pointer-events-none absolute bottom-[clamp(.75rem,2cqi,1.75rem)] rounded-ngs bg-ngs-surface px-3.5 py-1.5 text-base font-semibold motion-safe:[transition:opacity_200ms] in-[.ngs-sans-animation]:transition-none! data-cachee:opacity-0 left-[clamp(.75rem,2cqi,1.75rem)]"
+      [attr.data-cachee]="valeur() < 14 ? '' : null"
+      >{{ libelleAvant() }}</span
+    >
+    <span
+      class="pointer-events-none absolute bottom-[clamp(.75rem,2cqi,1.75rem)] rounded-ngs bg-ngs-surface px-3.5 py-1.5 text-base font-semibold motion-safe:[transition:opacity_200ms] in-[.ngs-sans-animation]:transition-none! data-cachee:opacity-0 right-[clamp(.75rem,2cqi,1.75rem)]"
+      [attr.data-cachee]="valeur() > 86 ? '' : null"
+      >{{ libelleApres() }}</span
+    >
+    <svg class="pointer-events-none absolute inset-0 size-full overflow-visible" aria-hidden="true">
+      <path #fil class="fill-none stroke-ngs-surface stroke-4" />
+    </svg>
+    <input
+      class="peer absolute inset-y-0 -left-7 m-0 h-full w-[calc(100%+3.5rem)] cursor-ew-resize touch-pan-y appearance-none bg-transparent outline-none [&::-moz-range-thumb]:h-full [&::-moz-range-thumb]:w-14 [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-transparent [&::-webkit-slider-runnable-track]:h-full [&::-webkit-slider-thumb]:h-full [&::-webkit-slider-thumb]:w-14 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-transparent"
+      type="range"
+      min="0"
+      max="100"
+      step="0.5"
+      [value]="valeur()"
+      [attr.aria-label]="libelle()"
+      [attr.aria-valuetext]="libelleAvant() + ' ' + valeur().toFixed(0) + ' %'"
+      (input)="changer($event)"
+    />
+    <span
+      #poignee
+      class="group/place pointer-events-none absolute top-0 left-0 size-0 peer-focus-visible:[--anneau:var(--color-ngs-surface)] peer-active:[--taille:.86]"
+      aria-hidden="true"
+    >
+      <span
+        class="absolute -top-7 -left-7 grid size-14 place-items-center rounded-full bg-ngs-surface text-ngs-text outline-3 outline-offset-4 outline-[var(--anneau,transparent)] [transform:scale(var(--taille,1))] motion-safe:[transition:transform_160ms_cubic-bezier(.2,.8,.2,1)] in-[.ngs-sans-animation]:transition-none!"
+      >
+        <svg
+          class="size-6 fill-none stroke-current stroke-[2.2] [stroke-linecap:round] [stroke-linejoin:round]"
+          viewBox="0 0 24 24"
+        >
+          <path d="M9 7l-5 5 5 5M15 7l5 5-5 5" />
+        </svg>
+      </span>
+    </span>
+  </div>
+</section>
