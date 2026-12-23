@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "slug": "logos-gravite",
+  "categorie": "bloc",
+  "type": "logos",
+  "titre": {
+    "fr": "Logos soumis à la gravité"
+  },
+  "description": {
+    "fr": "Les logos de vos partenaires tombent dans la section, rebondissent, roulent et s'entassent. On les attrape, on les lance, un bouton secoue le tas."
+  },
+  "tags": ["logos", "partenaires", "gravité", "physique", "glisser", "tactile", "jeu"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "À l'entrée dans l'écran, les pastilles tombent, rebondissent et s'entassent ; on les attrape, on les lance, et un bouton secoue le tas."
+    },
+    "moments": ["entree", "survol"],
+    "technique": "moteur physique intégré, sans bibliothèque : positions de Verlet à pas fixe, contacts entre cercles, requestAnimationFrame arrêté au repos et hors de l'écran"
+  },
+  "parametres": [
+    {
+      "nom": "gravite",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Gravité"
+      },
+      "min": 10,
+      "max": 200,
+      "pas": 10,
+      "unite": "%",
+      "defaut": 100
+    },
+    {
+      "nom": "rebond",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Rebond"
+      },
+      "min": 0,
+      "max": 90,
+      "pas": 5,
+      "unite": "%",
+      "defaut": 45
+    },
+    {
+      "nom": "remplissage",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Place occupée"
+      },
+      "min": 15,
+      "max": 50,
+      "pas": 1,
+      "unite": "%",
+      "defaut": 34
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

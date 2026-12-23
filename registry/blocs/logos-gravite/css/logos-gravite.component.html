@@ -1,0 +1,38 @@
+<section #arene class="lgr" [attr.aria-labelledby]="id" [attr.data-actif]="actif() ? '' : null">
+  <div class="lgr__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="lgr__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="lgr__titre" [id]="id">{{ titre() }}</h2>
+    }
+    <div class="lgr__cote">
+      @if (texte()) {
+        <p class="lgr__texte">{{ texte() }}</p>
+      }
+      @if (libelleSecouer() && actif()) {
+        <button class="lgr__secouer" type="button" (click)="secouer()">
+          {{ libelleSecouer() }}
+        </button>
+      }
+    </div>
+  </div>
+  <ul class="lgr__tas">
+    @for (logo of pastilles(); track logo.nom; let i = $index) {
+      <li
+        #pastille
+        class="lgr__pastille"
+        [style.--len]="logo.longueur"
+        (pointerdown)="attraper($event, i)"
+        (pointermove)="deplacer($event)"
+        (pointerup)="lacher($event)"
+        (pointercancel)="lacher($event)"
+      >
+        @if (logo.src) {
+          <img class="lgr__logo" [src]="logo.src" [alt]="logo.nom" draggable="false" />
+        } @else {
+          <span class="lgr__nom">{{ logo.nom }}</span>
+        }
+      </li>
+    }
+  </ul>
+</section>
