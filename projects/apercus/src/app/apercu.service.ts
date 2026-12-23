@@ -29,6 +29,7 @@ import {
   vientDuSite,
 } from '@shared/apercu/protocole';
 import { suivreManipulation } from './manipulation';
+import { relayerSoumissions } from './soumission';
 import { originesAdmises } from './origines';
 
 const CLASSE_SOMBRE = 'dark';
@@ -157,6 +158,7 @@ export class ApercuService {
     };
     fenetre.addEventListener('message', surMessage);
     this.#destroyRef.onDestroy(() => fenetre.removeEventListener('message', surMessage));
+    this.#destroyRef.onDestroy(relayerSoumissions(this.#document));
     if (initial.vignette) {
       const arreter = suivreManipulation({
         fenetre,

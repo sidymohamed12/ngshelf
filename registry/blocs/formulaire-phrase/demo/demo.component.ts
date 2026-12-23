@@ -9,6 +9,8 @@ import {
 } from '../formulaire-phrase.component';
 
 const REPONSE_MS = 1200;
+/** Temps laissé au message avant que la phrase revienne : on peut réessayer sans recharger. */
+const RETOUR_MS = 5200;
 const PHRASE: readonly (string | ChampPhrase)[] = [
   'Bonjour, je m’appelle',
   { nom: 'prenom', libelle: 'votre prénom', exemple: 'Awa', saisieAuto: 'given-name' },
@@ -85,6 +87,12 @@ export class DemoComponent {
   }
 
   protected repondre(): void {
-    this.#minuterie = this.#fenetre?.setTimeout(() => this.etat.set('envoye'), REPONSE_MS);
+    this.#minuterie = this.#fenetre?.setTimeout(() => {
+      this.etat.set('envoye');
+      this.#minuterie = this.#fenetre?.setTimeout(() => {
+        this.valeurs.set({});
+        this.etat.set('repos');
+      }, RETOUR_MS);
+    }, REPONSE_MS);
   }
 }
