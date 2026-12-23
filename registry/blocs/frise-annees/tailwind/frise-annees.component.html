@@ -1,0 +1,92 @@
+<section
+  class="w-full p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)] bg-ngs-surface"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+>
+  <div
+    class="grid gap-5 max-w-360 mx-auto pb-[clamp(2rem,_4cqi,_4rem)] @[64rem]:[grid-template-columns:3fr_2fr] @[64rem]:items-end @[64rem]:gap-16"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="max-w-[42ch] m-0 text-ngs-text-muted text-[clamp(1.05rem,_1rem_+_.25cqi,_1.25rem)] leading-[1.5]"
+      >
+        {{ texte() }}
+      </p>
+    }
+  </div>
+  <div
+    class="grid max-w-360 mx-auto @[56rem]:[grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] @[56rem]:gap-[clamp(2rem,_5cqi,_5rem)]"
+  >
+    <div
+      class="sticky top-0 z-1 self-start py-3 px-0 bg-ngs-surface @[56rem]:top-0 @[56rem]:grid @[56rem]:content-center @[56rem]:h-[min(100svh,_60rem)] @[56rem]:p-0"
+      aria-hidden="true"
+    >
+      <p
+        class="flex m-0 text-[clamp(4.5rem,_24cqi,_9rem)] font-[740] leading-[.9] tracking-[-.06em] tabular-nums @[56rem]:text-[min(17cqi,_17rem)]"
+      >
+        @for (chiffre of chiffres(); track $index) {
+          <span class="h-[.9em] overflow-hidden">
+            <span
+              class="grid [translate:0_calc(var(--chiffre)_*_-.9em)] motion-safe:[transition:translate_760ms_calc((3_-_var(--rang))_*_70ms)_cubic-bezier(.3,_1.05,_.35,_1)] in-[.ngs-sans-animation]:transition-none!"
+              [style.--chiffre]="chiffre"
+              [style.--rang]="$index"
+            >
+              @for (n of rouleau; track n) {
+                <span class="h-[.9em] pr-[.04em]">{{ n }}</span>
+              }
+            </span>
+          </span>
+        }
+      </p>
+    </div>
+    <ol class="m-0 p-0 list-none @[56rem]:p-[20svh_0_14svh]" role="list">
+      @for (date of dates(); track $index) {
+        <li
+          #recit
+          class="group/recit p-[1.5rem_0_clamp(3rem,_8cqi,_7rem)]"
+          [attr.data-passe]="$index <= rang() ? '' : null"
+        >
+          @if (date.image) {
+            <div class="overflow-hidden mb-6 rounded-[calc(var(--ngs-radius)_*_1.5)]">
+              <img
+                class="block w-full aspect-[4_/_3] object-cover [scale:1.18] group-data-passe/recit:[scale:1] motion-safe:[transition:scale_1100ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+                [src]="date.image"
+                [alt]="date.description ?? ''"
+              />
+            </div>
+          }
+          <p
+            class="m-0 text-ngs-text-muted text-[1.125rem] font-semibold leading-[1.5] tabular-nums"
+          >
+            {{ date.annee }}
+          </p>
+          <p
+            class="m-0 text-[clamp(1.75rem,_1.3rem_+_1.5cqi,_2.75rem)] font-[660] leading-[1.1] tracking-[-.03em] text-balance"
+          >
+            {{ date.titre }}
+          </p>
+          <p
+            class="max-w-[46ch] m-[.875rem_0_0] text-[clamp(1.05rem,_1rem_+_.25cqi,_1.25rem)] leading-[1.55] text-pretty"
+          >
+            {{ date.texte }}
+          </p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

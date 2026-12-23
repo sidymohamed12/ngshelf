@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "slug": "frise-annees",
+  "categorie": "bloc",
+  "type": "section-contenu",
+  "titre": {
+    "fr": "Frise à l'année géante"
+  },
+  "description": {
+    "fr": "Une histoire racontée au fil de la page, à côté d'une année géante dont les chiffres roulent d'une date à l'autre."
+  },
+  "tags": ["frise", "histoire", "années", "chiffres", "défilement", "chronologie"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "L'année reste en place pendant que les récits défilent ; chaque chiffre roule jusqu'à la date suivante et la photo s'ouvre à son passage."
+    },
+    "moments": ["changement"],
+    "technique": "position: sticky, colonnes de chiffres en translate, récit le plus proche du centre suivi au défilement"
+  },
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
