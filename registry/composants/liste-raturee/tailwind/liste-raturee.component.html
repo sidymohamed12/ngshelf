@@ -1,0 +1,55 @@
+<fieldset class="relative w-full max-w-112 min-w-0 my-0 mx-auto p-0 border-0">
+  <legend class="m-0 p-0 text-[1.5rem] font-[650] leading-[1.2] tracking-[-.02em]">
+    {{ legende() }}
+  </legend>
+  <ul class="m-[1rem_0_0] p-0 list-none" role="list">
+    @for (tache of taches(); track $index) {
+      <li>
+        <label
+          class="group/tache relative flex gap-3.5 py-2.5 px-0 text-[1.125rem] leading-[1.5] cursor-pointer"
+          [attr.data-cochee]="cochees().includes($index) ? '' : null"
+        >
+          <input
+            type="checkbox"
+            class="absolute top-0 left-0 w-12 h-full m-0 opacity-0 cursor-pointer"
+            [checked]="cochees().includes($index)"
+            (change)="basculer($index)"
+          />
+          <span
+            class="grid place-items-center flex-none w-7 h-7 [border:2px_solid_var(--color-ngs-text-muted)] rounded-[calc(var(--ngs-radius)_*_.7)] text-ngs-on-action group-data-cochee/tache:[border-color:var(--color-ngs-action)] group-data-cochee/tache:bg-ngs-action group-has-focus-visible/tache:[outline:3px_solid_var(--color-ngs-action)] group-has-focus-visible/tache:outline-offset-3 motion-safe:[transition:background-color_180ms,_border-color_180ms,_scale_180ms] in-[.ngs-sans-animation]:transition-none! group-active/tache:motion-safe:[scale:.82] in-[.ngs-sans-animation]:animation-none!"
+            ><svg
+              class="w-5.5 h-5.5 fill-none stroke-current [stroke-width:3] [stroke-linecap:round] [stroke-linejoin:round] [stroke-dasharray:1] [stroke-dashoffset:1] opacity-0 group-data-cochee/tache:[stroke-dashoffset:0] group-data-cochee/tache:opacity-100 motion-safe:[transition:stroke-dashoffset_280ms_60ms_ease-out,_opacity_80ms] in-[.ngs-sans-animation]:transition-none!"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="m5.5 12.5 4.5 4.5 8.5-10" pathLength="1" /></svg
+          ></span>
+          <span class="min-w-0 pt-0.5"
+            ><span
+              class="[background:linear-gradient(currentColor,_currentColor)_no-repeat_0_58%_/_0%_2px] group-data-cochee/tache:text-ngs-text-muted group-data-cochee/tache:[background-size:100%_2px] motion-safe:[transition:background-size_460ms_cubic-bezier(.6,_0,_.2,_1),_color_460ms] in-[.ngs-sans-animation]:transition-none!"
+              >{{ tache }}</span
+            ></span
+          >
+        </label>
+      </li>
+    }
+  </ul>
+  <p
+    class="relative w-[max-content] m-[1rem_0_0] text-[1rem] font-semibold leading-[1.5] tabular-nums"
+    role="status"
+  >
+    @if (complet()) {
+      {{ fini() }}
+    } @else {
+      {{ cochees().length }} sur {{ taches().length }}
+    }
+    <span #fete class="absolute top-[50%] left-[50%] pointer-events-none" aria-hidden="true">
+      @for (confetti of confettis; track confetti) {
+        <span
+          class="absolute w-2 h-3 rounded-[2px] bg-ngs-action opacity-0 data-creux:[border:2px_solid_var(--color-ngs-action)] data-creux:bg-ngs-surface"
+          [attr.data-creux]="confetti % 2 ? '' : null"
+        ></span>
+      }
+    </span>
+  </p>
+</fieldset>

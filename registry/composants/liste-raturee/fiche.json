@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-liste-raturee\n  legende=\"Avant de partir\"\n  [taches]=\"['Couper l’eau', 'Fermer les volets']\"\n  [(cochees)]=\"faites\"\n/>",
+  "api": [
+    {
+      "nom": "legende",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Titre de la liste."
+    },
+    {
+      "nom": "taches",
+      "type": "input.required<readonly string[]>()",
+      "defaut": "—",
+      "role": "Texte de chaque tâche."
+    },
+    {
+      "nom": "fini",
+      "type": "input<string>()",
+      "defaut": "'Tout est fait'",
+      "role": "Message affiché quand tout est coché."
+    },
+    {
+      "nom": "cochees",
+      "type": "model<readonly number[]>()",
+      "defaut": "[]",
+      "role": "Rangs des tâches cochées. Liaison `[(cochees)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

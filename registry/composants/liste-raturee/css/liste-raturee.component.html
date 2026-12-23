@@ -1,0 +1,36 @@
+<fieldset class="lra">
+  <legend class="lra__legende">{{ legende() }}</legend>
+  <ul class="lra__liste" role="list">
+    @for (tache of taches(); track $index) {
+      <li>
+        <label class="lra__tache" [attr.data-cochee]="cochees().includes($index) ? '' : null">
+          <input
+            type="checkbox"
+            class="lra__champ"
+            [checked]="cochees().includes($index)"
+            (change)="basculer($index)"
+          />
+          <span class="lra__case"
+            ><svg class="lra__coche" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m5.5 12.5 4.5 4.5 8.5-10" pathLength="1" /></svg
+          ></span>
+          <span class="lra__ligne"
+            ><span class="lra__texte">{{ tache }}</span></span
+          >
+        </label>
+      </li>
+    }
+  </ul>
+  <p class="lra__bilan" role="status">
+    @if (complet()) {
+      {{ fini() }}
+    } @else {
+      {{ cochees().length }} sur {{ taches().length }}
+    }
+    <span #fete class="lra__fete" aria-hidden="true">
+      @for (confetti of confettis; track confetti) {
+        <span class="lra__confetti" [attr.data-creux]="confetti % 2 ? '' : null"></span>
+      }
+    </span>
+  </p>
+</fieldset>

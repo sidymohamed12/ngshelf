@@ -151,6 +151,7 @@ describe('page catalogue', () => {
       'dock-loupe',
       'infobulle-pendule',
       'interrupteur',
+      'liste-raturee',
       'menu-eventail',
       'modale-deployee',
       'navbar-mega-menu',
@@ -163,7 +164,6 @@ describe('page catalogue', () => {
       'nav-mobile-action',
       'nav-mobile-creation',
       'nav-mobile-encoche',
-      'nav-mobile-outils',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });
