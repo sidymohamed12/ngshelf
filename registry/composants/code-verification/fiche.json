@@ -1,0 +1,47 @@
+{
+  "usage": "<ngs-code-verification\n  label=\"Code reçu par SMS\"\n  [(code)]=\"code\"\n  [(etat)]=\"etat\"\n  (complet)=\"verifier($event)\"\n/>",
+  "api": [
+    {
+      "nom": "label / aide",
+      "type": "input.required<string>() / input<string>()",
+      "defaut": "— / ''",
+      "role": "Libellé du champ et consigne affichée dessous."
+    },
+    {
+      "nom": "longueur",
+      "type": "input<number>()",
+      "defaut": "6",
+      "role": "Nombre de chiffres."
+    },
+    {
+      "nom": "code",
+      "type": "model<string>()",
+      "defaut": "''",
+      "role": "Chiffres saisis, à liaison bidirectionnelle `[(code)]`."
+    },
+    {
+      "nom": "etat",
+      "type": "model<'saisie' | 'verification' | 'valide' | 'erreur'>()",
+      "defaut": "'saisie'",
+      "role": "État du contrôle, donné par votre serveur. Après une erreur, les cases se vident et la saisie le ramène à `saisie`."
+    },
+    {
+      "nom": "messageVerification / messageValide / messageErreur",
+      "type": "input<string>()",
+      "defaut": "textes français",
+      "role": "Messages d’état, annoncés aux lecteurs d’écran."
+    },
+    {
+      "nom": "complet",
+      "type": "output<string>()",
+      "defaut": "—",
+      "role": "Émis avec le code quand la dernière case est remplie."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

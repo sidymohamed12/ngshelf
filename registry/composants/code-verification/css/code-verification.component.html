@@ -1,0 +1,42 @@
+<div class="cve" [attr.data-etat]="etat()" [style.--n]="cases().length">
+  <label class="cve__label" [for]="id">{{ label() }}</label>
+  <div class="cve__zone">
+    <input
+      #champ
+      class="cve__champ"
+      type="text"
+      inputmode="numeric"
+      autocomplete="one-time-code"
+      spellcheck="false"
+      [id]="id"
+      [value]="code()"
+      [readOnly]="occupe()"
+      [attr.aria-invalid]="etat() === 'erreur' ? 'true' : null"
+      [attr.aria-describedby]="id + '-message'"
+      (input)="saisir()"
+      (keydown)="retenir($event)"
+      (focus)="placer()"
+      (click)="placer()"
+    />
+    <span class="cve__cases" aria-hidden="true">
+      @for (chiffre of cases(); track $index) {
+        <span
+          class="cve__place"
+          [style.--i]="$index"
+          [attr.data-courante]="$index === code().length ? '' : null"
+          [attr.data-remplie]="chiffre ? '' : null"
+        >
+          <span class="cve__case" data-case>
+            <span class="cve__chiffre" data-chiffre>{{ chiffre }}</span>
+          </span>
+        </span>
+      }
+    </span>
+    <span class="cve__sceau" aria-hidden="true">
+      <svg class="cve__coche" viewBox="0 0 24 24">
+        <path class="cve__trait" pathLength="1" d="m5 12.5 4.5 4.5L19 7.5" />
+      </svg>
+    </span>
+  </div>
+  <p class="cve__message" role="status" [id]="id + '-message'">{{ message() }}</p>
+</div>
