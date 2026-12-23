@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "slug": "image-fendue-cartes",
+  "categorie": "bloc",
+  "type": "fonctionnalites",
+  "titre": {
+    "fr": "Image fendue en cartes au défilement"
+  },
+  "description": {
+    "fr": "Une grande photo se fend en panneaux qui s'écartent, puis se retournent en 3D l'un après l'autre pour montrer vos points forts : lié au défilement."
+  },
+  "tags": ["défilement", "scroll", "3d", "cartes", "retournement", "photo", "épinglé"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "En défilant, la photo se fend en deux à quatre panneaux ; chacun s'avance, se retourne et montre une carte. Sous 44 rem, elle se fend en bandes horizontales."
+    },
+    "moments": ["ouverture"],
+    "technique": "variable CSS --ngs-p (progression du défilement, lissée en requestAnimationFrame) lue par des calc() ; rotateY et translateZ par panneau, aucune bibliothèque d'animation"
+  },
+  "parametres": [
+    {
+      "nom": "pilotage",
+      "genre": "choix",
+      "libelle": {
+        "fr": "Pilotage"
+      },
+      "options": [
+        {
+          "valeur": "defilement",
+          "libelle": {
+            "fr": "Défilement"
+          }
+        },
+        {
+          "valeur": "manuel",
+          "libelle": {
+            "fr": "Manuel"
+          }
+        }
+      ],
+      "defaut": "defilement"
+    },
+    {
+      "nom": "progression",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Progression (pilotage manuel)"
+      },
+      "min": 0,
+      "max": 1,
+      "pas": 0.05,
+      "defaut": 0.5
+    },
+    {
+      "nom": "longueur",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Longueur du défilement"
+      },
+      "min": 2,
+      "max": 8,
+      "pas": 0.5,
+      "unite": "écrans",
+      "defaut": 4
+    },
+    {
+      "nom": "ecart",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Écart entre les cartes"
+      },
+      "min": 0,
+      "max": 60,
+      "pas": 4,
+      "unite": "px",
+      "defaut": 20
+    },
+    {
+      "nom": "inclinaison",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Inclinaison des cartes"
+      },
+      "min": 0,
+      "max": 12,
+      "pas": 1,
+      "unite": "°",
+      "defaut": 4
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

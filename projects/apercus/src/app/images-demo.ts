@@ -36,7 +36,9 @@ export type CleImages =
   | 'hero-grille-defilante'
   | 'galerie-incurvee'
   | 'media-vers-detail'
-  | 'texte-revele-cartes';
+  | 'texte-revele-cartes'
+  | 'image-fendue-cartes'
+  | 'trainee-images';
 
 const PHOTO = (numero: number): string => `Photographie de démonstration ${numero}`;
 
@@ -99,6 +101,10 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'media-vers-detail': externes([picsum(1043, 1920, 1280)]),
   'texte-revele-cartes': externes(
     [1011, 1016, 1019, 1025, 1036, 1024].map((id) => picsum(id, 800, 1000)),
+  ),
+  'image-fendue-cartes': externes([picsum(1015, 1920, 1200)]),
+  'trainee-images': externes(
+    [1011, 1016, 1025, 1035, 1039, 1043, 1024, 1036].map((id) => picsum(id, 480, 600)),
   ),
   'hero-grille-defilante': externes(
     [
@@ -185,6 +191,8 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
     'or-chaud',
     'crepuscule',
   ]),
+  'image-fendue-cartes': locales(['foret-verte']),
+  'trainee-images': locales(HUIT),
   'hero-grille-defilante': locales(HUIT),
   'galerie-incurvee': locales(HUIT),
   'carrousel-temoignages': portraitsLocaux(),
