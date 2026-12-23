@@ -1,0 +1,42 @@
+<div
+  #racine
+  class="group/racine w-full max-w-128 mx-auto pt-17"
+  [style.--part]="part()"
+  [attr.data-plein]="plein() ? '' : null"
+>
+  <div
+    class="relative h-3 rounded-full bg-ngs-surface-alt"
+    role="progressbar"
+    [attr.aria-labelledby]="id"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    [attr.aria-valuenow]="pourcent()"
+  >
+    <div
+      class="absolute inset-0 rounded-full bg-ngs-action [clip-path:inset(0_calc(100%_-_var(--x,_var(--part))_*_100%)_0_0_round_999px)]"
+    ></div>
+    <div
+      class="absolute bottom-[calc(100%_+_.75rem)] left-[calc(var(--x,_var(--part))_*_100%)] w-0 h-0"
+      aria-hidden="true"
+    >
+      <div
+        class="absolute bottom-0 -left-9 grid place-items-center w-18 h-11 rounded-ngs bg-ngs-action text-ngs-on-action [transform:rotate(var(--angle,_0deg))] [transform-origin:50%_calc(100%_+_.75rem)] after:content-[''] after:absolute after:-bottom-1 after:left-[50%] after:w-3 after:h-3 after:bg-ngs-action after:[translate:-50%_0] after:[rotate:45deg] after:rounded-[2px] group-data-plein/racine:[scale:1.18] motion-safe:[transition:scale_480ms_260ms_cubic-bezier(.2,_1.9,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+      >
+        <span
+          class="[grid-area:1/1] relative z-1 text-[1.125rem] font-bold leading-none tabular-nums group-data-plein/racine:opacity-0 motion-safe:[transition:opacity_140ms_260ms] in-[.ngs-sans-animation]:transition-none!"
+          >{{ affiche() }} %</span
+        >
+        <svg
+          class="[grid-area:1/1] relative z-1 w-7 h-7 fill-none stroke-current [stroke-width:3] [stroke-linecap:round] [stroke-linejoin:round] [stroke-dasharray:1] [stroke-dashoffset:1] opacity-0 group-data-plein/racine:[stroke-dashoffset:0] group-data-plein/racine:opacity-100 motion-safe:[transition:stroke-dashoffset_320ms_420ms_ease-out,_opacity_60ms_400ms] in-[.ngs-sans-animation]:transition-none!"
+          viewBox="0 0 24 24"
+        >
+          <path d="m5 12.5 5 5 9-11" pathLength="1" />
+        </svg>
+      </div>
+    </div>
+  </div>
+  <p class="flex justify-between gap-4 m-[1rem_0_0] text-[1rem] font-medium leading-[1.5]">
+    <span [id]="id">{{ libelle() }}</span>
+    <span class="text-ngs-text-muted" role="status">{{ plein() ? termine() : '' }}</span>
+  </p>
+</div>

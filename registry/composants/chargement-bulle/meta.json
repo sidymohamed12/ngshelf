@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "chargement-bulle",
+  "categorie": "composant",
+  "type": "chargement",
+  "titre": {
+    "fr": "Barre de chargement à bulle"
+  },
+  "description": {
+    "fr": "Une barre de progression surmontée d'une bulle qui penche quand elle accélère, puis devient une coche une fois arrivée."
+  },
+  "tags": ["chargement", "progression", "téléversement", "ressort", "bulle", "pourcentage"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La bulle avance sur un ressort et se couche contre le vent selon sa vitesse ; à cent pour cent, elle se redresse, gonfle et laisse place à une coche."
+    },
+    "moments": ["changement"],
+    "technique": "ressorts de position et d'angle en requestAnimationFrame, arrêtés au repos"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

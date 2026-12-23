@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-chargement-bulle libelle=\"Envoi de 12 photos\" [valeur]=\"part\" />",
+  "api": [
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Ce qui se charge."
+    },
+    {
+      "nom": "valeur",
+      "type": "input<number>()",
+      "defaut": "0",
+      "role": "Progression, de 0 à 100."
+    },
+    {
+      "nom": "termine",
+      "type": "input<string>()",
+      "defaut": "'Terminé'",
+      "role": "Texte affiché à 100 %."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<div #racine class="cbu" [style.--part]="part()" [attr.data-plein]="plein() ? '' : null">
+  <div
+    class="cbu__piste"
+    role="progressbar"
+    [attr.aria-labelledby]="id"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    [attr.aria-valuenow]="pourcent()"
+  >
+    <div class="cbu__barre"></div>
+    <div class="cbu__guide" aria-hidden="true">
+      <div class="cbu__bulle">
+        <span class="cbu__nombre">{{ affiche() }} %</span>
+        <svg class="cbu__coche" viewBox="0 0 24 24">
+          <path d="m5 12.5 5 5 9-11" pathLength="1" />
+        </svg>
+      </div>
+    </div>
+  </div>
+  <p class="cbu__libelle">
+    <span [id]="id">{{ libelle() }}</span>
+    <span class="cbu__etat" role="status">{{ plein() ? termine() : '' }}</span>
+  </p>
+</div>
