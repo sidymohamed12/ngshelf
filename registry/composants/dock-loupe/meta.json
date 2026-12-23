@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "slug": "dock-loupe",
+  "categorie": "composant",
+  "type": "barre-navigation",
+  "titre": {
+    "fr": "Dock à loupe"
+  },
+  "description": {
+    "fr": "Une barre d'icônes dont les tuiles grossissent sous le pointeur et poussent leurs voisines, avec un libellé et un saut au clic."
+  },
+  "tags": ["dock", "navigation", "loupe", "icônes", "barre", "ressort"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les tuiles grossissent autour du pointeur sur un ressort et le fond s'étire avec elles ; la tuile choisie saute et un point la marque."
+    },
+    "moments": ["survol", "changement"],
+    "technique": "places calculées en requestAnimationFrame, transform et ressort amorti, saut en Web Animations API"
+  },
+  "parametres": [
+    {
+      "nom": "grossissement",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Grossissement"
+      },
+      "min": 120,
+      "max": 250,
+      "pas": 10,
+      "unite": "%",
+      "defaut": 180
+    }
+  ],
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

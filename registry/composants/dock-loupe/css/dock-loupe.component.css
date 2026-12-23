@@ -1,0 +1,145 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+/* La marge du haut laisse monter les tuiles et leur libellé. */
+.dlo {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding-top: 5rem;
+}
+.dlo__barre {
+  --cote: 2.5rem;
+  position: relative;
+  touch-action: pan-y;
+}
+.dlo__fond {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in oklab, var(--ngs-color-border, #8a8a93) 40%, transparent);
+  border-radius: calc(var(--cote) * 0.42);
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+}
+.dlo__liste {
+  position: relative;
+  display: flex;
+  gap: calc(var(--cote) * 0.14);
+  margin: 0;
+  padding: calc(var(--cote) * 0.2) calc(var(--cote) * 0.2) calc(var(--cote) * 0.3);
+  list-style: none;
+}
+.dlo__element {
+  width: var(--cote);
+  height: var(--cote);
+  transform-origin: 0 100%;
+}
+.dlo__element:hover {
+  z-index: 1;
+}
+.dlo__lien {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 28%;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  outline: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Le libellé garde sa taille : il annule l'agrandissement de sa tuile. */
+.dlo__bulle {
+  position: absolute;
+  bottom: calc(100% + 0.5rem * var(--inverse, 1));
+  left: 50%;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-text, #0b0b0c);
+  color: var(--ngs-color-surface, #ffffff);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: calc(1.25 / 0.875);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) scale(var(--inverse, 1));
+  transform-origin: 50% 100%;
+}
+.dlo__lien:is(:hover, :focus-visible) .dlo__bulle {
+  opacity: 1;
+}
+.dlo__carreau {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid color-mix(in oklab, var(--ngs-color-border, #8a8a93) 50%, transparent);
+  border-radius: 28%;
+  background-color: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.dlo__carreau[data-couleur] {
+  border-color: transparent;
+  color: #fff;
+}
+.dlo__lien:focus-visible .dlo__carreau {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 2px;
+}
+.dlo__icone {
+  width: 54%;
+  height: 54%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dlo__point {
+  position: absolute;
+  top: calc(100% + var(--cote) * 0.09);
+  left: calc(50% - 0.125rem);
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 50%;
+  background: var(--ngs-color-text, #0b0b0c);
+  scale: 0;
+}
+.dlo__point[data-actif] {
+  scale: 1;
+}
+@container (min-width: 24rem) {
+  .dlo__barre {
+    --cote: 3rem;
+  }
+}
+@container (min-width: 40rem) {
+  .dlo__barre {
+    --cote: 3.5rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dlo__bulle {
+    transition: opacity 140ms;
+  }
+  .dlo__point {
+    transition: scale 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+:host-context(.ngs-sans-animation) :is(.dlo__bulle, .dlo__point) {
+  transition: none;
+}
