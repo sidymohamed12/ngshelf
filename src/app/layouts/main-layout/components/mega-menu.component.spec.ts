@@ -50,10 +50,10 @@ describe('MegaMenuComponent', () => {
 
   it('ne lie pas un type sans ressource, mais l’affiche avec un compteur à zéro', async () => {
     await monter();
-    expect(panneau().querySelector('a[href="/composants/modale"]')).toBeNull();
+    expect(panneau().querySelector('a[href="/composants/tiroir"]')).toBeNull();
     const vides = [...panneau().querySelectorAll('span.ngs-mega__lien')];
-    const modale = vides.find((el) => el.textContent?.includes('Modale'));
-    expect(modale?.textContent).toContain('0 ressource');
+    const tiroir = vides.find((el) => el.textContent?.includes('Tiroir'));
+    expect(tiroir?.textContent).toContain('0 ressource');
   });
 
   it('s’ouvre au clic souris sans déplacer le focus, et se referme au second clic', async () => {

@@ -36,7 +36,7 @@ describe('pages de liste', () => {
     );
     const types = [...page.querySelectorAll('nav a.ngs-chip')].map((a) => a.getAttribute('href'));
     expect(types).toContain('/composants/champ');
-    expect(types).not.toContain('/composants/modale');
+    expect(types).not.toContain('/composants/tiroir');
   });
 
   it('affiche l’état vide d’une catégorie sans ressource', async () => {
