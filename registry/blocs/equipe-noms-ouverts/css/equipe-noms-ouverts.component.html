@@ -1,0 +1,63 @@
+<section
+  class="eno"
+  [attr.aria-labelledby]="id"
+  [style.--car]="longueur()"
+  [style.--ngs-taille]="taille() / 100"
+  [style.--ngs-incl.deg]="inclinaison()"
+  [attr.data-attend]="attend() ? '' : null"
+>
+  <div class="eno__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="eno__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="eno__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="eno__texte">{{ texte() }}</p>
+    }
+  </div>
+  <ul class="eno__liste" [attr.data-choix]="actif() >= 0 ? '' : null">
+    @for (ligne of lignes(); track ligne.complet; let i = $index) {
+      <li class="eno__ligne" [style.--i]="i" [attr.data-ouvert]="actif() === i ? '' : null">
+        <div class="eno__levee">
+          <button
+            class="eno__nom"
+            type="button"
+            [attr.aria-label]="ligne.complet"
+            [attr.aria-pressed]="actif() === i"
+            (pointerenter)="survoler($event, i)"
+            (focus)="actif.set(i)"
+            (click)="actif.set(i)"
+          >
+            <span class="eno__mot">
+              @for (lettre of ligne.mots[0]; track $index) {
+                <span class="eno__lettre" [style.--j]="$index">{{ lettre }}</span>
+              }
+            </span>
+            <span class="eno__breche">
+              <span class="eno__cadre">
+                <img
+                  class="eno__photo"
+                  [src]="ligne.photo"
+                  alt=""
+                  decoding="async"
+                  draggable="false"
+                />
+              </span>
+            </span>
+            <span class="eno__suite">
+              <span class="eno__mot">
+                @for (lettre of ligne.mots[1]; track $index) {
+                  <span class="eno__lettre" [style.--j]="$index + ligne.mots[0].length">{{
+                    lettre
+                  }}</span>
+                }
+              </span>
+            </span>
+          </button>
+          <p class="eno__role">{{ ligne.role }}</p>
+        </div>
+      </li>
+    }
+  </ul>
+</section>

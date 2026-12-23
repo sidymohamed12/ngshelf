@@ -38,7 +38,8 @@ export type CleImages =
   | 'media-vers-detail'
   | 'texte-revele-cartes'
   | 'image-fendue-cartes'
-  | 'trainee-images';
+  | 'trainee-images'
+  | 'equipe-noms-ouverts';
 
 const PHOTO = (numero: number): string => `Photographie de démonstration ${numero}`;
 
@@ -130,6 +131,7 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   ]),
   // Portraits illustrés et fictifs, créés pour NgShelf : jamais d'hôte tiers, quel que soit l'interrupteur.
   'carrousel-temoignages': portraitsExternes(),
+  'equipe-noms-ouverts': portraitsExternes(),
 };
 
 const ILLUSTRATIONS: Readonly<Record<string, string>> = {
@@ -196,6 +198,7 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'hero-grille-defilante': locales(HUIT),
   'galerie-incurvee': locales(HUIT),
   'carrousel-temoignages': portraitsLocaux(),
+  'equipe-noms-ouverts': portraitsLocaux(),
 };
 
 /** Images de la scène `cle` : externes tant que le retour au local n'est pas fait. */
