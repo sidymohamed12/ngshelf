@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "pied-paysage",
+  "categorie": "bloc",
+  "type": "footer",
+  "titre": {
+    "fr": "Pied de page en paysage"
+  },
+  "description": {
+    "fr": "Un pied de page posé sur des collines : elles montent et le soleil se couche derrière elles quand on arrive en bas de la page."
+  },
+  "tags": ["footer", "paysage", "collines", "parallaxe", "soleil", "défilement"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les plans du paysage montent à des vitesses différentes et le soleil descend derrière eux à mesure que le pied entre dans l'écran ; le pointeur les décale en profondeur."
+    },
+    "moments": ["entree", "survol"],
+    "technique": "plans SVG déplacés en translate, valeur lissée en requestAnimationFrame et arrêtée au repos"
+  },
+  "parametres": [
+    {
+      "nom": "relief",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Relief"
+      },
+      "min": 0,
+      "max": 200,
+      "pas": 10,
+      "unite": "%",
+      "defaut": 100
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

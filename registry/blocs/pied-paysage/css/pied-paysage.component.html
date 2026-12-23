@@ -1,0 +1,47 @@
+<footer #racine class="ppa" (pointermove)="viser($event)" (pointerleave)="quitter()">
+  <div class="ppa__ciel" aria-hidden="true">
+    <div class="ppa__soleil"></div>
+    <svg class="ppa__colline" data-plan="loin" viewBox="0 0 1440 400" preserveAspectRatio="none">
+      <path
+        d="M0 210 150 120 260 170 420 40 560 150 680 90 860 200 1010 70 1180 180 1300 110 1440 190V400H0z"
+      />
+    </svg>
+    <svg class="ppa__colline" data-plan="milieu" viewBox="0 0 1440 400" preserveAspectRatio="none">
+      <path
+        d="M0 170C120 110 230 90 360 130S620 230 780 160 1050 60 1190 110 1370 190 1440 160V400H0z"
+      />
+    </svg>
+    <svg class="ppa__colline" data-plan="pres" viewBox="0 0 1440 400" preserveAspectRatio="none">
+      <path d="M0 120C200 40 420 30 660 90S1130 170 1440 60V400H0z" />
+    </svg>
+  </div>
+  <div class="ppa__terre">
+    <div class="ppa__contenu">
+      <div class="ppa__identite">
+        <p class="ppa__marque">{{ marque() }}</p>
+        @if (phrase()) {
+          <p class="ppa__phrase">{{ phrase() }}</p>
+        }
+      </div>
+      @if (colonnes().length) {
+        <nav class="ppa__colonnes" aria-label="Pied de page">
+          @for (colonne of colonnes(); track $index) {
+            <div>
+              <p class="ppa__rubrique">{{ colonne.titre }}</p>
+              <ul class="ppa__liste" role="list">
+                @for (lien of colonne.liens; track $index) {
+                  <li>
+                    <a class="ppa__lien" [href]="lien.href">{{ lien.libelle }}</a>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </nav>
+      }
+      @if (mentions()) {
+        <p class="ppa__mentions">{{ mentions() }}</p>
+      }
+    </div>
+  </div>
+</footer>

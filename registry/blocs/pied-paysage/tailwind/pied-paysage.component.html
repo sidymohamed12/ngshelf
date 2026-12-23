@@ -1,0 +1,84 @@
+<footer
+  #racine
+  class="relative w-full overflow-clip bg-ngs-surface"
+  (pointermove)="viser($event)"
+  (pointerleave)="quitter()"
+>
+  <div class="relative h-[clamp(15rem,_34cqi,_32rem)]" aria-hidden="true">
+    <div
+      class="absolute top-[12%] left-[62%] w-[clamp(6rem,_15cqi,_14rem)] aspect-[1] rounded-full [background:color-mix(in_oklab,_var(--color-ngs-action)_24%,_var(--color-ngs-surface))] [translate:calc(var(--vue,_0)_*_-.6rem)_calc(var(--recul,_0)_*_-7rem)]"
+    ></div>
+    <svg
+      class="absolute bottom-[-1px] left-[-4%] w-[108%] data-[plan=loin]:h-[78%] data-[plan=loin]:[fill:color-mix(in_oklab,_var(--color-ngs-action)_38%,_var(--color-ngs-surface))] data-[plan=loin]:[translate:calc(var(--vue,_0)_*_-.9rem)_calc(var(--recul,_0)_*_5rem)] data-[plan=milieu]:h-[58%] data-[plan=milieu]:[fill:color-mix(in_oklab,_var(--color-ngs-action)_66%,_var(--color-ngs-surface))] data-[plan=milieu]:[translate:calc(var(--vue,_0)_*_-1.7rem)_calc(var(--recul,_0)_*_9rem)] data-[plan=pres]:h-[34%] data-[plan=pres]:fill-ngs-action data-[plan=pres]:[translate:calc(var(--vue,_0)_*_-3rem)_calc(var(--recul,_0)_*_13rem)]"
+      data-plan="loin"
+      viewBox="0 0 1440 400"
+      preserveAspectRatio="none"
+    >
+      <path
+        d="M0 210 150 120 260 170 420 40 560 150 680 90 860 200 1010 70 1180 180 1300 110 1440 190V400H0z"
+      />
+    </svg>
+    <svg
+      class="absolute bottom-[-1px] left-[-4%] w-[108%] data-[plan=loin]:h-[78%] data-[plan=loin]:[fill:color-mix(in_oklab,_var(--color-ngs-action)_38%,_var(--color-ngs-surface))] data-[plan=loin]:[translate:calc(var(--vue,_0)_*_-.9rem)_calc(var(--recul,_0)_*_5rem)] data-[plan=milieu]:h-[58%] data-[plan=milieu]:[fill:color-mix(in_oklab,_var(--color-ngs-action)_66%,_var(--color-ngs-surface))] data-[plan=milieu]:[translate:calc(var(--vue,_0)_*_-1.7rem)_calc(var(--recul,_0)_*_9rem)] data-[plan=pres]:h-[34%] data-[plan=pres]:fill-ngs-action data-[plan=pres]:[translate:calc(var(--vue,_0)_*_-3rem)_calc(var(--recul,_0)_*_13rem)]"
+      data-plan="milieu"
+      viewBox="0 0 1440 400"
+      preserveAspectRatio="none"
+    >
+      <path
+        d="M0 170C120 110 230 90 360 130S620 230 780 160 1050 60 1190 110 1370 190 1440 160V400H0z"
+      />
+    </svg>
+    <svg
+      class="absolute bottom-[-1px] left-[-4%] w-[108%] data-[plan=loin]:h-[78%] data-[plan=loin]:[fill:color-mix(in_oklab,_var(--color-ngs-action)_38%,_var(--color-ngs-surface))] data-[plan=loin]:[translate:calc(var(--vue,_0)_*_-.9rem)_calc(var(--recul,_0)_*_5rem)] data-[plan=milieu]:h-[58%] data-[plan=milieu]:[fill:color-mix(in_oklab,_var(--color-ngs-action)_66%,_var(--color-ngs-surface))] data-[plan=milieu]:[translate:calc(var(--vue,_0)_*_-1.7rem)_calc(var(--recul,_0)_*_9rem)] data-[plan=pres]:h-[34%] data-[plan=pres]:fill-ngs-action data-[plan=pres]:[translate:calc(var(--vue,_0)_*_-3rem)_calc(var(--recul,_0)_*_13rem)]"
+      data-plan="pres"
+      viewBox="0 0 1440 400"
+      preserveAspectRatio="none"
+    >
+      <path d="M0 120C200 40 420 30 660 90S1130 170 1440 60V400H0z" />
+    </svg>
+  </div>
+  <div class="relative bg-ngs-action text-ngs-on-action">
+    <div
+      class="grid gap-[clamp(2.5rem,_5cqi,_4.5rem)] max-w-360 mx-auto p-[clamp(1rem,_2cqi,_2rem)_max(1.25rem,_5cqi)_2.5rem] @[56rem]:[grid-template-columns:3fr_2fr] @[56rem]:items-start"
+    >
+      <div class="min-w-0">
+        <p class="m-0 text-[clamp(4rem,_17cqi,_15rem)] font-[720] leading-[.86] tracking-[-.06em]">
+          {{ marque() }}
+        </p>
+        @if (phrase()) {
+          <p
+            class="max-w-[32ch] m-[1.5rem_0_0] text-[clamp(1.1rem,_1rem_+_.4cqi,_1.35rem)] leading-[1.5]"
+          >
+            {{ phrase() }}
+          </p>
+        }
+      </div>
+      @if (colonnes().length) {
+        <nav
+          class="flex flex-wrap gap-[2rem_clamp(2.5rem,_5cqi,_5rem)] @[56rem]:justify-end @[56rem]:pt-6"
+          aria-label="Pied de page"
+        >
+          @for (colonne of colonnes(); track $index) {
+            <div>
+              <p class="m-[0_0_.5rem] text-[1rem] font-[650] leading-[1.5]">{{ colonne.titre }}</p>
+              <ul class="m-0 p-0 list-none" role="list">
+                @for (lien of colonne.liens; track $index) {
+                  <li>
+                    <a
+                      class="inline-block py-1.5 px-0 [color:inherit] text-[1.0625rem] leading-[1.5] [text-decoration:underline_transparent] [text-underline-offset:.25em] hover:[text-decoration-color:currentColor] focus-visible:[outline:2px_solid_currentColor] focus-visible:outline-offset-3 motion-safe:[transition:text-decoration-color_160ms] in-[.ngs-sans-animation]:transition-none!"
+                      [href]="lien.href"
+                      >{{ lien.libelle }}</a
+                    >
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </nav>
+      }
+      @if (mentions()) {
+        <p class="m-0 text-[1rem] leading-[1.5] @[56rem]:[grid-column:1_/_-1]">{{ mentions() }}</p>
+      }
+    </div>
+  </div>
+</footer>
