@@ -1,0 +1,129 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.cco {
+  width: 100%;
+}
+.cco__tete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.cco__label {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: calc(1.75 / 1.125);
+}
+.cco__valeur {
+  font-size: 2.25rem;
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.cco__zone {
+  position: relative;
+  height: 6rem;
+}
+/* Piste droite : sans script, ou sans mouvement. */
+.cco__piste {
+  position: absolute;
+  top: calc(50% - 2px);
+  right: 22px;
+  left: 22px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--ngs-color-action, #0b0b0c) calc(var(--part) * 100%),
+    var(--ngs-color-border, #8a8a93) 0
+  );
+}
+.cco__zone[data-tendue] .cco__piste {
+  visibility: hidden;
+}
+.cco__corde {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.cco__fil {
+  fill: none;
+  stroke: var(--ngs-color-border, #8a8a93);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.cco__fil--plein {
+  stroke: var(--ngs-color-action, #0b0b0c);
+  stroke-width: 4;
+}
+.cco__champ {
+  position: absolute;
+  inset: calc(50% - 22px) 0 auto;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: none;
+  outline: none;
+  cursor: grab;
+  appearance: none;
+  touch-action: pan-y;
+}
+.cco__champ:active {
+  cursor: grabbing;
+}
+.cco__champ::-webkit-slider-thumb {
+  width: 44px;
+  height: 44px;
+  background: none;
+  appearance: none;
+}
+.cco__champ::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+}
+.cco__place {
+  position: absolute;
+  top: calc(50% - 14px);
+  left: calc(22px + var(--part) * (100% - 44px) - 14px);
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+}
+.cco__poignee {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 4px solid var(--ngs-color-action, #0b0b0c);
+  border-radius: 50%;
+  background: var(--ngs-color-surface, #ffffff);
+}
+.cco__champ:active + .cco__place .cco__poignee {
+  background: var(--ngs-color-action, #0b0b0c);
+}
+.cco__champ:focus-visible + .cco__place .cco__poignee {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 4px;
+}
+.cco__bornes {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-variant-numeric: tabular-nums;
+}

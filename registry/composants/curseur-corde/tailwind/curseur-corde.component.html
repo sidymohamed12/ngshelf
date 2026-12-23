@@ -1,0 +1,51 @@
+<div class="w-full">
+  <div class="flex items-baseline justify-between gap-4">
+    <label class="text-lg font-semibold" [for]="id">{{ label() }}</label>
+    <output class="text-4xl leading-[1.1] font-[650] tracking-[-.03em] tabular-nums" [for]="id">{{
+      texte()
+    }}</output>
+  </div>
+  <div
+    #zone
+    class="group/zone relative h-24"
+    [style.--part]="part()"
+    [attr.data-tendue]="tendue() ? '' : null"
+    (pointerdown)="tenir($event)"
+    (pointermove)="tirer($event)"
+    (pointerup)="lacher()"
+    (pointercancel)="lacher()"
+  >
+    <span
+      class="absolute top-[calc(50%-2px)] right-[22px] left-[22px] h-1 rounded-[2px] [background:linear-gradient(to_right,var(--color-ngs-action)_calc(var(--part)*100%),var(--color-ngs-border)_0)] group-data-tendue/zone:invisible"
+      aria-hidden="true"
+    ></span>
+    <svg class="absolute inset-0 size-full overflow-visible" aria-hidden="true">
+      <path #droite class="fill-none stroke-ngs-border stroke-2 [stroke-linecap:round]" />
+      <path #gauche class="fill-none stroke-ngs-action stroke-4 [stroke-linecap:round]" />
+    </svg>
+    <input
+      class="peer absolute inset-x-0 top-[calc(50%-22px)] m-0 h-11 w-full cursor-grab touch-pan-y appearance-none bg-transparent outline-none active:cursor-grabbing [&::-moz-range-thumb]:size-11 [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-transparent [&::-webkit-slider-thumb]:size-11 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-transparent"
+      type="range"
+      [id]="id"
+      [min]="min()"
+      [max]="max()"
+      [step]="pas()"
+      [value]="valeur()"
+      [attr.aria-valuetext]="texte()"
+      (input)="changer($event)"
+    />
+    <span
+      class="group/place pointer-events-none absolute top-[calc(50%-14px)] left-[calc(22px+var(--part)*(100%-44px)-14px)] size-7 peer-active:[--fond:var(--color-ngs-action)] peer-focus-visible:[--anneau:var(--color-ngs-action)]"
+      aria-hidden="true"
+    >
+      <span
+        #poignee
+        class="block size-full rounded-full border-4 border-solid border-ngs-action bg-[var(--fond,var(--color-ngs-surface))] outline-2 outline-offset-4 outline-[var(--anneau,transparent)]"
+      ></span>
+    </span>
+  </div>
+  <div class="flex justify-between text-sm text-ngs-text-muted tabular-nums" aria-hidden="true">
+    <span>{{ min() }} {{ unite() }}</span>
+    <span>{{ max() }} {{ unite() }}</span>
+  </div>
+</div>
