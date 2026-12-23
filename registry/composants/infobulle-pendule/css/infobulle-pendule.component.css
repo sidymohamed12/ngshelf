@@ -1,0 +1,97 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.ipe {
+  position: relative;
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.ipe__ancre {
+  display: block;
+}
+/* Touche l'élément : le pointeur peut aller jusqu'à la bulle sans la fermer. */
+.ipe__pont {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  z-index: 10;
+  width: max-content;
+  max-width: min(18rem, 80vw);
+  padding-bottom: 0.75rem;
+  translate: -50% 0;
+  visibility: hidden;
+}
+.ipe__pont[data-ouverte] {
+  visibility: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ipe__pont {
+    transition: visibility 160ms;
+  }
+}
+.ipe__bulle {
+  display: block;
+  transform-origin: 50% calc(100% + 0.75rem);
+}
+.ipe__corps {
+  position: relative;
+  display: block;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-text, #0b0b0c);
+  color: var(--ngs-color-surface, #ffffff);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+  scale: 0.6;
+  transform-origin: 50% calc(100% + 0.5rem);
+}
+.ipe__corps::after {
+  content: '';
+  position: absolute;
+  bottom: -0.3rem;
+  left: 50%;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: var(--ngs-color-text, #0b0b0c);
+  translate: -50% 0;
+  rotate: 45deg;
+  border-radius: 2px;
+}
+.ipe__pont[data-ouverte] .ipe__corps {
+  opacity: 1;
+  scale: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ipe__corps {
+    transition:
+      opacity 140ms,
+      scale 160ms ease-in;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ipe__pont[data-ouverte] .ipe__corps {
+    transition:
+      opacity 120ms,
+      scale 420ms cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+}
+:host-context(.ngs-sans-animation) .ipe__pont,
+:host-context(.ngs-sans-animation) .ipe__corps,
+:host-context(.ngs-sans-animation) .ipe__pont[data-ouverte] .ipe__corps {
+  transition: none;
+}

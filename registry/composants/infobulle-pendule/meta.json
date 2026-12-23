@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "slug": "infobulle-pendule",
+  "categorie": "composant",
+  "type": "infobulle",
+  "titre": {
+    "fr": "Infobulle à pendule"
+  },
+  "description": {
+    "fr": "Une infobulle qui suit le pointeur le long de son élément et se balance comme un pendule quand on accélère."
+  },
+  "tags": ["infobulle", "tooltip", "survol", "ressort", "pointeur", "aide"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La bulle jaillit de l'élément, glisse avec le pointeur et penche selon sa vitesse, puis se redresse en oscillant."
+    },
+    "moments": ["survol", "ouverture"],
+    "technique": "ressorts de position et d'angle en requestAnimationFrame, arrêtés au repos"
+  },
+  "parametres": [
+    {
+      "nom": "balancement",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Balancement"
+      },
+      "min": 0,
+      "max": 200,
+      "pas": 10,
+      "unite": "%",
+      "defaut": 100
+    }
+  ],
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

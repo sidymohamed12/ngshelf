@@ -1,0 +1,23 @@
+<span
+  class="relative block w-[max-content] max-w-full mx-auto"
+  (pointerenter)="entrer($event)"
+  (pointermove)="suivre($event)"
+  (pointerleave)="ouverte.set(false)"
+  (focusin)="cibler()"
+  (focusout)="ouverte.set(false)"
+>
+  <span #ancre class="block"><ng-content /></span>
+  <span
+    class="group/pont absolute bottom-full left-[50%] z-10 w-[max-content] max-w-[min(18rem,_80vw)] pb-3 [translate:-50%_0] invisible data-ouverte:visible motion-safe:[transition:visibility_160ms] in-[.ngs-sans-animation]:transition-none!"
+    [attr.data-ouverte]="ouverte() ? '' : null"
+  >
+    <span #bulle class="block [transform-origin:50%_calc(100%_+_.75rem)]">
+      <span
+        class="relative block py-2 px-3.5 rounded-ngs bg-ngs-text text-ngs-surface text-[1rem] font-medium leading-[1.4] text-center text-balance opacity-0 [scale:.6] [transform-origin:50%_calc(100%_+_.5rem)] after:content-[''] after:absolute after:bottom-[-.3rem] after:left-[50%] after:w-3 after:h-3 after:bg-ngs-text after:[translate:-50%_0] after:[rotate:45deg] after:rounded-[2px] group-data-ouverte/pont:opacity-100 group-data-ouverte/pont:[scale:1] motion-safe:[transition:opacity_140ms,_scale_160ms_ease-in] in-[.ngs-sans-animation]:transition-none! group-data-ouverte/pont:motion-safe:[transition:opacity_120ms,_scale_420ms_cubic-bezier(.2,_1.6,_.4,_1)]"
+        role="tooltip"
+        [id]="id"
+        >{{ texte() }}</span
+      >
+    </span>
+  </span>
+</span>

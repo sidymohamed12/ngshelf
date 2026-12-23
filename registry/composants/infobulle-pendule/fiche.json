@@ -1,0 +1,23 @@
+{
+  "usage": "<ngs-infobulle-pendule texte=\"Enregistré il y a 2 minutes\">\n  <button type=\"button\">Brouillon</button>\n</ngs-infobulle-pendule>",
+  "api": [
+    {
+      "nom": "texte",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Texte de la bulle. L’élément projeté doit pouvoir recevoir le focus."
+    },
+    {
+      "nom": "balancement",
+      "type": "input<number>()",
+      "defaut": "100",
+      "role": "Force du balancement, en pourcentage ; 0 : la bulle reste droite."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}
