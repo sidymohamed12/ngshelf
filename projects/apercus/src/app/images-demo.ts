@@ -47,7 +47,8 @@ export type CleImages =
   | 'bandeaux-biais'
   | 'temoignages-surligneur'
   | 'fonctionnalites-pile'
-  | 'avatars-ressort';
+  | 'avatars-ressort'
+  | 'navbar-ile';
 
 const PHOTO = (numero: number): string => `Photographie de démonstration ${numero}`;
 
@@ -160,6 +161,7 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   ]),
   'billet-detachable': externes([picsum(158, 1600, 1000)]),
   'bandeaux-biais': externes([425, 1060, 431].map((id) => picsum(id, 480, 260))),
+  'navbar-ile': externes([1018, 1043, 235].map((id) => picsum(id, 1600, 800))),
   'avatars-ressort': portraitsExternes(PORTRAITS_BADGES),
   'temoignages-surligneur': portraitsExternes(PORTRAITS_UNSPLASH),
   'fonctionnalites-pile': externes([1018, 1044, 1036, 870].map((id) => picsum(id, 1400, 1000))),
@@ -234,6 +236,7 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'avant-apres-elastique': locales(['nuit-bleue', 'aube-ocre']),
   'billet-detachable': locales(['crepuscule']),
   'bandeaux-biais': locales(['aube-ocre', 'rose-poudre', 'or-chaud']),
+  'navbar-ile': locales(['foret-verte', 'nuit-bleue', 'ciel-clair']),
   'avatars-ressort': [...portraitsLocaux(), ...portraitsLocaux().slice(0, 2)],
   'temoignages-surligneur': portraitsLocaux(),
   'fonctionnalites-pile': locales(['foret-verte', 'ciel-clair', 'nuit-bleue', 'crepuscule']),

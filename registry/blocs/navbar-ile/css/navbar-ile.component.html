@@ -1,0 +1,63 @@
+<header class="nil" [class.ngs-sans-animation]="!animations()">
+  <div
+    class="nil__ile"
+    [attr.data-detachee]="detachee() ? '' : null"
+    [attr.data-ile]="ile() ? '' : null"
+    [attr.data-menu]="menu() ? '' : null"
+    [style.--lecture]="lecture()"
+    (pointerenter)="visee.set(true)"
+    (pointerleave)="visee.set(false)"
+    (focusin)="visee.set(true)"
+    (focusout)="quitter($event)"
+    (keydown.escape)="menu.set(false)"
+  >
+    <div class="nil__rangee">
+      <a class="nil__marque" [href]="accueil()">{{ marque() }}</a>
+      <p class="nil__ici" aria-hidden="true">{{ liens()[actif()]?.libelle }}</p>
+      <nav class="nil__nav" aria-label="Principale">
+        <ul class="nil__liens" role="list">
+          @for (lien of liens(); track $index) {
+            <li>
+              <a
+                class="nil__lien"
+                [href]="lien.href"
+                [attr.aria-current]="$index === actif() ? 'page' : null"
+                >{{ lien.libelle }}</a
+              >
+            </li>
+          }
+        </ul>
+      </nav>
+      @if (action(); as action) {
+        <a class="nil__action" [href]="action.href">{{ action.libelle }}</a>
+      }
+      <button
+        type="button"
+        class="nil__bascule"
+        [attr.aria-expanded]="menu()"
+        [attr.aria-controls]="id"
+        [attr.aria-label]="menu() ? 'Fermer le menu' : 'Ouvrir le menu'"
+        (click)="menu.set(!menu())"
+      >
+        <span class="nil__trait" data-rang="haut"></span>
+        <span class="nil__trait" data-rang="bas"></span>
+      </button>
+    </div>
+    <div class="nil__tiroir" [id]="id">
+      <ul class="nil__colonne" role="list">
+        @for (lien of liens(); track $index) {
+          <li>
+            <a
+              class="nil__grand"
+              [href]="lien.href"
+              [attr.aria-current]="$index === actif() ? 'page' : null"
+              (click)="menu.set(false)"
+              >{{ lien.libelle }}</a
+            >
+          </li>
+        }
+      </ul>
+    </div>
+    <span class="nil__lecture" aria-hidden="true"></span>
+  </div>
+</header>
