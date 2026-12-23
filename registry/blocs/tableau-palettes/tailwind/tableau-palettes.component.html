@@ -1,0 +1,114 @@
+<section
+  class="relative w-full bg-ngs-surface px-[clamp(1rem,5cqi,5rem)] py-[clamp(3rem,8cqi,7rem)] text-ngs-text [--ecart:clamp(1px,.25cqi,4px)] [--encre:#f5f5f0] [--fond:#0c0c0f] [--palette-bas:#1b1b20] [--palette:#232329] data-[fond=clair]:[--encre:var(--color-ngs-text)] data-[fond=clair]:[--fond:var(--color-ngs-surface-alt)] data-[fond=clair]:[--palette-bas:color-mix(in_srgb,var(--color-ngs-surface)_94%,var(--color-ngs-text))] data-[fond=clair]:[--palette:var(--color-ngs-surface)]"
+  [attr.aria-labelledby]="id"
+  [attr.data-fond]="fond()"
+  [style.--ngs-accent]="couleurAccent() || null"
+  [style.--cl]="largeurLibelle()"
+  [style.--cv]="largeurValeur()"
+>
+  <div
+    class="mx-auto mb-[clamp(1.5rem,4cqi,3.5rem)] flex max-w-[max(88rem,70cqi)] flex-wrap items-end justify-between gap-x-12 gap-y-6"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="m-0 max-w-[18ch] text-[clamp(1.9rem,1rem+3.4cqi,4.25rem)] leading-[1.02] font-[650] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="m-0 max-w-[18ch] text-[clamp(1.9rem,1rem+3.4cqi,4.25rem)] leading-[1.02] font-[650] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (pages().length > 1) {
+      <div class="flex flex-wrap gap-ngs-2" role="group" [attr.aria-labelledby]="id">
+        @for (p of pages(); track $index) {
+          <button
+            class="min-h-11 cursor-pointer rounded-ngs border border-ngs-border bg-transparent px-ngs-4 font-[inherit] text-[.95rem] font-[550] text-ngs-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ngs-action active:scale-[.98] aria-pressed:border-ngs-action aria-pressed:bg-ngs-action aria-pressed:text-ngs-on-action motion-safe:transition-[background-color,color,scale] motion-safe:duration-(--ngs-duration) not-aria-pressed:hover:bg-ngs-surface-alt in-[.ngs-sans-animation]:transition-none!"
+            type="button"
+            [attr.aria-pressed]="$index === page()"
+            (click)="choisir($index)"
+          >
+            {{ p.nom }}
+          </button>
+        }
+      </div>
+    }
+  </div>
+  <dl class="sr-only" aria-live="polite">
+    @for (ligne of courante()?.lignes; track $index) {
+      <div>
+        <dt>{{ ligne.libelle }}</dt>
+        <dd>{{ ligne.valeur }}</dd>
+      </div>
+    }
+  </dl>
+  <div
+    #tableau
+    class="mx-auto grid max-w-[max(88rem,70cqi)] gap-[clamp(.4rem,1cqi,.9rem)] rounded-[calc(var(--ngs-radius)*1.8)] bg-(--fond) p-[clamp(.75rem,2.2cqi,2.25rem)] font-semibold text-(--encre) select-none [container-type:inline-size]"
+    aria-hidden="true"
+  >
+    @for (ligne of depart(); track $index) {
+      <div
+        class="flex justify-between gap-y-[.3rem] [--w:calc((100cqi_-_(var(--cl)+var(--cv))*var(--ecart))/(var(--cl)+var(--cv)+1))] @max-[44rem]:flex-col @max-[44rem]:[--w:min(calc((100cqi_-_var(--cl)*var(--ecart))/var(--cl)),2.4rem)]"
+      >
+        <div class="flex gap-(--ecart)">
+          @for (lettre of ligne.libelle; track $index) {
+            <span
+              class="relative block h-[calc(var(--w)*1.5)] w-(--w) text-[calc(var(--w)*1.02)] [perspective:calc(var(--w)*6)] after:absolute after:inset-x-0 after:top-1/2 after:h-px after:bg-(--fond) after:opacity-60"
+              data-cellule
+            >
+              <span
+                class="absolute inset-x-0 h-1/2 overflow-hidden backface-hidden text-center top-0 rounded-t-[.14em] bg-(--palette) leading-[calc(var(--w)*1.5)]"
+                [textContent]="lettre"
+              ></span>
+              <span
+                class="absolute inset-x-0 h-1/2 overflow-hidden backface-hidden text-center bottom-0 rounded-b-[.14em] bg-(--palette-bas) leading-[0]"
+                [textContent]="lettre"
+              ></span>
+              <span
+                class="absolute inset-x-0 h-1/2 overflow-hidden backface-hidden text-center top-0 rounded-t-[.14em] bg-(--palette) leading-[calc(var(--w)*1.5)] origin-bottom"
+                [textContent]="lettre"
+              ></span>
+              <span
+                class="absolute inset-x-0 h-1/2 overflow-hidden backface-hidden text-center bottom-0 rounded-b-[.14em] bg-(--palette-bas) leading-[0] origin-top"
+                [textContent]="lettre"
+              ></span>
+            </span>
+          }
+        </div>
+        <div
+          class="flex gap-(--ecart) text-[var(--ngs-accent,var(--encre))] @max-[44rem]:justify-end"
+        >
+          @for (lettre of ligne.valeur; track $index) {
+            <span
+              class="relative block h-[calc(var(--w)*1.5)] w-(--w) text-[calc(var(--w)*1.02)] [perspective:calc(var(--w)*6)] after:absolute after:inset-x-0 after:top-1/2 after:h-px after:bg-(--fond) after:opacity-60"
+              data-cellule
+            >
+              <span
+                class="absolute inset-x-0 h-1/2 overflow-hidden backface-hidden text-center top-0 rounded-t-[.14em] bg-(--palette) leading-[calc(var(--w)*1.5)]"
+                [textContent]="lettre"
+              ></span>
+              <span
+                class="absolute inset-x-0 h-1/2 overflow-hidden backface-hidden text-center bottom-0 rounded-b-[.14em] bg-(--palette-bas) leading-[0]"
+                [textContent]="lettre"
+              ></span>
+              <span
+                class="absolute inset-x-0 h-1/2 overflow-hidden backface-hidden text-center top-0 rounded-t-[.14em] bg-(--palette) leading-[calc(var(--w)*1.5)] origin-bottom"
+                [textContent]="lettre"
+              ></span>
+              <span
+                class="absolute inset-x-0 h-1/2 overflow-hidden backface-hidden text-center bottom-0 rounded-b-[.14em] bg-(--palette-bas) leading-[0] origin-top"
+                [textContent]="lettre"
+              ></span>
+            </span>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</section>

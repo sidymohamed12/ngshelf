@@ -1,0 +1,187 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+}
+.tpl {
+  --ecart: clamp(1px, 0.25cqi, 4px);
+  --fond: #0c0c0f;
+  --encre: #f5f5f0;
+  --palette: #232329;
+  --palette-bas: #1b1b20;
+  position: relative;
+  width: 100%;
+  padding: clamp(3rem, 8cqi, 7rem) clamp(1rem, 5cqi, 5rem);
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.tpl[data-fond='clair'] {
+  --fond: var(--ngs-color-surface-alt, #f4f4f5);
+  --encre: var(--ngs-color-text, #0b0b0c);
+  --palette: var(--ngs-color-surface, #ffffff);
+  --palette-bas: color-mix(
+    in srgb,
+    var(--ngs-color-surface, #ffffff) 94%,
+    var(--ngs-color-text, #0b0b0c)
+  );
+}
+.tpl__tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  max-width: max(88rem, 70cqi);
+  margin: 0 auto clamp(1.5rem, 4cqi, 3.5rem);
+}
+.tpl__titre {
+  margin: 0;
+  max-width: 18ch;
+  font-size: clamp(1.9rem, 1rem + 3.4cqi, 4.25rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.tpl__choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--ngs-density, 1) * 8px);
+}
+.tpl__bouton {
+  min-height: 44px;
+  padding: 0 calc(var(--ngs-density, 1) * 16px);
+  border: 1px solid var(--ngs-color-border, #8a8a93);
+  border-radius: var(--ngs-radius, 10px);
+  background: transparent;
+  color: var(--ngs-color-text, #0b0b0c);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+.tpl__bouton:hover {
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+}
+.tpl__bouton:active {
+  scale: 0.98;
+}
+.tpl__bouton:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 2px;
+}
+.tpl__bouton[aria-pressed='true'] {
+  border-color: var(--ngs-color-action, #0b0b0c);
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :host(:not(.ngs-sans-animation)) .tpl__bouton {
+    transition:
+      background-color var(--ngs-duration, 160ms),
+      color var(--ngs-duration, 160ms),
+      scale var(--ngs-duration, 160ms);
+  }
+}
+:host-context(.ngs-sans-animation) .tpl__bouton {
+  transition: none;
+}
+.tpl__lecture {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.tpl__tableau {
+  display: grid;
+  gap: clamp(0.4rem, 1cqi, 0.9rem);
+  max-width: max(88rem, 70cqi);
+  margin: 0 auto;
+  padding: clamp(0.75rem, 2.2cqi, 2.25rem);
+  border-radius: calc(var(--ngs-radius, 10px) * 1.8);
+  background: var(--fond);
+  color: var(--encre);
+  font-weight: 600;
+  user-select: none;
+  container-type: inline-size;
+}
+/* --w : largeur d'une palette, pour que libellé, valeur et une colonne vide remplissent la ligne. */
+.tpl__ligne {
+  --w: calc((100cqi - (var(--cl) + var(--cv)) * var(--ecart)) / (var(--cl) + var(--cv) + 1));
+  display: flex;
+  justify-content: space-between;
+  row-gap: 0.3rem;
+}
+.tpl__groupe {
+  display: flex;
+  gap: var(--ecart);
+}
+.tpl__groupe--valeur {
+  color: var(--ngs-accent, var(--encre));
+}
+.tpl__cellule {
+  position: relative;
+  display: block;
+  width: var(--w);
+  height: calc(var(--w) * 1.5);
+  font-size: calc(var(--w) * 1.02);
+  perspective: calc(var(--w) * 6);
+}
+/* Charnière entre les deux moitiés. */
+.tpl__cellule::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--fond);
+  opacity: 0.6;
+}
+/* La hauteur de ligne place la lettre à cheval : pleine en haut, nulle en bas. */
+.tpl__moitie {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  text-align: center;
+  backface-visibility: hidden;
+}
+.tpl__moitie--haut {
+  top: 0;
+  border-radius: 0.14em 0.14em 0 0;
+  background: var(--palette);
+  line-height: calc(var(--w) * 1.5);
+}
+.tpl__moitie--bas {
+  bottom: 0;
+  border-radius: 0 0 0.14em 0.14em;
+  background: var(--palette-bas);
+  line-height: 0;
+}
+.tpl__volet-haut {
+  transform-origin: bottom;
+}
+.tpl__volet-bas {
+  transform-origin: top;
+}
+@container (max-width: 44rem) {
+  .tpl__ligne {
+    --w: min(calc((100cqi - var(--cl) * var(--ecart)) / var(--cl)), 2.4rem);
+    flex-direction: column;
+  }
+  .tpl__groupe--valeur {
+    justify-content: flex-end;
+  }
+}

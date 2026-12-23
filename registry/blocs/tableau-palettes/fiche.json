@@ -1,0 +1,47 @@
+{
+  "usage": "<ngs-tableau-palettes\n  titre=\"Le réseau en quelques chiffres\"\n  couleurAccent=\"gold\"\n  [pages]=\"[\n    { nom: 'Ce mois', lignes: [\n      { libelle: 'Départs', valeur: '4 390' },\n      { libelle: 'À l’heure', valeur: '95,8 %' },\n    ] },\n    { nom: 'Cette année', lignes: [\n      { libelle: 'Départs', valeur: '51 702' },\n      { libelle: 'À l’heure', valeur: '96,4 %' },\n    ] },\n  ]\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section : h2 par défaut, h1 si le bloc ouvre la page."
+    },
+    {
+      "nom": "pages",
+      "type": "input.required<readonly PagePalettes[]>()",
+      "defaut": "—",
+      "role": "Pages `{ nom, lignes: { libelle, valeur }[] }` ; une seule page n’affiche aucun bouton. Libellés courts : la ligne entière tient dans la largeur."
+    },
+    {
+      "nom": "page",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Page montrée, à liaison bidirectionnelle `[(page)]`."
+    },
+    {
+      "nom": "fond",
+      "type": "input<'sombre' | 'clair'>()",
+      "defaut": "'sombre'",
+      "role": "Thème du tableau : noir de gare, ou couleurs du design."
+    },
+    {
+      "nom": "couleurAccent",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Couleur CSS des valeurs ; vide : celle des libellés."
+    },
+    {
+      "nom": "vitesse",
+      "type": "input<number>()",
+      "defaut": "85",
+      "role": "Durée d’une palette en millisecondes."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : les lettres changent sans basculer (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

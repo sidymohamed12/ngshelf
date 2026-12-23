@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "slug": "tableau-palettes",
+  "categorie": "bloc",
+  "type": "statistiques",
+  "titre": {
+    "fr": "Chiffres clés sur tableau à palettes"
+  },
+  "description": {
+    "fr": "Vos chiffres sur un tableau de départs : chaque lettre bascule en 3D jusqu'à la bonne, en vague, et tout se recompose quand on change de période."
+  },
+  "tags": ["chiffres", "statistiques", "palettes", "aéroport", "gare", "3d", "compteur"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "À l'entrée dans l'écran, puis à chaque changement de page, les palettes basculent une à une jusqu'à la bonne lettre, en vague de gauche à droite et de haut en bas."
+    },
+    "moments": ["entree", "changement"],
+    "technique": "Web Animations API : deux volets par lettre (rotateX), une seule boucle requestAnimationFrame pour tout le tableau, IntersectionObserver pour l'entrée"
+  },
+  "parametres": [
+    {
+      "nom": "fond",
+      "genre": "choix",
+      "libelle": {
+        "fr": "Thème"
+      },
+      "options": [
+        {
+          "valeur": "sombre",
+          "libelle": {
+            "fr": "Sombre"
+          }
+        },
+        {
+          "valeur": "clair",
+          "libelle": {
+            "fr": "Clair"
+          }
+        }
+      ],
+      "defaut": "sombre"
+    },
+    {
+      "nom": "couleurAccent",
+      "genre": "choix",
+      "libelle": {
+        "fr": "Couleur des valeurs"
+      },
+      "options": [
+        {
+          "valeur": "gold",
+          "libelle": {
+            "fr": "Or"
+          }
+        },
+        {
+          "valeur": "tomato",
+          "libelle": {
+            "fr": "Tomate"
+          }
+        },
+        {
+          "valeur": "currentcolor",
+          "libelle": {
+            "fr": "Comme les libellés"
+          }
+        }
+      ],
+      "defaut": "gold"
+    },
+    {
+      "nom": "vitesse",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Durée d'une palette"
+      },
+      "min": 40,
+      "max": 200,
+      "pas": 5,
+      "unite": "ms",
+      "defaut": 85
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
