@@ -1,0 +1,129 @@
+<section
+  class="w-full p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)] bg-ngs-surface"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+>
+  <div
+    class="grid gap-5 max-w-360 mx-auto pb-[clamp(2rem,_4cqi,_4rem)] @[64rem]:[grid-template-columns:3fr_2fr] @[64rem]:items-end @[64rem]:gap-16"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="max-w-[42ch] m-0 text-ngs-text-muted text-[clamp(1.05rem,_1rem_+_.25cqi,_1.25rem)] leading-[1.5]"
+      >
+        {{ texte() }}
+      </p>
+    }
+  </div>
+  <div
+    class="grid gap-[clamp(2.5rem,_5cqi,_5rem)] max-w-360 mx-auto @[64rem]:[grid-template-columns:3fr_2fr] @[64rem]:items-end"
+  >
+    <div class="min-w-0">
+      <p
+        class="flex m-0 text-[clamp(5.5rem,_23cqi,_17rem)] font-[720] leading-none tracking-[-.055em] tabular-nums @[64rem]:text-[min(16cqi,_17rem)]"
+        aria-hidden="true"
+      >
+        @for (colonne of colonnes(); track colonne.place) {
+          <span
+            class="h-[1em] overflow-hidden data-millier:mr-[.14em]"
+            [attr.data-millier]="colonne.millier ? '' : null"
+          >
+            <span
+              class="grid [translate:0_calc(var(--chiffre)_*_-1em)] motion-safe:[transition:translate_620ms_calc(var(--place)_*_45ms)_cubic-bezier(.3,_1.1,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+              [style.--chiffre]="colonne.chiffre"
+              [style.--place]="colonne.place"
+            >
+              @for (n of rouleau; track n) {
+                <span class="h-[1em] pr-[.03em]">{{ n }}</span>
+              }
+            </span>
+          </span>
+        }
+        <span class="ml-[.1em] text-[.45em] leading-[1.3] tracking-[0]">{{ devise() }}</span>
+      </p>
+      <p
+        class="m-[.75rem_0_0] text-ngs-text-muted text-[clamp(1.05rem,_1rem_+_.25cqi,_1.25rem)] leading-[1.5]"
+      >
+        <output [attr.for]="id + '-curseur'"
+          >{{ total() }} {{ devise() }} par mois pour {{ taille() }} {{ unite() }}</output
+        >
+      </p>
+      <div
+        class="grid [grid-template-columns:repeat(20,_minmax(0,_1fr))] gap-[clamp(.25rem,_.7cqi,_.625rem)] mt-[clamp(1.5rem,_3cqi,_2.5rem)]"
+        aria-hidden="true"
+      >
+        @for (point of points(); track $index) {
+          <span
+            class="aspect-[1] rounded-full bg-ngs-surface-alt [scale:.62] data-allume:bg-ngs-action data-allume:[scale:1] motion-safe:[transition:scale_380ms_var(--retard)_cubic-bezier(.2,_1.8,_.4,_1),_background-color_160ms_var(--retard)] in-[.ngs-sans-animation]:transition-none!"
+            [attr.data-allume]="point.allume ? '' : null"
+            [style.--retard.ms]="point.retard"
+          ></span>
+        }
+      </div>
+      <label
+        class="block mt-[clamp(1.5rem,_3cqi,_2.5rem)] text-[1.125rem] font-semibold leading-[1.5]"
+        [attr.for]="id + '-curseur'"
+        >Combien de {{ unite() }} ?</label
+      >
+      <input
+        class="block w-full h-11 m-0 [background:linear-gradient(var(--color-ngs-action),_var(--color-ngs-action))_no-repeat_0_50%_/_calc(var(--part)_*_100%)_.375rem,_linear-gradient(var(--color-ngs-border),_var(--color-ngs-border))_no-repeat_0_50%_/_100%_.375rem] cursor-pointer appearance-none [outline:none] [&::-webkit-slider-thumb]:w-8 [&::-webkit-slider-thumb]:h-8 [&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-ngs-action [&::-webkit-slider-thumb]:appearance-none [&::-moz-range-thumb]:w-8 [&::-moz-range-thumb]:h-8 [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-ngs-action focus-visible:[outline:3px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3 focus-visible:rounded-ngs"
+        type="range"
+        min="1"
+        [id]="id + '-curseur'"
+        [max]="borne()"
+        [value]="taille()"
+        [style.--part]="(taille() - 1) / (borne() - 1)"
+        (input)="regler($event)"
+      />
+    </div>
+    <div class="grid gap-6">
+      <ul class="grid gap-2 m-0 p-0 list-none" role="list">
+        @for (formule of formules(); track $index) {
+          <li
+            class="group/formule py-4.5 px-5.5 rounded-[calc(var(--ngs-radius)_*_1.5)] bg-ngs-surface-alt data-active:bg-ngs-action data-active:text-ngs-on-action motion-safe:[transition:background-color_260ms,_color_260ms] in-[.ngs-sans-animation]:transition-none!"
+            [attr.data-active]="$index === rang() ? '' : null"
+          >
+            <p
+              class="flex flex-wrap items-baseline justify-between gap-x-4 m-0 text-[1.375rem] font-[650] leading-[1.3] tracking-[-.02em]"
+            >
+              {{ formule.nom }}
+              <span class="text-[1rem] font-medium tracking-[0]"
+                >{{ formule.prix }} {{ devise() }} chacun</span
+              >
+            </p>
+            <div
+              class="grid [grid-template-rows:0fr] invisible group-data-active/formule:[grid-template-rows:1fr] group-data-active/formule:visible motion-safe:[transition:grid-template-rows_460ms_cubic-bezier(.2,_.9,_.25,_1),_visibility_460ms] in-[.ngs-sans-animation]:transition-none!"
+            >
+              <ul class="min-h-0 m-0 p-0 overflow-hidden list-none" role="list">
+                @for (atout of formule.atouts; track $index) {
+                  <li class="pt-2 text-[1.0625rem] leading-[1.5]">{{ atout }}</li>
+                }
+              </ul>
+            </div>
+          </li>
+        }
+      </ul>
+      <button
+        type="button"
+        class="min-h-14 py-0 px-7 border-0 rounded-ngs bg-ngs-action text-ngs-on-action font-[inherit] text-[1.125rem] font-semibold leading-[1.2] cursor-pointer focus-visible:[outline:3px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3 active:[scale:.98]"
+        (click)="choisir.emit(taille())"
+      >
+        {{ action() }}
+      </button>
+    </div>
+  </div>
+</section>

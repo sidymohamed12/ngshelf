@@ -1,0 +1,79 @@
+<section class="tcu" [class.ngs-sans-animation]="!animations()" [attr.aria-labelledby]="id">
+  <div class="tcu__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="tcu__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="tcu__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="tcu__texte">{{ texte() }}</p>
+    }
+  </div>
+  <div class="tcu__grille">
+    <div class="tcu__reglage">
+      <p class="tcu__prix" aria-hidden="true">
+        @for (colonne of colonnes(); track colonne.place) {
+          <span class="tcu__colonne" [attr.data-millier]="colonne.millier ? '' : null">
+            <span
+              class="tcu__rouleau"
+              [style.--chiffre]="colonne.chiffre"
+              [style.--place]="colonne.place"
+            >
+              @for (n of rouleau; track n) {
+                <span class="tcu__chiffre">{{ n }}</span>
+              }
+            </span>
+          </span>
+        }
+        <span class="tcu__devise">{{ devise() }}</span>
+      </p>
+      <p class="tcu__detail">
+        <output [attr.for]="id + '-curseur'"
+          >{{ total() }} {{ devise() }} par mois pour {{ taille() }} {{ unite() }}</output
+        >
+      </p>
+      <div class="tcu__points" aria-hidden="true">
+        @for (point of points(); track $index) {
+          <span
+            class="tcu__point"
+            [attr.data-allume]="point.allume ? '' : null"
+            [style.--retard.ms]="point.retard"
+          ></span>
+        }
+      </div>
+      <label class="tcu__libelle" [attr.for]="id + '-curseur'">Combien de {{ unite() }} ?</label>
+      <input
+        class="tcu__curseur"
+        type="range"
+        min="1"
+        [id]="id + '-curseur'"
+        [max]="borne()"
+        [value]="taille()"
+        [style.--part]="(taille() - 1) / (borne() - 1)"
+        (input)="regler($event)"
+      />
+    </div>
+    <div class="tcu__formules">
+      <ul class="tcu__liste" role="list">
+        @for (formule of formules(); track $index) {
+          <li class="tcu__formule" [attr.data-active]="$index === rang() ? '' : null">
+            <p class="tcu__nom">
+              {{ formule.nom }}
+              <span class="tcu__unitaire">{{ formule.prix }} {{ devise() }} chacun</span>
+            </p>
+            <div class="tcu__pli">
+              <ul class="tcu__atouts" role="list">
+                @for (atout of formule.atouts; track $index) {
+                  <li class="tcu__atout">{{ atout }}</li>
+                }
+              </ul>
+            </div>
+          </li>
+        }
+      </ul>
+      <button type="button" class="tcu__action" (click)="choisir.emit(taille())">
+        {{ action() }}
+      </button>
+    </div>
+  </div>
+</section>
