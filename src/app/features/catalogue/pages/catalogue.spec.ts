@@ -150,6 +150,7 @@ describe('page catalogue', () => {
       'curseur',
       'dock-loupe',
       'interrupteur',
+      'menu-eventail',
       'navbar-mega-menu',
       'navbar-recherche',
       'navbar-classique',
@@ -163,7 +164,6 @@ describe('page catalogue', () => {
       'nav-mobile-outils',
       'nav-mobile-ligne',
       'nav-mobile-etiree',
-      'nav-mobile-point',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });

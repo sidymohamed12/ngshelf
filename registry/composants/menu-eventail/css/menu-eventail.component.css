@@ -1,0 +1,163 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.mev {
+  position: relative;
+  width: 4rem;
+  height: 4rem;
+  margin-inline: auto;
+}
+.mev__menu {
+  position: absolute;
+  inset: 0;
+}
+.mev__action {
+  position: absolute;
+  right: 0.25rem;
+  bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ngs-color-text, #0b0b0c);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  opacity: 0;
+  visibility: hidden;
+  scale: 0.5;
+  transform-origin: calc(100% - 1.75rem) 50%;
+}
+.mev[data-ouvert] .mev__action {
+  opacity: 1;
+  visibility: visible;
+  scale: 1;
+  translate: var(--x) var(--y);
+  rotate: var(--angle);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mev__action {
+    transition:
+      translate 260ms var(--retour) cubic-bezier(0.5, 0, 0.8, 0.5),
+      rotate 260ms var(--retour),
+      scale 260ms var(--retour),
+      opacity 160ms calc(var(--retour) + 100ms),
+      visibility 0s calc(var(--retour) + 260ms);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mev[data-ouvert] .mev__action {
+    transition:
+      translate 460ms var(--retard) cubic-bezier(0.2, 1.4, 0.4, 1),
+      rotate 460ms var(--retard) cubic-bezier(0.2, 1.4, 0.4, 1),
+      scale 340ms var(--retard) cubic-bezier(0.2, 1.4, 0.4, 1),
+      opacity 120ms var(--retard);
+  }
+}
+.mev__nom {
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+}
+@media (hover: hover) {
+  .mev__action:hover .mev__nom {
+    background: var(--ngs-color-action, #0b0b0c);
+    color: var(--ngs-color-on-action, #ffffff);
+  }
+}
+.mev__action:focus-visible .mev__nom {
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+}
+.mev__rond {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+}
+@media (hover: hover) {
+  .mev__action:hover .mev__rond {
+    background: var(--ngs-color-action, #0b0b0c);
+    color: var(--ngs-color-on-action, #ffffff);
+  }
+}
+.mev__action:focus-visible .mev__rond {
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+}
+.mev__icone {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mev__bouton {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  cursor: pointer;
+}
+.mev__bouton:focus-visible {
+  outline: 3px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 3px;
+}
+.mev__bouton:active {
+  scale: 0.92;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mev__bouton {
+    transition: scale 140ms;
+  }
+}
+.mev__plus {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.mev[data-ouvert] .mev__plus {
+  rotate: 135deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mev__plus {
+    transition: rotate 420ms cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+}
+:host-context(.ngs-sans-animation) .mev__action,
+:host-context(.ngs-sans-animation) .mev[data-ouvert] .mev__action,
+:host-context(.ngs-sans-animation) .mev__bouton,
+:host-context(.ngs-sans-animation) .mev__plus {
+  transition: none;
+}

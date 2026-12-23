@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "slug": "menu-eventail",
+  "categorie": "composant",
+  "type": "menu-deroulant",
+  "titre": {
+    "fr": "Menu en éventail"
+  },
+  "description": {
+    "fr": "Un bouton dont les actions jaillissent en éventail, l'une au-dessus de l'autre le long d'une courbe, libellés toujours visibles."
+  },
+  "tags": ["menu", "actions", "éventail", "ressort", "clavier", "flottant"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les actions partent du bouton une à une, montent sur un ressort et se penchent le long d'une courbe ; à la fermeture, elles y retombent."
+    },
+    "moments": ["ouverture", "survol"],
+    "technique": "translate et rotate calculés par rang, transitions CSS décalées"
+  },
+  "parametres": [
+    {
+      "nom": "courbure",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Courbure"
+      },
+      "min": 0,
+      "max": 12,
+      "pas": 1,
+      "defaut": 5
+    }
+  ],
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
