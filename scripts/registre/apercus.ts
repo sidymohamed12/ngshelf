@@ -53,7 +53,7 @@ function scenes(ressources: readonly RessourceApercu[], designs: readonly Design
   const slugs = ressources.map((r) => r.slug).sort();
   const entrees = slugs.map(
     (slug) =>
-      `  '${slug}': () => import('./${slug}/demo/demo.component').then((m) => m.DemoComponent),`,
+      `  '${slug}': () => import('./${slug}/scene.component').then((m) => m.SceneComponent),`,
   );
   return [
     '// Généré par scripts/registre : ne pas modifier.',
@@ -74,6 +74,35 @@ function scenes(ressources: readonly RessourceApercu[], designs: readonly Design
     '',
   ].join('\n');
 }
+
+/**
+ * Enveloppe d'une scène : elle apporte les seules classes Tailwind de sa ressource. Une feuille unique pour
+ * tout le catalogue serait dans le lot initial et grossirait à chaque ressource.
+ */
+const SCENE = [
+  '// Généré par scripts/registre : ne pas modifier.',
+  "import { Component, ViewEncapsulation } from '@angular/core';",
+  "import { DemoComponent } from './demo/demo.component';",
+  '',
+  '@Component({',
+  "  selector: 'ngs-scene',",
+  '  imports: [DemoComponent],',
+  // Un élément personnalisé est « inline » : sans largeur, la pièce qu'il contient retombe à 0.
+  '  template: \'<ngs-demo style="display: block; width: 100%" />\',',
+  "  styleUrl: './scene.component.css',",
+  '  encapsulation: ViewEncapsulation.None,',
+  '})',
+  'export class SceneComponent {}',
+  '',
+].join('\n');
+
+const STYLE_SCENE = [
+  '/* Généré par scripts/registre : ne pas modifier. */',
+  "@reference '../../styles.css';",
+  "@import 'tailwindcss/utilities.css' layer(utilities) source(none);",
+  "@source './**/*.{html,ts}';",
+  '',
+].join('\n');
 
 /** Réglages et titres : hors de scenes.ts, donc hors du lot initial, qui sinon grossit à chaque ressource. */
 function reglages(ressources: readonly RessourceApercu[]): string {
@@ -119,6 +148,8 @@ export function construireApercus(
     for (const [chemin, contenu] of Object.entries(fichiers)) {
       if (chemin.startsWith(PREFIXE_DEMO)) sorties.set(`${slug}/${chemin}`, contenu);
     }
+    sorties.set(`${slug}/scene.component.ts`, SCENE);
+    sorties.set(`${slug}/scene.component.css`, STYLE_SCENE);
   }
   sorties.set('scenes.ts', scenes(ressources, designs));
   sorties.set('reglages.ts', reglages(ressources));
