@@ -1,0 +1,45 @@
+<section
+  class="relative isolate w-full overflow-clip bg-ngs-action text-ngs-on-action touch-pan-y"
+  [attr.aria-labelledby]="id"
+  (pointermove)="viser($event)"
+  (pointerleave)="quitter()"
+  (pointerdown)="frapper($event)"
+>
+  <canvas
+    #toile
+    class="absolute inset-0 -z-1 w-full h-full [color:color-mix(in_oklab,_var(--color-ngs-on-action)_55%,_var(--color-ngs-action))] [transition:color_1ms]"
+    aria-hidden="true"
+    (transitionend)="repeindre()"
+  ></canvas>
+  <div
+    class="grid justify-items-start content-center max-w-384 min-h-[clamp(30rem,_48cqi,_48rem)] mx-auto p-[clamp(4rem,_8cqi,_8rem)_max(1.25rem,_5cqi)] pointer-events-none"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="max-w-[11ch] m-0 p-[.06em_.12em_.1em_0] bg-ngs-action text-[clamp(3.25rem,_1rem_+_9cqi,_11rem)] font-bold leading-[.92] tracking-[-.05em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="max-w-[11ch] m-0 p-[.06em_.12em_.1em_0] bg-ngs-action text-[clamp(3.25rem,_1rem_+_9cqi,_11rem)] font-bold leading-[.92] tracking-[-.05em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="max-w-[44ch] m-0 p-[1.25rem_1rem_.5rem_0] bg-ngs-action text-[clamp(1.1rem,_1rem_+_.5cqi,_1.5rem)] leading-[1.5] text-pretty"
+      >
+        {{ texte() }}
+      </p>
+    }
+    <a
+      class="grid content-center min-h-16 mt-7 py-0 px-8 rounded-ngs bg-ngs-on-action text-ngs-action text-[1.25rem] font-[650] leading-[1.2] no-underline pointer-events-auto focus-visible:[outline:3px_solid_var(--color-ngs-on-action)] focus-visible:outline-offset-4 active:[scale:.97]"
+      [href]="action().href"
+      >{{ action().libelle }}</a
+    >
+  </div>
+</section>

@@ -1,0 +1,87 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.acp {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: clip;
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  touch-action: pan-y;
+}
+/* La transition, invisible, prévient d'un changement de thème : le canvas se repeint. */
+.acp__toile {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  color: color-mix(
+    in oklab,
+    var(--ngs-color-on-action, #ffffff) 55%,
+    var(--ngs-color-action, #0b0b0c)
+  );
+  transition: color 1ms;
+}
+.acp__contenu {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  max-width: 96rem;
+  min-height: clamp(30rem, 48cqi, 48rem);
+  margin-inline: auto;
+  padding: clamp(4rem, 8cqi, 8rem) max(1.25rem, 5cqi);
+  pointer-events: none;
+}
+.acp__titre {
+  max-width: 11ch;
+  margin: 0;
+  padding: 0.06em 0.12em 0.1em 0;
+  background: var(--ngs-color-action, #0b0b0c);
+  font-size: clamp(3.25rem, 1rem + 9cqi, 11rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.acp__texte {
+  max-width: 44ch;
+  margin: 0;
+  padding: 1.25rem 1rem 0.5rem 0;
+  background: var(--ngs-color-action, #0b0b0c);
+  font-size: clamp(1.1rem, 1rem + 0.5cqi, 1.5rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.acp__action {
+  display: grid;
+  align-content: center;
+  min-height: 4rem;
+  margin-top: 1.75rem;
+  padding: 0 2rem;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-on-action, #ffffff);
+  color: var(--ngs-color-action, #0b0b0c);
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  pointer-events: auto;
+}
+.acp__action:focus-visible {
+  outline: 3px solid var(--ngs-color-on-action, #ffffff);
+  outline-offset: 4px;
+}
+.acp__action:active {
+  scale: 0.97;
+}

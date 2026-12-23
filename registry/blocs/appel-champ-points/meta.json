@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "slug": "appel-champ-points",
+  "categorie": "bloc",
+  "type": "appel-a-l-action",
+  "titre": {
+    "fr": "Appel au champ de points"
+  },
+  "description": {
+    "fr": "Un appel à l'action posé sur un champ de points qui s'écartent du pointeur, comme de la limaille, et qu'un clic traverse d'une onde."
+  },
+  "tags": ["appel", "canvas", "points", "onde", "pointeur", "ressort"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les points fuient le pointeur et reviennent sur leur ressort ; un clic, ou l'arrivée à l'écran, lance une onde qui les soulève en cercle."
+    },
+    "moments": ["entree", "survol"],
+    "technique": "canvas 2D, un ressort par point, boucle requestAnimationFrame arrêtée au repos"
+  },
+  "parametres": [
+    {
+      "nom": "ecart",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Écart entre les points"
+      },
+      "min": 18,
+      "max": 48,
+      "pas": 2,
+      "unite": "px",
+      "defaut": 28
+    },
+    {
+      "nom": "rayon",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Portée du pointeur"
+      },
+      "min": 60,
+      "max": 260,
+      "pas": 10,
+      "unite": "px",
+      "defaut": 150
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
