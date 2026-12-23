@@ -1,0 +1,33 @@
+<section class="bbi" [attr.data-mobile]="mobile() ? '' : null" [style.--pente.deg]="pente()">
+  <p class="bbi__lecture">{{ lecture() }}</p>
+  <div class="bbi__scene" aria-hidden="true">
+    @for (rangee of rangees(); track $index) {
+      <div class="bbi__bande" [attr.data-ton]="rangee.ton" [style.--sens]="rangee.sens">
+        <div #ruban class="bbi__ruban">
+          @for (copie of copies(); track copie) {
+            <div class="bbi__groupe">
+              @for (element of rangee.elements; track $index) {
+                <span class="bbi__mot">{{ element.mot }}</span>
+                @if (element.image) {
+                  <img class="bbi__image" [src]="element.image" alt="" />
+                } @else {
+                  <svg class="bbi__astre" viewBox="0 0 24 24">
+                    <path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2 4.2 19.8" />
+                  </svg>
+                }
+              }
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+  @if (mobile()) {
+    <button type="button" class="bbi__bouton" (click)="basculer()">
+      <svg class="bbi__icone" viewBox="0 0 24 24" aria-hidden="true">
+        <path [attr.d]="pause() ? 'M8 5v14l11-7z' : 'M7 5h3v14H7zM14 5h3v14h-3z'" />
+      </svg>
+      {{ pause() ? 'Relancer' : 'Mettre en pause' }}
+    </button>
+  }
+</section>

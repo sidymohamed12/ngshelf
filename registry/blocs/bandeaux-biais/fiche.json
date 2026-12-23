@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-bandeaux-biais\n  [lignes]=\"[\n    { mots: ['Terre', 'Émail', 'Feu'], images: ['four.jpg'] },\n    { mots: ['Ateliers ouverts', 'Le samedi'] }\n  ]\"\n/>",
+  "api": [
+    {
+      "nom": "lignes",
+      "type": "input.required<readonly LigneBandeau[]>()",
+      "defaut": "—",
+      "role": "Une à trois lignes : `{ mots, images?, ton? }`. Une ligne sur deux part dans l’autre sens."
+    },
+    {
+      "nom": "vitesse",
+      "type": "input<number>()",
+      "defaut": "90",
+      "role": "Vitesse au repos, en pixels par seconde."
+    },
+    {
+      "nom": "pente",
+      "type": "input<number>()",
+      "defaut": "4",
+      "role": "Pente des bandeaux, en degrés."
+    },
+    {
+      "nom": "elan",
+      "type": "input<number>()",
+      "defaut": "100",
+      "role": "Effet du défilement de la page, en pourcentage ; 0 : aucun."
+    },
+    {
+      "nom": "pause",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Vrai quand les bandeaux sont arrêtés. Liaison `[(pause)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

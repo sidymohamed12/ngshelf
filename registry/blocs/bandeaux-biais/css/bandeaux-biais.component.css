@@ -1,0 +1,118 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.bbi {
+  position: relative;
+  width: 100%;
+  padding-block: clamp(3rem, 7cqi, 7rem);
+  overflow: clip;
+  background: var(--ngs-color-surface, #ffffff);
+}
+.bbi__lecture {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* La marge laisse la place aux coins des bandeaux penchés. */
+.bbi__scene {
+  display: grid;
+  padding-block: calc(100cqi * sin(var(--pente)) / 2);
+}
+.bbi__bande {
+  position: relative;
+  width: 108cqi;
+  margin-left: -4cqi;
+  padding-block: clamp(0.75rem, 1.6cqi, 1.75rem);
+  overflow-x: clip;
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  transform: rotate(calc(var(--pente) * var(--sens) * -1));
+}
+.bbi__bande:nth-child(even) {
+  z-index: 1;
+}
+/* Les bandeaux ne se touchent que d'un côté : le second recouvre la marge du premier, pas ses mots. */
+.bbi__bande:not(:first-child) {
+  margin-top: calc(100cqi * sin(var(--pente)) * 0.75);
+}
+.bbi__bande[data-ton='clair'] {
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.bbi__ruban {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.bbi__groupe {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(1rem, 2.4cqi, 2.75rem);
+  padding-right: clamp(1rem, 2.4cqi, 2.75rem);
+}
+.bbi__mot {
+  font-size: clamp(2.5rem, 1rem + 6.5cqi, 8rem);
+  font-weight: 720;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.bbi__image {
+  flex: none;
+  width: clamp(4rem, 10cqi, 11rem);
+  height: clamp(2.25rem, 5.4cqi, 6rem);
+  border-radius: 999px;
+  object-fit: cover;
+}
+.bbi__astre {
+  flex: none;
+  width: clamp(1.5rem, 3.6cqi, 4rem);
+  height: clamp(1.5rem, 3.6cqi, 4rem);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.bbi__bouton {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin: clamp(1.5rem, 3cqi, 3rem) auto 0;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: var(--ngs-radius, 10px);
+  background: none;
+  color: var(--ngs-color-text, #0b0b0c);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.bbi__bouton:hover {
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+}
+.bbi__bouton:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+}
+.bbi__icone {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
