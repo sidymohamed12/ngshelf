@@ -1,0 +1,83 @@
+<section
+  class="relative mx-auto w-full max-w-[26rem] pb-6"
+  [attr.aria-label]="libelle()"
+  (pointerenter)="survoler($event, true)"
+  (pointerleave)="survoler($event, false)"
+  (focusin)="entrerFocus($event)"
+  (focusout)="sortirFocus($event)"
+>
+  <p
+    class="absolute m-0 size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]"
+    role="status"
+  >
+    {{ annonce() }}
+  </p>
+  <span #zone class="absolute inset-x-0 top-0"></span>
+  <ol
+    #liste
+    class="group/liste relative z-10 m-0 grid list-none p-0"
+    [attr.data-ouverte]="ouverte() ? '' : null"
+  >
+    @for (notification of notifications(); track notification.id; let i = $index) {
+      <li
+        class="group/place [transform-origin:50%_100%] self-start [grid-area:1/1] data-cachee:pointer-events-none data-cachee:opacity-0 motion-safe:[transition:transform_520ms_cubic-bezier(.22,1.12,.36,1),opacity_220ms] in-[.ngs-sans-animation]:transition-none!"
+        [style.z-index]="notifications().length - i"
+        [attr.data-dessous]="i > 0 && !ouverte() ? '' : null"
+        [attr.data-cachee]="i >= visibles() && !ouverte() ? '' : null"
+      >
+        <article
+          class="grid touch-pan-y grid-cols-[auto_1fr_auto] items-start gap-3.5 rounded-[calc(var(--ngs-radius)*1.6)] border border-ngs-border/35 bg-ngs-surface p-4 select-none [box-shadow:0_10px_24px_-14px_rgb(0_0_0/.35)]"
+          data-carte
+          (pointerdown)="saisir($event)"
+          (pointermove)="glisser($event)"
+          (pointerup)="lacher($event, notification)"
+          (pointercancel)="lacher($event, notification)"
+        >
+          <span
+            class="grid size-10 place-items-center rounded-ngs bg-ngs-surface-alt text-ngs-text motion-safe:[transition:opacity_220ms] in-[.ngs-sans-animation]:transition-none! group-data-dessous/place:opacity-0 data-[ton=danger]:bg-ngs-danger data-[ton=danger]:text-ngs-surface"
+            [attr.data-ton]="notification.ton ?? 'neutre'"
+            aria-hidden="true"
+          >
+            <svg
+              class="size-5 fill-none stroke-current stroke-[1.8] [stroke-linecap:round] [stroke-linejoin:round]"
+              viewBox="0 0 24 24"
+            >
+              <path [attr.d]="notification.trace ?? cloche" />
+            </svg>
+          </span>
+          <div
+            class="min-w-0 motion-safe:[transition:opacity_220ms] in-[.ngs-sans-animation]:transition-none! group-data-dessous/place:opacity-0"
+          >
+            <h3 class="m-0 text-base font-semibold [overflow-wrap:anywhere]">
+              {{ notification.titre }}
+            </h3>
+            @if (notification.texte) {
+              <p class="m-0 mt-0.5 text-sm text-ngs-text-muted [overflow-wrap:anywhere]">
+                {{ notification.texte }}
+              </p>
+            }
+            @if (notification.heure) {
+              <p class="m-0 mt-1.5 text-xs text-ngs-text-muted tabular-nums">
+                {{ notification.heure }}
+              </p>
+            }
+          </div>
+          <button
+            type="button"
+            class="relative -mt-1 -mr-1 grid size-8 cursor-pointer place-items-center rounded-full border-0 bg-transparent p-0 text-ngs-text-muted after:absolute after:-inset-1.5 after:content-[''] focus-visible:outline-2 focus-visible:outline-ngs-action motion-safe:[transition:opacity_220ms] in-[.ngs-sans-animation]:transition-none! group-data-dessous/place:opacity-0 [@media(hover:hover)]:hover:bg-ngs-surface-alt [@media(hover:hover)]:hover:text-ngs-text"
+            [attr.aria-label]="'Retirer : ' + notification.titre"
+            (click)="fermer($event, notification)"
+          >
+            <svg
+              class="size-4 fill-none stroke-current stroke-2 [stroke-linecap:round]"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M7 7l10 10M17 7 7 17" />
+            </svg>
+          </button>
+        </article>
+      </li>
+    }
+  </ol>
+</section>

@@ -1,0 +1,59 @@
+<section
+  class="pno"
+  [attr.aria-label]="libelle()"
+  (pointerenter)="survoler($event, true)"
+  (pointerleave)="survoler($event, false)"
+  (focusin)="entrerFocus($event)"
+  (focusout)="sortirFocus($event)"
+>
+  <p class="pno__cache" role="status">{{ annonce() }}</p>
+  <span #zone class="pno__zone"></span>
+  <ol #liste class="pno__liste" [attr.data-ouverte]="ouverte() ? '' : null">
+    @for (notification of notifications(); track notification.id; let i = $index) {
+      <li
+        class="pno__place"
+        [style.z-index]="notifications().length - i"
+        [attr.data-dessous]="i > 0 && !ouverte() ? '' : null"
+        [attr.data-cachee]="i >= visibles() && !ouverte() ? '' : null"
+      >
+        <article
+          class="pno__carte"
+          data-carte
+          (pointerdown)="saisir($event)"
+          (pointermove)="glisser($event)"
+          (pointerup)="lacher($event, notification)"
+          (pointercancel)="lacher($event, notification)"
+        >
+          <span
+            class="pno__icone"
+            [attr.data-ton]="notification.ton ?? 'neutre'"
+            aria-hidden="true"
+          >
+            <svg class="pno__dessin" viewBox="0 0 24 24">
+              <path [attr.d]="notification.trace ?? cloche" />
+            </svg>
+          </span>
+          <div class="pno__corps">
+            <h3 class="pno__titre">{{ notification.titre }}</h3>
+            @if (notification.texte) {
+              <p class="pno__texte">{{ notification.texte }}</p>
+            }
+            @if (notification.heure) {
+              <p class="pno__heure">{{ notification.heure }}</p>
+            }
+          </div>
+          <button
+            type="button"
+            class="pno__fermer"
+            [attr.aria-label]="'Retirer : ' + notification.titre"
+            (click)="fermer($event, notification)"
+          >
+            <svg class="pno__croix" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 7l10 10M17 7 7 17" />
+            </svg>
+          </button>
+        </article>
+      </li>
+    }
+  </ol>
+</section>

@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "slug": "pile-notifications",
+  "categorie": "composant",
+  "type": "notification",
+  "titre": {
+    "fr": "Pile de notifications"
+  },
+  "description": {
+    "fr": "Des notifications empilées qui se déplient au survol, au clavier ou d'un toucher, et qu'on chasse d'un glissement de côté."
+  },
+  "tags": ["notification", "toast", "pile", "glisser", "message"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Une nouvelle carte tombe sur la pile et repousse les autres derrière ; dépliées, elles s'écartent ; glissée de côté, une carte s'envole et les suivantes remontent."
+    },
+    "moments": ["entree", "sortie", "survol"],
+    "technique": "transitions CSS sur transform, entrées et sorties en Web Animations API, glissé en Pointer Events"
+  },
+  "parametres": [
+    {
+      "nom": "visibles",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Cartes visibles"
+      },
+      "min": 1,
+      "max": 4,
+      "pas": 1,
+      "defaut": 3
+    },
+    {
+      "nom": "depliee",
+      "genre": "choix",
+      "libelle": {
+        "fr": "Pile"
+      },
+      "options": [
+        {
+          "valeur": "non",
+          "libelle": {
+            "fr": "Repliée"
+          }
+        },
+        {
+          "valeur": "oui",
+          "libelle": {
+            "fr": "Dépliée"
+          }
+        }
+      ],
+      "defaut": "non"
+    }
+  ],
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
