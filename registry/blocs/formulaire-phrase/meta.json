@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "formulaire-phrase",
+  "categorie": "bloc",
+  "type": "formulaire",
+  "titre": {
+    "fr": "Formulaire en une phrase"
+  },
+  "description": {
+    "fr": "Un formulaire de contact qui se lit : on complète une grande phrase, les champs s'élargissent en tapant, et les mots s'envolent une fois le message reçu."
+  },
+  "tags": ["formulaire", "contact", "phrase", "typographie", "lettres", "envoi"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "À l'entrée, les mots se posent un à un et les traits à remplir se dessinent ; une fois le message reçu, les mots s'envolent et la réponse prend leur place."
+    },
+    "moments": ["entree", "changement"],
+    "technique": "transitions CSS de transform décalées par mot ; envol en Web Animations ; champs élargis par field-sizing, avec l'attribut size en repli"
+  },
+  "parametres": [
+    {
+      "nom": "cadence",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Écart entre deux mots"
+      },
+      "min": 10,
+      "max": 120,
+      "pas": 5,
+      "unite": "ms",
+      "defaut": 45
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
