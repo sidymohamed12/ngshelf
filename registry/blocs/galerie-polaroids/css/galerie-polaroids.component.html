@@ -1,0 +1,37 @@
+<section class="gpo" [attr.aria-labelledby]="id">
+  <div class="gpo__entete">
+    <div class="gpo__propos">
+      @if (niveauTitre() === 1) {
+        <h1 class="gpo__titre" [id]="id">{{ titre() }}</h1>
+      } @else {
+        <h2 class="gpo__titre" [id]="id">{{ titre() }}</h2>
+      }
+      @if (texte()) {
+        <p class="gpo__texte">{{ texte() }}</p>
+      }
+    </div>
+    @if (actif()) {
+      <button type="button" class="gpo__ranger" (click)="rangees.set(!rangees())">
+        {{ rangees() ? libelleEparpiller() : libelleRanger() }}
+      </button>
+    }
+  </div>
+  <ul #table class="gpo__table" role="list">
+    @for (photo of photos(); track $index) {
+      <li
+        #tirage
+        class="gpo__tirage"
+        [attr.data-actif]="actif() ? '' : null"
+        (pointerdown)="saisir($event, $index)"
+        (pointermove)="tirer($event)"
+        (pointerup)="lacher($event)"
+        (pointercancel)="lacher($event)"
+      >
+        <figure class="gpo__cadre">
+          <img class="gpo__photo" draggable="false" [src]="photo.image" [alt]="photo.description" />
+          <figcaption class="gpo__legende">{{ photo.legende }}</figcaption>
+        </figure>
+      </li>
+    }
+  </ul>
+</section>

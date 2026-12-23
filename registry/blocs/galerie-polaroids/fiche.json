@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-galerie-polaroids\n  titre=\"Trois semaines dehors\"\n  [photos]=\"[{ image: 'col.jpg', description: 'Un col enneigé', legende: 'Le col, 6 h' }]\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "photos",
+      "type": "input.required<readonly TirageGalerie[]>()",
+      "defaut": "—",
+      "role": "`{ image, description, legende }`, quatre à dix."
+    },
+    {
+      "nom": "rangees",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Vrai : tirages alignés. Liaison `[(rangees)]`."
+    },
+    {
+      "nom": "desordre",
+      "type": "input<number>()",
+      "defaut": "100",
+      "role": "Étalement et inclinaison du vrac, en pourcentage."
+    },
+    {
+      "nom": "libelleRanger / libelleEparpiller",
+      "type": "input<string>()",
+      "defaut": "'Ranger les tirages' / 'Tout remettre en vrac'",
+      "role": "Textes du bouton."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}
