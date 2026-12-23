@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "hero-projecteur",
+  "categorie": "bloc",
+  "type": "hero",
+  "titre": {
+    "fr": "Hero au projecteur"
+  },
+  "description": {
+    "fr": "Une grande photo plongée dans le noir : le pointeur y promène un faisceau qui rend ses couleurs à ce qu'il touche, et un bouton allume tout."
+  },
+  "tags": ["hero", "lumière", "projecteur", "masque", "pointeur", "nuit", "photo"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le faisceau balaie la photo à l'arrivée, puis suit le pointeur avec un léger retard ; allumer la lumière l'agrandit jusqu'à couvrir l'image."
+    },
+    "moments": ["entree", "survol", "changement"],
+    "technique": "mask radial-gradient déplacé par ressort en requestAnimationFrame, arrêté au repos"
+  },
+  "parametres": [
+    {
+      "nom": "rayon",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Rayon du faisceau"
+      },
+      "min": 10,
+      "max": 40,
+      "pas": 1,
+      "unite": "%",
+      "defaut": 21
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

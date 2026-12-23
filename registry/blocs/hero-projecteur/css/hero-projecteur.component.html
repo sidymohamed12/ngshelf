@@ -1,0 +1,34 @@
+<section
+  #racine
+  class="hpr"
+  [attr.aria-labelledby]="id"
+  [attr.data-faisceau]="faisceau() ? '' : null"
+  (pointermove)="viser($event)"
+  (pointerdown)="viser($event)"
+>
+  <img class="hpr__ombre" [src]="image()" alt="" />
+  <img class="hpr__lumiere" [src]="image()" alt="" />
+  <div class="hpr__contenu">
+    @if (niveauTitre() === 1) {
+      <h1 class="hpr__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="hpr__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="hpr__texte">{{ texte() }}</p>
+    }
+    <div class="hpr__actions">
+      @if (action(); as action) {
+        <a class="hpr__action" [href]="action.href">{{ action.libelle }}</a>
+      }
+      @if (faisceau()) {
+        <button type="button" class="hpr__interrupteur" (click)="allume.set(!allume())">
+          <svg class="hpr__icone" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v10M6.5 6.8a8 8 0 1 0 11 0" />
+          </svg>
+          {{ allume() ? libelleEteindre() : libelleAllumer() }}
+        </button>
+      }
+    </div>
+  </div>
+</section>

@@ -71,11 +71,12 @@ describe('page catalogue', () => {
     await ouvrir('/catalogue?type=hero&animees=1');
     expect(slugs().sort()).toEqual([
       'hero-grille-defilante',
+      'hero-projecteur',
       'hero-restaurant',
       'media-extensible',
       'mur-images',
     ]);
-    expect(statut()).toBe('4 ressources');
+    expect(statut()).toBe('5 ressources');
     const puces = [...page().querySelectorAll('.ngs-filtre-actif')].map((p) =>
       p.textContent?.trim(),
     );
@@ -120,9 +121,9 @@ describe('page catalogue', () => {
       page()
         .querySelector<HTMLElement>(`input[name="famille"][value="${valeur}"]`)
         ?.closest('label');
-    expect(option('bloc')?.querySelector('.ngs-option__compte')?.textContent).toBe('4');
+    expect(option('bloc')?.querySelector('.ngs-option__compte')?.textContent).toBe('5');
     expect(option('composant')?.classList).toContain('is-vide');
-    expect(option('')?.querySelector('.ngs-option__compte')?.textContent).toBe('4');
+    expect(option('')?.querySelector('.ngs-option__compte')?.textContent).toBe('5');
   });
 
   it('filtre par la recherche après une courte pause de frappe, et la met dans l’URL', async () => {
