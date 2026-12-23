@@ -1,0 +1,100 @@
+<section
+  class="w-full p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)] bg-ngs-surface"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+>
+  <div
+    class="grid gap-5 max-w-360 mx-auto pb-[clamp(2rem,_4cqi,_4rem)] @[64rem]:[grid-template-columns:3fr_2fr] @[64rem]:items-end @[64rem]:gap-16"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="max-w-[42ch] m-0 text-ngs-text-muted text-[clamp(1.05rem,_1rem_+_.25cqi,_1.25rem)] leading-[1.5]"
+      >
+        {{ texte() }}
+      </p>
+    }
+  </div>
+  <ul
+    class="grid [grid-template-columns:repeat(2,_minmax(0,_1fr))] gap-[1px] max-w-360 my-0 mx-auto p-[1px] rounded-[calc(var(--ngs-radius)_*_1.5)] overflow-hidden bg-ngs-border list-none @[48rem]:[grid-template-columns:repeat(4,_minmax(0,_1fr))]"
+    role="list"
+  >
+    @for (logo of logos(); track $index) {
+      <li class="grid min-w-0 bg-ngs-surface">
+        @if (logo.href) {
+          <a
+            class="relative grid place-items-center min-h-[clamp(9rem,_17cqi,_16rem)] p-4 overflow-hidden text-ngs-text no-underline focus-visible:[outline:3px_solid_var(--color-ngs-action)] focus-visible:[outline-offset:-6px]"
+            [href]="logo.href"
+            (pointerenter)="entrer($event)"
+            (pointerleave)="sortir($event)"
+            (focus)="viser($event)"
+            (blur)="quitter($event)"
+          >
+            <ng-container
+              [ngTemplateOutlet]="contenu"
+              [ngTemplateOutletContext]="{ $implicit: logo }"
+            />
+          </a>
+        } @else {
+          <div
+            class="relative grid place-items-center min-h-[clamp(9rem,_17cqi,_16rem)] p-4 overflow-hidden text-ngs-text no-underline focus-visible:[outline:3px_solid_var(--color-ngs-action)] focus-visible:[outline-offset:-6px]"
+            (pointerenter)="entrer($event)"
+            (pointerleave)="sortir($event)"
+          >
+            <ng-container
+              [ngTemplateOutlet]="contenu"
+              [ngTemplateOutletContext]="{ $implicit: logo }"
+            />
+          </div>
+        }
+      </li>
+    }
+  </ul>
+</section>
+<ng-template #contenu let-logo>
+  <span class="grid justify-items-center gap-3 min-w-0 max-w-full">
+    <span
+      class="w-[clamp(2.75rem,_5cqi,_4.5rem)] aspect-[1] [background:currentColor] [mask-repeat:no-repeat] [mask-position:center] [mask-size:contain]"
+      aria-hidden="true"
+      [style.mask-image]="'url(&quot;' + logo.image + '&quot;)'"
+    ></span>
+    <span
+      class="max-w-full text-[clamp(1.125rem,_.9rem_+_.8cqi,_1.625rem)] font-[680] leading-[1.15] tracking-[-.03em] text-center [overflow-wrap:anywhere]"
+      >{{ logo.nom }}</span
+    >
+  </span>
+  <span
+    class="absolute inset-0 grid content-center justify-items-center gap-3 p-4 bg-ngs-action text-ngs-on-action [translate:0_101%] motion-safe:[transition:translate_420ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+    data-encre
+  >
+    <span class="grid justify-items-center gap-3 min-w-0 max-w-full" aria-hidden="true">
+      <span
+        class="w-[clamp(2.75rem,_5cqi,_4.5rem)] aspect-[1] [background:currentColor] [mask-repeat:no-repeat] [mask-position:center] [mask-size:contain]"
+        [style.mask-image]="'url(&quot;' + logo.image + '&quot;)'"
+      ></span>
+      <span
+        class="max-w-full text-[clamp(1.125rem,_.9rem_+_.8cqi,_1.625rem)] font-[680] leading-[1.15] tracking-[-.03em] text-center [overflow-wrap:anywhere]"
+        >{{ logo.nom }}</span
+      >
+    </span>
+    @if (logo.phrase) {
+      <span class="max-w-[22ch] text-[1rem] leading-[1.35] text-center text-balance">{{
+        logo.phrase
+      }}</span>
+    }
+  </span>
+</ng-template>
