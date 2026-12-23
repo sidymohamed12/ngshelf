@@ -1,0 +1,175 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.tsu {
+  width: 100%;
+  padding: clamp(3.5rem, 7cqi, 7rem) max(1.25rem, 5cqi);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.tsu__cadre {
+  max-width: 90rem;
+  margin-inline: auto;
+}
+.tsu__titre {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.1rem + 0.6cqi, 1.6rem);
+  font-weight: 620;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+/* Toutes les citations partagent une case : la plus longue fixe la hauteur. */
+.tsu__citations {
+  display: grid;
+  margin-top: clamp(1.5rem, 4cqi, 3.5rem);
+}
+.tsu__citation {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 3cqi, 2.75rem);
+  margin: 0;
+  visibility: hidden;
+}
+.tsu__citation[data-actif] {
+  visibility: visible;
+}
+.tsu__phrase {
+  max-width: 24ch;
+  margin: 0;
+  font-size: clamp(1.9rem, 1rem + 4.2cqi, 5.25rem);
+  font-weight: 620;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+}
+.tsu__mot,
+.tsu__encre {
+  display: inline-block;
+  opacity: 0;
+  translate: 0 0.35em;
+}
+.tsu__encre {
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.tsu__citation[data-actif] :is(.tsu__mot, .tsu__encre) {
+  opacity: 1;
+  translate: 0 0;
+}
+.tsu__citation[data-actif] .tsu__encre {
+  color: var(--ngs-color-on-action, #ffffff);
+}
+/* Le fond d'un élément en ligne court d'une ligne à l'autre : l'élargir suffit à passer le feutre. */
+.tsu__marque {
+  background: linear-gradient(var(--ngs-color-action, #0b0b0c), var(--ngs-color-action, #0b0b0c))
+    no-repeat 0 0 / 0% 100%;
+  color: inherit;
+  padding-inline: 0.09em;
+}
+.tsu__citation[data-actif] .tsu__marque {
+  background-size: 100% 100%;
+}
+.tsu__legende {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.75rem;
+  opacity: 0;
+}
+.tsu__citation[data-actif] .tsu__legende {
+  opacity: 1;
+}
+.tsu__nom {
+  font-size: clamp(1.1rem, 1rem + 0.4cqi, 1.35rem);
+  font-weight: 620;
+}
+.tsu__role {
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.tsu__portraits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: clamp(1.75rem, 3.5cqi, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tsu__bouton {
+  display: block;
+  width: clamp(3.25rem, 6.5cqi, 5.6rem);
+  height: clamp(5.5rem, 11cqi, 9.5rem);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  outline-offset: 3px;
+  cursor: pointer;
+}
+.tsu__bouton:focus-visible {
+  outline: 3px solid var(--ngs-color-action, #0b0b0c);
+}
+.tsu__bouton[aria-pressed='true'] {
+  width: clamp(5.5rem, 11cqi, 9.5rem);
+}
+.tsu__portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+.tsu__bouton[aria-pressed='true'] .tsu__portrait {
+  opacity: 1;
+  filter: none;
+}
+@media (pointer: fine) {
+  .tsu__portrait:hover {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tsu__citation[data-actif] .tsu__mot {
+    transition:
+      opacity 360ms var(--delai),
+      translate 520ms var(--delai) cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tsu__citation[data-actif] .tsu__encre {
+    transition:
+      opacity 360ms var(--delai),
+      translate 520ms var(--delai) cubic-bezier(0.22, 1, 0.36, 1),
+      color 90ms var(--encre);
+  }
+  .tsu__citation[data-actif] .tsu__marque {
+    transition: background-size var(--duree) var(--depart) linear;
+  }
+  .tsu__citation[data-actif] .tsu__legende {
+    transition: opacity 400ms 200ms;
+  }
+  .tsu__bouton {
+    transition: width 460ms cubic-bezier(0.2, 0.9, 0.25, 1);
+  }
+  .tsu__portrait {
+    transition:
+      opacity 300ms,
+      filter 300ms;
+  }
+}
+:host-context(.ngs-sans-animation) :is(.tsu__bouton, .tsu__portrait),
+:host-context(.ngs-sans-animation)
+  .tsu__citation[data-actif]
+  :is(.tsu__mot, .tsu__encre, .tsu__marque, .tsu__legende) {
+  transition: none;
+}

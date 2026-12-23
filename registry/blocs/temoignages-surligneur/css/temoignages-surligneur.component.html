@@ -1,0 +1,43 @@
+<section class="tsu" [attr.aria-labelledby]="id" [attr.data-attente]="attente() ? '' : null">
+  <div class="tsu__cadre">
+    @if (niveauTitre() === 1) {
+      <h1 class="tsu__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="tsu__titre" [id]="id">{{ titre() }}</h2>
+    }
+    <div class="tsu__citations" [id]="id + '-citations'">
+      @for (citation of citations(); track $index) {
+        <figure
+          class="tsu__citation"
+          [attr.data-actif]="actif() === $index && !attente() ? '' : null"
+          [style.--depart.ms]="citation.depart"
+          [style.--duree.ms]="citation.duree"
+        >
+          <!-- Les espaces comptent : chaque mot porte la sienne. -->
+          <!-- prettier-ignore -->
+          <blockquote class="tsu__phrase">@for (mot of citation.avant; track $index) {<span class="tsu__mot" [style.--delai.ms]="mot.delai">{{ mot.texte }}</span>{{ mot.suite }}}@if (citation.marque.length) {<mark class="tsu__marque">@for (mot of citation.marque; track $index) {<span class="tsu__encre" [style.--delai.ms]="mot.delai" [style.--encre.ms]="mot.encre">{{ mot.texte }}</span>{{ mot.suite }}}</mark>}@for (mot of citation.apres; track $index) {<span class="tsu__mot" [style.--delai.ms]="mot.delai">{{ mot.texte }}</span>{{ mot.suite }}}</blockquote>
+          <figcaption class="tsu__legende">
+            <span class="tsu__nom">{{ citation.nom }}</span>
+            <span class="tsu__role">{{ citation.role }}</span>
+          </figcaption>
+        </figure>
+      }
+    </div>
+    <ul class="tsu__portraits" role="list">
+      @for (temoignage of temoignages(); track $index) {
+        <li>
+          <button
+            type="button"
+            class="tsu__bouton"
+            [attr.aria-label]="'Témoignage de ' + temoignage.nom"
+            [attr.aria-pressed]="actif() === $index"
+            [attr.aria-controls]="id + '-citations'"
+            (click)="actif.set($index)"
+          >
+            <img class="tsu__portrait" [src]="temoignage.portrait" alt="" />
+          </button>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

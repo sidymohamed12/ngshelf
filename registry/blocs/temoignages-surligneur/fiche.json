@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-temoignages-surligneur\n  titre=\"Ils nous l’ont écrit\"\n  [temoignages]=\"[{\n    citation: 'On a gagné deux jours par mois.',\n    surligne: 'deux jours par mois',\n    nom: 'Awa Ndiaye', role: 'Gérante', portrait: 'awa.jpg'\n  }]\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "temoignages",
+      "type": "input.required<readonly TemoignageSurligne[]>()",
+      "defaut": "—",
+      "role": "`{ citation, surligne?, nom, role, portrait }`. `surligne` est un passage recopié de la citation."
+    },
+    {
+      "nom": "actif",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Rang du témoignage montré. Liaison `[(actif)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}
