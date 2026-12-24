@@ -420,6 +420,22 @@
   .ngs-chip[aria-pressed="true"] .ngs-chip__dot, .ngs-chip[aria-current="page"] .ngs-chip__dot { background: var(--color-on-cat); }
   .ngs-chip[aria-pressed="true"] .ngs-chip__count, .ngs-chip[aria-current="page"] .ngs-chip__count { color: var(--color-on-cat); }
 
+  /* ---------- Rail des types : une seule ligne qui défile, bords fondus quand il en reste ---------- */
+  .ngs-rail { display: grid; gap: 0.5rem; }
+  .ngs-rail__tete { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; }
+  .ngs-rail__fleches { display: flex; gap: 0.5rem; }
+  .ngs-rail__piste {
+    --fondu-avant: 0px; --fondu-apres: 0px;
+    position: relative; display: flex; gap: 0.5rem; margin: 0 -4px; padding: 4px; list-style: none;
+    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-padding-inline: 3.5rem;
+    mask-image: linear-gradient(to right, transparent, #000 var(--fondu-avant), #000 calc(100% - var(--fondu-apres)), transparent);
+  }
+  .ngs-rail__piste::-webkit-scrollbar { display: none; }
+  .ngs-rail__piste.is-suite-avant { --fondu-avant: 3rem; }
+  .ngs-rail__piste.is-suite-apres { --fondu-apres: 3rem; }
+  .ngs-rail__piste > li { flex: none; }
+  .ngs-rail .ngs-chip { white-space: nowrap; }
+
   /* ---------- Interrupteur du site ---------- */
   .ngs-switch { position: relative; display: inline-flex; align-items: center; gap: 0.75rem; min-height: 44px; cursor: pointer; font-size: var(--text-small); font-weight: 540; }
   .ngs-switch input { position: absolute; top: 0; left: 0; opacity: 0; width: 1px; height: 1px; }
@@ -787,6 +803,11 @@
   .ngs-theme-seg .ngs-seg__btn { flex: 1; }
   /* Lien GitHub du header : masqué sous 30rem (il reste dans le menu), pour laisser la place au thème. */
   .ngs-header__github { display: none; }
+  /* Très petits téléphones : logo et boutons tiennent sans déborder à 320 px */
+  @media (max-width: 22.49rem) {
+    .ngs-header__row { gap: 0.75rem; }
+    .ngs-header .ngs-brand__logo { height: 2rem; width: calc(2rem * 1140.5 / 303.1); }
+  }
   @media (min-width: 30rem) { .ngs-header__github { display: inline-flex; } }
   /* Flèche du sélecteur : relue en mode sombre (contraste 3:1 sur le fond) */
   [data-theme="sombre"] .ngs-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%23a4a4ae' d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E"); }

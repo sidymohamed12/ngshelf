@@ -1,0 +1,49 @@
+<nav class="ngs-rail" aria-labelledby="types-titre">
+  <div class="ngs-rail__tete">
+    <h2 class="ngs-label ngs-muted m-0" id="types-titre">{{ textes.types }}</h2>
+    @if (resteAvant() || resteApres()) {
+      <div class="ngs-rail__fleches">
+        <button
+          class="ngs-btn ngs-btn--ghost ngs-btn--icon"
+          type="button"
+          [disabled]="!resteAvant()"
+          [attr.aria-label]="textes.typesAvant"
+          (click)="defiler(-1)"
+        >
+          <svg appIcone="arrow-left"></svg>
+        </button>
+        <button
+          class="ngs-btn ngs-btn--ghost ngs-btn--icon"
+          type="button"
+          [disabled]="!resteApres()"
+          [attr.aria-label]="textes.typesApres"
+          (click)="defiler(1)"
+        >
+          <svg appIcone="arrow-right"></svg>
+        </button>
+      </div>
+    }
+  </div>
+  <ul
+    #piste
+    class="ngs-rail__piste"
+    [class.is-suite-avant]="resteAvant()"
+    [class.is-suite-apres]="resteApres()"
+    (scroll)="mesurer()"
+    (focusin)="montrer($event)"
+  >
+    @for (lien of liens(); track lien.chemin) {
+      <li>
+        <a
+          class="ngs-chip"
+          [routerLink]="lien.chemin"
+          [attr.aria-current]="lien.type === actif() ? 'page' : null"
+          [attr.aria-label]="lien.nomAccessible"
+        >
+          <span>{{ lien.libelle }}</span>
+          <span class="ngs-chip__count">{{ lien.compte }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+</nav>
