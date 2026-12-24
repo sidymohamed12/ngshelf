@@ -1,0 +1,42 @@
+<section
+  class="lre"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [attr.aria-labelledby]="id"
+>
+  <div class="lre__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="lre__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="lre__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="lre__texte">{{ texte() }}</p>
+    }
+  </div>
+  <div class="lre__corps">
+    <div class="lre__pile">
+      @for (equipe of equipes(); track $index) {
+        <ul class="lre__equipe" role="list" [attr.data-etat]="etatDe($index)">
+          @for (logo of equipe; track $index) {
+            <li class="lre__case" [style.--i]="$index">
+              <span class="lre__logo">
+                <span
+                  class="lre__dessin"
+                  aria-hidden="true"
+                  [style.mask-image]="'url(&quot;' + logo.image + '&quot;)'"
+                ></span>
+                <span class="lre__nom">{{ logo.nom }}</span>
+              </span>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+    @if (equipes().length > 1 && !fige()) {
+      <button type="button" class="lre__bouton" (click)="pause.set(!pause())">
+        {{ pause() ? 'Reprendre le relais' : 'Arrêter le relais' }}
+      </button>
+    }
+  </div>
+</section>

@@ -1,0 +1,71 @@
+<section
+  class="group/racine w-full p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)] bg-ngs-surface"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [attr.aria-labelledby]="id"
+>
+  <div
+    class="grid gap-5 max-w-360 mx-auto pb-[clamp(2rem,_4cqi,_4rem)] @[64rem]:[grid-template-columns:3fr_2fr] @[64rem]:items-end @[64rem]:gap-16"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="max-w-[42ch] m-0 text-ngs-text-muted text-[clamp(1.05rem,_1rem_+_.25cqi,_1.25rem)] leading-[1.5]"
+      >
+        {{ texte() }}
+      </p>
+    }
+  </div>
+  <div class="max-w-360 mx-auto">
+    <div class="grid gap-[1px]">
+      @for (equipe of equipes(); track $index) {
+        <ul
+          class="group/equipe [grid-area:1/1] grid [grid-template-columns:repeat(2,_minmax(0,_1fr))] m-0 p-0 list-none invisible @[44rem]:[grid-template-columns:repeat(3,_minmax(0,_1fr))] data-[etat=ici]:visible data-[etat=sorti]:motion-safe:[transition:visibility_0s_1000ms] in-[.ngs-sans-animation]:transition-none! group-data-fige/racine:[grid-area:auto] group-data-fige/racine:visible"
+          role="list"
+          [attr.data-etat]="etatDe($index)"
+        >
+          @for (logo of equipe; track $index) {
+            <li
+              class="grid place-items-center h-[clamp(8rem,_15cqi,_14rem)] overflow-hidden [border-bottom:1px_solid_var(--color-ngs-border)] [perspective:40rem]"
+              [style.--i]="$index"
+            >
+              <span
+                class="flex items-center gap-[.55em] text-[clamp(1.0625rem,_.72rem_+_1.75cqi,_2.375rem)] opacity-0 [transform:translateY(90%)_rotateX(-85deg)] group-data-[etat=ici]/equipe:opacity-100 group-data-[etat=ici]/equipe:[transform:none] group-data-[etat=sorti]/equipe:opacity-0 group-data-[etat=sorti]/equipe:[transform:translateY(-90%)_rotateX(85deg)] group-data-[etat=ici]/equipe:motion-safe:[transition:transform_760ms_calc(180ms_+_var(--i)_*_70ms)_cubic-bezier(.2,_1.2,_.35,_1),_opacity_240ms_calc(180ms_+_var(--i)_*_70ms)_ease-out] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/equipe:motion-safe:[transition:transform_440ms_calc(var(--i)_*_70ms)_cubic-bezier(.6,_0,_.9,_.4),_opacity_300ms_calc(120ms_+_var(--i)_*_70ms)_ease-in] group-data-fige/racine:opacity-100 group-data-fige/racine:[transform:none]"
+              >
+                <span
+                  class="flex-none w-[1.5em] h-[1.5em] bg-ngs-text [mask-position:center] [mask-size:contain] [mask-repeat:no-repeat]"
+                  aria-hidden="true"
+                  [style.mask-image]="'url(&quot;' + logo.image + '&quot;)'"
+                ></span>
+                <span class="font-[680] leading-[1.2] tracking-[-.035em]">{{ logo.nom }}</span>
+              </span>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+    @if (equipes().length > 1 && !fige()) {
+      <button
+        type="button"
+        class="min-h-11.5 mt-6 py-0 px-5 [border:1px_solid_var(--color-ngs-border)] rounded-full bg-ngs-surface text-ngs-text font-[inherit] text-[1.0625rem] font-[560] cursor-pointer motion-safe:[transition:border-color_150ms_ease-out,_scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! hover:[border-color:var(--color-ngs-text)] active:[scale:.97] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3"
+        (click)="pause.set(!pause())"
+      >
+        {{ pause() ? 'Reprendre le relais' : 'Arrêter le relais' }}
+      </button>
+    }
+  </div>
+</section>

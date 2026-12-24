@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "slug": "logos-relais",
+  "categorie": "bloc",
+  "type": "logos",
+  "titre": {
+    "fr": "Logos en relais"
+  },
+  "description": {
+    "fr": "Une grille où les logos se passent le relais : chaque case bascule à son tour, l'ancien logo roule vers le haut et le suivant prend sa place."
+  },
+  "tags": ["logos", "clients", "partenaires", "relais", "grille", "rotation"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "En vague, chaque logo bascule vers l'arrière et disparaît pendant que le suivant se redresse d'en bas ; un bouton arrête le relais."
+    },
+    "moments": ["entree", "sortie", "changement"],
+    "technique": "rotateX et translate en transitions CSS décalées par case, minuterie suspendue quand la page est cachée"
+  },
+  "parametres": [
+    {
+      "nom": "places",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Cases"
+      },
+      "min": 3,
+      "max": 8,
+      "pas": 1,
+      "defaut": 6
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
