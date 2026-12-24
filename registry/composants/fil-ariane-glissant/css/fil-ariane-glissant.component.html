@@ -1,0 +1,24 @@
+<nav class="fag" [class.ngs-sans-animation]="!animations()" [attr.aria-label]="libelle()">
+  <ol class="fag__liste" role="list">
+    @for (maillon of poses(); track maillon.lien) {
+      <li
+        class="fag__maillon"
+        [style.z-index]="poses().length - $index"
+        [style.--tour]="maillon.tour"
+        [attr.data-present]="maillon.present ? '' : null"
+        [attr.data-premier]="$first ? '' : null"
+        [attr.inert]="maillon.present ? null : ''"
+      >
+        <span class="fag__cadre"
+          ><a
+            class="fag__lien"
+            [href]="maillon.lien"
+            [attr.aria-current]="maillon.lien === chemin().at(-1)?.lien ? 'page' : null"
+            (click)="suivre.emit(maillon)"
+            >{{ maillon.libelle }}</a
+          ></span
+        >
+      </li>
+    }
+  </ol>
+</nav>

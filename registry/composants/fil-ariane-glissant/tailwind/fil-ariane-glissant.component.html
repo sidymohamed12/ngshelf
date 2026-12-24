@@ -1,0 +1,28 @@
+<nav
+  class="w-full text-ngs-text"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-label]="libelle()"
+>
+  <ol class="flex flex-wrap gap-y-1.5 m-0 p-[0_0_0_1.25rem] list-none" role="list">
+    @for (maillon of poses(); track maillon.lien) {
+      <li
+        class="group/maillon relative grid [grid-template-columns:0fr] -ml-5 data-present:[grid-template-columns:1fr] motion-safe:[transition:grid-template-columns_460ms_calc(var(--tour)_*_70ms)_cubic-bezier(.65,_0,_.35,_1)] in-[.ngs-sans-animation]:transition-none! data-present:motion-safe:[transition:grid-template-columns_620ms_calc(var(--tour)_*_70ms)_cubic-bezier(.22,_1,_.36,_1)]"
+        [style.z-index]="poses().length - $index"
+        [style.--tour]="maillon.tour"
+        [attr.data-present]="maillon.present ? '' : null"
+        [attr.data-premier]="$first ? '' : null"
+        [attr.inert]="maillon.present ? null : ''"
+      >
+        <span class="flex justify-end min-w-0 overflow-hidden rounded-[0_999px_999px_0]"
+          ><a
+            class="flex items-center flex-none min-h-15 p-[0_1.75rem_0_2.75rem] [border-style:solid] [border-color:var(--color-ngs-surface)] [border-width:3px_3px_3px_0] rounded-[0_999px_999px_0] bg-ngs-surface-alt text-ngs-text text-[1.1875rem] font-[560] leading-[1.2] tracking-[-.015em] no-underline whitespace-nowrap group-data-premier/maillon:pl-7 group-data-premier/maillon:rounded-full [&[aria-current]]:bg-ngs-action [&[aria-current]]:text-ngs-on-action motion-safe:[transition:background-color_320ms_ease-out,_color_320ms_ease-out] in-[.ngs-sans-animation]:transition-none! hover:bg-ngs-action hover:text-ngs-on-action focus-visible:[outline:2px_solid_currentColor] focus-visible:[outline-offset:-8px]"
+            [href]="maillon.lien"
+            [attr.aria-current]="maillon.lien === chemin().at(-1)?.lien ? 'page' : null"
+            (click)="suivre.emit(maillon)"
+            >{{ maillon.libelle }}</a
+          ></span
+        >
+      </li>
+    }
+  </ol>
+</nav>
