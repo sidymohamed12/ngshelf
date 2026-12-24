@@ -164,10 +164,10 @@ describe('page catalogue', () => {
       'cases-cascade',
       'champ-etiquettes',
       'champ-email',
+      'chargement-escalier',
       'chargement-colonnes',
       'selection-cadre',
       'code-verification',
-      'curseur-corde',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });

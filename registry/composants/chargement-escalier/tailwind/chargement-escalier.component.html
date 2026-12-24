@@ -1,0 +1,48 @@
+<div
+  class="group/racine grid justify-items-center gap-6 w-full text-ngs-text"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fini]="fini() ? '' : null"
+>
+  <div class="relative w-60 h-44 overflow-hidden" aria-hidden="true">
+    <div #escalier class="absolute bottom-0 left-0 flex items-end w-72">
+      @for (marche of marches; track marche) {
+        <span
+          class="flex-none w-12 h-[calc((var(--i)_+_1)_*_.75rem_+_1.5rem)] -mb-3 bg-ngs-action [transform-origin:50%_100%] group-data-fini/racine:[scale:1_calc(1.15_/_(var(--i)_*_.75_+_2.25))] motion-safe:[transition:scale_620ms_calc(var(--i)_*_40ms)_cubic-bezier(.3,_1.3,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+          [style.--i]="marche"
+        ></span>
+      }
+    </div>
+    <span
+      class="absolute bottom-12 left-25 w-10 h-10 group-data-fini/racine:[translate:0_-1.5rem] group-data-fini/racine:[scale:1.9] motion-safe:[transition:translate_620ms_cubic-bezier(.3,_1.5,_.4,_1),_scale_620ms_cubic-bezier(.3,_1.5,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+    >
+      <span
+        #bille
+        class="grid place-items-center w-full h-full rounded-full bg-ngs-action text-ngs-on-action [transform-origin:50%_100%]"
+        ><svg class="w-6 h-6" viewBox="0 0 24 24">
+          <path
+            class="fill-none stroke-current [stroke-width:3] [stroke-linecap:round] [stroke-linejoin:round] [stroke-dasharray:1.02_1] [stroke-dashoffset:1.02] group-data-fini/racine:[stroke-dashoffset:0] group-data-fini/racine:motion-safe:[transition:stroke-dashoffset_420ms_320ms_cubic-bezier(.65,_0,_.35,_1)] in-[.ngs-sans-animation]:transition-none!"
+            pathLength="1"
+            d="M5 12.5 10 17.5 19 7"
+          /></svg
+      ></span>
+    </span>
+  </div>
+  <div
+    class="grid justify-items-center overflow-hidden text-[1.375rem] font-semibold leading-[1.4] tracking-[-.02em] text-center"
+    role="status"
+  >
+    <span
+      class="[grid-area:1/1] [translate:0_-110%] data-fin:[translate:0_110%] data-ici:[translate:0_0] motion-safe:[transition:translate_560ms_cubic-bezier(.65,_0,_.2,_1)] in-[.ngs-sans-animation]:transition-none!"
+      [attr.data-ici]="fini() ? null : ''"
+      [attr.aria-hidden]="fini() ? true : null"
+      >{{ libelle() }}</span
+    >
+    <span
+      class="[grid-area:1/1] [translate:0_-110%] data-fin:[translate:0_110%] data-ici:[translate:0_0] motion-safe:[transition:translate_560ms_cubic-bezier(.65,_0,_.2,_1)] in-[.ngs-sans-animation]:transition-none!"
+      data-fin
+      [attr.data-ici]="fini() ? '' : null"
+      [attr.aria-hidden]="fini() ? null : true"
+      >{{ libelleFini() }}</span
+    >
+  </div>
+</div>

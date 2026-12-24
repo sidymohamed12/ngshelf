@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "slug": "chargement-escalier",
+  "categorie": "composant",
+  "type": "chargement",
+  "titre": {
+    "fr": "Chargement en escalier"
+  },
+  "description": {
+    "fr": "Une bille grimpe un escalier sans fin pendant l'attente ; quand c'est prêt, les marches s'aplatissent en ligne et la bille devient une coche."
+  },
+  "tags": ["chargement", "attente", "escalier", "bille", "succès"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La bille rebondit de marche en marche ; à la fin, l'escalier se couche et la bille s'ouvre sur une coche."
+    },
+    "moments": ["entree", "sortie", "changement"],
+    "technique": "marches en scaleY et bille en Web Animations, bouclées et décalées, arrêtées hors de l'écran"
+  },
+  "parametres": [
+    {
+      "nom": "vitesse",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Durée d'une marche"
+      },
+      "min": 300,
+      "max": 1200,
+      "pas": 50,
+      "unite": "ms",
+      "defaut": 620
+    }
+  ],
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
