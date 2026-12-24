@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "slug": "phrase-onde",
+  "categorie": "bloc",
+  "type": "section-contenu",
+  "titre": {
+    "fr": "Phrase géante sur une onde"
+  },
+  "description": {
+    "fr": "Une phrase géante traverse l'écran en ondulant : ses lettres bondissent en entrant par la droite et basculent dans le vide en sortant à gauche."
+  },
+  "tags": ["texte", "géant", "onde", "vague", "lettres", "défilement", "horizontal"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Au défilement, chaque lettre surgit d'en bas à droite, ondule en traversant l'écran, puis tombe en tournant à gauche."
+    },
+    "moments": ["entree", "sortie"],
+    "technique": "sin() et cos() en CSS d'après la place de chaque lettre, mesurée une fois, et l'avancement de la section épinglée"
+  },
+  "parametres": [
+    {
+      "nom": "longueur",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Longueur du défilement"
+      },
+      "min": 2,
+      "max": 8,
+      "pas": 0.5,
+      "unite": "×",
+      "defaut": 4.5
+    },
+    {
+      "nom": "houle",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Hauteur de l'onde"
+      },
+      "min": 0,
+      "max": 40,
+      "pas": 2,
+      "unite": "%",
+      "defaut": 16
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
