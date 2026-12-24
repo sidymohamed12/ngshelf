@@ -1,0 +1,44 @@
+<section class="cro" [class.ngs-sans-animation]="!animations()" [attr.aria-labelledby]="id">
+  <div class="cro__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="cro__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="cro__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="cro__texte">{{ texte() }}</p>
+    }
+  </div>
+  <ul class="cro__liste" role="list">
+    @for (ligne of lignes(); track $index) {
+      <li #rangee class="cro__ligne" [attr.data-vide]="vides().has($index) ? '' : null">
+        <span class="cro__filet" aria-hidden="true"></span>
+        <p class="cro__valeur">
+          <span class="cro__lu">{{ ligne.valeur }}</span>
+          <span class="cro__cadran" aria-hidden="true">
+            @for (signe of ligne.signes; track $index) {
+              @if (signe.chiffre === null) {
+                <span class="cro__signe">{{ signe.signe }}</span>
+              } @else {
+                <span class="cro__fenetre"
+                  ><span
+                    class="cro__rouleau"
+                    [style.--v]="signe.chiffre"
+                    [style.--i]="signe.retard"
+                  >
+                    @for (chiffre of dix; track chiffre) {
+                      <span class="cro__chiffre">{{ chiffre }}</span>
+                    }
+                  </span></span
+                >
+              }
+            }
+          </span>
+        </p>
+        <p class="cro__masque">
+          <span class="cro__libelle">{{ ligne.libelle }}</span>
+        </p>
+      </li>
+    }
+  </ul>
+</section>
