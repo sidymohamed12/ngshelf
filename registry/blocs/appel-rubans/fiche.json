@@ -1,0 +1,47 @@
+{
+  "usage": "<ngs-appel-rubans\n  question=\"Encore une réunion ?\"\n  titre=\"Venez plutôt marcher\"\n  [action]=\"{ libelle: 'Réserver une place', href: '/dates' }\"\n  fin=\"Départ à l'aube.\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "question",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Texte de départ, avant les rubans."
+    },
+    {
+      "nom": "texte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase sous le titre ; vide pour la masquer."
+    },
+    {
+      "nom": "action",
+      "type": "input.required<{ libelle, href }>()",
+      "defaut": "—",
+      "role": "Lien de l'invitation."
+    },
+    {
+      "nom": "fin",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Texte découvert quand les rubans sont partis."
+    },
+    {
+      "nom": "rubans",
+      "type": "input<number>()",
+      "defaut": "7",
+      "role": "Nombre de rubans."
+    },
+    {
+      "nom": "longueur",
+      "type": "input<number>()",
+      "defaut": "3.5",
+      "role": "Longueur de la section, en hauteurs d’écran : plus elle est grande, plus la scène est lente."
+    }
+  ]
+}

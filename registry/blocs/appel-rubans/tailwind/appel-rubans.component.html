@@ -1,0 +1,83 @@
+<section
+  class="group/racine w-full h-[calc(var(--longueur,_3)_*_100svh)] bg-ngs-surface data-fige:h-auto"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+  [style.--n]="rubans()"
+>
+  <div
+    class="sticky top-0 w-full h-[100svh] overflow-hidden grid place-items-center group-data-fige/racine:relative group-data-fige/racine:h-auto group-data-fige/racine:min-h-[80svh]"
+  >
+    <p
+      class="[--q:clamp(0,_var(--p,_.5)_*_4,_1)] [grid-area:1/1] max-w-[14ch] m-0 py-0 px-5 text-[clamp(3rem,_10cqi,_11rem)] font-[720] leading-[.96] tracking-[-.05em] text-center text-balance [scale:calc(1_-_var(--q)_*_.12)] [opacity:clamp(0,_(.5_-_var(--p,_.5))_*_100,_1)] group-data-fige/racine:hidden"
+    >
+      {{ question() }}
+    </p>
+    @if (fin()) {
+      <p
+        class="[--a:clamp(0,_(var(--p,_.5)_-_.72)_*_3.6,_1)] [grid-area:1/1] max-w-[16ch] m-0 py-0 px-5 bg-ngs-surface text-[clamp(3rem,_10cqi,_11rem)] font-[720] leading-[.96] tracking-[-.05em] text-center text-balance [scale:calc(.86_+_var(--a)_*_.14)] [opacity:clamp(0,_(var(--p,_.5)_-_.5)_*_100,_1)] group-data-fige/racine:hidden"
+      >
+        {{ fin() }}
+      </p>
+    }
+    <div class="absolute inset-0" aria-hidden="true">
+      @for (i of rangs(); track i) {
+        <span
+          class="[--e:clamp(0,_var(--p,_.5)_*_4.4_-_.12_-_var(--i)_/_var(--n)_*_.6,_1)] [--s:clamp(0,_(var(--p,_.5)_-_.68)_*_4.8_-_var(--i)_/_var(--n)_*_.5,_1)] absolute left-[-1%] w-[102%] top-[calc(var(--i)_*_100%_/_var(--n)_-_.5px)] h-[calc(100%_/_var(--n)_+_1px)] bg-ngs-action [translate:calc(var(--sens)_*_((1_-_var(--e))_*_(1_-_var(--e))_-_var(--s)_*_var(--s))_*_101%)] [will-change:translate]"
+          [style.--i]="i"
+          [style.--sens]="i % 2 ? 1 : -1"
+        ></span>
+      }
+    </div>
+    <div
+      class="[grid-area:1/1] z-1 grid justify-items-center gap-[clamp(1rem,_2cqi,_2rem)] p-5 text-ngs-on-action text-center"
+    >
+      <div class="overflow-hidden p-1">
+        <div
+          class="[--e:clamp(0,_(var(--p,_.5)_-_.3_-_var(--r)_*_.025)_*_8,_1)] [--s:clamp(0,_(var(--p,_.5)_-_.6_-_var(--r)_*_.015)_*_9,_1)] [translate:0_calc((1_-_var(--e))_*_(1_-_var(--e))_*_115%_-_var(--s)_*_var(--s)_*_115%)]"
+          style="--r: 0"
+        >
+          @if (niveauTitre() === 1) {
+            <h1
+              class="max-w-[13ch] m-0 text-[clamp(3rem,_9.5cqi,_10.5rem)] font-[720] leading-[.98] tracking-[-.05em] text-balance"
+              [id]="id"
+            >
+              {{ titre() }}
+            </h1>
+          } @else {
+            <h2
+              class="max-w-[13ch] m-0 text-[clamp(3rem,_9.5cqi,_10.5rem)] font-[720] leading-[.98] tracking-[-.05em] text-balance"
+              [id]="id"
+            >
+              {{ titre() }}
+            </h2>
+          }
+        </div>
+      </div>
+      @if (texte()) {
+        <div class="overflow-hidden p-1">
+          <p
+            class="max-w-[40ch] m-0 text-[clamp(1.1rem,_1rem_+_.5cqi,_1.5rem)] leading-[1.45] text-pretty [--e:clamp(0,_(var(--p,_.5)_-_.3_-_var(--r)_*_.025)_*_8,_1)] [--s:clamp(0,_(var(--p,_.5)_-_.6_-_var(--r)_*_.015)_*_9,_1)] [translate:0_calc((1_-_var(--e))_*_(1_-_var(--e))_*_115%_-_var(--s)_*_var(--s)_*_115%)]"
+            style="--r: 1"
+          >
+            {{ texte() }}
+          </p>
+        </div>
+      }
+      <div class="overflow-hidden p-1" data-action>
+        <div
+          class="[--e:clamp(0,_(var(--p,_.5)_-_.3_-_var(--r)_*_.025)_*_8,_1)] [--s:clamp(0,_(var(--p,_.5)_-_.6_-_var(--r)_*_.015)_*_9,_1)] [translate:0_calc((1_-_var(--e))_*_(1_-_var(--e))_*_115%_-_var(--s)_*_var(--s)_*_115%)]"
+          style="--r: 2"
+        >
+          <a
+            class="inline-flex items-center min-h-14 py-0 px-8 rounded-ngs bg-ngs-on-action text-ngs-action text-[1.125rem] font-[620] no-underline motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! hover:[scale:1.03] active:[scale:.97] focus-visible:[outline:3px_solid_var(--color-ngs-action)] focus-visible:[outline-offset:-7px]"
+            [href]="action().href"
+            (focus)="centrer()"
+            >{{ action().libelle }}</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
