@@ -1,0 +1,51 @@
+<section class="pde" [class.ngs-sans-animation]="!animations()" [attr.aria-labelledby]="id">
+  <div class="pde__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="pde__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="pde__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="pde__texte">{{ texte() }}</p>
+    }
+  </div>
+  <div class="pde__cadre">
+    <div class="pde__jours" role="group" aria-label="Jour">
+      @for (jour of jours(); track jour.nom) {
+        <button
+          type="button"
+          class="pde__jour"
+          [attr.aria-pressed]="actif() === $index"
+          (click)="actif.set($index)"
+        >
+          {{ jour.nom }}
+        </button>
+      }
+    </div>
+    <ul class="pde__lu" aria-live="polite">
+      @for (ligne of lignes(); track $index) {
+        <li>{{ ligne.heure }}, {{ ligne.titre }}, {{ ligne.lieu }}</li>
+      }
+    </ul>
+    <div
+      class="pde__panneau"
+      aria-hidden="true"
+      [style.--titre]="largeurs().titre"
+      [style.--tout]="largeurs().heure + largeurs().lieu + largeurs().titre + 2"
+    >
+      @for (rangee of rangees(); track $index) {
+        <div class="pde__rangee" data-rangee>
+          @for (colonne of rangee; track $index) {
+            <span class="pde__colonne">
+              @for (lettre of colonne; track $index) {
+                <span class="pde__case"
+                  ><span class="pde__lettre" data-lettre>{{ lettre }}</span></span
+                >
+              }
+            </span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

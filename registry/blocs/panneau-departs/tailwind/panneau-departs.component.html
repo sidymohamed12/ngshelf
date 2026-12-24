@@ -1,0 +1,84 @@
+<section
+  class="w-full p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)] bg-ngs-surface"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+>
+  <div
+    class="grid gap-5 max-w-360 mx-auto pb-[clamp(2rem,_4cqi,_4rem)] @[64rem]:[grid-template-columns:3fr_2fr] @[64rem]:items-end @[64rem]:gap-16"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="max-w-[42ch] m-0 text-ngs-text-muted text-[clamp(1.05rem,_1rem_+_.25cqi,_1.25rem)] leading-[1.5]"
+      >
+        {{ texte() }}
+      </p>
+    }
+  </div>
+  <div
+    class="max-w-360 mx-auto p-[clamp(.75rem,_1.8cqi,_1.75rem)] rounded-ngs bg-ngs-action text-ngs-on-action [container-type:inline-size]"
+  >
+    <div class="flex flex-wrap gap-y-1 gap-x-6 mb-4" role="group" aria-label="Jour">
+      @for (jour of jours(); track jour.nom) {
+        <button
+          type="button"
+          class="relative min-h-13 p-0 border-0 bg-transparent [color:inherit] font-[inherit] text-[clamp(1.25rem,_1rem_+_1.2cqi,_2rem)] font-[640] tracking-[-.03em] cursor-pointer after:content-[''] after:absolute after:right-0 after:bottom-1.5 after:left-0 after:h-[3px] after:[background:currentColor] after:[scale:0_1] after:[transform-origin:100%_50%] aria-pressed:after:[scale:1_1] aria-pressed:after:[transform-origin:0_50%] motion-safe:after:[transition:scale_420ms_cubic-bezier(.65,_0,_.2,_1)] in-[.ngs-sans-animation]:transition-none! focus-visible:[outline:2px_solid_currentColor] focus-visible:outline-offset-4"
+          [attr.aria-pressed]="actif() === $index"
+          (click)="actif.set($index)"
+        >
+          {{ jour.nom }}
+        </button>
+      }
+    </div>
+    <ul
+      class="absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)] whitespace-nowrap"
+      aria-live="polite"
+    >
+      @for (ligne of lignes(); track $index) {
+        <li>{{ ligne.heure }}, {{ ligne.titre }}, {{ ligne.lieu }}</li>
+      }
+    </ul>
+    <div
+      class="[--l:calc(100cqi_/_var(--titre))] grid gap-4 @[48rem]:[--l:calc(100cqi_/_var(--tout))] @[48rem]:gap-1"
+      aria-hidden="true"
+      [style.--titre]="largeurs().titre"
+      [style.--tout]="largeurs().heure + largeurs().lieu + largeurs().titre + 2"
+    >
+      @for (rangee of rangees(); track $index) {
+        <div
+          class="flex flex-wrap gap-y-1 gap-x-[var(--l)] text-[length:calc(var(--l)_*_1.15)] font-[640] leading-none tabular-nums @[48rem]:[flex-wrap:nowrap]"
+          data-rangee
+        >
+          @for (colonne of rangee; track $index) {
+            <span class="flex">
+              @for (lettre of colonne; track $index) {
+                <span
+                  class="relative block w-[var(--l)] h-[calc(var(--l)_*_1.7)] py-0 px-[1px] [perspective:12rem]"
+                  ><span
+                    class="relative grid place-items-center h-full overflow-hidden rounded-[.12em] [background:color-mix(in_srgb,_var(--color-ngs-on-action)_14%,_var(--color-ngs-action))] [transform-origin:50%_50%] after:content-[''] after:absolute after:right-0 after:left-0 after:top-[calc(50%_-_.5px)] after:h-[1px] after:bg-ngs-action"
+                    data-lettre
+                    >{{ lettre }}</span
+                  ></span
+                >
+              }
+            </span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
