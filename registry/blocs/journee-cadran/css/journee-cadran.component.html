@@ -1,0 +1,44 @@
+<section
+  class="jca"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+>
+  <div class="jca__scene">
+    <div class="jca__titres">
+      @if (niveauTitre() === 1) {
+        <h1 class="jca__titre" [id]="id">{{ titre() }}</h1>
+      } @else {
+        <h2 class="jca__titre" [id]="id">{{ titre() }}</h2>
+      }
+    </div>
+    <div class="jca__cadran" aria-hidden="true" [style.--m]="minutes()">
+      @for (trait of traits; track trait) {
+        <span
+          class="jca__trait"
+          [style.--i]="trait"
+          [attr.data-heure]="trait % 5 ? null : ''"
+        ></span>
+      }
+      <span class="jca__heures"></span>
+      <span class="jca__minutes"></span>
+      <span class="jca__axe"></span>
+    </div>
+    <ol class="jca__moments" role="list">
+      @for (etape of etapes(); track etape.heure) {
+        <li class="jca__moment" [style.--e]="etape.entree" [style.--s]="etape.sortie">
+          <p class="jca__masque">
+            <span class="jca__heure">{{ etape.heure }}</span>
+          </p>
+          <h3 class="jca__masque">
+            <span class="jca__nom">{{ etape.titre }}</span>
+          </h3>
+          <p class="jca__masque">
+            <span class="jca__texte">{{ etape.texte }}</span>
+          </p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

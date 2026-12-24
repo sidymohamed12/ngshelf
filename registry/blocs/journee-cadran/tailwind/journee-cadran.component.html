@@ -1,0 +1,84 @@
+<section
+  class="group/racine w-full h-[calc(var(--longueur,_3)_*_100svh)] bg-ngs-surface data-fige:h-auto"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+>
+  <div
+    class="sticky top-0 w-full h-[100svh] overflow-hidden group-data-fige/racine:relative group-data-fige/racine:h-auto group-data-fige/racine:p-[clamp(3rem,_6cqi,_6rem)_max(1.25rem,_4cqi)]"
+  >
+    <div
+      class="absolute top-[max(1.25rem,_4cqi)] left-[max(1.25rem,_4cqi)] z-1 group-data-fige/racine:static"
+    >
+      @if (niveauTitre() === 1) {
+        <h1
+          class="max-w-[11ch] m-0 text-[clamp(1.75rem,_1rem_+_2.6cqi,_3.75rem)] font-[660] leading-none tracking-[-.045em] text-balance"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h1>
+      } @else {
+        <h2
+          class="max-w-[11ch] m-0 text-[clamp(1.75rem,_1rem_+_2.6cqi,_3.75rem)] font-[660] leading-none tracking-[-.045em] text-balance"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h2>
+      }
+    </div>
+    <div
+      class="[--t:min(100cqi,_38svh)] absolute top-[18svh] left-[50%] w-[var(--t)] h-[var(--t)] [translate:-50%_0] @[56rem]:[--t:min(66cqi,_118svh)] @[56rem]:top-[50%] @[56rem]:left-auto @[56rem]:right-[-9cqi] @[56rem]:[translate:0_-50%] group-data-fige/racine:hidden"
+      aria-hidden="true"
+      [style.--m]="minutes()"
+    >
+      @for (trait of traits; track trait) {
+        <span
+          class="absolute top-0 left-[calc(50%_-_1px)] w-[2px] h-[3%] bg-ngs-border [transform-origin:50%_calc(var(--t)_/_2)] [rotate:calc(var(--i)_*_6deg)] data-heure:left-[calc(50%_-_3px)] data-heure:w-[6px] data-heure:h-[7%] data-heure:bg-ngs-text"
+          [style.--i]="trait"
+          [attr.data-heure]="trait % 5 ? null : ''"
+        ></span>
+      }
+      <span
+        class="absolute bottom-[47%] left-[calc(50%_-_.5rem)] w-4 h-[29%] rounded-full bg-ngs-text [transform-origin:50%_89.7%] [rotate:calc(var(--m)_*_.5deg)]"
+      ></span>
+      <span
+        class="absolute bottom-[47%] left-[calc(50%_-_.25rem)] w-2 h-[43%] rounded-full bg-ngs-danger [transform-origin:50%_93%] [rotate:calc(var(--m)_*_6deg)]"
+      ></span>
+      <span
+        class="absolute top-[calc(50%_-_1rem)] left-[calc(50%_-_1rem)] w-8 h-8 rounded-full bg-ngs-danger"
+      ></span>
+    </div>
+    <ol
+      class="absolute right-[max(1.25rem,_4cqi)] bottom-[max(1.25rem,_4cqi)] left-[max(1.25rem,_4cqi)] grid items-end m-0 p-0 list-none @[56rem]:right-auto @[56rem]:w-[46cqi] group-data-fige/racine:static group-data-fige/racine:gap-12 group-data-fige/racine:w-auto group-data-fige/racine:mt-10"
+      role="list"
+    >
+      @for (etape of etapes(); track etape.heure) {
+        <li
+          class="[grid-area:1/1] grid gap-1 visible group-data-fige/racine:[grid-area:auto]"
+          [style.--e]="etape.entree"
+          [style.--s]="etape.sortie"
+        >
+          <p class="m-0 overflow-hidden font-[inherit]">
+            <span
+              class="block text-[clamp(4rem,_2rem_+_8cqi,_11rem)] font-[740] leading-none tracking-[-.065em] tabular-nums [translate:0_calc((clamp(0,_(1_-_var(--e))_*_2,_1)_-_clamp(0,_var(--s)_*_2,_1))_*_105%)] group-data-fige/racine:[translate:none]"
+              >{{ etape.heure }}</span
+            >
+          </p>
+          <h3 class="m-0 overflow-hidden font-[inherit]">
+            <span
+              class="block max-w-[18ch] pb-[.1em] text-[clamp(1.75rem,_1.2rem_+_2.2cqi,_3.5rem)] font-[640] leading-[1.05] tracking-[-.04em] [translate:0_calc((clamp(0,_(1_-_var(--e))_*_2,_1)_-_clamp(0,_var(--s)_*_2,_1))_*_105%)] group-data-fige/racine:[translate:none]"
+              >{{ etape.titre }}</span
+            >
+          </h3>
+          <p class="m-0 overflow-hidden font-[inherit]">
+            <span
+              class="block max-w-[38ch] text-ngs-text-muted text-[clamp(1.125rem,_1rem_+_.4cqi,_1.375rem)] leading-[1.45] [translate:0_calc((clamp(0,_(1_-_var(--e))_*_2,_1)_-_clamp(0,_var(--s)_*_2,_1))_*_105%)] group-data-fige/racine:[translate:none]"
+              >{{ etape.texte }}</span
+            >
+          </p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
