@@ -1,0 +1,46 @@
+<div
+  class="group/racine w-full max-w-108 [perspective:60rem] invisible [translate:0_calc(100%_+_2rem)] opacity-0 data-visible:visible data-visible:[translate:0_0] data-visible:opacity-100 motion-safe:[transition:translate_380ms_cubic-bezier(.6,_0,_.8,_.3),_opacity_260ms_120ms_ease-in,_visibility_0s_380ms] in-[.ngs-sans-animation]:transition-none! data-visible:motion-safe:[transition:translate_680ms_cubic-bezier(.2,_1.3,_.4,_1),_opacity_160ms_ease-out,_visibility_0s]"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-visible]="visible() ? '' : null"
+  [attr.data-annule]="annule() ? '' : null"
+  [attr.inert]="visible() ? null : ''"
+  (pointerenter)="suspendre()"
+  (pointerleave)="reprendre()"
+  (focusin)="suspendre()"
+  (focusout)="reprendre()"
+>
+  <div
+    class="relative grid [transform-style:preserve-3d] group-data-annule/racine:[transform:rotateX(180deg)] motion-safe:[transition:transform_620ms_cubic-bezier(.3,_1.2,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+  >
+    <div
+      class="relative isolate [grid-area:1/1] flex items-center justify-between gap-3 min-h-17 p-[.5rem_.625rem_.5rem_1.375rem] overflow-hidden rounded-ngs bg-ngs-action text-ngs-on-action [backface-visibility:hidden] data-dos:[transform:rotateX(180deg)]"
+    >
+      <span
+        #fond
+        class="absolute inset-0 -z-1 [background:color-mix(in_srgb,_var(--color-ngs-on-action)_22%,_transparent)] [transform-origin:0_50%]"
+        aria-hidden="true"
+      ></span>
+      <span class="min-w-0 text-[1.125rem] font-[560] leading-[1.35]">{{ texte() }}</span>
+      <button
+        type="button"
+        class="flex-none min-h-12 py-0 px-4.5 border-0 rounded-[calc(var(--ngs-radius)_-_.125rem)] bg-ngs-on-action text-ngs-action font-[inherit] text-[1.0625rem] font-[640] cursor-pointer motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.96] focus-visible:[outline:2px_solid_var(--color-ngs-on-action)] focus-visible:outline-offset-2"
+        [attr.inert]="annule() ? '' : null"
+        (click)="revenir()"
+      >
+        Annuler
+      </button>
+    </div>
+    <div
+      class="relative isolate [grid-area:1/1] flex items-center justify-between gap-3 min-h-17 p-[.5rem_.625rem_.5rem_1.375rem] overflow-hidden rounded-ngs bg-ngs-action text-ngs-on-action [backface-visibility:hidden] data-dos:[transform:rotateX(180deg)]"
+      data-dos
+      aria-hidden="true"
+    >
+      <span class="min-w-0 text-[1.125rem] font-[560] leading-[1.35]">{{ texteAnnule() }}</span>
+    </div>
+  </div>
+  <span
+    class="absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)] whitespace-nowrap"
+    role="status"
+    >{{ visible() ? (annule() ? texteAnnule() : texte()) : '' }}</span
+  >
+</div>
