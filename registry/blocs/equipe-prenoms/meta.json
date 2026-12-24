@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "slug": "equipe-prenoms",
+  "categorie": "bloc",
+  "type": "equipe",
+  "titre": {
+    "fr": "Équipe aux prénoms géants"
+  },
+  "description": {
+    "fr": "Une rangée de portraits : celui qu'on vise grandit, les autres s'écartent, et son prénom se compose en lettres géantes dessous."
+  },
+  "tags": ["équipe", "portraits", "prénoms", "géant", "survol", "lettres"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le portrait visé pousse ses voisins, les lettres de son prénom montent une à une pendant que celles du précédent s'échappent."
+    },
+    "moments": ["survol", "entree", "sortie", "changement"],
+    "technique": "flex-grow et lettres en translate, transitions CSS décalées"
+  },
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

@@ -67,6 +67,7 @@ export type CleImages =
   | 'cartes-a-jeter'
   | 'hero-decoupe'
   | 'galerie-zoom'
+  | 'equipe-prenoms'
   | 'fonctionnalites-suivies'
   | 'appel-portes';
 
@@ -251,6 +252,7 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
       picsum(id, id === 1015 ? 2000 : 900, id === 1015 ? 1250 : 700),
     ),
   ),
+  'equipe-prenoms': portraitsExternes(PORTRAITS_BADGES),
   'fonctionnalites-suivies': externes([425, 766, 1060, 431].map((id) => picsum(id, 1200, 1300))),
   'appel-portes': externes([picsum(1043, 1920, 1200)]),
   'equipe-coulisses': portraitsExternes(PORTRAITS_BADGES),
@@ -362,6 +364,7 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'cartes-a-jeter': locales(['foret-verte', 'nuit-bleue', 'ciel-clair', 'crepuscule', 'or-chaud']),
   'hero-decoupe': locales(['foret-verte']),
   'galerie-zoom': locales(HUIT).slice(0, 7),
+  'equipe-prenoms': [...portraitsLocaux(), ...portraitsLocaux().slice(0, 2)],
   'fonctionnalites-suivies': locales(['aube-ocre', 'foret-verte', 'nuit-bleue', 'or-chaud']),
   'appel-portes': locales(['crepuscule']),
   'equipe-coulisses': [...portraitsLocaux(), ...portraitsLocaux().slice(0, 2)],
