@@ -1,0 +1,24 @@
+<dialog
+  #dialogue
+  class="tir"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-etat]="etat()"
+  [attr.data-cote]="cote()"
+  [attr.aria-label]="titre()"
+  (cancel)="annuler($event)"
+  (click)="toucherFond($event)"
+>
+  <div class="tir__voile" (click)="ouvert.set(false)"></div>
+  <div class="tir__panneau">
+    <div class="tir__tete">
+      <h2 class="tir__titre">{{ titre() }}</h2>
+      <button type="button" class="tir__fermer" aria-label="Fermer" (click)="ouvert.set(false)">
+        <svg class="tir__croix" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 5l14 14M19 5 5 19" />
+        </svg>
+      </button>
+    </div>
+    <div #corps class="tir__corps"><ng-content /></div>
+    <div class="tir__pied"><ng-content select="[pied]" /></div>
+  </div>
+</dialog>

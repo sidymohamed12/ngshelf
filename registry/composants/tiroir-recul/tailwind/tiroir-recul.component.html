@@ -1,0 +1,40 @@
+<dialog
+  #dialogue
+  class="group/racine fixed inset-0 w-full max-w-[none] h-[100dvh] max-h-[none] m-0 p-0 overflow-hidden border-0 bg-transparent text-ngs-text backdrop:bg-transparent"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-etat]="etat()"
+  [attr.data-cote]="cote()"
+  [attr.aria-label]="titre()"
+  (cancel)="annuler($event)"
+  (click)="toucherFond($event)"
+>
+  <div
+    class="absolute inset-0 [background:color-mix(in_srgb,_var(--color-ngs-action)_45%,_transparent)] opacity-0 group-data-[etat=ici]/racine:opacity-100 group-data-[etat=ici]/racine:motion-safe:[transition:opacity_420ms_ease-out] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/racine:motion-safe:[transition:opacity_380ms_ease-in]"
+    (click)="ouvert.set(false)"
+  ></div>
+  <div
+    class="[--bord:1] absolute top-0 right-0 bottom-0 flex flex-col w-[min(100%,_27rem)] bg-ngs-surface [translate:calc(var(--bord)_*_102%)_0] group-data-[cote=gauche]/racine:[--bord:-1] group-data-[cote=gauche]/racine:right-auto group-data-[cote=gauche]/racine:left-0 group-data-[etat=ici]/racine:[translate:0_0] group-data-[etat=ici]/racine:motion-safe:[transition:translate_620ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/racine:motion-safe:[transition:translate_380ms_cubic-bezier(.6,_0,_.8,_.3)]"
+  >
+    <div class="flex items-center justify-between gap-4 py-5 px-6">
+      <h2 class="m-0 text-[1.75rem] font-[660] leading-[1.15] tracking-[-.035em]">{{ titre() }}</h2>
+      <button
+        type="button"
+        class="group/fermer grid place-items-center flex-none w-11 h-11 -mr-2.5 p-0 border-0 rounded-full bg-transparent [color:inherit] cursor-pointer hover:bg-ngs-surface-alt focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:[outline-offset:-2px]"
+        aria-label="Fermer"
+        (click)="ouvert.set(false)"
+      >
+        <svg
+          class="w-5.5 h-5.5 fill-none stroke-current [stroke-width:2] [stroke-linecap:round] group-hover/fermer:motion-safe:[transition:rotate_420ms_cubic-bezier(.2,_1.4,_.4,_1)] in-[.ngs-sans-animation]:transition-none! group-hover/fermer:[rotate:90deg]"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="M5 5l14 14M19 5 5 19" />
+        </svg>
+      </button>
+    </div>
+    <div #corps class="flex-1 min-h-0 [overflow-y:auto] py-0 px-6 [overscroll-behavior:contain]">
+      <ng-content />
+    </div>
+    <div class="p-[1.25rem_1.5rem_1.5rem]"><ng-content select="[pied]" /></div>
+  </div>
+</dialog>
