@@ -1,0 +1,49 @@
+<section class="cco" [class.ngs-sans-animation]="!animations()" [attr.aria-labelledby]="id">
+  <div class="cco__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="cco__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="cco__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="cco__texte">{{ texte() }}</p>
+    }
+  </div>
+  <div class="cco__scene" aria-hidden="true" [style.--n]="lignes().length">
+    @for (barre of barres(); track barre.nom) {
+      <div
+        class="cco__ligne"
+        [style.--rang]="barre.rang"
+        [attr.data-premier]="barre.rang === 0 ? '' : null"
+      >
+        <span class="cco__barre" [style.--part]="barre.part"></span>
+        <span class="cco__nom">{{ barre.nom }}</span>
+        <span class="cco__valeur">{{ barre.affiche }} {{ unite() }}</span>
+      </div>
+    }
+  </div>
+  <ol class="cco__lu" aria-live="polite">
+    @for (ligne of resume(); track ligne) {
+      <li>{{ ligne }}</li>
+    }
+  </ol>
+  <div
+    class="cco__periodes"
+    role="group"
+    aria-label="Période"
+    [style.--n]="periodes().length"
+    [style.--a]="actif()"
+  >
+    <span class="cco__trait" aria-hidden="true"></span>
+    @for (periode of periodes(); track periode) {
+      <button
+        type="button"
+        class="cco__periode"
+        [attr.aria-pressed]="actif() === $index"
+        (click)="actif.set($index)"
+      >
+        {{ periode }}
+      </button>
+    }
+  </div>
+</section>
