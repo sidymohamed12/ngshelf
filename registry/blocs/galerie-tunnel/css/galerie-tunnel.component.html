@@ -1,0 +1,24 @@
+<section
+  class="gtu"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+  [style.--n]="photos().length"
+>
+  <div class="gtu__scene">
+    @if (niveauTitre() === 1) {
+      <h1 class="gtu__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="gtu__titre" [id]="id">{{ titre() }}</h2>
+    }
+    <ul class="gtu__tunnel" role="list">
+      @for (photo of placees(); track $index) {
+        <li class="gtu__photo" [style.--i]="$index" [style.--x]="photo.x" [style.--y]="photo.y">
+          <img class="gtu__image" [src]="photo.image" [alt]="photo.legende" />
+          <p class="gtu__legende" aria-hidden="true">{{ photo.legende }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

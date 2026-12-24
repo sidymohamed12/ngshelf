@@ -1,0 +1,53 @@
+{
+  "usage": "<ngs-avant-apres-elastique\n  titre=\"Rendre ses couleurs au passé\"\n  [avant]=\"{ src: 'avant.jpg', alt: '…' }\"\n  [apres]=\"{ src: 'apres.jpg', alt: '…' }\"\n  [(valeur)]=\"part\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "texte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase d’introduction ; vide pour la masquer."
+    },
+    {
+      "nom": "avant / apres",
+      "type": "input.required<ImageComparee>()",
+      "defaut": "—",
+      "role": "Images de gauche et de droite, de même cadrage : `{ src, alt }`."
+    },
+    {
+      "nom": "libelleAvant / libelleApres",
+      "type": "input<string>()",
+      "defaut": "'Avant' / 'Après'",
+      "role": "Étiquettes posées sur les images."
+    },
+    {
+      "nom": "libelle",
+      "type": "input<string>()",
+      "defaut": "'Part de l’image « avant »'",
+      "role": "Libellé du curseur pour les lecteurs d’écran."
+    },
+    {
+      "nom": "valeur",
+      "type": "model<number>()",
+      "defaut": "50",
+      "role": "Part visible de l’image « avant », de 0 à 100. Liaison `[(valeur)]`."
+    },
+    {
+      "nom": "elasticite",
+      "type": "input<number>()",
+      "defaut": "100",
+      "role": "Souplesse du bord, en pourcentage ; 0 : bord droit."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

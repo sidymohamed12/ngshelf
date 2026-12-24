@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "slug": "classement-courses",
+  "categorie": "bloc",
+  "type": "statistiques",
+  "titre": {
+    "fr": "Classement qui se double"
+  },
+  "description": {
+    "fr": "Un classement en barres qu'on fait avancer année après année : les barres s'allongent, se dépassent et changent de rang sous les yeux."
+  },
+  "tags": ["statistiques", "classement", "barres", "années", "course", "données"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les valeurs filent vers leur nouvelle année, chaque barre grandit ou recule et les lignes se doublent en glissant."
+    },
+    "moments": ["changement", "entree"],
+    "technique": "valeurs interpolées image par image et arrêtées à l'arrivée, rangs en translate et transitions CSS"
+  },
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

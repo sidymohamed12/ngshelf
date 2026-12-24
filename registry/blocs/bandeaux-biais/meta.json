@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "slug": "bandeaux-biais",
+  "categorie": "bloc",
+  "type": "section-contenu",
+  "titre": {
+    "fr": "Bandeaux en biais à élan"
+  },
+  "description": {
+    "fr": "De grands mots défilent sur des bandeaux penchés, ouverts en éventail ; faire défiler la page les accélère, les penche et les fait changer de sens."
+  },
+  "tags": ["bandeau", "marquee", "défilement", "typographie", "vitesse"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les bandeaux glissent en sens contraires ; le défilement de la page leur donne de l'élan et les penche, puis ils se calment."
+    },
+    "moments": ["ouverture", "changement"],
+    "technique": "translate3d et skewX en requestAnimationFrame, arrêtés hors de l'écran ; bouton de pause"
+  },
+  "parametres": [
+    {
+      "nom": "vitesse",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Vitesse"
+      },
+      "min": 20,
+      "max": 300,
+      "pas": 10,
+      "unite": "px/s",
+      "defaut": 90
+    },
+    {
+      "nom": "pente",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Pente"
+      },
+      "min": 0,
+      "max": 8,
+      "pas": 1,
+      "unite": "°",
+      "defaut": 4
+    },
+    {
+      "nom": "elan",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Élan au défilement"
+      },
+      "min": 0,
+      "max": 200,
+      "pas": 20,
+      "unite": "%",
+      "defaut": 100
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

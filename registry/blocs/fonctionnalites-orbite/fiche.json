@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-fonctionnalites-orbite\n  titre=\"Tout tient dans un sac\"\n  [elements]=\"[{ nom: 'Le réchaud', image: 'rechaud.jpg' }]\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "elements",
+      "type": "input.required<readonly ElementOrbite[]>()",
+      "defaut": "—",
+      "role": "De quatre à sept : `{ nom, image }`, noms courts."
+    },
+    {
+      "nom": "tours",
+      "type": "input<number>()",
+      "defaut": "0.35",
+      "role": "Rotation autour du disque pendant la traversée, en tours."
+    },
+    {
+      "nom": "longueur",
+      "type": "input<number>()",
+      "defaut": "4",
+      "role": "Longueur de la section, en hauteurs d’écran : plus elle est grande, plus la scène est lente."
+    }
+  ]
+}

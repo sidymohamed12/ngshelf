@@ -6,7 +6,7 @@ import { construireMenuCatalogue } from './menu-catalogue';
 const COMPTEURS_TEST: Compteurs = {
   total: 5,
   categories: { composant: 3, bloc: 2, template: 0 },
-  types: { carte: 2, navbar: 2, bouton: 1 },
+  types: { carte: 2, galerie: 2, bouton: 1 },
   options: { reglables: 5, animees: 1 },
 };
 

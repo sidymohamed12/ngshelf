@@ -1,0 +1,71 @@
+<section
+  class="w-full bg-ngs-surface px-[max(1.25rem,5cqi)] py-[clamp(3.5rem,7cqi,7rem)] overflow-clip"
+  [attr.aria-labelledby]="id"
+>
+  <div
+    class="mx-auto grid max-w-[90rem] gap-5 pb-[clamp(2rem,4cqi,4rem)] @[64rem]:grid-cols-[3fr_2fr] @[64rem]:items-end @[64rem]:gap-16"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="m-0 max-w-[16ch] text-[clamp(2.25rem,1.3rem+4cqi,5.5rem)] leading-[1.02] font-[650] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="m-0 max-w-[16ch] text-[clamp(2.25rem,1.3rem+4cqi,5.5rem)] leading-[1.02] font-[650] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="m-0 max-w-[42ch] text-[clamp(1.05rem,1rem+.25cqi,1.25rem)] leading-normal text-ngs-text-muted"
+      >
+        {{ texte() }}
+      </p>
+    }
+  </div>
+  <ul
+    class="group/pile m-0 mx-auto flex max-w-[90rem] list-none flex-col gap-6 p-0 data-empile:gap-[18svh]"
+    role="list"
+    [attr.data-empile]="empile() ? '' : null"
+  >
+    @for (fiche of fiches(); track $index) {
+      <li
+        #place
+        class="group-data-empile/pile:sticky group-data-empile/pile:top-[calc(clamp(1rem,7svh,5rem)+var(--rang)*.9rem)]"
+        [style.--rang]="$index"
+      >
+        <article
+          class="grid gap-6 rounded-[calc(var(--ngs-radius)*2.4)] bg-ngs-surface-alt p-[clamp(.75rem,1.4cqi,1.25rem)] text-ngs-text [transform:rotate(var(--angle,0deg))_scale(var(--recul,1))] data-[ton=action]:bg-ngs-action data-[ton=action]:text-ngs-on-action @[48rem]:min-h-[min(70svh,42rem)] @[48rem]:grid-cols-[5fr_7fr]"
+          [attr.data-ton]="$index % 2 ? 'action' : null"
+        >
+          <div class="flex flex-col justify-between gap-6 p-[clamp(.75rem,2cqi,2rem)]">
+            <h3
+              class="m-0 max-w-[12ch] text-[clamp(1.9rem,1.1rem+3cqi,4.25rem)] leading-[1.03] font-[650] tracking-[-.035em] text-balance"
+            >
+              {{ fiche.titre }}
+            </h3>
+            <p
+              class="m-0 max-w-[38ch] text-[clamp(1.05rem,1rem+.4cqi,1.35rem)] leading-normal text-pretty"
+            >
+              {{ fiche.texte }}
+            </p>
+          </div>
+          <div
+            class="relative aspect-[4/3] overflow-hidden rounded-[calc(var(--ngs-radius)*1.5)] @[48rem]:aspect-auto"
+          >
+            <img
+              class="absolute inset-0 size-full object-cover [transform:scale(var(--zoom,1))]"
+              [src]="fiche.image"
+              [alt]="fiche.alt ?? ''"
+            />
+          </div>
+        </article>
+      </li>
+    }
+  </ul>
+</section>

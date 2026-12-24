@@ -1,0 +1,170 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.cec {
+  width: 100%;
+  height: calc(var(--longueur, 3) * 100svh);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.cec[data-fige] {
+  height: auto;
+}
+.cec__scene {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+.cec[data-fige] .cec__scene {
+  position: relative;
+  height: auto;
+  padding: clamp(3rem, 6cqi, 6rem) max(1.25rem, 4cqi);
+}
+.cec__titres {
+  position: absolute;
+  top: max(1.25rem, 4cqi);
+  left: max(1.25rem, 4cqi);
+  z-index: 1;
+}
+.cec[data-fige] .cec__titres {
+  position: static;
+}
+.cec__titre {
+  max-width: 12ch;
+  margin: 0;
+  font-size: clamp(2rem, 1rem + 3.6cqi, 5rem);
+  font-weight: 670;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+/* --o : ouverture de la pile, aller puis retour, adoucie. */
+.cec__monde {
+  --a: clamp(0, var(--p, 0.5) * 6.5, 1);
+  --b: clamp(0, (var(--p, 0.5) - 0.87) * 8.5, 1);
+  --o: calc(var(--a) * var(--a) * (3 - 2 * var(--a)) - var(--b) * var(--b) * (3 - 2 * var(--b)));
+  --t: min(52cqi, 30svh);
+  position: absolute;
+  top: 17svh;
+  right: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  height: 46svh;
+  perspective: 120rem;
+}
+@container (min-width: 56rem) {
+  .cec__monde {
+    --t: min(30cqi, 50svh);
+    top: 0;
+    left: 34%;
+    height: 100%;
+  }
+}
+.cec[data-fige] .cec__monde {
+  position: relative;
+  top: 0;
+  left: 0;
+  height: 30rem;
+}
+.cec__pile {
+  position: relative;
+  width: var(--t);
+  height: var(--t);
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--o) * 56deg)) rotateZ(calc(var(--o) * -40deg));
+}
+/* --f : 1 pendant que la couche est présentée ; elle glisse alors hors de la pile. */
+.cec__couche {
+  --f: calc(clamp(0, var(--k) * 5, 1) - clamp(0, (var(--k) - 0.8) * 5, 1));
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(var(--ngs-radius, 10px) * 2);
+  background: var(--ngs-color-action, #0b0b0c);
+  transform: translateZ(calc((var(--h) - (var(--n) - 1) / 2) * (var(--o) * var(--t) * 0.24 + 1px)))
+    translate(calc(var(--f) * 26%), calc(var(--f) * 26%));
+}
+.cec[data-fige] .cec__couche {
+  --f: 0;
+}
+.cec__couche[data-ton='1'] {
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+}
+.cec__couche[data-ton='2'] {
+  background: var(--ngs-color-danger, #b42318);
+}
+.cec__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cec__textes {
+  position: absolute;
+  right: max(1.25rem, 4cqi);
+  bottom: max(1.25rem, 4cqi);
+  left: max(1.25rem, 4cqi);
+  display: grid;
+  align-items: end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@container (min-width: 56rem) {
+  .cec__textes {
+    right: auto;
+    width: 40cqi;
+  }
+}
+.cec[data-fige] .cec__textes {
+  position: static;
+  gap: 2rem;
+  width: auto;
+}
+.cec__texte {
+  --e: clamp(0, 1 - var(--k) * 6, 1);
+  --s: clamp(0, (var(--k) - 0.86) * 7.2, 1);
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 0.5rem;
+}
+.cec[data-fige] .cec__texte {
+  grid-area: auto;
+}
+.cec__masque {
+  margin: 0;
+  overflow: hidden;
+  font-weight: inherit;
+}
+.cec__nom {
+  display: block;
+  padding-bottom: 0.12em;
+  font-size: clamp(2.5rem, 1.4rem + 4.6cqi, 6.5rem);
+  font-weight: 680;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  translate: 0 calc((var(--e) - var(--s)) * 105%);
+}
+.cec[data-fige] .cec__nom {
+  translate: none;
+}
+.cec__detail {
+  display: block;
+  max-width: 36ch;
+  font-size: clamp(1.125rem, 1rem + 0.5cqi, 1.5rem);
+  line-height: 1.45;
+  translate: 0 calc((var(--e) - var(--s)) * 105%);
+}
+.cec[data-fige] .cec__detail {
+  translate: none;
+}

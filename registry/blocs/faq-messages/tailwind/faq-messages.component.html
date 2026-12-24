@@ -1,0 +1,81 @@
+<section
+  class="w-full p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)] bg-ngs-surface"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+>
+  <div
+    class="grid gap-[clamp(2rem,_5cqi,_6rem)] max-w-360 mx-auto @[60rem]:[grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)]"
+  >
+    <div>
+      @if (niveauTitre() === 1) {
+        <h1
+          class="max-w-[14ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h1>
+      } @else {
+        <h2
+          class="max-w-[14ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h2>
+      }
+      @if (texte()) {
+        <p
+          class="max-w-[42ch] m-[1.25rem_0_0] text-ngs-text-muted text-[clamp(1.05rem,_1rem_+_.25cqi,_1.25rem)] leading-[1.5]"
+        >
+          {{ texte() }}
+        </p>
+      }
+      <ul class="flex flex-wrap gap-2 m-[2rem_0_0] p-0 list-none" role="list">
+        @for (une of questions(); track $index) {
+          <li>
+            <button
+              type="button"
+              class="min-h-11.5 py-2 px-4.5 [border:1px_solid_var(--color-ngs-border)] rounded-[1.5rem] bg-ngs-surface text-ngs-text font-[inherit] text-[1.0625rem] font-[540] leading-[1.3] text-left cursor-pointer aria-pressed:[border-color:var(--color-ngs-action)] aria-pressed:bg-ngs-action aria-pressed:text-ngs-on-action motion-safe:[transition:background-color_180ms_ease-out,_color_180ms_ease-out,_scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.97] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3"
+              [attr.aria-pressed]="etatDe($index) === 'ici'"
+              [attr.aria-controls]="id + '-fil'"
+              (click)="actif.set($index)"
+            >
+              {{ une.question }}
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+    <div
+      class="relative grid items-end overflow-hidden min-h-[clamp(22rem,_38cqi,_34rem)] p-[clamp(1.25rem,_2.5cqi,_2.5rem)] rounded-[calc(var(--ngs-radius)_*_1.6)] bg-ngs-surface-alt"
+      [id]="id + '-fil'"
+      aria-live="polite"
+    >
+      @for (une of questions(); track $index) {
+        <div
+          class="group/echange [grid-area:1/1] grid gap-4 invisible data-[etat=ici]:visible data-[etat=sorti]:motion-safe:[transition:visibility_0s_520ms] in-[.ngs-sans-animation]:transition-none!"
+          [attr.data-etat]="etatDe($index)"
+        >
+          <p
+            class="justify-self-end max-w-[85%] m-0 py-3.5 px-5 rounded-[1.5rem_1.5rem_.375rem_1.5rem] bg-ngs-action text-ngs-on-action text-[clamp(1.1rem,_1rem_+_.45cqi,_1.45rem)] font-[560] leading-[1.35] [transform-origin:100%_100%] opacity-0 [translate:0_6rem] [scale:.5] group-data-[etat=ici]/echange:opacity-100 group-data-[etat=ici]/echange:[translate:0_0] group-data-[etat=ici]/echange:[scale:1] group-data-[etat=sorti]/echange:opacity-0 group-data-[etat=sorti]/echange:[translate:0_-16rem] group-data-[etat=sorti]/echange:[scale:.92] group-data-[etat=ici]/echange:motion-safe:[transition:opacity_160ms_60ms_ease-out,_translate_620ms_60ms_cubic-bezier(.2,_1.3,_.35,_1),_scale_620ms_60ms_cubic-bezier(.2,_1.3,_.35,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/echange:motion-safe:[transition:opacity_360ms_80ms_ease-in,_translate_460ms_cubic-bezier(.6,_0,_.9,_.4),_scale_460ms_ease-in]"
+          >
+            {{ une.question }}
+          </p>
+          <p
+            class="justify-self-start max-w-[90%] m-0 py-4 px-5.5 rounded-[1.5rem_1.5rem_1.5rem_.375rem] bg-ngs-surface text-[clamp(1.1rem,_1rem_+_.45cqi,_1.45rem)] leading-[1.5] text-pretty [transform-origin:0_100%] opacity-0 [translate:0_1rem] [scale:.7] group-data-[etat=ici]/echange:opacity-100 group-data-[etat=ici]/echange:[translate:0_0] group-data-[etat=ici]/echange:[scale:1] group-data-[etat=sorti]/echange:opacity-0 group-data-[etat=sorti]/echange:[translate:0_-14rem] group-data-[etat=sorti]/echange:[scale:.92] group-data-[etat=ici]/echange:motion-safe:[transition:opacity_200ms_1040ms_ease-out,_translate_560ms_1040ms_cubic-bezier(.2,_1.2,_.35,_1),_scale_560ms_1040ms_cubic-bezier(.2,_1.2,_.35,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/echange:motion-safe:[transition:opacity_360ms_120ms_ease-in,_translate_480ms_50ms_cubic-bezier(.6,_0,_.9,_.4),_scale_480ms_50ms_ease-in]"
+          >
+            {{ une.reponse }}
+          </p>
+        </div>
+      }
+      <div
+        #saisie
+        class="absolute left-[clamp(1.25rem,_2.5cqi,_2.5rem)] bottom-[clamp(1.25rem,_2.5cqi,_2.5rem)] flex gap-1.5 py-4.5 px-5 rounded-[1.5rem_1.5rem_1.5rem_.375rem] bg-ngs-surface [transform-origin:0_100%] opacity-0 pointer-events-none"
+        aria-hidden="true"
+      >
+        <span class="w-2.5 h-2.5 rounded-full bg-ngs-text-muted"></span
+        ><span class="w-2.5 h-2.5 rounded-full bg-ngs-text-muted"></span
+        ><span class="w-2.5 h-2.5 rounded-full bg-ngs-text-muted"></span>
+      </div>
+    </div>
+  </div>
+</section>

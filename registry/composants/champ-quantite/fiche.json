@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-champ-quantite libelle=\"Nombre de places\" [minimum]=\"1\" [maximum]=\"12\" [(valeur)]=\"places\" />",
+  "api": [
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Libellé du champ."
+    },
+    {
+      "nom": "valeur",
+      "type": "model<number>()",
+      "defaut": "1",
+      "role": "Quantité. Liaison `[(valeur)]`."
+    },
+    {
+      "nom": "minimum / maximum",
+      "type": "input<number>()",
+      "defaut": "0 / 99",
+      "role": "Limites comprises."
+    },
+    {
+      "nom": "pas",
+      "type": "input<number>()",
+      "defaut": "1",
+      "role": "Pas des boutons et des flèches."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

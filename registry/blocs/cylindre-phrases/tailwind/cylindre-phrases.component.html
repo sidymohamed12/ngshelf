@@ -1,0 +1,49 @@
+<section
+  class="group/racine w-full h-[calc(var(--longueur,_3)_*_100svh)] bg-ngs-surface data-fige:h-auto"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+  [style.--n]="phrases().length"
+  [style.--angle]="angle()"
+>
+  <div
+    class="sticky top-0 w-full h-[100svh] overflow-hidden grid place-items-center group-data-fige/racine:relative group-data-fige/racine:h-auto group-data-fige/racine:p-[clamp(4rem,_9cqi,_9rem)_0]"
+  >
+    <div
+      class="grid w-full p-[0_max(1.25rem,_5cqi)] text-[clamp(2rem,_10.8cqi,_5.5rem)] font-bold leading-[1.15] tracking-[-.045em] @[56rem]:[grid-template-columns:auto_1fr] @[56rem]:items-center @[56rem]:gap-x-[.3em] @[56rem]:text-[min(7.4cqi,_9.5rem)] group-data-fige/racine:items-start"
+    >
+      @if (niveauTitre() === 1) {
+        <h1 class="m-0 text-[inherit] font-[inherit] leading-[inherit]" [id]="id">
+          {{ amorce() }}
+        </h1>
+      } @else {
+        <h2 class="m-0 text-[inherit] font-[inherit] leading-[inherit]" [id]="id">
+          {{ amorce() }}
+        </h2>
+      }
+      <div class="pt-[2.4em] [perspective:9em] @[56rem]:pt-0 group-data-fige/racine:pt-0">
+        <ul
+          class="[--t:calc(var(--p,_.5)_*_(var(--n)_+_.7)_-_.6)] [--r:2.7em] grid m-0 p-0 list-none [transform-style:preserve-3d] [transform:translateZ(calc(var(--r)_*_-1))] group-data-fige/racine:[transform:none]"
+          role="list"
+        >
+          @for (phrase of phrases(); track $index) {
+            <li
+              class="[--d:calc(var(--t)_-_var(--i))] [grid-area:1/1] whitespace-nowrap [backface-visibility:hidden] [transform:rotateX(calc(var(--d)_*_var(--angle)_*_1deg))_translateZ(var(--r))] [opacity:clamp(0,_1.12_-_max(var(--d),_var(--d)_*_-1)_*_.42,_1)] group-data-fige/racine:[grid-area:auto] group-data-fige/racine:[transform:none] group-data-fige/racine:opacity-100"
+              [style.--i]="$index"
+            >
+              {{ phrase }}
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+    @if (texte()) {
+      <p
+        class="absolute inset-[auto_max(1.25rem,_5cqi)_max(1.5rem,_4cqi)_max(1.25rem,_5cqi)] max-w-[44ch] m-0 text-ngs-text-muted text-[clamp(1.05rem,_1rem_+_.25cqi,_1.25rem)] leading-[1.5] group-data-fige/racine:static group-data-fige/racine:justify-self-start group-data-fige/racine:m-[2.5rem_max(1.25rem,_5cqi)_0]"
+      >
+        {{ texte() }}
+      </p>
+    }
+  </div>
+</section>

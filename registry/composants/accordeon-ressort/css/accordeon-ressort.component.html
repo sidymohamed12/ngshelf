@@ -1,0 +1,39 @@
+<div class="acr" [class.ngs-sans-animation]="!animations()">
+  @for (ligne of lignes(); track $index) {
+    <div
+      class="acr__ligne"
+      [style.--avant]="ouverte() === $index && !$first ? '0.75rem' : '0rem'"
+      [style.--apres]="ouverte() === $index && !$last ? '0.75rem' : '0rem'"
+      [attr.data-ouverte]="ouverte() === $index ? '' : null"
+      [attr.data-haut]="detacheHaut($index) ? '' : null"
+      [attr.data-bas]="detacheBas($index) ? '' : null"
+    >
+      <div class="acr__titre" role="heading" [attr.aria-level]="niveauTitre()">
+        <button
+          type="button"
+          class="acr__bouton"
+          [id]="id + '-b' + $index"
+          [attr.aria-expanded]="ouverte() === $index"
+          [attr.aria-controls]="id + '-p' + $index"
+          (click)="basculer($index)"
+        >
+          {{ ligne.titre }}
+          <span class="acr__signe" aria-hidden="true"
+            ><span class="acr__trait"></span><span class="acr__trait" data-debout></span
+          ></span>
+        </button>
+      </div>
+      <div
+        class="acr__volet"
+        role="region"
+        [id]="id + '-p' + $index"
+        [attr.aria-labelledby]="id + '-b' + $index"
+        [attr.inert]="ouverte() === $index ? null : ''"
+      >
+        <div class="acr__fenetre">
+          <p class="acr__texte">{{ ligne.texte }}</p>
+        </div>
+      </div>
+    </div>
+  }
+</div>

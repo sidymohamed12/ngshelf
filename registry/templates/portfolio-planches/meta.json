@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "slug": "portfolio-planches",
+  "categorie": "template",
+  "type": "portfolio",
+  "titre": {
+    "fr": "Portfolio plein écran"
+  },
+  "description": {
+    "fr": "Un portfolio d'une seule page : un projet remplit l'écran, le suivant s'ouvre depuis le bord choisi et les lettres du titre se relaient."
+  },
+  "tags": ["portfolio", "projets", "photos", "plein-écran", "titre", "transition"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La photo suivante s'ouvre en volet oblique et pousse l'ancienne ; les lettres du titre sortent d'un côté et entrent de l'autre."
+    },
+    "moments": ["entree", "sortie", "changement"],
+    "technique": "clip-path oblique et lettres en translate, états et délais en transitions CSS"
+  },
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

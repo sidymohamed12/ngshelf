@@ -1,0 +1,243 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.nta {
+  width: 100%;
+  padding: clamp(3.5rem, 7cqi, 7rem) max(1.25rem, 5cqi);
+  background: var(--ngs-color-surface, #ffffff);
+  overflow: hidden;
+}
+.nta__tete {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-bottom: clamp(2rem, 4cqi, 4rem);
+}
+@container (min-width: 64rem) {
+  .nta__tete {
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 4rem;
+  }
+}
+.nta__titre {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 1.3rem + 4cqi, 5.5rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.nta__texte {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: clamp(1.05rem, 1rem + 0.25cqi, 1.25rem);
+  line-height: 1.5;
+}
+.nta__table {
+  display: grid;
+  justify-items: center;
+  perspective: 120rem;
+}
+.nta__carte {
+  width: min(100%, 58rem);
+  transform-style: preserve-3d;
+}
+.nta__pivot {
+  display: grid;
+  transform-style: preserve-3d;
+}
+.nta[data-etat='dos'] .nta__pivot {
+  transform: rotateY(180deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nta__pivot {
+    transition: transform 1000ms cubic-bezier(0.65, 0, 0.2, 1);
+  }
+}
+.nta__face {
+  position: relative;
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 1.5rem;
+  min-height: 26rem;
+  padding: clamp(1.25rem, 3.4cqi, 3rem);
+  overflow: hidden;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  backface-visibility: hidden;
+}
+@container (min-width: 44rem) {
+  .nta__face {
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 25rem;
+  }
+}
+.nta__face[data-dos] {
+  gap: 0;
+  padding: 0;
+  transform: rotateY(180deg);
+  grid-template-columns: minmax(0, 1fr);
+}
+.nta__adresse {
+  order: 2;
+  display: grid;
+  align-content: end;
+  gap: 0.75rem;
+}
+@container (min-width: 44rem) {
+  .nta__adresse {
+    order: 0;
+  }
+}
+.nta__libelle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+/* L'adresse s'écrit à même la carte, sur sa ligne. */
+.nta__champ {
+  width: 100%;
+  height: 4rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid var(--ngs-color-text, #0b0b0c);
+  border-radius: 0;
+  background: none;
+  color: var(--ngs-color-text, #0b0b0c);
+  font: inherit;
+  font-size: clamp(1.5rem, 1.1rem + 2cqi, 2.5rem);
+  font-weight: 620;
+  letter-spacing: -0.035em;
+}
+.nta__champ:focus-visible {
+  border-color: var(--ngs-color-action, #0b0b0c);
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 4px;
+}
+.nta__erreur {
+  margin: 0;
+  color: var(--ngs-color-danger, #b42318);
+  font-size: 1.0625rem;
+  font-weight: 560;
+  line-height: 1.4;
+}
+.nta__bouton {
+  justify-self: start;
+  height: 3.75rem;
+  margin-top: 0.5rem;
+  padding: 0 1.75rem;
+  border: 0;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  font: inherit;
+  font-size: 1.1875rem;
+  font-weight: 620;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nta__bouton {
+    transition: scale 150ms ease-out;
+  }
+}
+.nta__bouton:active {
+  scale: 0.97;
+}
+.nta__bouton:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 3px;
+}
+.nta__coin {
+  position: relative;
+  justify-self: end;
+  align-self: start;
+}
+.nta__timbre {
+  width: clamp(6rem, 13cqi, 9.5rem);
+  aspect-ratio: 4 / 5;
+  padding: 0.5rem;
+  background: var(--ngs-color-surface, #ffffff);
+  rotate: 3deg;
+}
+.nta__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nta__cachet {
+  position: absolute;
+  top: 22%;
+  right: 18%;
+  width: clamp(11rem, 25cqi, 17rem);
+  fill: none;
+  stroke: var(--ngs-color-danger, #b42318);
+  stroke-width: 4;
+  stroke-linecap: round;
+  rotate: -14deg;
+  opacity: 0;
+}
+.nta[data-etat='cachet'] .nta__cachet {
+  opacity: 1;
+}
+.nta[data-etat='dos'] .nta__cachet {
+  opacity: 1;
+}
+.nta__merci {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3cqi, 2.5rem);
+}
+.nta__bravo {
+  max-width: 13ch;
+  margin: 0;
+  padding: 0.25em 0.45em;
+  border-radius: var(--ngs-radius, 10px);
+  background: white;
+  color: black;
+  font-size: clamp(1.75rem, 1.2rem + 2.6cqi, 3.75rem);
+  font-weight: 670;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  outline: none;
+}
+.nta__encore {
+  min-height: 3.25rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: var(--ngs-radius, 10px);
+  background: white;
+  color: black;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nta__encore:focus-visible {
+  outline: 3px solid black;
+  outline-offset: -6px;
+}
+:host-context(.ngs-sans-animation) .nta__pivot,
+:host-context(.ngs-sans-animation) .nta__bouton {
+  transition: none;
+}

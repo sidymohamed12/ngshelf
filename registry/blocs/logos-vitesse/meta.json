@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "logos-vitesse",
+  "categorie": "bloc",
+  "type": "logos",
+  "titre": {
+    "fr": "Logos emportés par le défilement"
+  },
+  "description": {
+    "fr": "Deux rangées de logos qui glissent en sens contraires quand la page défile, penchent avec la vitesse, puis se redressent à l'arrêt."
+  },
+  "tags": ["logos", "partenaires", "bande", "vitesse", "défilement", "inertie"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les rangées entrent par des bords opposés, accélèrent et penchent avec la page, puis freinent et se redressent sur un ressort."
+    },
+    "moments": ["entree", "sortie", "changement"],
+    "technique": "vitesse du défilement et ressort en requestAnimationFrame, arrêtés au repos"
+  },
+  "parametres": [
+    {
+      "nom": "course",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Course"
+      },
+      "min": 0.1,
+      "max": 1.2,
+      "pas": 0.1,
+      "unite": "×",
+      "defaut": 0.5
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

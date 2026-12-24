@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "liste-raturee",
+  "categorie": "composant",
+  "type": "case-a-cocher",
+  "titre": {
+    "fr": "Liste à raturer"
+  },
+  "description": {
+    "fr": "Une liste de cases à cocher où chaque tâche faite est rayée d'un trait ; la dernière cochée déclenche une petite fête."
+  },
+  "tags": ["case", "liste", "tâches", "cocher", "rature", "confettis"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La case se remplit en rebondissant, la coche se dessine et un trait raye le texte ligne après ligne ; quand tout est fait, des confettis jaillissent."
+    },
+    "moments": ["changement"],
+    "technique": "coche en stroke-dashoffset, rature en background-size, confettis en Web Animations API"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

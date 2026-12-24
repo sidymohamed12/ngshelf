@@ -1,0 +1,27 @@
+<section class="fpi" [attr.aria-labelledby]="id">
+  <div class="fpi__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="fpi__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="fpi__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="fpi__texte">{{ texte() }}</p>
+    }
+  </div>
+  <ul class="fpi__pile" role="list" [attr.data-empile]="empile() ? '' : null">
+    @for (fiche of fiches(); track $index) {
+      <li #place class="fpi__place" [style.--rang]="$index">
+        <article class="fpi__fiche" [attr.data-ton]="$index % 2 ? 'action' : null">
+          <div class="fpi__contenu">
+            <h3 class="fpi__nom">{{ fiche.titre }}</h3>
+            <p class="fpi__detail">{{ fiche.texte }}</p>
+          </div>
+          <div class="fpi__cadre">
+            <img class="fpi__image" [src]="fiche.image" [alt]="fiche.alt ?? ''" />
+          </div>
+        </article>
+      </li>
+    }
+  </ul>
+</section>

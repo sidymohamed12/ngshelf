@@ -1,0 +1,65 @@
+<section
+  class="w-full bg-ngs-surface px-[max(1.25rem,5cqi)] py-[clamp(3.5rem,7cqi,7rem)]"
+  [attr.aria-labelledby]="id"
+  [attr.data-attente]="attente() ? '' : null"
+>
+  <div class="mx-auto max-w-[90rem]">
+    @if (niveauTitre() === 1) {
+      <h1
+        class="m-0 text-[clamp(1.25rem,1.1rem+.6cqi,1.6rem)] leading-tight font-[620] tracking-[-.02em]"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="m-0 text-[clamp(1.25rem,1.1rem+.6cqi,1.6rem)] leading-tight font-[620] tracking-[-.02em]"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    <div class="mt-[clamp(1.5rem,4cqi,3.5rem)] grid" [id]="id + '-citations'">
+      @for (citation of citations(); track $index) {
+        <figure
+          class="group/citation invisible m-0 flex flex-col justify-between gap-[clamp(1.5rem,3cqi,2.75rem)] [grid-area:1/1] data-actif:visible"
+          [attr.data-actif]="actif() === $index && !attente() ? '' : null"
+          [style.--depart.ms]="citation.depart"
+          [style.--duree.ms]="citation.duree"
+        >
+          <!-- Les espaces comptent : chaque mot porte la sienne. -->
+          <!-- prettier-ignore -->
+          <blockquote class="m-0 max-w-[24ch] text-[clamp(1.9rem,1rem+4.2cqi,5.25rem)] leading-[1.14] font-[620] tracking-[-.035em]">@for (mot of citation.avant; track $index) {<span class="inline-block translate-y-[.35em] opacity-0 group-data-actif/citation:translate-y-0 group-data-actif/citation:opacity-100 motion-safe:group-data-actif/citation:[transition:opacity_360ms_var(--delai),translate_520ms_var(--delai)_cubic-bezier(.22,1,.36,1)] in-[.ngs-sans-animation]:transition-none!" [style.--delai.ms]="mot.delai">{{ mot.texte }}</span>{{ mot.suite }}}@if (citation.marque.length) {<mark class="px-[.09em] bg-transparent bg-[linear-gradient(var(--color-ngs-action),var(--color-ngs-action))] bg-[length:0%_100%] bg-no-repeat text-inherit group-data-actif/citation:bg-[length:100%_100%] motion-safe:group-data-actif/citation:[transition:background-size_var(--duree)_var(--depart)_linear] in-[.ngs-sans-animation]:transition-none!">@for (mot of citation.marque; track $index) {<span class="inline-block translate-y-[.35em] text-ngs-text opacity-0 group-data-actif/citation:translate-y-0 group-data-actif/citation:text-ngs-on-action group-data-actif/citation:opacity-100 motion-safe:group-data-actif/citation:[transition:opacity_360ms_var(--delai),translate_520ms_var(--delai)_cubic-bezier(.22,1,.36,1),color_90ms_var(--encre)] in-[.ngs-sans-animation]:transition-none!" [style.--delai.ms]="mot.delai" [style.--encre.ms]="mot.encre">{{ mot.texte }}</span>{{ mot.suite }}}</mark>}@for (mot of citation.apres; track $index) {<span class="inline-block translate-y-[.35em] opacity-0 group-data-actif/citation:translate-y-0 group-data-actif/citation:opacity-100 motion-safe:group-data-actif/citation:[transition:opacity_360ms_var(--delai),translate_520ms_var(--delai)_cubic-bezier(.22,1,.36,1)] in-[.ngs-sans-animation]:transition-none!" [style.--delai.ms]="mot.delai">{{ mot.texte }}</span>{{ mot.suite }}}</blockquote>
+          <figcaption
+            class="flex flex-wrap items-baseline gap-x-3 opacity-0 group-data-actif/citation:opacity-100 motion-safe:group-data-actif/citation:[transition:opacity_400ms_200ms] in-[.ngs-sans-animation]:transition-none!"
+          >
+            <span class="text-[clamp(1.1rem,1rem+.4cqi,1.35rem)] font-[620]">{{
+              citation.nom
+            }}</span>
+            <span class="text-base text-ngs-text-muted">{{ citation.role }}</span>
+          </figcaption>
+        </figure>
+      }
+    </div>
+    <ul class="m-0 mt-[clamp(1.75rem,3.5cqi,3rem)] flex list-none flex-wrap gap-3 p-0" role="list">
+      @for (temoignage of temoignages(); track $index) {
+        <li>
+          <button
+            type="button"
+            class="block h-[clamp(5.5rem,11cqi,9.5rem)] w-[clamp(3.25rem,6.5cqi,5.6rem)] cursor-pointer overflow-hidden rounded-ngs border-0 bg-ngs-surface-alt p-0 outline-offset-3 focus-visible:outline-3 focus-visible:outline-ngs-action aria-pressed:w-[clamp(5.5rem,11cqi,9.5rem)] motion-safe:[transition:width_460ms_cubic-bezier(.2,.9,.25,1)] in-[.ngs-sans-animation]:transition-none!"
+            [attr.aria-label]="'Témoignage de ' + temoignage.nom"
+            [attr.aria-pressed]="actif() === $index"
+            [attr.aria-controls]="id + '-citations'"
+            (click)="actif.set($index)"
+          >
+            <img
+              class="block size-full object-cover object-[50%_35%] opacity-55 grayscale in-aria-pressed:opacity-100 in-aria-pressed:grayscale-0 motion-safe:[transition:opacity_300ms,filter_300ms] in-[.ngs-sans-animation]:transition-none! pointer-fine:hover:opacity-100"
+              [src]="temoignage.portrait"
+              alt=""
+            />
+          </button>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,168 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.cco {
+  width: 100%;
+  padding: clamp(3.5rem, 7cqi, 7rem) max(1.25rem, 5cqi);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.cco__tete {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-bottom: clamp(2rem, 4cqi, 4rem);
+}
+@container (min-width: 64rem) {
+  .cco__tete {
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 4rem;
+  }
+}
+.cco__titre {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 1.3rem + 4cqi, 5.5rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.cco__texte {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: clamp(1.05rem, 1rem + 0.25cqi, 1.25rem);
+  line-height: 1.5;
+}
+.cco__scene {
+  --h: clamp(3.5rem, 6cqi, 5.5rem);
+  position: relative;
+  max-width: 90rem;
+  height: calc(var(--n) * (var(--h) + 0.375rem));
+  margin-inline: auto;
+}
+.cco__ligne {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--h);
+  padding: 0 clamp(0.75rem, 1.6cqi, 1.5rem);
+  font-size: clamp(1.25rem, 0.9rem + 1.5cqi, 2.375rem);
+  font-weight: 660;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  translate: 0 calc(var(--rang) * (var(--h) + 0.375rem));
+}
+.cco__ligne[data-premier] {
+  z-index: 1;
+  color: var(--ngs-color-on-action, #ffffff);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cco__ligne {
+    transition:
+      translate 520ms cubic-bezier(0.3, 1.15, 0.4, 1),
+      color 260ms ease-out;
+  }
+}
+.cco__barre {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  clip-path: inset(0 calc((1 - max(var(--part), 0.02)) * 100%) 0 0 round var(--ngs-radius, 10px));
+}
+.cco__ligne[data-premier] .cco__barre {
+  background: var(--ngs-color-action, #0b0b0c);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cco__barre {
+    transition: background-color 260ms ease-out;
+  }
+}
+.cco__nom {
+  position: relative;
+  min-width: 0;
+  white-space: nowrap;
+}
+.cco__valeur {
+  position: relative;
+  flex: none;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cco__lu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.cco__periodes {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  max-width: 90rem;
+  margin: 2rem auto 0;
+  border-top: 3px solid var(--ngs-color-border, #d9d9de);
+}
+.cco__trait {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: calc(100% / var(--n));
+  height: 3px;
+  background: var(--ngs-color-action, #0b0b0c);
+  translate: calc(var(--a) * 100%) 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cco__trait {
+    transition: translate 620ms cubic-bezier(0.65, 0, 0.2, 1);
+  }
+}
+.cco__periode {
+  min-height: 4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font: inherit;
+  font-size: clamp(1.25rem, 1rem + 1cqi, 1.875rem);
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.cco__periode[aria-pressed='true'] {
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.cco__periode:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: -4px;
+}
+:host-context(.ngs-sans-animation) .cco__ligne,
+:host-context(.ngs-sans-animation) .cco__barre,
+:host-context(.ngs-sans-animation) .cco__trait {
+  transition: none;
+}

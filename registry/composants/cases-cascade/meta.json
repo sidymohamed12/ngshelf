@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "cases-cascade",
+  "categorie": "composant",
+  "type": "case-a-cocher",
+  "titre": {
+    "fr": "Cases cochées en cascade"
+  },
+  "description": {
+    "fr": "Une case qui en commande plusieurs : cochée, elle coche les autres l'une après l'autre ; à moitié choisie, sa coche devient un tiret."
+  },
+  "tags": ["case", "cocher", "liste", "groupe", "tout", "formulaire"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les fonds se remplissent depuis le coin, les coches se tracent en cascade et le compte roule à côté."
+    },
+    "moments": ["changement", "entree", "sortie"],
+    "technique": "cases natives, clip-path et tracés SVG en transitions CSS décalées par ligne"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

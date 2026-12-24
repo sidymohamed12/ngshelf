@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-selection-cadre libelle=\"Votre chambre\" [choix]=\"[{ valeur: 'cour', nom: 'Sur cour', detail: 'Calme, 62 €' }]\" [(valeur)]=\"chambre\" />",
+  "api": [
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Question, en légende du groupe."
+    },
+    {
+      "nom": "choix",
+      "type": "input.required<readonly ChoixCadre[]>()",
+      "defaut": "—",
+      "role": "`{ valeur, nom, detail? }`."
+    },
+    {
+      "nom": "valeur",
+      "type": "model<string>()",
+      "defaut": "''",
+      "role": "Valeur choisie. Liaison `[(valeur)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

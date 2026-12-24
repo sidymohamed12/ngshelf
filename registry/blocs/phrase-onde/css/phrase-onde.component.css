@@ -1,0 +1,108 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.pho {
+  width: 100%;
+  height: calc(var(--longueur, 3) * 100svh);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.pho[data-fige] {
+  height: auto;
+}
+.pho__scene {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+.pho__scene {
+  display: grid;
+  align-items: center;
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+}
+.pho[data-fige] .pho__scene {
+  position: relative;
+  height: auto;
+  padding: clamp(4rem, 9cqi, 9rem) 0;
+}
+.pho__titre {
+  --c: calc(0.32 - var(--p, 0.5) * (var(--large, 5) + 0.2));
+  margin: 0;
+  font-size: max(8rem, min(25cqi, 46svh));
+  font-weight: 760;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.pho[data-fige] .pho__titre {
+  font-size: clamp(3.25rem, 11cqi, 11rem);
+}
+.pho__lu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.pho__ligne {
+  position: relative;
+  display: flex;
+  gap: 0.26em;
+  width: max-content;
+  translate: calc(var(--c) * 100cqi);
+}
+.pho[data-fige] .pho__ligne {
+  flex-wrap: wrap;
+  width: auto;
+  padding: 0 max(1.25rem, 5cqi);
+  translate: none;
+}
+.pho__mot {
+  display: flex;
+}
+/* --v : place de la lettre dans l'écran, de 0 (bord gauche) à 1 (bord droit). */
+.pho__lettre {
+  --v: calc(var(--x) * var(--large, 5) + var(--c));
+  --e: clamp(0, (1.02 - var(--v)) * 4, 1);
+  --s: clamp(0, (0.24 - var(--v)) * 4.2, 1);
+  display: block;
+  translate: 0
+    calc(
+      (
+          sin(var(--v) * 7) * var(--houle) + (1 - var(--e)) * (1 - var(--e)) * 1.5 + var(--s) *
+            var(--s) * 2.6
+        ) *
+        1em
+    );
+  rotate: calc(
+    cos(var(--v) * 7) * var(--houle) * 45deg + (1 - var(--e)) * 50deg - var(--s) * 75deg
+  );
+}
+.pho[data-fige] .pho__lettre {
+  translate: none;
+  rotate: none;
+}
+.pho__texte {
+  position: absolute;
+  inset: max(1.5rem, 4cqi) max(1.25rem, 5cqi) auto max(1.25rem, 5cqi);
+  max-width: 44ch;
+  margin: 0;
+  font-size: clamp(1.1rem, 1rem + 0.4cqi, 1.35rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.pho[data-fige] .pho__texte {
+  position: static;
+  margin: 2.5rem max(1.25rem, 5cqi) 0;
+}

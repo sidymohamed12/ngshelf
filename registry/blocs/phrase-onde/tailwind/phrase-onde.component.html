@@ -1,0 +1,63 @@
+<section
+  class="group/racine w-full h-[calc(var(--longueur,_3)_*_100svh)] bg-ngs-surface data-fige:h-auto"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+  [style.--houle]="houle() / 100"
+>
+  <div
+    class="sticky top-0 w-full h-[100svh] overflow-hidden grid items-center bg-ngs-action text-ngs-on-action group-data-fige/racine:relative group-data-fige/racine:h-auto group-data-fige/racine:p-[clamp(4rem,_9cqi,_9rem)_0]"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="[--c:calc(.32_-_var(--p,_.5)_*_(var(--large,_5)_+_.2))] m-0 text-[max(8rem,_min(25cqi,_46svh))] font-[760] leading-none tracking-[-.045em] group-data-fige/racine:text-[clamp(3.25rem,_11cqi,_11rem)]"
+        [id]="id"
+      >
+        <span
+          class="absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)] whitespace-nowrap"
+          >{{ phrase() }}</span
+        >
+        <ng-container [ngTemplateOutlet]="onde" />
+      </h1>
+    } @else {
+      <h2
+        class="[--c:calc(.32_-_var(--p,_.5)_*_(var(--large,_5)_+_.2))] m-0 text-[max(8rem,_min(25cqi,_46svh))] font-[760] leading-none tracking-[-.045em] group-data-fige/racine:text-[clamp(3.25rem,_11cqi,_11rem)]"
+        [id]="id"
+      >
+        <span
+          class="absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)] whitespace-nowrap"
+          >{{ phrase() }}</span
+        >
+        <ng-container [ngTemplateOutlet]="onde" />
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="absolute inset-[max(1.5rem,_4cqi)_max(1.25rem,_5cqi)_auto_max(1.25rem,_5cqi)] max-w-[44ch] m-0 text-[clamp(1.1rem,_1rem_+_.4cqi,_1.35rem)] leading-[1.5] text-pretty group-data-fige/racine:static group-data-fige/racine:m-[2.5rem_max(1.25rem,_5cqi)_0]"
+      >
+        {{ texte() }}
+      </p>
+    }
+  </div>
+</section>
+<ng-template #onde>
+  <span
+    #ligne
+    class="relative flex gap-[.26em] w-[max-content] [translate:calc(var(--c)_*_100cqi)] group-data-fige/racine:flex-wrap group-data-fige/racine:w-auto group-data-fige/racine:p-[0_max(1.25rem,_5cqi)] group-data-fige/racine:[translate:none]"
+    aria-hidden="true"
+  >
+    @for (mot of mots(); track $index) {
+      <span class="flex">
+        @for (l of mot; track $index) {
+          <span
+            class="[--v:calc(var(--x)_*_var(--large,_5)_+_var(--c))] [--e:clamp(0,_(1.02_-_var(--v))_*_4,_1)] [--s:clamp(0,_(.24_-_var(--v))_*_4.2,_1)] block [translate:0_calc((sin(var(--v)_*_7)_*_var(--houle)_+_(1_-_var(--e))_*_(1_-_var(--e))_*_1.5_+_var(--s)_*_var(--s)_*_2.6)_*_1em)] [rotate:calc(cos(var(--v)_*_7)_*_var(--houle)_*_45deg_+_(1_-_var(--e))_*_50deg_-_var(--s)_*_75deg)] group-data-fige/racine:[translate:none] group-data-fige/racine:[rotate:none]"
+            data-lettre
+            [style.--x]="l.place"
+            >{{ l.lettre }}</span
+          >
+        }
+      </span>
+    }
+  </span>
+</ng-template>

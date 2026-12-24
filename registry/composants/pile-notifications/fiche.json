@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-pile-notifications\n  [(notifications)]=\"notifications\"\n  (retiree)=\"marquerLue($event)\"\n/>",
+  "api": [
+    {
+      "nom": "notifications",
+      "type": "model.required<readonly NotificationPile[]>()",
+      "defaut": "—",
+      "role": "De la plus récente à la plus ancienne : `{ id, titre, texte?, heure?, ton?, trace? }`. Liaison `[(notifications)]`."
+    },
+    {
+      "nom": "libelle",
+      "type": "input<string>()",
+      "defaut": "'Notifications'",
+      "role": "Nom de la zone pour les lecteurs d’écran."
+    },
+    {
+      "nom": "visibles",
+      "type": "input<number>()",
+      "defaut": "3",
+      "role": "Nombre de cartes visibles quand la pile est repliée."
+    },
+    {
+      "nom": "depliee",
+      "type": "input<boolean>()",
+      "defaut": "false",
+      "role": "true : pile toujours dépliée."
+    },
+    {
+      "nom": "retiree",
+      "type": "output<NotificationPile>()",
+      "defaut": "—",
+      "role": "Émis avec la notification retirée par le visiteur."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

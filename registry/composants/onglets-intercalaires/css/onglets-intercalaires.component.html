@@ -1,0 +1,34 @@
+<div class="oin" [class.ngs-sans-animation]="!animations()" [style.--sens]="sens()">
+  <div class="oin__barre" role="tablist" [attr.aria-label]="libelle()" (keydown)="frapper($event)">
+    @for (onglet of onglets(); track $index) {
+      <button
+        type="button"
+        class="oin__onglet"
+        role="tab"
+        [attr.data-rang]="$index"
+        [id]="id + '-o' + $index"
+        [attr.aria-selected]="actif() === $index"
+        [attr.aria-controls]="id + '-f' + $index"
+        [tabindex]="actif() === $index ? 0 : -1"
+        (click)="actif.set($index)"
+      >
+        {{ onglet.libelle }}
+      </button>
+    }
+  </div>
+  <div class="oin__pile">
+    @for (onglet of onglets(); track $index) {
+      <div
+        class="oin__fiche"
+        role="tabpanel"
+        [id]="id + '-f' + $index"
+        [attr.aria-labelledby]="id + '-o' + $index"
+        [attr.data-etat]="etatDe($index)"
+        [attr.inert]="actif() === $index ? null : ''"
+      >
+        <p class="oin__titre">{{ onglet.titre }}</p>
+        <p class="oin__texte">{{ onglet.texte }}</p>
+      </div>
+    }
+  </div>
+</div>

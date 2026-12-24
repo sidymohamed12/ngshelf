@@ -1,0 +1,60 @@
+<div
+  class="group/racine relative w-full overflow-hidden text-ngs-text"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-pret]="pret() ? '' : null"
+  [attr.aria-busy]="!pret()"
+>
+  <div
+    class="[scale:1.06] [translate:0_3rem] group-data-pret/racine:[scale:1] group-data-pret/racine:[translate:0_0] group-data-pret/racine:motion-safe:[transition:scale_1300ms_260ms_cubic-bezier(.16,_1,_.3,_1),_translate_1300ms_260ms_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none!"
+    [attr.inert]="pret() ? null : ''"
+  >
+    <ng-content />
+  </div>
+  <div
+    class="absolute inset-0 text-ngs-on-action group-data-pret/racine:pointer-events-none"
+    role="progressbar"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    [attr.aria-valuenow]="borne()"
+    [attr.aria-label]="libelle()"
+    [attr.aria-hidden]="pret() ? true : null"
+    [style.--n]="colonnes()"
+  >
+    @for (i of rangs(); track i) {
+      <span
+        class="absolute top-0 bottom-0 left-[calc(var(--i)_*_100%_/_var(--n)_-_.5px)] w-[calc(100%_/_var(--n)_+_1px)] bg-ngs-action group-data-pret/racine:[translate:0_-101%] motion-safe:[transition:translate_620ms_calc(var(--i)_*_45ms)_cubic-bezier(.76,_0,_.18,_1)] in-[.ngs-sans-animation]:transition-none! group-data-pret/racine:motion-safe:[transition:translate_860ms_calc(420ms_+_var(--i)_*_75ms)_cubic-bezier(.76,_0,_.18,_1)]"
+        [style.--i]="i"
+      ></span>
+    }
+    <div
+      class="absolute right-[max(1.25rem,_5cqi)] bottom-[max(1rem,_3cqi)] flex text-[clamp(6rem,_25cqi,_26rem)] font-[760] leading-none tracking-[-.04em] tabular-nums group-data-pret/racine:opacity-0 motion-safe:[transition:opacity_200ms_560ms_ease-out] in-[.ngs-sans-animation]:transition-none! group-data-pret/racine:motion-safe:[transition:opacity_0s_800ms]"
+      aria-hidden="true"
+    >
+      @for (rouleau of rouleaux(); track rouleau.cle; let i = $index) {
+        <span
+          class="block h-[1em] overflow-hidden opacity-0 data-utile:opacity-100 motion-safe:[transition:opacity_200ms_ease-out] in-[.ngs-sans-animation]:transition-none!"
+          [style.--i]="i"
+          [attr.data-utile]="rouleau.utile ? '' : null"
+        >
+          <span
+            class="block [translate:0_calc(var(--v)_*_-1em)] group-data-pret/racine:[translate:0_-10.2em] motion-safe:[transition:translate_700ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none! group-data-pret/racine:motion-safe:[transition:translate_620ms_calc(var(--i)_*_60ms)_cubic-bezier(.7,_0,_.84,_0)]"
+            [style.--v]="rouleau.chiffre"
+          >
+            @for (chiffre of chiffres; track chiffre) {
+              <span class="block h-[1em]">{{ chiffre }}</span>
+            }
+          </span>
+        </span>
+      }
+    </div>
+    <p
+      class="absolute top-[max(1.25rem,_3cqi)] left-[max(1.25rem,_5cqi)] overflow-hidden m-0"
+      aria-hidden="true"
+    >
+      <span
+        class="block text-[clamp(1.125rem,_1rem_+_.6cqi,_1.625rem)] font-[580] leading-[1.35] tracking-[-.015em] group-data-pret/racine:[translate:0_-110%] motion-safe:[transition:translate_460ms_cubic-bezier(.7,_0,_.84,_0)] in-[.ngs-sans-animation]:transition-none!"
+        >{{ libelle() }}</span
+      >
+    </p>
+  </div>
+</div>

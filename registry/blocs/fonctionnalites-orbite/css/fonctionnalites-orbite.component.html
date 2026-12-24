@@ -1,0 +1,26 @@
+<section
+  class="for"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+  [style.--n]="elements().length"
+  [style.--tours]="tours()"
+>
+  <div class="for__scene">
+    <div class="for__disque" aria-hidden="true"></div>
+    @if (niveauTitre() === 1) {
+      <h1 class="for__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="for__titre" [id]="id">{{ titre() }}</h2>
+    }
+    <ul class="for__orbite" role="list">
+      @for (element of elements(); track $index) {
+        <li class="for__astre" [style.--i]="$index">
+          <img class="for__photo" [src]="element.image" alt="" />
+          <span class="for__nom">{{ element.nom }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "slug": "galerie-grille-souple",
+  "categorie": "bloc",
+  "type": "galerie",
+  "titre": {
+    "fr": "Galerie en grille souple"
+  },
+  "description": {
+    "fr": "Une grille de photos en caoutchouc : on en vise une, sa colonne et sa ligne s'élargissent, toutes les autres se serrent pour lui laisser la place."
+  },
+  "tags": ["galerie", "grille", "photos", "élastique", "survol", "mosaïque"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les lignes et les colonnes changent de part, la photo visée s'ouvre et son titre monte ; en la quittant, tout reprend sa place."
+    },
+    "moments": ["entree", "sortie", "survol"],
+    "technique": "grid-template-columns et grid-template-rows en fr, transitions CSS"
+  },
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

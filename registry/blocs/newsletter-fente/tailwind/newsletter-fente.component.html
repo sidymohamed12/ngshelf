@@ -1,0 +1,118 @@
+<section
+  class="group/racine relative isolate w-full h-[clamp(30rem,_46cqi,_42rem)] overflow-hidden bg-ngs-surface-alt"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+  [attr.data-ouverte]="ouverte() ? '' : null"
+  [attr.data-inscrit]="inscrit() ? '' : null"
+  (keydown.escape)="fermer()"
+>
+  @if (niveauTitre() === 1) {
+    <h1
+      class="absolute w-[1px] h-[1px] m-0 overflow-hidden [clip-path:inset(50%)] whitespace-nowrap [outline:none]"
+      [id]="id"
+    >
+      {{ titre() }}
+    </h1>
+  } @else {
+    <h2
+      class="absolute w-[1px] h-[1px] m-0 overflow-hidden [clip-path:inset(50%)] whitespace-nowrap [outline:none]"
+      [id]="id"
+    >
+      {{ titre() }}
+    </h2>
+  }
+  <form
+    class="absolute inset-0 grid place-items-center p-5 opacity-0 group-data-ouverte/racine:opacity-100 motion-safe:[transition:opacity_0s_700ms] in-[.ngs-sans-animation]:transition-none! group-data-ouverte/racine:motion-safe:[transition:opacity_0s]"
+    novalidate
+    [id]="id + '-formulaire'"
+    [attr.inert]="ouverte() ? null : ''"
+    (submit)="envoyer($event)"
+  >
+    <div
+      class="w-full max-w-136 [scale:.86] group-data-ouverte/racine:[scale:1] motion-safe:[transition:scale_700ms_cubic-bezier(.7,_0,_.2,_1)] in-[.ngs-sans-animation]:transition-none! group-data-ouverte/racine:motion-safe:[transition:scale_900ms_80ms_cubic-bezier(.16,_1,_.3,_1)]"
+    >
+      @if (texte()) {
+        <p
+          class="m-[0_0_1.5rem] text-[clamp(1.25rem,_1rem_+_.9cqi,_1.75rem)] font-[560] leading-[1.3] tracking-[-.02em] text-pretty"
+        >
+          {{ texte() }}
+        </p>
+      }
+      <label class="block mb-2 text-[1.0625rem] font-[560] leading-[1.4]" [for]="id + '-champ'"
+        >Votre adresse e-mail</label
+      >
+      <div class="grid gap-2.5 @[32rem]:[grid-template-columns:1fr_auto]">
+        <input
+          #champ
+          class="w-full min-w-0 h-14 py-0 px-4.5 [border:1px_solid_var(--color-ngs-border)] rounded-ngs bg-ngs-surface text-ngs-text font-[inherit] text-[1.0625rem] aria-invalid:[border-color:var(--color-ngs-danger)] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-2"
+          type="email"
+          autocomplete="email"
+          [id]="id + '-champ'"
+          [attr.aria-invalid]="erreur() ? true : null"
+          [attr.aria-describedby]="erreur() ? id + '-erreur' : null"
+        />
+        <button
+          type="submit"
+          class="h-14 py-0 px-7 border-0 rounded-ngs bg-ngs-action text-ngs-on-action font-[inherit] text-[1.0625rem] font-semibold cursor-pointer motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.97] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3"
+        >
+          {{ libelleEnvoyer() }}
+        </button>
+      </div>
+      <p
+        class="min-h-6 m-[.5rem_0_0] text-ngs-danger text-[1rem] leading-[1.5]"
+        role="alert"
+        [id]="id + '-erreur'"
+      >
+        {{ erreur() }}
+      </p>
+      <button
+        type="button"
+        class="min-h-11 m-0 p-0 border-0 bg-transparent text-ngs-text font-[inherit] text-[1.0625rem] font-[560] [text-decoration:underline] [text-underline-offset:.25em] cursor-pointer focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3 focus-visible:rounded-[2px]"
+        (click)="fermer()"
+      >
+        Refermer
+      </button>
+    </div>
+  </form>
+  @for (moitie of ['haut', 'bas']; track moitie) {
+    <div
+      class="absolute inset-0 grid place-items-center overflow-hidden bg-ngs-action text-ngs-on-action pointer-events-none data-[moitie=haut]:[clip-path:inset(0_0_calc(50%_-_.5px)_0)] data-[moitie=bas]:[clip-path:inset(50%_0_0_0)] group-data-ouverte/racine:data-[moitie=haut]:[translate:0_-39%] group-data-ouverte/racine:data-[moitie=bas]:[translate:0_39%] motion-safe:[transition:translate_900ms_cubic-bezier(.76,_0,_.18,_1)] in-[.ngs-sans-animation]:transition-none!"
+      aria-hidden="true"
+      [attr.data-moitie]="moitie"
+    >
+      <span
+        class="[grid-area:1/1] p-[0_1.25rem_.1em] text-[clamp(3.25rem,_12.5cqi,_14rem)] font-[740] leading-[.92] tracking-[-.055em] text-center text-balance data-merci:[translate:0_40rem] group-data-inscrit/racine:data-merci:[translate:0_0] group-data-inscrit/racine:data-titre:[translate:0_-40rem] motion-safe:[transition:translate_1100ms_120ms_cubic-bezier(.76,_0,_.18,_1)] in-[.ngs-sans-animation]:transition-none!"
+        data-titre
+        >{{ titre() }}</span
+      >
+      <span
+        class="[grid-area:1/1] p-[0_1.25rem_.1em] text-[clamp(3.25rem,_12.5cqi,_14rem)] font-[740] leading-[.92] tracking-[-.055em] text-center text-balance data-merci:[translate:0_40rem] group-data-inscrit/racine:data-merci:[translate:0_0] group-data-inscrit/racine:data-titre:[translate:0_-40rem] motion-safe:[transition:translate_1100ms_120ms_cubic-bezier(.76,_0,_.18,_1)] in-[.ngs-sans-animation]:transition-none!"
+        data-merci
+        >{{ merci() }}</span
+      >
+    </div>
+  }
+  <div
+    class="absolute inset-[auto_0_clamp(1.5rem,_4cqi,_3.5rem)_0] grid justify-items-center pointer-events-none"
+  >
+    <button
+      #bouton
+      type="button"
+      class="min-h-14 py-0 px-8 border-0 rounded-ngs bg-ngs-on-action text-ngs-action font-[inherit] text-[1.125rem] font-[620] cursor-pointer pointer-events-auto group-data-ouverte/racine:[translate:0_12rem] group-data-inscrit/racine:[translate:0_12rem] motion-safe:[transition:translate_700ms_cubic-bezier(.76,_0,_.18,_1),_scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.97] focus-visible:[outline:3px_solid_var(--color-ngs-action)] focus-visible:[outline-offset:-7px]"
+      [attr.aria-expanded]="ouverte()"
+      [attr.aria-controls]="id + '-formulaire'"
+      [attr.inert]="ouverte() || inscrit() ? '' : null"
+      (click)="ouvrir()"
+    >
+      {{ libelleOuvrir() }}
+    </button>
+    <p
+      #annonce
+      class="absolute w-[1px] h-[1px] m-0 overflow-hidden [clip-path:inset(50%)] whitespace-nowrap [outline:none]"
+      role="status"
+      tabindex="-1"
+    >
+      {{ inscrit() ? merci() : '' }}
+    </p>
+  </div>
+</section>

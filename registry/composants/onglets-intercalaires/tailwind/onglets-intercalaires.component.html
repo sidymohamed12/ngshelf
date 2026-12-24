@@ -1,0 +1,49 @@
+<div
+  class="w-full text-ngs-text"
+  [class.ngs-sans-animation]="!animations()"
+  [style.--sens]="sens()"
+>
+  <div
+    class="flex gap-1 overflow-hidden p-[.25rem_.25rem_0]"
+    role="tablist"
+    [attr.aria-label]="libelle()"
+    (keydown)="frapper($event)"
+  >
+    @for (onglet of onglets(); track $index) {
+      <button
+        type="button"
+        class="[flex:0_1_auto] min-w-0 min-h-13 py-0 px-5 border-0 rounded-[var(--ngs-radius)_var(--ngs-radius)_0_0] bg-ngs-surface-alt text-ngs-text-muted font-[inherit] text-[1.0625rem] font-semibold cursor-pointer [translate:0_.5rem] aria-selected:bg-ngs-action aria-selected:text-ngs-on-action aria-selected:[translate:0_0] motion-safe:[transition:translate_420ms_cubic-bezier(.2,_1.5,_.4,_1),_background-color_220ms_ease-out,_color_220ms_ease-out] in-[.ngs-sans-animation]:transition-none! focus-visible:[outline:2px_solid_currentColor] focus-visible:[outline-offset:-6px]"
+        role="tab"
+        [attr.data-rang]="$index"
+        [id]="id + '-o' + $index"
+        [attr.aria-selected]="actif() === $index"
+        [attr.aria-controls]="id + '-f' + $index"
+        [tabindex]="actif() === $index ? 0 : -1"
+        (click)="actif.set($index)"
+      >
+        {{ onglet.libelle }}
+      </button>
+    }
+  </div>
+  <div
+    class="relative grid overflow-hidden rounded-[calc(var(--ngs-radius)_+_.25rem)] bg-ngs-action text-ngs-on-action"
+  >
+    @for (onglet of onglets(); track $index) {
+      <div
+        class="[grid-area:1/1] p-[clamp(1.5rem,_5cqi,_2.75rem)] bg-ngs-action invisible [translate:calc(var(--sens)_*_102%)_0] data-[etat=ici]:z-1 data-[etat=ici]:visible data-[etat=ici]:[translate:0_0] data-[etat=sorti]:[scale:.92] data-[etat=sorti]:opacity-0 data-[etat=sorti]:[translate:calc(var(--sens)_*_-30%)_0] data-[etat=ici]:motion-safe:[transition:translate_620ms_cubic-bezier(.22,_1,_.36,_1),_scale_620ms_cubic-bezier(.22,_1,_.36,_1),_opacity_260ms_ease-out] in-[.ngs-sans-animation]:transition-none! data-[etat=sorti]:motion-safe:[transition:translate_620ms_cubic-bezier(.22,_1,_.36,_1),_scale_620ms_cubic-bezier(.22,_1,_.36,_1),_opacity_320ms_ease-in,_visibility_0s_620ms]"
+        role="tabpanel"
+        [id]="id + '-f' + $index"
+        [attr.aria-labelledby]="id + '-o' + $index"
+        [attr.data-etat]="etatDe($index)"
+        [attr.inert]="actif() === $index ? null : ''"
+      >
+        <p
+          class="max-w-[16ch] m-0 text-[clamp(2rem,_1.2rem_+_4cqi,_3.5rem)] font-[660] leading-[1.02] tracking-[-.045em] text-balance"
+        >
+          {{ onglet.titre }}
+        </p>
+        <p class="max-w-[44ch] m-[1rem_0_0] text-[1.125rem] leading-[1.55]">{{ onglet.texte }}</p>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,79 @@
+<section
+  class="w-full p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)] bg-ngs-surface overflow-hidden @[60rem]:grid @[60rem]:[grid-template-columns:minmax(0,_1fr)_minmax(0,_1.8fr)] @[60rem]:items-start @[60rem]:gap-8"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+>
+  <div class="min-w-0">
+    @if (niveauTitre() === 1) {
+      <h1
+        class="max-w-[9ch] m-0 text-[clamp(2.5rem,_1.4rem_+_4.4cqi,_6rem)] font-[670] leading-none tracking-[-.05em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="max-w-[9ch] m-0 text-[clamp(2.5rem,_1.4rem_+_4.4cqi,_6rem)] font-[670] leading-none tracking-[-.05em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+  </div>
+  <div
+    class="[--d:min(100%,_46rem)] relative grid place-items-center w-[var(--d)] aspect-[1] m-[clamp(2rem,_4cqi,_3rem)_auto_0] @[60rem]:mt-0"
+    [style.--n]="membres().length"
+    [style.--tours]="tours()"
+    [style.--sens]="sens()"
+  >
+    <div
+      class="absolute inset-0 [rotate:calc(var(--tours)_*_1turn)] motion-safe:[transition:rotate_1100ms_cubic-bezier(.5,_0,_.1,_1)] in-[.ngs-sans-animation]:transition-none!"
+      role="group"
+      [attr.aria-labelledby]="id"
+      (keydown)="frapper($event)"
+    >
+      @for (membre of membres(); track membre.nom) {
+        <button
+          type="button"
+          class="group/membre absolute top-[50%] left-[50%] w-[20%] aspect-[1] m-[-10%] p-0 border-0 rounded-full bg-transparent cursor-pointer [transform:rotate(calc(var(--i)_/_var(--n)_*_1turn))_translateY(-200%)] focus-visible:[outline:3px_solid_var(--color-ngs-action)] focus-visible:outline-offset-5"
+          [style.--i]="$index"
+          [attr.data-rang]="$index"
+          [attr.aria-pressed]="actif() === $index"
+          [attr.aria-label]="membre.nom + ', ' + membre.role"
+          [tabindex]="actif() === $index ? 0 : -1"
+          (click)="actif.set($index)"
+        >
+          <span
+            class="block w-full h-full overflow-hidden rounded-full bg-ngs-surface-alt [rotate:calc((var(--i)_/_var(--n)_+_var(--tours))_*_-1turn)] [scale:.78] group-aria-pressed/membre:[scale:1] group-hover/membre:[scale:.9] motion-safe:[transition:rotate_1100ms_cubic-bezier(.5,_0,_.1,_1),_scale_620ms_cubic-bezier(.3,_1.4,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+            ><img
+              class="block w-full h-full object-cover [filter:grayscale(1)] group-aria-pressed/membre:[filter:none] motion-safe:[transition:filter_620ms_ease-out] in-[.ngs-sans-animation]:transition-none!"
+              [src]="membre.photo"
+              alt=""
+              draggable="false"
+          /></span>
+        </button>
+      }
+    </div>
+    <div class="grid w-[54%] text-center" aria-live="polite">
+      @for (membre of membres(); track membre.nom) {
+        <p
+          class="group/fiche [grid-area:1/1] grid gap-1.5 content-center m-0 invisible data-[etat=ici]:visible data-[etat=sorti]:motion-safe:[transition:visibility_0s_460ms] in-[.ngs-sans-animation]:transition-none!"
+          [attr.data-etat]="etatDe($index)"
+          [attr.aria-hidden]="actif() === $index ? null : true"
+        >
+          <span class="block overflow-hidden"
+            ><span
+              class="block pb-[.1em] text-[clamp(1.625rem,_.6rem_+_4.4cqi,_4.25rem)] font-[680] leading-none tracking-[-.05em] text-balance [translate:0_calc(var(--sens)_*_110%)] group-data-[etat=ici]/fiche:[translate:0_0] group-data-[etat=sorti]/fiche:[translate:0_calc(var(--sens)_*_-110%)] group-data-[etat=ici]/fiche:motion-safe:[transition:translate_820ms_280ms_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/fiche:motion-safe:[transition:translate_420ms_cubic-bezier(.7,_0,_.8,_.3)]"
+              >{{ membre.nom }}</span
+            ></span
+          ><span class="block overflow-hidden"
+            ><span
+              class="block text-ngs-text-muted text-[clamp(1rem,_.8rem_+_.8cqi,_1.375rem)] leading-[1.3] [translate:0_calc(var(--sens)_*_110%)] group-data-[etat=ici]/fiche:[translate:0_0] group-data-[etat=sorti]/fiche:[translate:0_calc(var(--sens)_*_-110%)] group-data-[etat=ici]/fiche:motion-safe:[transition:translate_820ms_360ms_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/fiche:motion-safe:[transition:translate_380ms_cubic-bezier(.7,_0,_.8,_.3)]"
+              >{{ membre.role }}</span
+            ></span
+          >
+        </p>
+      }
+    </div>
+  </div>
+</section>

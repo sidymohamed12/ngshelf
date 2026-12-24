@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "billet-detachable",
+  "categorie": "bloc",
+  "type": "appel-a-l-action",
+  "titre": {
+    "fr": "Billet à talon détachable"
+  },
+  "description": {
+    "fr": "Un appel à l'action en billet d'événement : on tire le talon, il se déchire le long des perforations, tombe et découvre la confirmation."
+  },
+  "tags": ["billet", "événement", "réservation", "concert", "perforation", "déchirer"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le talon pivote quand on le tire et revient si on le lâche trop tôt ; au-delà, il se déchire, tombe en tournant, les ronds de la perforation sautent et la coche se dessine."
+    },
+    "moments": ["survol", "sortie", "changement"],
+    "technique": "glissé en Pointer Events, déchirure et chute en Web Animations API, perforations en mask radial"
+  },
+  "parametres": [
+    {
+      "nom": "resistance",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Résistance du talon"
+      },
+      "min": 40,
+      "max": 250,
+      "pas": 10,
+      "unite": "%",
+      "defaut": 100
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

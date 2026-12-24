@@ -1,0 +1,175 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.lre {
+  width: 100%;
+  padding: clamp(3.5rem, 7cqi, 7rem) max(1.25rem, 5cqi);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.lre__tete {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-bottom: clamp(2rem, 4cqi, 4rem);
+}
+@container (min-width: 64rem) {
+  .lre__tete {
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 4rem;
+  }
+}
+.lre__titre {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 1.3rem + 4cqi, 5.5rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.lre__texte {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: clamp(1.05rem, 1rem + 0.25cqi, 1.25rem);
+  line-height: 1.5;
+}
+.lre__corps {
+  max-width: 90rem;
+  margin-inline: auto;
+}
+.lre__pile {
+  display: grid;
+  gap: 1px;
+}
+.lre__equipe {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  visibility: hidden;
+}
+@container (min-width: 44rem) {
+  .lre__equipe {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.lre__equipe[data-etat='ici'] {
+  visibility: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lre__equipe[data-etat='sorti'] {
+    transition: visibility 0s 1000ms;
+  }
+}
+.lre[data-fige] .lre__equipe {
+  grid-area: auto;
+  visibility: visible;
+}
+.lre__case {
+  display: grid;
+  place-items: center;
+  height: clamp(8rem, 15cqi, 14rem);
+  overflow: hidden;
+  border-bottom: 1px solid var(--ngs-color-border, #d9d9de);
+  perspective: 40rem;
+}
+.lre__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  font-size: clamp(1.0625rem, 0.72rem + 1.75cqi, 2.375rem);
+  opacity: 0;
+  transform: translateY(90%) rotateX(-85deg);
+}
+.lre__equipe[data-etat='ici'] .lre__logo {
+  opacity: 1;
+  transform: none;
+}
+.lre__equipe[data-etat='sorti'] .lre__logo {
+  opacity: 0;
+  transform: translateY(-90%) rotateX(85deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lre__equipe[data-etat='ici'] .lre__logo {
+    transition:
+      transform 760ms calc(180ms + var(--i) * 70ms) cubic-bezier(0.2, 1.2, 0.35, 1),
+      opacity 240ms calc(180ms + var(--i) * 70ms) ease-out;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lre__equipe[data-etat='sorti'] .lre__logo {
+    transition:
+      transform 440ms calc(var(--i) * 70ms) cubic-bezier(0.6, 0, 0.9, 0.4),
+      opacity 300ms calc(120ms + var(--i) * 70ms) ease-in;
+  }
+}
+.lre[data-fige] .lre__logo {
+  opacity: 1;
+  transform: none;
+}
+.lre__dessin {
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  background: var(--ngs-color-text, #0b0b0c);
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+.lre__nom {
+  font-weight: 680;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.lre__bouton {
+  min-height: 2.875rem;
+  margin-top: 1.5rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--ngs-color-border, #d9d9de);
+  border-radius: 999px;
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 560;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lre__bouton {
+    transition:
+      border-color 150ms ease-out,
+      scale 150ms ease-out;
+  }
+}
+@media (hover: hover) {
+  .lre__bouton:hover {
+    border-color: var(--ngs-color-text, #0b0b0c);
+  }
+}
+.lre__bouton:active {
+  scale: 0.97;
+}
+.lre__bouton:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 3px;
+}
+:host-context(.ngs-sans-animation) .lre__equipe,
+:host-context(.ngs-sans-animation) .lre__equipe[data-etat='ici'] .lre__logo,
+:host-context(.ngs-sans-animation) .lre__equipe[data-etat='sorti'] .lre__logo,
+:host-context(.ngs-sans-animation) .lre__bouton {
+  transition: none;
+}

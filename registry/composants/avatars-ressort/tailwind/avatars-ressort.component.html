@@ -1,0 +1,49 @@
+<ul
+  class="flex flex-wrap justify-center gap-y-3 m-0 p-[3.25rem_1rem_.5rem] list-none"
+  role="list"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-label]="libelle()"
+  (pointerleave)="vise.set(-1)"
+>
+  @for (personne of montrees(); track $index) {
+    <li
+      class="group/place relative mx-[-.4375rem] [translate:var(--decalage,_0)_0] data-vise:z-2 data-vise:[translate:0_-.5rem] data-vise:[scale:1.22] motion-safe:[transition:translate_420ms_cubic-bezier(.2,_1.7,_.4,_1),_scale_420ms_cubic-bezier(.2,_1.7,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+      [attr.data-vise]="vise() === $index ? '' : null"
+      [style.--decalage.px]="personne.decalage"
+      [style.--retard.ms]="personne.retard"
+      [attr.data-ajoute]="$index >= visibles() ? '' : null"
+    >
+      <button
+        type="button"
+        class="block w-15 h-15 p-0 overflow-hidden [border:3px_solid_var(--color-ngs-surface)] rounded-full bg-ngs-surface-alt cursor-pointer focus-visible:[outline:3px_solid_var(--color-ngs-action)]"
+        [attr.aria-label]="personne.nom"
+        (pointerenter)="vise.set($index)"
+        (focus)="vise.set($index)"
+        (blur)="vise.set(-1)"
+        (click)="vise.set($index); choisie.emit($index)"
+      >
+        <img class="block w-full h-full object-cover" [src]="personne.image" alt="" />
+      </button>
+      <span
+        class="absolute bottom-[calc(100%_+_.375rem)] left-[50%] py-1 px-3 rounded-ngs bg-ngs-text text-ngs-surface text-[.875rem] font-semibold leading-[1.4] whitespace-nowrap pointer-events-none [translate:-50%_0] opacity-0 [scale:.5] [transform-origin:50%_130%] group-data-vise/place:opacity-100 group-data-vise/place:[scale:1] motion-safe:[transition:opacity_120ms,_scale_320ms_cubic-bezier(.2,_1.7,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+        aria-hidden="true"
+        >{{ personne.nom }}</span
+      >
+    </li>
+  }
+  @if (reste()) {
+    <li
+      class="group/place relative mx-[-.4375rem] [translate:var(--decalage,_0)_0] data-vise:z-2 data-vise:[translate:0_-.5rem] data-vise:[scale:1.22] motion-safe:[transition:translate_420ms_cubic-bezier(.2,_1.7,_.4,_1),_scale_420ms_cubic-bezier(.2,_1.7,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+      [style.--decalage.px]="decalageReste()"
+    >
+      <button
+        type="button"
+        class="grid place-items-center w-15 h-15 p-0 [border:3px_solid_var(--color-ngs-surface)] rounded-full bg-ngs-text text-ngs-surface font-[inherit] text-[1.125rem] font-[650] leading-none cursor-pointer focus-visible:[outline:3px_solid_var(--color-ngs-action)]"
+        [attr.aria-label]="'Montrer ' + reste() + ' de plus'"
+        (click)="deplie.set(true)"
+      >
+        +{{ reste() }}
+      </button>
+    </li>
+  }
+</ul>

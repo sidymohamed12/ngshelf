@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-selecteur-molette\n  label=\"Heure du rendez-vous\"\n  [colonnes]=\"[{ libelle: 'Heure', options: heures }, { libelle: 'Minutes', options: minutes }]\"\n  [(choix)]=\"choix\"\n/>",
+  "api": [
+    {
+      "nom": "label",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Libellé du groupe."
+    },
+    {
+      "nom": "colonnes",
+      "type": "input.required<readonly ColonneMolette[]>()",
+      "defaut": "—",
+      "role": "Colonnes : `{ libelle, options }`."
+    },
+    {
+      "nom": "choix",
+      "type": "model<readonly number[]>()",
+      "defaut": "[]",
+      "role": "Index choisi dans chaque colonne, à liaison bidirectionnelle `[(choix)]`."
+    },
+    {
+      "nom": "courbure",
+      "type": "input<number>()",
+      "defaut": "20",
+      "role": "Angle entre deux lignes, en degrés."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

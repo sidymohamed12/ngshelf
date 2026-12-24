@@ -1,0 +1,56 @@
+<div
+  class="w-full overflow-x-auto rounded-ngs focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-4"
+  role="region"
+  tabindex="0"
+  [attr.aria-label]="legende()"
+>
+  <table
+    class="w-full [border-collapse:separate] [border-spacing:0_.375rem] text-[1rem] leading-[1.5]"
+  >
+    <caption
+      class="pb-3 text-[1.5rem] font-[650] leading-[1.2] tracking-[-.02em] text-left whitespace-nowrap"
+    >
+      {{
+        legende()
+      }}
+    </caption>
+    <thead>
+      <tr>
+        @for (colonne of colonnes(); track colonne.cle) {
+          <th scope="col" class="p-0 text-left" [attr.aria-sort]="sens(colonne.cle)">
+            <button
+              type="button"
+              class="group/bouton flex items-center gap-1.5 w-full min-h-11 py-0 px-4 border-0 rounded-ngs bg-transparent text-ngs-text-muted font-[inherit] text-[1rem] font-medium leading-[1.5] whitespace-nowrap cursor-pointer data-nombre:[flex-direction:row-reverse] data-sens:text-ngs-text data-sens:font-[650] hover:text-ngs-text focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:[outline-offset:-2px]"
+              [attr.data-nombre]="colonne.nombre ? '' : null"
+              [attr.data-sens]="sens(colonne.cle)"
+              (click)="trier(colonne)"
+            >
+              {{ colonne.libelle }}
+              <svg
+                class="flex-none w-4.5 h-4.5 fill-none stroke-current [stroke-width:2.4] [stroke-linecap:round] [stroke-linejoin:round] opacity-0 group-hover/bouton:opacity-50 group-data-sens/bouton:opacity-100 group-data-[sens=ascending]/bouton:[rotate:-180deg] motion-safe:[transition:rotate_360ms_cubic-bezier(.2,_1.6,_.4,_1),_opacity_160ms] in-[.ngs-sans-animation]:transition-none!"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M12 5v14M6 13l6 6 6-6" />
+              </svg>
+            </button>
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (rangee of triees(); track rangee.cle) {
+        <tr #rang class="relative">
+          @for (colonne of colonnes(); track colonne.cle) {
+            <td
+              class="h-13 py-0 px-4 bg-ngs-surface-alt whitespace-nowrap first:rounded-[var(--ngs-radius)_0_0_var(--ngs-radius)] first:font-semibold last:rounded-[0_var(--ngs-radius)_var(--ngs-radius)_0] data-nombre:text-right data-nombre:tabular-nums"
+              [attr.data-nombre]="colonne.nombre ? '' : null"
+            >
+              {{ ecrire(rangee.ligne, colonne) }}
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

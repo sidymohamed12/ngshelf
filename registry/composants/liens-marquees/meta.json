@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "liens-marquees",
+  "categorie": "composant",
+  "type": "liens",
+  "titre": {
+    "fr": "Liens en bandes défilantes"
+  },
+  "description": {
+    "fr": "De grands liens en liste. Une bande entre par le bord que le pointeur a franchi, son texte défile, et elle ressort du côté où l'on part."
+  },
+  "tags": ["liens", "navigation", "survol", "bande", "défilant", "grand-texte"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La bande suit le pointeur : elle entre par le haut ou par le bas selon d'où il vient, et sort du côté où il s'en va."
+    },
+    "moments": ["survol", "entree", "sortie"],
+    "technique": "bord calculé à l'entrée du pointeur, translate croisés en transition CSS, défilement en Web Animations"
+  },
+  "parametres": [
+    {
+      "nom": "duree",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Durée d'un défilement"
+      },
+      "min": 4,
+      "max": 20,
+      "pas": 1,
+      "unite": "s",
+      "defaut": 9
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

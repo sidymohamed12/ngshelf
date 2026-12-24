@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-appel-champ-points\n  titre=\"On attaque quand ?\"\n  [action]=\"{ libelle: 'Prendre rendez-vous', href: '/rendez-vous' }\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "action",
+      "type": "input.required<ActionChamp>()",
+      "defaut": "—",
+      "role": "Lien principal : `{ libelle, href }`."
+    },
+    {
+      "nom": "ecart",
+      "type": "input<number>()",
+      "defaut": "28",
+      "role": "Écart entre deux points, en pixels."
+    },
+    {
+      "nom": "rayon",
+      "type": "input<number>()",
+      "defaut": "150",
+      "role": "Distance à laquelle les points fuient le pointeur, en pixels."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

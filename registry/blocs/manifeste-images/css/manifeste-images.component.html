@@ -1,0 +1,22 @@
+<section class="mim" [class.ngs-sans-animation]="!animations()">
+  @if (niveauTitre() === 1) {
+    <h1 class="mim__phrase"><ng-container [ngTemplateOutlet]="mots" /></h1>
+  } @else {
+    <h2 class="mim__phrase"><ng-container [ngTemplateOutlet]="mots" /></h2>
+  }
+</section>
+<ng-template #mots>
+  @for (morceau of suite(); track $index) {
+    @if (morceau.image; as image) {
+      <span #piece class="mim__cadre"
+        ><span class="mim__volet"
+          ><img class="mim__photo" [src]="image.image" [alt]="image.description" /></span
+      ></span>
+    } @else {
+      <span #piece class="mim__masque"
+        ><span class="mim__mot">{{ morceau.mot }}</span></span
+      >
+    }
+    {{ ' ' }}
+  }
+</ng-template>

@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-calendrier-creneaux libelle=\"Votre rendez-vous\" [jours]=\"[{ date: '2026-12-28', heures: ['09:00', '10:30'] }]\" (reserver)=\"reserver($event)\" />",
+  "api": [
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom du groupe, lu par les lecteurs d'écran."
+    },
+    {
+      "nom": "jours",
+      "type": "input.required<readonly JourCreneaux[]>()",
+      "defaut": "—",
+      "role": "`{ date, heures }`, date en `AAAA-MM-JJ`, sept jours au plus."
+    },
+    {
+      "nom": "choix",
+      "type": "model<string>()",
+      "defaut": "''",
+      "role": "Créneau choisi, en `AAAA-MM-JJTHH:MM`. Liaison `[(choix)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

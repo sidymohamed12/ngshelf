@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-modale-deployee libelle=\"Inviter quelqu’un\" titre=\"Inviter dans l’équipe\">\n  <p>Le contenu de votre choix.</p>\n</ngs-modale-deployee>",
+  "api": [
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Texte du bouton d’ouverture."
+    },
+    {
+      "nom": "titre",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Titre de la fenêtre."
+    },
+    {
+      "nom": "libelleFermer",
+      "type": "input<string>()",
+      "defaut": "'Fermer'",
+      "role": "Nom du bouton de fermeture pour les lecteurs d’écran."
+    },
+    {
+      "nom": "duree",
+      "type": "input<number>()",
+      "defaut": "480",
+      "role": "Durée du déploiement, en millisecondes."
+    },
+    {
+      "nom": "ouverte",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Vrai quand la fenêtre est ouverte. Liaison `[(ouverte)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

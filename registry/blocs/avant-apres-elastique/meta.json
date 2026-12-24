@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "avant-apres-elastique",
+  "categorie": "bloc",
+  "type": "section-contenu",
+  "titre": {
+    "fr": "Avant / après au bord élastique"
+  },
+  "description": {
+    "fr": "Deux images à comparer, séparées par un bord élastique : la poignée le tire là où on la tient, et il tremble quand on la lâche."
+  },
+  "tags": ["avant-après", "comparaison", "image", "curseur", "élastique", "rénovation"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le bord s'étire autour du pointeur, le reste suit en retard sur un ressort, puis il vibre jusqu'au repos."
+    },
+    "moments": ["changement"],
+    "technique": "clip-path: polygon() et trait SVG recalculés en requestAnimationFrame, ressort amorti ; valeur portée par un <input type=\"range\"> natif"
+  },
+  "parametres": [
+    {
+      "nom": "elasticite",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Élasticité"
+      },
+      "min": 0,
+      "max": 200,
+      "pas": 20,
+      "unite": "%",
+      "defaut": 100
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

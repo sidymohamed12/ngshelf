@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "slug": "fonctionnalites-orbite",
+  "categorie": "bloc",
+  "type": "fonctionnalites",
+  "titre": {
+    "fr": "Éléments en orbite"
+  },
+  "description": {
+    "fr": "Un disque central porte la promesse ; les éléments arrivent en spirale, tournent autour de lui, puis sont aspirés en son centre."
+  },
+  "tags": ["fonctionnalités", "orbite", "spirale", "disque", "photos", "défilement"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Au défilement, le disque grandit et les photos arrivent en spirale depuis les bords, tournent autour de lui, puis il les avale et se referme en un point."
+    },
+    "moments": ["entree", "sortie"],
+    "technique": "ellipse calculée en CSS avec sin() et cos() d'après l'avancement de la section épinglée"
+  },
+  "parametres": [
+    {
+      "nom": "longueur",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Longueur du défilement"
+      },
+      "min": 2,
+      "max": 7,
+      "pas": 0.5,
+      "unite": "×",
+      "defaut": 4
+    },
+    {
+      "nom": "tours",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Rotation"
+      },
+      "min": 0,
+      "max": 1,
+      "pas": 0.05,
+      "unite": "tour",
+      "defaut": 0.35
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

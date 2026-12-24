@@ -1,0 +1,46 @@
+<div class="oel">
+  <div class="oel__rail">
+    <div
+      class="oel__liste"
+      role="tablist"
+      [attr.aria-label]="libelle()"
+      (keydown)="clavier($event)"
+    >
+      @for (onglet of onglets(); track $index) {
+        <button
+          #bouton
+          type="button"
+          role="tab"
+          class="oel__onglet"
+          [id]="id + '-onglet-' + $index"
+          [attr.aria-selected]="actif() === $index"
+          [attr.aria-controls]="id + '-panneau-' + $index"
+          [attr.data-simple]="actif() === $index && !mesure() ? '' : null"
+          [tabindex]="actif() === $index ? 0 : -1"
+          (click)="actif.set($index)"
+        >
+          {{ onglet.libelle }}
+        </button>
+      }
+    </div>
+    <div #calque class="oel__calque" aria-hidden="true" [attr.data-mesure]="mesure() ? '' : null">
+      @for (onglet of onglets(); track $index) {
+        <span class="oel__double">{{ onglet.libelle }}</span>
+      }
+    </div>
+  </div>
+  <div class="oel__panneaux">
+    @for (onglet of onglets(); track $index) {
+      <div
+        role="tabpanel"
+        class="oel__panneau"
+        [id]="id + '-panneau-' + $index"
+        [attr.aria-labelledby]="id + '-onglet-' + $index"
+        [attr.data-cote]="$index < actif() ? 'avant' : $index > actif() ? 'apres' : null"
+        [tabindex]="actif() === $index ? 0 : -1"
+      >
+        {{ onglet.contenu }}
+      </div>
+    }
+  </div>
+</div>

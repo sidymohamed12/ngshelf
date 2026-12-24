@@ -1,0 +1,16 @@
+<span
+  class="bco"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-present]="present() ? '' : null"
+>
+  <span #porteur class="bco__porteur"><ng-content /></span>
+  <span class="bco__place" aria-hidden="true">
+    <span #eclat class="bco__eclat"></span>
+    <span class="bco__pastille" [style.--sens]="sens()">
+      @for (face of faces(); track $index) {
+        <span class="bco__chiffre" [attr.data-ici]="face.ici ? '' : null">{{ face.texte }}</span>
+      }
+    </span>
+  </span>
+  <span class="bco__lu" role="status">{{ nombre() }} {{ annonce() }}</span>
+</span>

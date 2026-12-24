@@ -1,0 +1,58 @@
+<nav class="dlo" [attr.aria-label]="libelle()">
+  <div
+    #barre
+    class="dlo__barre"
+    (pointerenter)="suivre($event)"
+    (pointermove)="suivre($event)"
+    (pointerleave)="quitter()"
+    (pointerup)="lever($event)"
+    (pointercancel)="quitter()"
+    (focusout)="quitter()"
+  >
+    <span #fond class="dlo__fond" aria-hidden="true"></span>
+    <ul class="dlo__liste">
+      @for (element of elements(); track $index; let i = $index) {
+        <li class="dlo__element" data-tuile>
+          @if (element.route) {
+            <a
+              class="dlo__lien"
+              [routerLink]="element.route"
+              routerLinkActive
+              ariaCurrentWhenActive="page"
+              (isActiveChange)="surActivation(i, $event)"
+              (focus)="viserFocus(i, $event)"
+              (click)="choisir(i, $event)"
+            >
+              <ng-container [ngTemplateOutlet]="tuile" [ngTemplateOutletContext]="{ element, i }" />
+            </a>
+          } @else {
+            <button
+              type="button"
+              class="dlo__lien"
+              [attr.aria-current]="i === actif() ? 'page' : null"
+              (focus)="viserFocus(i, $event)"
+              (click)="choisir(i, $event)"
+            >
+              <ng-container [ngTemplateOutlet]="tuile" [ngTemplateOutletContext]="{ element, i }" />
+            </button>
+          }
+        </li>
+      }
+    </ul>
+  </div>
+</nav>
+
+<ng-template #tuile let-element="element" let-i="i">
+  <span class="dlo__bulle">{{ element.libelle }}</span>
+  <span
+    class="dlo__carreau"
+    data-saut
+    [style.background-color]="element.couleur || null"
+    [attr.data-couleur]="element.couleur ? '' : null"
+  >
+    <svg class="dlo__icone" viewBox="0 0 24 24" aria-hidden="true">
+      <path [attr.d]="element.trace" />
+    </svg>
+  </span>
+  <span class="dlo__point" aria-hidden="true" [attr.data-actif]="i === actif() ? '' : null"></span>
+</ng-template>

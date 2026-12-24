@@ -1,0 +1,101 @@
+<header
+  class="flex items-center justify-between gap-4 w-full p-[1rem_max(1.25rem,_5cqi)] bg-ngs-surface"
+  [class.ngs-sans-animation]="!animations()"
+>
+  <a
+    class="[color:inherit] text-[1.5rem] font-[720] leading-[2.75rem] tracking-[-.04em] no-underline focus-visible:[outline:2px_solid_currentColor] focus-visible:outline-offset-3 focus-visible:rounded-[2px]"
+    [href]="accueil()"
+    >{{ marque() }}</a
+  >
+  <button
+    type="button"
+    class="min-h-11.5 py-0 px-5.5 [border:1px_solid_currentColor] rounded-full bg-transparent [color:inherit] font-[inherit] text-[1.0625rem] font-semibold cursor-pointer motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.96] focus-visible:[outline:2px_solid_currentColor] focus-visible:outline-offset-3"
+    aria-haspopup="dialog"
+    [attr.aria-expanded]="ouvert()"
+    (click)="ouvert.set(true)"
+  >
+    Menu
+  </button>
+  <dialog
+    #panneau
+    class="group/panneau fixed inset-0 w-full max-w-[none] h-[100dvh] max-h-[none] m-0 p-0 overflow-hidden border-0 bg-transparent text-ngs-on-action backdrop:bg-transparent"
+    aria-label="Menu"
+    [attr.data-etat]="etat()"
+    (cancel)="annuler($event)"
+  >
+    <div class="absolute inset-0" aria-hidden="true" [style.--n]="marches()">
+      @for (i of rangs(); track i) {
+        <span
+          class="absolute top-0 bottom-0 left-[calc(var(--i)_*_100%_/_var(--n)_-_.5px)] w-[calc(100%_/_var(--n)_+_1px)] bg-ngs-action [translate:0_-101%] group-data-[etat=ici]/panneau:[translate:0_0] group-data-[etat=sorti]/panneau:[translate:0_101%] group-data-[etat=ici]/panneau:motion-safe:[transition:translate_720ms_calc(var(--i)_*_65ms)_cubic-bezier(.76,_0,_.18,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/panneau:motion-safe:[transition:translate_600ms_calc(100ms_+_var(--i)_*_55ms)_cubic-bezier(.76,_0,_.18,_1)]"
+          [style.--i]="i"
+        ></span>
+      }
+    </div>
+    <div
+      class="relative flex flex-col justify-between gap-6 h-full [overflow-y:auto] p-[1rem_max(1.25rem,_5cqi)_max(1.5rem,_3cqi)]"
+    >
+      <div
+        class="flex items-center justify-between gap-4 opacity-0 group-data-[etat=ici]/panneau:opacity-100 group-data-[etat=ici]/panneau:motion-safe:[transition:opacity_300ms_620ms_ease-out] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/panneau:motion-safe:[transition:opacity_200ms_ease-in]"
+      >
+        <a
+          class="[color:inherit] text-[1.5rem] font-[720] leading-[2.75rem] tracking-[-.04em] no-underline focus-visible:[outline:2px_solid_currentColor] focus-visible:outline-offset-3 focus-visible:rounded-[2px]"
+          [href]="accueil()"
+          >{{ marque() }}</a
+        >
+        <button
+          type="button"
+          class="min-h-11.5 py-0 px-5.5 [border:1px_solid_currentColor] rounded-full bg-transparent [color:inherit] font-[inherit] text-[1.0625rem] font-semibold cursor-pointer motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.96] focus-visible:[outline:2px_solid_currentColor] focus-visible:outline-offset-3"
+          (click)="ouvert.set(false)"
+        >
+          Fermer
+        </button>
+      </div>
+      <div
+        class="grid items-end gap-12 @[60rem]:[grid-template-columns:minmax(0,_1fr)_minmax(0,_26cqi)]"
+      >
+        <nav aria-label="Principale">
+          <ul class="group/liens m-0 p-0 list-none" role="list">
+            @for (lien of liens(); track $index) {
+              <li class="overflow-hidden m-0 p-[.08em_.5rem_.08em_0]">
+                <a
+                  class="block w-[fit-content] p-[.08em_.06em_.12em] [color:inherit] text-[min(clamp(3rem,_10.5cqi,_11rem),_15svh)] font-[720] leading-none tracking-[-.055em] no-underline [translate:0_120%] group-data-[etat=ici]/panneau:[translate:0_0] group-data-[etat=sorti]/panneau:[translate:0_-120%] group-data-[etat=ici]/panneau:motion-safe:[transition:translate_900ms_calc(480ms_+_var(--i)_*_75ms)_cubic-bezier(.16,_1,_.3,_1),_opacity_250ms_ease-out] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/panneau:motion-safe:[transition:translate_420ms_calc(var(--i)_*_40ms)_cubic-bezier(.6,_0,_.9,_.35)] group-hover/liens:opacity-45 group-hover/liens:data-vise:opacity-100 focus-visible:[outline:3px_solid_currentColor] focus-visible:[outline-offset:-4px] focus-visible:rounded-[4px]"
+                  [href]="lien.href"
+                  [style.--i]="$index"
+                  [attr.data-vise]="vise().ici === $index ? '' : null"
+                  (pointerenter)="viser($index)"
+                  (focus)="viser($index)"
+                  (click)="ouvert.set(false)"
+                  >{{ lien.libelle }}</a
+                >
+              </li>
+            }
+          </ul>
+        </nav>
+        <div
+          class="hidden @[60rem]:relative @[60rem]:block @[60rem]:aspect-[4_/_5] @[60rem]:max-h-[70svh] @[60rem]:[clip-path:inset(100%_0_0_0)] group-data-[etat=ici]/panneau:[clip-path:inset(0_0_0_0)] group-data-[etat=sorti]/panneau:[clip-path:inset(0_0_100%_0)] group-data-[etat=ici]/panneau:motion-safe:[transition:clip-path_900ms_700ms_cubic-bezier(.76,_0,_.18,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/panneau:motion-safe:[transition:clip-path_420ms_cubic-bezier(.76,_0,_.18,_1)]"
+          aria-hidden="true"
+        >
+          @for (lien of liens(); track $index) {
+            <span
+              class="group/cadre absolute inset-0 overflow-hidden rounded-ngs [clip-path:inset(100%_0_0_0)] z-0 data-[etat=sorti]:[clip-path:inset(0_0_0_0)] data-[etat=sorti]:z-1 data-[etat=ici]:[clip-path:inset(0_0_0_0)] data-[etat=ici]:z-2 data-[etat=ici]:motion-safe:[transition:clip-path_700ms_cubic-bezier(.76,_0,_.18,_1)] in-[.ngs-sans-animation]:transition-none!"
+              [attr.data-etat]="etatDe($index)"
+              ><img
+                class="block w-full h-full object-cover [scale:1.35] group-data-[etat=ici]/cadre:[scale:1] group-data-[etat=sorti]/cadre:[scale:1] group-data-[etat=sorti]/cadre:[translate:0_-12%] motion-safe:[transition:scale_1000ms_cubic-bezier(.22,_1,_.36,_1),_translate_700ms_cubic-bezier(.76,_0,_.18,_1)] in-[.ngs-sans-animation]:transition-none!"
+                [src]="lien.image"
+                alt=""
+                loading="lazy"
+            /></span>
+          }
+        </div>
+      </div>
+      @if (note()) {
+        <p class="overflow-hidden m-0 p-[.08em_.5rem_.08em_0]">
+          <span
+            class="block text-[1.0625rem] leading-[1.5] [translate:0_120%] group-data-[etat=ici]/panneau:[translate:0_0] group-data-[etat=sorti]/panneau:[translate:0_-120%] group-data-[etat=ici]/panneau:motion-safe:[transition:translate_700ms_900ms_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/panneau:motion-safe:[transition:translate_320ms_ease-in]"
+            >{{ note() }}</span
+          >
+        </p>
+      }
+    </div>
+  </dialog>
+</header>

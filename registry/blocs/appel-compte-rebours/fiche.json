@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-appel-compte-rebours titre=\"Les portes ouvrent dans\" date=\"2027-06-21T19:00:00Z\" action=\"Réserver\" lien=\"/billets\" />",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "date",
+      "type": "input.required<string / number / Date>()",
+      "defaut": "—",
+      "role": "Instant visé."
+    },
+    {
+      "nom": "fini",
+      "type": "input<string>()",
+      "defaut": "'C’est ouvert'",
+      "role": "Texte une fois l'instant passé."
+    },
+    {
+      "nom": "action / lien",
+      "type": "input.required<string>() / input<string>()",
+      "defaut": "— / '/'",
+      "role": "Bouton."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "selection-cadre",
+  "categorie": "composant",
+  "type": "selection",
+  "titre": {
+    "fr": "Choix au cadre voyageur"
+  },
+  "description": {
+    "fr": "Des choix en tuiles entourés d'un seul cadre : il glisse et change de taille pour aller entourer la tuile choisie."
+  },
+  "tags": ["sélection", "choix", "tuiles", "radio", "cadre", "formulaire"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le cadre file vers la tuile choisie en s'étirant, puis se pose en rebondissant légèrement autour d'elle."
+    },
+    "moments": ["changement"],
+    "technique": "place mesurée de la tuile choisie, cadre en transitions CSS, boutons radio natifs"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

@@ -1,0 +1,82 @@
+<section
+  class="w-full p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)] bg-ngs-surface"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+>
+  <div
+    class="grid gap-5 max-w-360 mx-auto pb-[clamp(2rem,_4cqi,_4rem)] @[64rem]:[grid-template-columns:3fr_2fr] @[64rem]:items-end @[64rem]:gap-16"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="max-w-[42ch] m-0 text-ngs-text-muted text-[clamp(1.05rem,_1rem_+_.25cqi,_1.25rem)] leading-[1.5]"
+      >
+        {{ texte() }}
+      </p>
+    }
+  </div>
+  <div
+    class="max-w-360 mx-auto @[56rem]:grid @[56rem]:[grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] @[56rem]:gap-[clamp(2rem,_6cqi,_7rem)]"
+  >
+    <ol class="m-0 p-0 list-none" role="list">
+      @for (etape of etapes(); track $index) {
+        <li
+          #bloc
+          class="group/etape pb-14 @[56rem]:flex @[56rem]:flex-col @[56rem]:justify-center @[56rem]:min-h-[76svh] @[56rem]:pb-0 last:pb-0"
+          [attr.data-lue]="lue().ici === $index ? '' : null"
+        >
+          <img
+            class="block w-full aspect-[4_/_3] mb-5 rounded-ngs object-cover @[56rem]:hidden"
+            [src]="etape.image"
+            alt=""
+            loading="lazy"
+          />
+          <h3
+            class="m-0 text-[clamp(1.75rem,_1rem_+_2.6cqi,_3.75rem)] font-[650] leading-[1.05] tracking-[-.04em] text-balance [transform-origin:0_100%] @[56rem]:text-ngs-text-muted @[56rem]:[scale:.72] group-data-lue/etape:text-ngs-text group-data-lue/etape:[scale:1] motion-safe:[transition:scale_620ms_cubic-bezier(.22,_1,_.36,_1),_color_320ms_ease-out] in-[.ngs-sans-animation]:transition-none!"
+          >
+            {{ etape.titre }}
+          </h3>
+          <p
+            class="max-w-[40ch] m-[.875rem_0_0] text-ngs-text-muted text-[clamp(1.0625rem,_1rem_+_.3cqi,_1.3125rem)] leading-[1.55] motion-safe:[transition:translate_620ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none! @[56rem]:[translate:0_-.75rem] group-data-lue/etape:[translate:0_0]"
+          >
+            {{ etape.texte }}
+          </p>
+        </li>
+      }
+    </ol>
+    <div class="hidden @[56rem]:block" aria-hidden="true">
+      <div
+        class="sticky top-[12svh] h-[76svh] overflow-hidden rounded-[calc(var(--ngs-radius)_+_.5rem)] bg-ngs-surface-alt"
+        [style.--sens]="lue().ici >= lue().sorti ? 1 : -1"
+      >
+        @for (etape of etapes(); track $index) {
+          <div
+            class="group/cadre absolute inset-0 overflow-hidden z-0 [clip-path:inset(calc((1_+_var(--sens))_*_50%)_0_calc((1_-_var(--sens))_*_50%)_0)] data-[etat=sorti]:z-1 data-[etat=sorti]:[clip-path:inset(0%_0_0%_0)] data-[etat=ici]:z-2 data-[etat=ici]:[clip-path:inset(0%_0_0%_0)] data-[etat=ici]:motion-safe:[transition:clip-path_860ms_cubic-bezier(.76,_0,_.18,_1)] in-[.ngs-sans-animation]:transition-none!"
+            [attr.data-etat]="etatDe($index)"
+          >
+            <img
+              class="block w-full h-full object-cover [translate:0_calc(var(--sens)_*_26%)] [scale:1.2] group-data-[etat=ici]/cadre:[translate:0_0] group-data-[etat=ici]/cadre:[scale:1] group-data-[etat=sorti]/cadre:[translate:0_calc(var(--sens)_*_-26%)] group-data-[etat=sorti]/cadre:[scale:1.2] group-data-[etat=ici]/cadre:motion-safe:[transition:translate_860ms_cubic-bezier(.76,_0,_.18,_1),_scale_1200ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/cadre:motion-safe:[transition:translate_860ms_cubic-bezier(.76,_0,_.18,_1),_scale_860ms_cubic-bezier(.76,_0,_.18,_1)]"
+              [src]="etape.image"
+              alt=""
+              loading="lazy"
+            />
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,124 @@
+<div
+  class="relative w-full min-h-[100svh] bg-ngs-surface text-ngs-text"
+  [class.ngs-sans-animation]="!animations()"
+>
+  <header
+    class="sticky top-0 z-20 flex items-center justify-between gap-4 p-[.75rem_max(1.25rem,_4cqi)] bg-ngs-surface"
+  >
+    <p class="m-0 text-[1.625rem] font-[740] leading-[3rem] tracking-[-.045em]">{{ marque() }}</p>
+    <p
+      #sac
+      class="flex items-center gap-2 m-0 py-0 px-4.5 rounded-full bg-ngs-action text-ngs-on-action text-[1.0625rem] font-[640] leading-[2.875rem] tabular-nums"
+    >
+      <svg
+        class="w-5.5 h-5.5 fill-none stroke-current [stroke-width:1.9] [stroke-linejoin:round] [stroke-linecap:round]"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path d="M5 8h14l-1 12H6L5 8Zm4 0V7a3 3 0 0 1 6 0v1" />
+      </svg>
+      <span
+        class="absolute w-[1px] h-[1px] m-0 overflow-hidden [clip-path:inset(50%)] whitespace-nowrap"
+        >Articles dans le panier : </span
+      ><span role="status">{{ nombre() }}</span>
+    </p>
+  </header>
+  <main class="p-[clamp(1.5rem,_4cqi,_4rem)_max(1.25rem,_4cqi)_8rem]">
+    <div
+      class="grid gap-6 mb-[clamp(1.75rem,_4cqi,_3.5rem)] @[56rem]:[grid-template-columns:1fr_auto] @[56rem]:items-end @[56rem]:gap-12"
+    >
+      <h1
+        class="max-w-[12ch] m-0 text-[clamp(2.75rem,_1.4rem_+_5.6cqi,_7.5rem)] font-[680] leading-[.96] tracking-[-.05em] text-balance"
+      >
+        {{ titre() }}
+      </h1>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Rayons">
+        @for (un of rayons(); track un) {
+          <button
+            type="button"
+            class="min-h-11.5 py-0 px-5 [border:1px_solid_var(--color-ngs-border)] rounded-full bg-ngs-surface text-ngs-text font-[inherit] text-[1.0625rem] font-[580] cursor-pointer aria-pressed:[border-color:var(--color-ngs-action)] aria-pressed:bg-ngs-action aria-pressed:text-ngs-on-action motion-safe:[transition:background-color_180ms_ease-out,_color_180ms_ease-out,_scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.96] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3"
+            [attr.aria-pressed]="rayon() === un"
+            (click)="filtrer(un)"
+          >
+            {{ un }}
+          </button>
+        }
+      </div>
+    </div>
+    <ul
+      class="grid [grid-template-columns:repeat(auto-fill,_minmax(min(100%,_15.5rem),_1fr))] gap-[2.25rem_clamp(.75rem,_1.6cqi,_1.75rem)] m-0 p-0 list-none"
+      role="list"
+    >
+      @for (produit of visibles(); track produit.id) {
+        <li
+          class="min-w-0 data-part:opacity-0 data-part:[scale:.82] data-part:motion-safe:[transition:opacity_200ms_ease-in,_scale_220ms_cubic-bezier(.6,_0,_.9,_.4)] in-[.ngs-sans-animation]:transition-none!"
+          [attr.data-produit]="produit.id"
+          [attr.data-part]="part(produit) ? '' : null"
+        >
+          <div class="aspect-[7_/_8] rounded-ngs bg-ngs-surface-alt">
+            <img
+              class="block w-full h-full rounded-ngs object-cover"
+              [src]="produit.image"
+              [alt]="produit.nom"
+              loading="lazy"
+            />
+          </div>
+          <div class="flex justify-between gap-4 pt-3.5">
+            <div>
+              <h2 class="m-0 text-[1.25rem] font-[640] leading-[1.25] tracking-[-.025em]">
+                {{ produit.nom }}
+              </h2>
+              <p class="m-0 text-ngs-text-muted text-[1.0625rem] leading-[1.45]">
+                {{ produit.detail }}
+              </p>
+            </div>
+            <p
+              class="m-0 text-[1.25rem] font-semibold leading-[1.25] whitespace-nowrap tabular-nums"
+            >
+              {{ prix(produit.prix) }}
+            </p>
+          </div>
+          <div class="flex gap-2 mt-3.5 overflow-hidden p-1 -mx-1">
+            <button
+              type="button"
+              class="flex-1 min-h-12 [border:1px_solid_var(--color-ngs-text)] rounded-ngs bg-ngs-surface text-ngs-text font-[inherit] text-[1.0625rem] font-semibold cursor-pointer hover:bg-ngs-action hover:text-ngs-on-action motion-safe:[transition:background-color_180ms_ease-out,_color_180ms_ease-out,_scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.97] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-2"
+              (click)="ajouter(produit, $event)"
+            >
+              Ajouter<span
+                class="absolute w-[1px] h-[1px] m-0 overflow-hidden [clip-path:inset(50%)] whitespace-nowrap"
+              >
+                {{ produit.nom }}</span
+              >
+            </button>
+            <button
+              type="button"
+              class="w-0 min-h-12 -ml-2 p-0 overflow-hidden border-0 rounded-ngs bg-ngs-surface-alt text-ngs-text font-[inherit] text-[1.0625rem] font-semibold whitespace-nowrap opacity-0 cursor-pointer data-utile:w-18 data-utile:ml-0 data-utile:opacity-100 motion-safe:[transition:width_420ms_cubic-bezier(.22,_1,_.36,_1),_margin-left_420ms_cubic-bezier(.22,_1,_.36,_1),_opacity_200ms_ease-out] in-[.ngs-sans-animation]:transition-none! focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:[outline-offset:-2px]"
+              [attr.data-utile]="panier()[produit.id] ? '' : null"
+              [attr.inert]="panier()[produit.id] ? null : ''"
+              [attr.aria-label]="'Retirer un ' + produit.nom"
+              (click)="retirer(produit)"
+            >
+              <span aria-hidden="true">−</span> {{ panier()[produit.id] ?? 0 }}
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  </main>
+  <div
+    class="sticky bottom-3 z-20 flex items-center justify-between gap-4 w-[min(100%_-_1.5rem,_34rem)] m-[-6rem_auto_0] p-[.5rem_.5rem_.5rem_1.5rem] rounded-[calc(var(--ngs-radius)_+_.5rem)] bg-ngs-action text-ngs-on-action [translate:0_7rem] invisible data-pleine:[translate:0_0] data-pleine:visible motion-safe:[transition:translate_420ms_cubic-bezier(.6,_0,_.9,_.35),_visibility_0s_420ms] in-[.ngs-sans-animation]:transition-none! data-pleine:motion-safe:[transition:translate_760ms_260ms_cubic-bezier(.2,_1.2,_.35,_1),_visibility_0s]"
+    [attr.data-pleine]="nombre() ? '' : null"
+    [attr.inert]="nombre() ? null : ''"
+  >
+    <p class="m-0 text-[1.5rem] font-[680] leading-[1.2] tracking-[-.03em] tabular-nums">
+      {{ prix(total()) }}
+    </p>
+    <button
+      type="button"
+      class="min-h-13 py-0 px-7 border-0 rounded-ngs bg-ngs-on-action text-ngs-action font-[inherit] text-[1.0625rem] font-[640] cursor-pointer motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.97] focus-visible:[outline:2px_solid_var(--color-ngs-on-action)] focus-visible:outline-offset-2"
+      (click)="commander.emit(panier())"
+    >
+      Commander
+    </button>
+  </div>
+</div>

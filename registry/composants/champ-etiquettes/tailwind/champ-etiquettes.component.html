@@ -1,0 +1,57 @@
+<div class="w-full text-ngs-text" [class.ngs-sans-animation]="!animations()">
+  <label class="block mb-2 text-[1.0625rem] font-semibold leading-[1.4]" [for]="id">{{
+    libelle()
+  }}</label>
+  <div
+    class="flex flex-wrap items-center min-h-15 p-1.5 [border:1px_solid_var(--color-ngs-border)] rounded-ngs bg-ngs-surface [cursor:text] focus-within:[border-color:var(--color-ngs-action)] focus-within:[outline:2px_solid_var(--color-ngs-action)] focus-within:outline-offset-1"
+    (click)="champ.focus()"
+  >
+    <ul class="contents m-0 p-0 list-none" role="list" [attr.aria-label]="libelle()">
+      @for (une of etiquettes(); track une.cle) {
+        <li
+          class="group/case inline-grid [grid-template-columns:1fr] max-w-full data-part:[grid-template-columns:0fr] motion-safe:[transition:grid-template-columns_260ms_cubic-bezier(.65,_0,_.35,_1)] in-[.ngs-sans-animation]:transition-none!"
+          [attr.data-part]="une.part ? '' : null"
+          [attr.inert]="une.part ? '' : null"
+        >
+          <span class="min-w-0 py-[.1875rem] group-data-part/case:overflow-hidden">
+            <span
+              class="flex items-center w-[max-content] max-w-64 min-h-10 mr-1.5 pl-3.5 rounded-full bg-ngs-action text-ngs-on-action text-[1.0625rem] font-[560] leading-[1.2] [overflow-wrap:anywhere] group-data-part/case:opacity-0 group-data-part/case:[scale:.5] motion-safe:[transition:opacity_160ms_ease-in,_scale_240ms_cubic-bezier(.6,_-.3,_.8,_.4)] in-[.ngs-sans-animation]:transition-none!"
+              [attr.data-cle]="une.cle"
+            >
+              {{ une.texte }}
+              <button
+                type="button"
+                class="group/retirer grid place-items-center flex-none w-10 h-10 p-0 border-0 rounded-full bg-transparent [color:inherit] cursor-pointer focus-visible:[outline:2px_solid_currentColor] focus-visible:[outline-offset:-5px]"
+                [attr.aria-label]="'Retirer ' + une.texte"
+                (click)="retirer(une.texte)"
+              >
+                <svg
+                  class="w-4 h-4 fill-none stroke-current [stroke-width:2] [stroke-linecap:round] motion-safe:[transition:rotate_320ms_cubic-bezier(.2,_1.5,_.4,_1)] in-[.ngs-sans-animation]:transition-none! group-hover/retirer:[rotate:90deg]"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                >
+                  <path d="M4 4l8 8M12 4l-8 8" />
+                </svg>
+              </button>
+            </span>
+          </span>
+        </li>
+      }
+    </ul>
+    <input
+      #champ
+      class="flex-1 min-w-18 h-11.5 py-0 px-2.5 border-0 [outline:none] bg-transparent [color:inherit] font-[inherit] text-[1.0625rem]"
+      type="text"
+      autocomplete="off"
+      enterkeyhint="done"
+      [id]="id"
+      [attr.aria-describedby]="id + '-aide'"
+      (keydown)="frapper($event)"
+      (blur)="ajouter()"
+    />
+  </div>
+  <p class="m-[.5rem_0_0] text-ngs-text-muted text-[1rem] leading-[1.5]" [id]="id + '-aide'">
+    {{ aide() }}
+  </p>
+  <p class="min-h-6 m-0 text-[1rem] leading-[1.5]" role="status">{{ message() }}</p>
+</div>

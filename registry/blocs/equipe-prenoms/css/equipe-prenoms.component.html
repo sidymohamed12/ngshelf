@@ -1,0 +1,52 @@
+<section
+  class="epr"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+  [style.--c]="plusLong()"
+>
+  <ul
+    class="epr__portraits"
+    role="list"
+    (pointerleave)="active.set(-1)"
+    (focusout)="quitter($event)"
+  >
+    @for (personne of personnes(); track $index) {
+      <li class="epr__place" [attr.data-vise]="active() === $index ? '' : null">
+        <button
+          type="button"
+          class="epr__bouton"
+          [attr.aria-pressed]="active() === $index"
+          [attr.aria-label]="personne.prenom + ', ' + personne.role"
+          (pointerenter)="active.set($index)"
+          (focus)="active.set($index)"
+          (click)="active.set($index)"
+        >
+          <img class="epr__photo" [src]="personne.image" alt="" loading="lazy" />
+        </button>
+      </li>
+    }
+  </ul>
+  <div class="epr__scene">
+    <div class="epr__mot" [attr.data-etat]="etatDe(-1)">
+      @if (niveauTitre() === 1) {
+        <h1 class="epr__titre" [id]="id">{{ titre() }}</h1>
+      } @else {
+        <h2 class="epr__titre" [id]="id">{{ titre() }}</h2>
+      }
+    </div>
+    @for (mot of mots(); track $index) {
+      <div class="epr__mot" aria-hidden="true" [attr.data-etat]="etatDe($index)">
+        <p class="epr__prenom">
+          @for (lettre of mot.lettres; track $index) {
+            <span class="epr__case"
+              ><span class="epr__lettre" [style.--i]="$index">{{ lettre }}</span></span
+            >
+          }
+        </p>
+        <p class="epr__masque">
+          <span class="epr__role">{{ mot.role }}</span>
+        </p>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,23 @@
+{
+  "usage": "<ngs-badge-statut\n  [statuts]=\"[\n    { cle: 'recue', libelle: 'Reçue', ton: 'neutre' },\n    { cle: 'route', libelle: 'En route', ton: 'cours' },\n    { cle: 'livree', libelle: 'Livrée', ton: 'succes' }\n  ]\"\n  actuel=\"route\"\n/>",
+  "api": [
+    {
+      "nom": "statuts",
+      "type": "input.required<readonly Statut[]>()",
+      "defaut": "—",
+      "role": "Tous les statuts possibles : `{ cle, libelle, ton }`."
+    },
+    {
+      "nom": "actuel",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "`cle` du statut affiché."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+<div
+  class="cca"
+  [class.ngs-sans-animation]="!animations()"
+  role="group"
+  [attr.aria-label]="libelle()"
+  [attr.data-cascade]="cascade() ? '' : null"
+>
+  <label class="cca__ligne" data-tout [attr.data-etat]="etatTout()">
+    <input
+      type="checkbox"
+      class="cca__case"
+      [checked]="etatTout() === 'toutes'"
+      [indeterminate]="etatTout() === 'partie'"
+      (change)="toutBasculer()"
+    />
+    <span class="cca__boite" aria-hidden="true"
+      ><svg class="cca__signe" viewBox="0 0 24 24">
+        <path class="cca__coche" pathLength="1" d="M5 12.5 10 17.5 19 7" />
+        <path class="cca__tiret" pathLength="1" d="M6 12h12" /></svg
+    ></span>
+    <span class="cca__texte">{{ libelle() }}</span>
+    <span class="cca__compte" aria-hidden="true"
+      >{{ choisies().length }}/{{ options().length }}</span
+    >
+  </label>
+  @for (option of options(); track option) {
+    <label
+      class="cca__ligne"
+      [style.--i]="$index"
+      [attr.data-etat]="choisies().includes(option) ? 'toutes' : 'aucune'"
+    >
+      <input
+        type="checkbox"
+        class="cca__case"
+        [checked]="choisies().includes(option)"
+        (change)="basculer(option)"
+      />
+      <span class="cca__boite" aria-hidden="true"
+        ><svg class="cca__signe" viewBox="0 0 24 24">
+          <path class="cca__coche" pathLength="1" d="M5 12.5 10 17.5 19 7" /></svg
+      ></span>
+      <span class="cca__texte">{{ option }}</span>
+    </label>
+  }
+</div>

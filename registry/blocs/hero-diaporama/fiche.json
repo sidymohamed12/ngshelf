@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-hero-diaporama\n  libelle=\"Nos refuges\"\n  [vues]=\"[{ titre: 'La crête', texte: 'Douze lits.', image: 'crete.jpg', action: 'Y dormir', lien: '/crete' }]\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom de la section, lu par les lecteurs d'écran."
+    },
+    {
+      "nom": "vues",
+      "type": "input.required<readonly VueDiaporama[]>()",
+      "defaut": "—",
+      "role": "`{ titre, texte, image, action, lien }`."
+    },
+    {
+      "nom": "niveauTitre",
+      "type": "input<1 / 2>()",
+      "defaut": "2",
+      "role": "Niveau des titres."
+    },
+    {
+      "nom": "actif",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Rang de la vue. Liaison `[(actif)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "slug": "tarifs-curseur",
+  "categorie": "bloc",
+  "type": "pricing",
+  "titre": {
+    "fr": "Tarif au curseur"
+  },
+  "description": {
+    "fr": "Un seul prix, géant, qui roule comme un compteur quand on choisit la taille de l'équipe ; des points s'allument pour chaque personne."
+  },
+  "tags": ["tarifs", "prix", "curseur", "compteur", "équipe", "abonnement"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les chiffres du prix roulent, les points s'allument en vague autour du curseur et la formule atteinte s'ouvre."
+    },
+    "moments": ["changement"],
+    "technique": "colonnes de chiffres en translate, points décalés par leur distance au curseur, <input type=\"range\"> natif"
+  },
+  "parametres": [
+    {
+      "nom": "max",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Taille maximale"
+      },
+      "min": 20,
+      "max": 100,
+      "pas": 10,
+      "defaut": 60
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

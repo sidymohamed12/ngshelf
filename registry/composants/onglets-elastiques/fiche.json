@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-onglets-elastiques\n  libelle=\"Fiche du vélo\"\n  [onglets]=\"[{ libelle: 'Cadre', contenu: '…' }, { libelle: 'Roues', contenu: '…' }]\"\n  [(actif)]=\"rang\"\n/>",
+  "api": [
+    {
+      "nom": "onglets",
+      "type": "input.required<readonly OngletElastique[]>()",
+      "defaut": "—",
+      "role": "Onglets : `{ libelle, contenu }`."
+    },
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom du groupe d’onglets pour les lecteurs d’écran."
+    },
+    {
+      "nom": "actif",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Rang de l’onglet ouvert. Liaison `[(actif)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

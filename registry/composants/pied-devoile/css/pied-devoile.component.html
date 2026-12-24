@@ -1,0 +1,30 @@
+<footer class="pdv" [class.ngs-sans-animation]="!animations()">
+  <div class="pdv__fond">
+    <div class="pdv__haut">
+      @if (phrase()) {
+        <p class="pdv__phrase">{{ phrase() }}</p>
+      }
+      @for (colonne of colonnes(); track $index) {
+        <nav class="pdv__colonne" [style.--i]="$index" [attr.aria-label]="colonne.titre">
+          <p class="pdv__entete">{{ colonne.titre }}</p>
+          <ul class="pdv__liens" role="list">
+            @for (lien of colonne.liens; track $index) {
+              <li>
+                <a class="pdv__lien" [href]="lien.href">{{ lien.libelle }}</a>
+              </li>
+            }
+          </ul>
+        </nav>
+      }
+    </div>
+    <p class="pdv__marque" [style.--n]="lettres().length">
+      <span class="pdv__lu">{{ marque() }}</span>
+      @for (lettre of lettres(); track $index) {
+        <span class="pdv__lettre" aria-hidden="true" [style.--i]="$index">{{ lettre }}</span>
+      }
+    </p>
+    @if (mentions()) {
+      <p class="pdv__mentions">{{ mentions() }}</p>
+    }
+  </div>
+</footer>

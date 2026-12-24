@@ -1,0 +1,32 @@
+<div
+  class="nan"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-visible]="visible() ? '' : null"
+  [attr.data-annule]="annule() ? '' : null"
+  [attr.inert]="visible() ? null : ''"
+  (pointerenter)="suspendre()"
+  (pointerleave)="reprendre()"
+  (focusin)="suspendre()"
+  (focusout)="reprendre()"
+>
+  <div class="nan__bloc">
+    <div class="nan__face">
+      <span #fond class="nan__fond" aria-hidden="true"></span>
+      <span class="nan__texte">{{ texte() }}</span>
+      <button
+        type="button"
+        class="nan__bouton"
+        [attr.inert]="annule() ? '' : null"
+        (click)="revenir()"
+      >
+        Annuler
+      </button>
+    </div>
+    <div class="nan__face" data-dos aria-hidden="true">
+      <span class="nan__texte">{{ texteAnnule() }}</span>
+    </div>
+  </div>
+  <span class="nan__lu" role="status">{{
+    visible() ? (annule() ? texteAnnule() : texte()) : ''
+  }}</span>
+</div>

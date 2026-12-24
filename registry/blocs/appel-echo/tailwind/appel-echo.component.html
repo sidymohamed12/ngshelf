@@ -1,0 +1,64 @@
+<section
+  class="group/racine w-full h-[calc(var(--longueur,_3)_*_100svh)] bg-ngs-surface data-fige:h-auto"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+  [style.--c]="titre().length"
+>
+  <div
+    class="sticky top-0 w-full h-[100svh] overflow-hidden group-data-fige/racine:relative group-data-fige/racine:h-auto group-data-fige/racine:min-h-[90svh] [--a:clamp(0,_var(--p,_1)_*_2.4,_1)] [--b:clamp(0,_(var(--p,_1)_-_.52)_*_4.2,_1)] [--f:clamp(0,_(var(--p,_1)_-_.7)_*_5,_1)] [--e:calc(var(--a)_*_var(--a)_*_(3_-_2_*_var(--a))_-_var(--b)_*_var(--b)_*_(3_-_2_*_var(--b)))] [--t:min(calc(150cqi_/_var(--c)),_15svh)] [container-type:inline-size]"
+  >
+    <div
+      class="absolute inset-0 grid place-items-center text-[length:var(--t)] font-[760] leading-[.98] tracking-[-.055em] whitespace-nowrap [translate:0_calc(var(--f)_*_-14svh)]"
+    >
+      @for (echo of echos; track echo) {
+        <span
+          class="[grid-area:1/1] [color:transparent] [-webkit-text-stroke:.018em_var(--color-ngs-text)] [translate:calc(var(--sens)_*_var(--e)_*_(12cqi_-_var(--p,_1)_*_24cqi))_calc(var(--r)_*_var(--e)_*_.98em)] [opacity:clamp(0,_var(--e)_*_8,_1)]"
+          aria-hidden="true"
+          [style.--r]="echo"
+          [style.--sens]="echo % 2 ? 1 : -1"
+          >{{ titre() }}</span
+        >
+      }
+      @if (niveauTitre() === 1) {
+        <h1
+          class="[grid-area:1/1] relative m-0 text-[inherit] font-[inherit] leading-[inherit] tracking-[inherit]"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h1>
+      } @else {
+        <h2
+          class="[grid-area:1/1] relative m-0 text-[inherit] font-[inherit] leading-[inherit] tracking-[inherit]"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h2>
+      }
+    </div>
+    <div
+      class="absolute inset-0 bg-ngs-action text-ngs-on-action [clip-path:inset(calc((1_-_var(--f))_*_50%)_0)]"
+      aria-hidden="true"
+    >
+      <span
+        class="absolute inset-0 grid place-items-center text-[length:var(--t)] font-[760] leading-[.98] tracking-[-.055em] whitespace-nowrap [translate:0_calc(var(--f)_*_-14svh)]"
+        ><span class="[grid-area:1/1]">{{ titre() }}</span></span
+      >
+    </div>
+    <div
+      class="absolute right-[max(1.25rem,_4cqi)] top-[50svh] left-[max(1.25rem,_4cqi)] grid justify-items-center gap-6 text-ngs-on-action text-center [opacity:clamp(0,_(var(--f)_-_.5)_*_3,_1)] [translate:0_calc((1_-_var(--f))_*_5rem)]"
+    >
+      @if (texte()) {
+        <p class="max-w-[38ch] m-0 text-[clamp(1.125rem,_1rem_+_.5cqi,_1.5rem)] leading-[1.45]">
+          {{ texte() }}
+        </p>
+      }
+      <a
+        class="py-[1.219rem] px-9 rounded-ngs bg-ngs-on-action text-ngs-action text-[1.25rem] font-[640] leading-[1.25] text-center no-underline motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.97] focus-visible:[outline:3px_solid_var(--color-ngs-on-action)] focus-visible:outline-offset-4"
+        [href]="lien()"
+        >{{ action() }}</a
+      >
+    </div>
+  </div>
+</section>

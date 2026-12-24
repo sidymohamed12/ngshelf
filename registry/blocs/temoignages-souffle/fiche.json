@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-temoignages-souffle\n  titre=\"Ce qu'ils en disent\"\n  [avis]=\"[{ texte: 'On y retourne chaque été.', nom: 'Awa Ndiaye', role: 'Randonneuse', image: 'awa.jpg' }]\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "avis",
+      "type": "input.required<readonly AvisSouffle[]>()",
+      "defaut": "—",
+      "role": "`{ texte, nom, role, image }`, textes d'une trentaine de mots au plus."
+    },
+    {
+      "nom": "actif",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Rang du témoignage montré. Liaison `[(actif)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+<section
+  class="grid justify-items-center gap-[clamp(1.5rem,_4cqi,_4rem)] w-full overflow-hidden p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_4cqi)] bg-ngs-surface text-ngs-text"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+  [style.--c]="plusLong()"
+>
+  <ul
+    class="flex items-end justify-center w-full h-[clamp(9rem,_25cqi,_26rem)] m-0 p-0 list-none"
+    role="list"
+    (pointerleave)="active.set(-1)"
+    (focusout)="quitter($event)"
+  >
+    @for (personne of personnes(); track $index) {
+      <li
+        class="[flex:1_1_0] min-w-0 max-w-38 h-[42%] px-[clamp(.125rem,_.4cqi,_.5rem)] data-vise:[flex-grow:2.6] data-vise:max-w-88 data-vise:h-full motion-safe:[transition:flex-grow_620ms_cubic-bezier(.22,_1,_.36,_1),_max-width_620ms_cubic-bezier(.22,_1,_.36,_1),_height_620ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+        [attr.data-vise]="active() === $index ? '' : null"
+      >
+        <button
+          type="button"
+          class="block w-full h-full overflow-hidden p-0 border-0 rounded-ngs bg-ngs-surface-alt cursor-pointer focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-2"
+          [attr.aria-pressed]="active() === $index"
+          [attr.aria-label]="personne.prenom + ', ' + personne.role"
+          (pointerenter)="active.set($index)"
+          (focus)="active.set($index)"
+          (click)="active.set($index)"
+        >
+          <img
+            class="block w-full h-full object-cover [object-position:50%_22%]"
+            [src]="personne.image"
+            alt=""
+            loading="lazy"
+          />
+        </button>
+      </li>
+    }
+  </ul>
+  <div class="grid justify-items-center w-full">
+    <div
+      class="group/mot [grid-area:1/1] self-start text-center invisible data-[etat=ici]:visible data-[etat=sorti]:motion-safe:[transition:visibility_0s_620ms] in-[.ngs-sans-animation]:transition-none!"
+      [attr.data-etat]="etatDe(-1)"
+    >
+      @if (niveauTitre() === 1) {
+        <h1
+          class="max-w-[14ch] m-0 text-[clamp(2.75rem,_1.2rem_+_7cqi,_9.5rem)] font-bold leading-[.98] tracking-[-.05em] text-balance opacity-0 [translate:0_3rem] group-data-[etat=ici]/mot:opacity-100 group-data-[etat=ici]/mot:[translate:0_0] group-data-[etat=sorti]/mot:opacity-0 group-data-[etat=sorti]/mot:[translate:0_-3rem] group-data-[etat=ici]/mot:motion-safe:[transition:opacity_360ms_340ms_ease-out,_translate_760ms_300ms_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/mot:motion-safe:[transition:opacity_200ms_ease-in,_translate_320ms_ease-in]"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h1>
+      } @else {
+        <h2
+          class="max-w-[14ch] m-0 text-[clamp(2.75rem,_1.2rem_+_7cqi,_9.5rem)] font-bold leading-[.98] tracking-[-.05em] text-balance opacity-0 [translate:0_3rem] group-data-[etat=ici]/mot:opacity-100 group-data-[etat=ici]/mot:[translate:0_0] group-data-[etat=sorti]/mot:opacity-0 group-data-[etat=sorti]/mot:[translate:0_-3rem] group-data-[etat=ici]/mot:motion-safe:[transition:opacity_360ms_340ms_ease-out,_translate_760ms_300ms_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/mot:motion-safe:[transition:opacity_200ms_ease-in,_translate_320ms_ease-in]"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h2>
+      }
+    </div>
+    @for (mot of mots(); track $index) {
+      <div
+        class="group/mot [grid-area:1/1] self-start text-center invisible data-[etat=ici]:visible data-[etat=sorti]:motion-safe:[transition:visibility_0s_620ms] in-[.ngs-sans-animation]:transition-none!"
+        aria-hidden="true"
+        [attr.data-etat]="etatDe($index)"
+      >
+        <p
+          class="flex justify-center m-0 text-[length:min(calc(140cqi_/_var(--c)),_21rem)] font-[780] leading-none tracking-[-.05em] whitespace-nowrap"
+        >
+          @for (lettre of mot.lettres; track $index) {
+            <span class="block overflow-hidden p-[.04em_.045em_.1em] mx-[-.045em]"
+              ><span
+                class="block [translate:0_118%] [rotate:10deg] group-data-[etat=ici]/mot:[translate:0_0] group-data-[etat=ici]/mot:[rotate:0deg] group-data-[etat=sorti]/mot:[translate:0_-118%] group-data-[etat=sorti]/mot:[rotate:-6deg] group-data-[etat=ici]/mot:motion-safe:[transition:translate_760ms_calc(90ms_+_var(--i)_*_38ms)_cubic-bezier(.16,_1,_.3,_1),_rotate_760ms_calc(90ms_+_var(--i)_*_38ms)_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/mot:motion-safe:[transition:translate_340ms_calc(var(--i)_*_22ms)_cubic-bezier(.6,_0,_.9,_.35),_rotate_340ms_calc(var(--i)_*_22ms)_ease-in]"
+                [style.--i]="$index"
+                >{{ lettre }}</span
+              ></span
+            >
+          }
+        </p>
+        <p class="overflow-hidden m-0">
+          <span
+            class="block text-[clamp(1.125rem,_1rem_+_.7cqi,_1.75rem)] font-[560] leading-[1.4] [translate:0_110%] group-data-[etat=ici]/mot:[translate:0_0] group-data-[etat=sorti]/mot:[translate:0_-110%] group-data-[etat=ici]/mot:motion-safe:[transition:translate_620ms_300ms_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/mot:motion-safe:[transition:translate_260ms_ease-in]"
+            >{{ mot.role }}</span
+          >
+        </p>
+      </div>
+    }
+  </div>
+</section>

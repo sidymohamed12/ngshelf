@@ -1,0 +1,105 @@
+<section
+  class="w-full p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)] bg-ngs-surface grid [overflow-x:clip] gap-[2.5rem_clamp(2rem,_6cqi,_7rem)] @[56rem]:[grid-template-columns:minmax(0,_5fr)_minmax(0,_7fr)] @[56rem]:items-start"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+>
+  <div class="grid gap-6">
+    @if (niveauTitre() === 1) {
+      <h1
+        class="max-w-[12ch] m-0 text-[clamp(2.5rem,_1.4rem_+_4.4cqi,_6rem)] font-[670] leading-none tracking-[-.05em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="max-w-[12ch] m-0 text-[clamp(2.5rem,_1.4rem_+_4.4cqi,_6rem)] font-[670] leading-none tracking-[-.05em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    <div class="grid gap-2 max-w-112">
+      <label class="text-[1.0625rem] font-semibold" [for]="id + '-c'">{{ invite() }}</label>
+      <input
+        class="w-full h-18 py-0 px-5 [border:2px_solid_var(--color-ngs-text)] rounded-ngs bg-ngs-surface text-ngs-text font-[inherit] text-[1.5rem] font-[560] tracking-[-.02em] focus-visible:[outline:3px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3"
+        type="search"
+        autocomplete="off"
+        [id]="id + '-c'"
+        [value]="recherche()"
+        (input)="saisir($event)"
+      />
+    </div>
+    <p
+      class="flex items-baseline gap-2 m-0 text-ngs-text-muted text-[1.25rem] leading-[1.2]"
+      aria-hidden="true"
+    >
+      <span class="inline-block h-[1.2em] overflow-hidden text-ngs-text font-bold tabular-nums"
+        ><span
+          class="block [translate:0_calc(var(--v)_*_-1.2em)] motion-safe:[transition:translate_620ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+          [style.--v]="total()"
+        >
+          <span class="block h-[1.2em] text-right">0</span>
+          @for (ligne of lignes(); track $index) {
+            <span class="block h-[1.2em] text-right">{{ $index + 1 }}</span>
+          }
+        </span></span
+      >{{ total() > 1 ? 'réponses' : 'réponse' }}
+    </p>
+    <p
+      class="absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)] whitespace-nowrap"
+      role="status"
+    >
+      {{ total() }} question(s) trouvée(s)
+    </p>
+  </div>
+  <div class="relative min-h-96">
+    @for (ligne of lignes(); track ligne.question) {
+      <div
+        class="group/ligne grid [grid-template-rows:0fr] [translate:3rem_0] opacity-0 data-gardee:[grid-template-rows:1fr] data-gardee:[translate:0_0] data-gardee:opacity-100 motion-safe:[transition:grid-template-rows_460ms_cubic-bezier(.65,_0,_.35,_1),_translate_360ms_ease-in,_opacity_220ms_ease-in] in-[.ngs-sans-animation]:transition-none! data-gardee:motion-safe:[transition:grid-template-rows_520ms_cubic-bezier(.22,_1,_.36,_1),_translate_680ms_calc(var(--i)_*_45ms)_cubic-bezier(.22,_1,_.36,_1),_opacity_320ms_calc(var(--i)_*_45ms)_ease-out]"
+        [style.--i]="ligne.place"
+        [attr.data-gardee]="ligne.gardee ? '' : null"
+        [attr.data-ouverte]="ouverte() === $index ? '' : null"
+        [attr.inert]="ligne.gardee ? null : ''"
+      >
+        <div class="min-h-0 overflow-hidden [border-bottom:1px_solid_var(--color-ngs-border)]">
+          <h3 class="m-0 font-[inherit]">
+            <button
+              type="button"
+              class="flex items-center justify-between gap-6 w-full min-h-20 py-4 px-0 border-0 bg-transparent [color:inherit] font-[inherit] text-[clamp(1.375rem,_1.1rem_+_1cqi,_2rem)] font-semibold leading-[1.15] tracking-[-.03em] text-left cursor-pointer focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:[outline-offset:-3px]"
+              [attr.aria-expanded]="ouverte() === $index"
+              [attr.aria-controls]="id + '-r' + $index"
+              (click)="basculer($index)"
+            >
+              <span>{{ ligne.question }}</span><svg
+                class="flex-none w-6.5 h-6.5 fill-none stroke-current [stroke-width:2.25] [stroke-linecap:round] [stroke-linejoin:round] group-data-ouverte/ligne:[rotate:180deg] motion-safe:[transition:rotate_460ms_cubic-bezier(.2,_1.4,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M5 9l7 7 7-7" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            class="grid [grid-template-rows:0fr] group-data-ouverte/ligne:[grid-template-rows:1fr] motion-safe:[transition:grid-template-rows_520ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+            [id]="id + '-r' + $index"
+            [attr.inert]="ouverte() === $index ? null : ''"
+          >
+            <p
+              class="min-h-0 max-w-[54ch] m-0 overflow-hidden text-[1.1875rem] leading-[1.55] after:content-[''] after:block after:h-6"
+            >
+              {{ ligne.reponse }}
+            </p>
+          </div>
+        </div>
+      </div>
+    }
+    <p
+      class="absolute top-4 left-0 right-0 m-0 text-[1.375rem] leading-[1.4] opacity-0 [translate:0_1.5rem] pointer-events-none data-ici:opacity-100 data-ici:[translate:0_0] motion-safe:[transition:opacity_180ms_ease-in,_translate_180ms_ease-in] in-[.ngs-sans-animation]:transition-none! data-ici:motion-safe:[transition:opacity_320ms_260ms_ease-out,_translate_560ms_260ms_cubic-bezier(.22,_1,_.36,_1)]"
+      [attr.data-ici]="total() ? null : ''"
+      [attr.aria-hidden]="total() ? true : null"
+    >
+      Rien sur « {{ recherche() }} ». Essayez un mot plus court.
+    </p>
+  </div>
+</section>

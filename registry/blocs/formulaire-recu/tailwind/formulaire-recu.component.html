@@ -1,0 +1,115 @@
+<section
+  class="w-full p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)] bg-ngs-surface grid gap-[3rem_clamp(2rem,_6cqi,_7rem)] overflow-hidden @[56rem]:[grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] @[56rem]:items-start"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+>
+  <div class="max-w-136">
+    @if (niveauTitre() === 1) {
+      <h1
+        class="max-w-[12ch] m-0 text-[clamp(2.5rem,_1.4rem_+_4cqi,_5.5rem)] font-[670] leading-none tracking-[-.05em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="max-w-[12ch] m-0 text-[clamp(2.5rem,_1.4rem_+_4cqi,_5.5rem)] font-[670] leading-none tracking-[-.05em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p class="max-w-[40ch] m-[1rem_0_0] text-ngs-text-muted text-[1.1875rem] leading-[1.5]">
+        {{ texte() }}
+      </p>
+    }
+    <form class="grid gap-4.5 mt-8" (submit)="soumettre($event)">
+      @for (champ of champs(); track champ.nom) {
+        <div class="grid gap-1.5">
+          <label class="text-[1.0625rem] font-semibold" [for]="id + '-' + champ.nom">{{
+            champ.libelle
+          }}</label>
+          @if (champ.choix; as choix) {
+            <select
+              class="w-full h-15 py-0 px-4 [border:1px_solid_var(--color-ngs-border)] rounded-ngs bg-ngs-surface text-ngs-text font-[inherit] text-[1.1875rem] focus-visible:[border-color:var(--color-ngs-action)] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-2"
+              required
+              [id]="id + '-' + champ.nom"
+              [name]="champ.nom"
+              (change)="saisir(champ.nom, $event)"
+            >
+              <option value="">Choisir</option>
+              @for (un of choix; track un) {
+                <option [value]="un">{{ un }}</option>
+              }
+            </select>
+          } @else {
+            <input
+              class="w-full h-15 py-0 px-4 [border:1px_solid_var(--color-ngs-border)] rounded-ngs bg-ngs-surface text-ngs-text font-[inherit] text-[1.1875rem] focus-visible:[border-color:var(--color-ngs-action)] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-2"
+              required
+              [id]="id + '-' + champ.nom"
+              [name]="champ.nom"
+              [type]="champ.type ?? 'text'"
+              [attr.autocomplete]="champ.autocomplete ?? null"
+              (input)="saisir(champ.nom, $event)"
+            />
+          }
+        </div>
+      }
+      <button
+        type="submit"
+        class="justify-self-start h-15 mt-2 py-0 px-8 border-0 rounded-ngs bg-ngs-action text-ngs-on-action font-[inherit] text-[1.1875rem] font-[620] cursor-pointer motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.97] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3"
+      >
+        {{ action() }}
+      </button>
+      <p class="min-h-[1.6rem] m-0 text-[1.125rem] font-[560]" role="status">
+        {{ envoye() ? merci() : '' }}
+      </p>
+    </form>
+  </div>
+  <div
+    class="relative grid justify-items-center w-full max-w-120 min-h-128 mx-auto"
+    aria-hidden="true"
+  >
+    <div class="relative z-2 w-full h-6 rounded-full bg-ngs-action"></div>
+    <div class="absolute top-3 right-6 -bottom-48 left-6 overflow-hidden">
+      <div
+        #recu
+        class="top-0 right-0 left-0 p-[2.25rem_1.5rem_1.25rem] bg-ngs-surface-alt tabular-nums [clip-path:polygon(0_0,_100%_0,_100%_calc(100%_-_.75rem),_91.6%_100%,_83.3%_calc(100%_-_.75rem),_75%_100%,_66.6%_calc(100%_-_.75rem),_58.3%_100%,_50%_calc(100%_-_.75rem),_41.6%_100%,_33.3%_calc(100%_-_.75rem),_25%_100%,_16.6%_calc(100%_-_.75rem),_8.3%_100%,_0_calc(100%_-_.75rem))]"
+      >
+        <p
+          class="m-[0_0_.75rem] text-[1.75rem] font-[680] leading-[1.1] tracking-[-.04em] text-center"
+        >
+          {{ enseigne() }}
+        </p>
+        @for (ligne of lignes(); track ligne.nom) {
+          <div
+            class="group/ligne grid [grid-template-rows:0fr] data-pleine:[grid-template-rows:1fr] motion-safe:[transition:grid-template-rows_620ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+            [attr.data-pleine]="ligne.reponse ? '' : null"
+          >
+            <div
+              class="flex flex-wrap justify-between gap-y-0 gap-x-6 min-h-0 overflow-hidden text-[1.1875rem] leading-[1.4] [translate:0_-1rem] group-data-pleine/ligne:[translate:0_0] motion-safe:[transition:translate_620ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+            >
+              <span class="py-2.5 px-0 text-ngs-text-muted">{{ ligne.libelle }}</span><span
+                class="min-w-0 py-2.5 px-0 font-[620] [overflow-wrap:anywhere]"
+                >{{ ligne.reponse }}</span
+              >
+            </div>
+          </div>
+        }
+        <div
+          class="group/ligne grid [grid-template-rows:0fr] data-pleine:[grid-template-rows:1fr] motion-safe:[transition:grid-template-rows_620ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+          [attr.data-pleine]="complet() ? '' : null"
+        >
+          <div
+            class="flex flex-wrap justify-between gap-y-0 gap-x-6 min-h-0 overflow-hidden text-[1.1875rem] leading-[1.4] [translate:0_-1rem] group-data-pleine/ligne:[translate:0_0] motion-safe:[transition:translate_620ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+          >
+            <span
+              class="w-full h-16 m-[1rem_0_.75rem] [background:repeating-linear-gradient(90deg,_var(--color-ngs-text)_0_3px,_transparent_3px_5px,_var(--color-ngs-text)_5px_6px,_transparent_6px_11px,_var(--color-ngs-text)_11px_16px,_transparent_16px_18px)]"
+            ></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

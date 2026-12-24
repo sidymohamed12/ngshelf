@@ -1,0 +1,155 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.eru {
+  width: 100%;
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.eru__liste {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  list-style: none;
+  overflow: hidden;
+}
+/* Le ruban plein : une seule forme, poussée derrière les numéros. */
+.eru__liste::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--ngs-color-action, #0b0b0c);
+  translate: calc((var(--part) - 1) * (100% - 3.5rem)) 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eru__liste::before {
+    transition: translate 760ms cubic-bezier(0.65, 0, 0.2, 1);
+  }
+}
+.eru__etape {
+  position: relative;
+}
+.eru__disque {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  overflow: hidden;
+  color: var(--ngs-color-text-muted, #5f5f66);
+}
+.eru__etape[data-faite] .eru__disque {
+  color: var(--ngs-color-on-action, #ffffff);
+}
+.eru__etape[data-ici] .eru__disque {
+  color: var(--ngs-color-on-action, #ffffff);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eru__disque {
+    transition: color 300ms 240ms ease-out;
+  }
+}
+.eru__rouleau {
+  display: block;
+}
+.eru__etape[data-faite] .eru__rouleau {
+  translate: 0 -3.5rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eru__rouleau {
+    transition: translate 560ms cubic-bezier(0.3, 1.3, 0.4, 1);
+  }
+}
+.eru__numero {
+  display: grid;
+  place-items: center;
+  height: 3.5rem;
+  font-size: 1.25rem;
+  font-weight: 680;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.eru__coche {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.eru__trace {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.eru__etape[data-faite] .eru__trace {
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eru__etape[data-faite] .eru__trace {
+    transition: stroke-dashoffset 420ms 300ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+.eru__noms {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  margin-top: 1rem;
+  font-size: clamp(2.25rem, 1.2rem + 6cqi, 4.5rem);
+  font-weight: 680;
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+}
+.eru__nom {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.eru__nom[data-place='ici'] {
+  visibility: visible;
+}
+.eru__nom[data-place='avant'] {
+  translate: 0 -105%;
+}
+.eru__nom[data-place='apres'] {
+  translate: 0 105%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eru__nom {
+    transition:
+      translate 700ms cubic-bezier(0.65, 0, 0.15, 1),
+      visibility 0s 700ms;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eru__nom[data-place='ici'] {
+    transition:
+      translate 700ms cubic-bezier(0.65, 0, 0.15, 1),
+      visibility 0s;
+  }
+}
+.eru__lu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host-context(.ngs-sans-animation) .eru__liste,
+:host-context(.ngs-sans-animation) .eru__disque,
+:host-context(.ngs-sans-animation) .eru__rouleau,
+:host-context(.ngs-sans-animation) .eru__etape[data-faite] .eru__trace,
+:host-context(.ngs-sans-animation) .eru__nom {
+  transition: none;
+}

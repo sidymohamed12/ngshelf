@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-pagination-reglette [total]=\"40\" [(page)]=\"page\" />",
+  "api": [
+    {
+      "nom": "total",
+      "type": "input.required<number>()",
+      "defaut": "—",
+      "role": "Nombre de pages."
+    },
+    {
+      "nom": "page",
+      "type": "model<number>()",
+      "defaut": "1",
+      "role": "Page montrée, à partir de 1. Liaison `[(page)]`."
+    },
+    {
+      "nom": "libelle",
+      "type": "input<string>()",
+      "defaut": "'Pagination'",
+      "role": "Nom de la navigation pour les lecteurs d’écran."
+    },
+    {
+      "nom": "libellePrecedent / libelleSuivant",
+      "type": "input<string>()",
+      "defaut": "'Page précédente' / 'Page suivante'",
+      "role": "Noms des deux boutons."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

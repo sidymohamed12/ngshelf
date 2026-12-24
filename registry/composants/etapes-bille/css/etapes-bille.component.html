@@ -1,0 +1,32 @@
+<nav
+  class="ebi"
+  [attr.aria-label]="libelle()"
+  [style.--nombre]="etapes().length"
+  [style.--rang]="actuelle()"
+>
+  <div class="ebi__ligne" aria-hidden="true"><div class="ebi__faite"></div></div>
+  <div #bille class="ebi__bille" aria-hidden="true"><span class="ebi__balle"></span></div>
+  <ol class="ebi__liste">
+    @for (etape of etapes(); track $index) {
+      <li
+        class="ebi__etape"
+        [attr.aria-current]="$index === actuelle() ? 'step' : null"
+        [attr.data-faite]="$index < actuelle() ? '' : null"
+        [attr.data-ici]="$index === actuelle() ? '' : null"
+      >
+        <span #borne class="ebi__borne" aria-hidden="true">
+          <svg class="ebi__coche" viewBox="0 0 24 24">
+            <path d="m6 12.5 4.5 4.5L18.5 8" pathLength="1" />
+          </svg>
+        </span>
+        @if (navigable() && $index < actuelle()) {
+          <button type="button" class="ebi__retour" (click)="actuelle.set($index)">
+            {{ etape }}
+          </button>
+        } @else {
+          <span class="ebi__nom">{{ etape }}</span>
+        }
+      </li>
+    }
+  </ol>
+</nav>

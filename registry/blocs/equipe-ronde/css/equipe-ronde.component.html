@@ -1,0 +1,49 @@
+<section class="ero" [class.ngs-sans-animation]="!animations()" [attr.aria-labelledby]="id">
+  <div class="ero__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="ero__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="ero__titre" [id]="id">{{ titre() }}</h2>
+    }
+  </div>
+  <div
+    class="ero__place"
+    [style.--n]="membres().length"
+    [style.--tours]="tours()"
+    [style.--sens]="sens()"
+  >
+    <div class="ero__ronde" role="group" [attr.aria-labelledby]="id" (keydown)="frapper($event)">
+      @for (membre of membres(); track membre.nom) {
+        <button
+          type="button"
+          class="ero__membre"
+          [style.--i]="$index"
+          [attr.data-rang]="$index"
+          [attr.aria-pressed]="actif() === $index"
+          [attr.aria-label]="membre.nom + ', ' + membre.role"
+          [tabindex]="actif() === $index ? 0 : -1"
+          (click)="actif.set($index)"
+        >
+          <span class="ero__droit"
+            ><img class="ero__photo" [src]="membre.photo" alt="" draggable="false"
+          /></span>
+        </button>
+      }
+    </div>
+    <div class="ero__milieu" aria-live="polite">
+      @for (membre of membres(); track membre.nom) {
+        <p
+          class="ero__fiche"
+          [attr.data-etat]="etatDe($index)"
+          [attr.aria-hidden]="actif() === $index ? null : true"
+        >
+          <span class="ero__masque"
+            ><span class="ero__nom">{{ membre.nom }}</span></span
+          ><span class="ero__masque"
+            ><span class="ero__role">{{ membre.role }}</span></span
+          >
+        </p>
+      }
+    </div>
+  </div>
+</section>

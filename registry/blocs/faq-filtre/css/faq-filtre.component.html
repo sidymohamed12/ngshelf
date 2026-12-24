@@ -1,0 +1,76 @@
+<section class="ffi" [class.ngs-sans-animation]="!animations()" [attr.aria-labelledby]="id">
+  <div class="ffi__cote">
+    @if (niveauTitre() === 1) {
+      <h1 class="ffi__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="ffi__titre" [id]="id">{{ titre() }}</h2>
+    }
+    <div class="ffi__cadre">
+      <label class="ffi__libelle" [for]="id + '-c'">{{ invite() }}</label>
+      <input
+        class="ffi__champ"
+        type="search"
+        autocomplete="off"
+        [id]="id + '-c'"
+        [value]="recherche()"
+        (input)="saisir($event)"
+      />
+    </div>
+    <p class="ffi__compte" aria-hidden="true">
+      <span class="ffi__fenetre"
+        ><span class="ffi__rouleau" [style.--v]="total()">
+          <span class="ffi__nombre">0</span>
+          @for (ligne of lignes(); track $index) {
+            <span class="ffi__nombre">{{ $index + 1 }}</span>
+          }
+        </span></span
+      >{{ total() > 1 ? 'réponses' : 'réponse' }}
+    </p>
+    <p class="ffi__lu" role="status">{{ total() }} question(s) trouvée(s)</p>
+  </div>
+  <div class="ffi__liste">
+    @for (ligne of lignes(); track ligne.question) {
+      <div
+        class="ffi__ligne"
+        [style.--i]="ligne.place"
+        [attr.data-gardee]="ligne.gardee ? '' : null"
+        [attr.data-ouverte]="ouverte() === $index ? '' : null"
+        [attr.inert]="ligne.gardee ? null : ''"
+      >
+        <div class="ffi__volet">
+          <h3 class="ffi__tete">
+            <button
+              type="button"
+              class="ffi__bouton"
+              [attr.aria-expanded]="ouverte() === $index"
+              [attr.aria-controls]="id + '-r' + $index"
+              (click)="basculer($index)"
+            >
+              <span>{{ ligne.question }}</span><svg
+                class="ffi__signe"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M5 9l7 7 7-7" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            class="ffi__reponse"
+            [id]="id + '-r' + $index"
+            [attr.inert]="ouverte() === $index ? null : ''"
+          >
+            <p class="ffi__texte">{{ ligne.reponse }}</p>
+          </div>
+        </div>
+      </div>
+    }
+    <p
+      class="ffi__vide"
+      [attr.data-ici]="total() ? null : ''"
+      [attr.aria-hidden]="total() ? true : null"
+    >
+      Rien sur « {{ recherche() }} ». Essayez un mot plus court.
+    </p>
+  </div>
+</section>

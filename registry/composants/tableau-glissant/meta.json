@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "tableau-glissant",
+  "categorie": "composant",
+  "type": "tableau",
+  "titre": {
+    "fr": "Tableau à tri glissant"
+  },
+  "description": {
+    "fr": "Un tableau triable dont les lignes se doublent et glissent jusqu'à leur nouvelle place, pour suivre des yeux ce qui a bougé."
+  },
+  "tags": ["tableau", "tri", "colonnes", "classement", "données", "flip"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Au changement de tri, chaque ligne glisse de son ancienne place à la nouvelle avec un léger décalage, et la flèche de l'en-tête bascule."
+    },
+    "moments": ["changement"],
+    "technique": "FLIP en Web Animations API sur les lignes, clé stable par ligne"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

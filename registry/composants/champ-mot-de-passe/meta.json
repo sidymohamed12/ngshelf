@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "champ-mot-de-passe",
+  "categorie": "composant",
+  "type": "champ",
+  "titre": {
+    "fr": "Mot de passe à l'œil vif"
+  },
+  "description": {
+    "fr": "Un champ de mot de passe dont l'œil s'ouvre pour montrer la saisie, avec des règles qui se cochent et se raturent en écrivant."
+  },
+  "tags": ["champ", "mot", "passe", "règles", "sécurité", "formulaire"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "L'œil cligne et s'ouvre, le texte se dévoile derrière un volet, et chaque règle tenue se raye pendant que la jauge avance."
+    },
+    "moments": ["changement", "entree", "sortie"],
+    "technique": "paupières SVG en scaleY, dévoilement par clip-path en Web Animations, ratures en background-size"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

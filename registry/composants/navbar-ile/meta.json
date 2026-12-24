@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "slug": "navbar-ile",
+  "categorie": "composant",
+  "type": "barre-navigation",
+  "titre": {
+    "fr": "Barre de navigation en île"
+  },
+  "description": {
+    "fr": "Une barre pleine largeur qui se resserre en île flottante quand on descend la page, et se rouvre au survol, au clavier ou en remontant."
+  },
+  "tags": ["navbar", "navigation", "île", "sticky", "défilement", "menu"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "En descendant, la barre se détache du bord et se resserre autour de la page en cours ; un trait y mesure la lecture. Elle se rouvre dès qu'on la vise."
+    },
+    "moments": ["survol", "ouverture", "changement"],
+    "technique": "position: sticky, transitions CSS de largeur, progression en scaleX"
+  },
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-hero-decoupe\n  titre=\"Forêt\"\n  phrase=\"Quarante hectares où l’on n’entend que les arbres.\"\n  image=\"foret.jpg\"\n  action=\"Préparer sa visite\"\n  lien=\"/visite\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "phrase",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase qui apparaît une fois dans la photo."
+    },
+    {
+      "nom": "image",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Grande photo, décorative."
+    },
+    {
+      "nom": "action / lien",
+      "type": "input<string>()",
+      "defaut": "'' / '/'",
+      "role": "Bouton sous la phrase ; sans texte, il est masqué."
+    },
+    {
+      "nom": "longueur",
+      "type": "input<number>()",
+      "defaut": "3.5",
+      "role": "Longueur de la section, en hauteurs d’écran : plus elle est grande, plus la scène est lente."
+    }
+  ]
+}

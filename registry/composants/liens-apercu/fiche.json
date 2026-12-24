@@ -1,0 +1,23 @@
+{
+  "usage": "<ngs-liens-apercu\n  libelle=\"Nos chantiers\"\n  [liens]=\"[{ libelle: 'Maison du lac', href: '/lac', image: 'lac.jpg', note: 'Rénovation' }]\"\n/>",
+  "api": [
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom de la navigation, lu par les lecteurs d'écran."
+    },
+    {
+      "nom": "liens",
+      "type": "input.required<readonly LienApercu[]>()",
+      "defaut": "—",
+      "role": "`{ libelle, href, image, note? }` ; la photo est décorative."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-modale-fente titre=\"Quitter sans enregistrer ?\" [(ouverte)]=\"ouverte\">\n  <p>Votre brouillon sera perdu.</p>\n  <button pied type=\"button\" (click)=\"ouverte.set(false)\">Rester</button>\n</ngs-modale-fente>",
+  "api": [
+    {
+      "nom": "titre",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Titre de la fenêtre."
+    },
+    {
+      "nom": "ouverte",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Vrai quand la fenêtre est ouverte. Liaison `[(ouverte)]`."
+    },
+    {
+      "nom": "ng-content",
+      "type": "—",
+      "defaut": "—",
+      "role": "Contenu ; ajoutez `pied` à un élément pour le placer en bas."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

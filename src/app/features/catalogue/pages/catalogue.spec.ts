@@ -70,12 +70,18 @@ describe('page catalogue', () => {
   it('lit les filtres dans l’URL : type et option animée, avec leurs compteurs', async () => {
     await ouvrir('/catalogue?type=hero&animees=1');
     expect(slugs().sort()).toEqual([
+      'hero-decoupe',
+      'hero-diaporama',
       'hero-grille-defilante',
+      'hero-mots-images',
+      'hero-projecteur',
       'hero-restaurant',
+      'hero-rideau',
+      'hero-vitrine',
       'media-extensible',
       'mur-images',
     ]);
-    expect(statut()).toBe('4 ressources');
+    expect(statut()).toBe('10 ressources');
     const puces = [...page().querySelectorAll('.ngs-filtre-actif')].map((p) =>
       p.textContent?.trim(),
     );
@@ -100,7 +106,7 @@ describe('page catalogue', () => {
     await stabiliser();
     expect(url()).toBe('/catalogue?type=carte');
     expect(history.length).toBe(avant);
-    expect(slugs()).toEqual(['carte-sejour']);
+    expect(slugs()).toEqual(['cartes-a-jeter', 'carte-gratter', 'carte-sejour']);
     cocher('input[name="famille"][value="composant"]');
     await stabiliser();
     expect(url()).toBe('/catalogue?c=composants&type=carte');
@@ -111,7 +117,7 @@ describe('page catalogue', () => {
     cocher('input[name="famille"][value="composant"]');
     await stabiliser();
     expect(url()).toBe('/catalogue?c=composants&type=calendrier');
-    expect(slugs()).toEqual(['calendrier']);
+    expect(slugs()).toEqual(['calendrier-creneaux', 'calendrier']);
   });
 
   it('compte chaque facette avec les autres filtres, et grise une valeur sans résultat', async () => {
@@ -120,9 +126,9 @@ describe('page catalogue', () => {
       page()
         .querySelector<HTMLElement>(`input[name="famille"][value="${valeur}"]`)
         ?.closest('label');
-    expect(option('bloc')?.querySelector('.ngs-option__compte')?.textContent).toBe('4');
+    expect(option('bloc')?.querySelector('.ngs-option__compte')?.textContent).toBe('10');
     expect(option('composant')?.classList).toContain('is-vide');
-    expect(option('')?.querySelector('.ngs-option__compte')?.textContent).toBe('4');
+    expect(option('')?.querySelector('.ngs-option__compte')?.textContent).toBe('10');
   });
 
   it('filtre par la recherche après une courte pause de frappe, et la met dans l’URL', async () => {
@@ -134,36 +140,36 @@ describe('page catalogue', () => {
     await new Promise((resolve) => setTimeout(resolve, 300));
     await stabiliser();
     expect(url()).toBe('/catalogue?q=calend');
-    expect(slugs()).toEqual(['calendrier']);
+    expect(slugs()).toEqual(['calendrier-creneaux', 'calendrier']);
   });
 
   it('trie de A à Z', async () => {
     await ouvrir('/catalogue?c=composants&tri=az');
     expect(slugs()).toEqual([
+      'accordeon-ressort',
+      'accordeon-inonde',
+      'alerte-depliee',
+      'alerte-pastille',
+      'avatar-nouvelles',
+      'avatars-ressort',
+      'badge-statut',
+      'chargement-bulle',
+      'navbar-restaurant',
+      'navbar-ile',
       'bouton-maintenir',
+      'bouton-envoi',
+      'bouton-rideau',
       'calendrier',
+      'carte-gratter',
       'carte-sejour',
+      'cartes-a-jeter',
+      'cases-cascade',
+      'champ-etiquettes',
       'champ-email',
+      'chargement-escalier',
+      'chargement-colonnes',
+      'selection-cadre',
       'code-verification',
-      'curseur-corde',
-      'curseur',
-      'interrupteur',
-      'navbar-mega-menu',
-      'navbar-recherche',
-      'navbar-classique',
-      'navbar-laterale',
-      'navbar-masquee',
-      'navbar-plein-ecran',
-      'navbar-pilule',
-      'nav-mobile-action',
-      'nav-mobile-creation',
-      'nav-mobile-encoche',
-      'nav-mobile-outils',
-      'nav-mobile-ligne',
-      'nav-mobile-etiree',
-      'nav-mobile-point',
-      'nav-mobile-capsule',
-      'nav-mobile-repliable',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });
@@ -218,9 +224,9 @@ describe('page catalogue', () => {
     await ouvrir('/catalogue?c=blocs');
     expect(meta('robots')).toBe('noindex, follow');
     expect(canonique()).toBe('/blocs');
-    await harness.navigateByUrl('/catalogue?c=blocs&type=navbar');
+    await harness.navigateByUrl('/catalogue?c=blocs&type=galerie');
     await stabiliser();
-    expect(canonique()).toBe('/blocs/navbar');
+    expect(canonique()).toBe('/blocs/galerie');
     await harness.navigateByUrl('/catalogue?type=hero,bouton');
     await stabiliser();
     expect(canonique()).toBe('/catalogue');

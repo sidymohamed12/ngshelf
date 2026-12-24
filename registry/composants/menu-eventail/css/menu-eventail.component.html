@@ -1,0 +1,44 @@
+<div
+  class="mev"
+  [attr.data-ouvert]="ouvert() ? '' : null"
+  [class.ngs-sans-animation]="!animations()"
+  (keydown)="clavier($event)"
+>
+  <div class="mev__menu" role="menu" [id]="id" [attr.aria-label]="libelle()">
+    @for (action of places(); track $index) {
+      <button
+        #element
+        type="button"
+        role="menuitem"
+        class="mev__action"
+        tabindex="-1"
+        [style.--x.px]="action.x"
+        [style.--y.px]="action.y"
+        [style.--angle.deg]="action.angle"
+        [style.--retard.ms]="action.retard"
+        [style.--retour.ms]="action.retour"
+        (click)="choisir($index)"
+      >
+        <span class="mev__nom">{{ action.libelle }}</span>
+        <span class="mev__rond"
+          ><svg class="mev__icone" viewBox="0 0 24 24" aria-hidden="true">
+            <path [attr.d]="action.trace" /></svg
+        ></span>
+      </button>
+    }
+  </div>
+  <button
+    #bouton
+    type="button"
+    class="mev__bouton"
+    aria-haspopup="menu"
+    [attr.aria-label]="libelle()"
+    [attr.aria-expanded]="ouvert()"
+    [attr.aria-controls]="id"
+    (click)="basculer($event)"
+  >
+    <svg class="mev__plus" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  </button>
+</div>

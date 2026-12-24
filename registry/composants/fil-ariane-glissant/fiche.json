@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-fil-ariane-glissant [chemin]=\"[{ libelle: 'Atelier', lien: '/' }, { libelle: 'Bois', lien: '/bois' }]\" />",
+  "api": [
+    {
+      "nom": "chemin",
+      "type": "input.required<readonly Maillon[]>()",
+      "defaut": "—",
+      "role": "`{ libelle, lien }`, du plus général à la page en cours."
+    },
+    {
+      "nom": "libelle",
+      "type": "input<string>()",
+      "defaut": "'Fil d’Ariane'",
+      "role": "Nom de la navigation, lu par les lecteurs d'écran."
+    },
+    {
+      "nom": "suivre",
+      "type": "output<Maillon>()",
+      "defaut": "—",
+      "role": "Clic sur un maillon ; appelez `preventDefault` vous-même si votre routeur s'en charge."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

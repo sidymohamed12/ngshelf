@@ -1,0 +1,35 @@
+<div class="mde">
+  <button
+    #bouton
+    type="button"
+    class="mde__bouton"
+    aria-haspopup="dialog"
+    [attr.data-ouverte]="ouverte() ? '' : null"
+    (click)="ouverte.set(true)"
+  >
+    {{ libelle() }}
+  </button>
+  <dialog
+    #fenetre
+    class="mde__fenetre"
+    [attr.aria-labelledby]="id"
+    (cancel)="annuler($event)"
+    (click)="cliquer($event)"
+  >
+    <div #fond class="mde__fond"></div>
+    <div #contenu class="mde__contenu">
+      <h2 class="mde__titre" [id]="id">{{ titre() }}</h2>
+      <div class="mde__corps"><ng-content /></div>
+      <button
+        type="button"
+        class="mde__fermer"
+        [attr.aria-label]="libelleFermer()"
+        (click)="ouverte.set(false)"
+      >
+        <svg class="mde__croix" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+  </dialog>
+</div>

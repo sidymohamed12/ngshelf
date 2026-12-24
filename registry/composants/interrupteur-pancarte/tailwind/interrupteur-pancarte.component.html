@@ -1,0 +1,40 @@
+<button
+  #racine
+  type="button"
+  class="relative inline-grid justify-items-center p-[.5rem_1rem_1.5rem] border-0 rounded-ngs bg-transparent text-ngs-text font-[inherit] cursor-pointer [perspective:50rem] [touch-action:manipulation] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-2"
+  role="switch"
+  [attr.aria-checked]="actif()"
+  [attr.aria-label]="libelle()"
+  [style.--repos]="actif() ? '0deg' : '180deg'"
+  (click)="actif.set(!actif())"
+>
+  <span
+    class="absolute top-1.5 left-[calc(50%_-_.375rem)] z-1 w-3 h-3 rounded-full bg-ngs-text"
+    aria-hidden="true"
+  ></span>
+  <span
+    class="grid justify-items-center [transform-origin:50%_.25rem] [transform-style:preserve-3d] [rotate:var(--fil,_0deg)]"
+    aria-hidden="true"
+  >
+    <svg
+      class="w-[clamp(11rem,_60cqi,_17rem)] h-16 mb-[-2px] fill-none stroke-current [stroke-width:2]"
+      viewBox="0 0 200 60"
+      preserveAspectRatio="none"
+    >
+      <path d="M100 3 24 60M100 3l76 57" />
+    </svg>
+    <span
+      class="relative grid w-[clamp(13rem,_72cqi,_20rem)] [transform-style:preserve-3d] [transform:rotateY(var(--tour,_var(--repos)))]"
+    >
+      <span
+        class="[grid-area:1/1] grid place-items-center min-h-[clamp(5.5rem,_28cqi,_8rem)] py-0 px-4 rounded-ngs bg-ngs-action text-ngs-on-action text-[clamp(2.5rem,_13cqi,_4rem)] font-bold leading-none tracking-[-.05em] [backface-visibility:hidden] data-dos:[border:3px_solid_var(--color-ngs-text)] data-dos:bg-ngs-surface data-dos:text-ngs-text data-dos:[transform:rotateY(180deg)]"
+        >{{ texteActif() }}</span
+      >
+      <span
+        class="[grid-area:1/1] grid place-items-center min-h-[clamp(5.5rem,_28cqi,_8rem)] py-0 px-4 rounded-ngs bg-ngs-action text-ngs-on-action text-[clamp(2.5rem,_13cqi,_4rem)] font-bold leading-none tracking-[-.05em] [backface-visibility:hidden] data-dos:[border:3px_solid_var(--color-ngs-text)] data-dos:bg-ngs-surface data-dos:text-ngs-text data-dos:[transform:rotateY(180deg)]"
+        data-dos
+        >{{ texteInactif() }}</span
+      >
+    </span>
+  </span>
+</button>

@@ -1,0 +1,54 @@
+<div
+  class="group/racine [--fond:var(--color-ngs-surface-alt)] [--teinte:var(--color-ngs-action)] [--sur:var(--color-ngs-on-action)] grid [grid-template-rows:0fr] w-full text-ngs-text data-[genre=danger]:[--fond:color-mix(in_srgb,_var(--color-ngs-danger)_12%,_var(--color-ngs-surface))] data-[genre=danger]:[--teinte:var(--color-ngs-danger)] data-[genre=danger]:[--sur:var(--color-ngs-surface)] data-[etat=ici]:[grid-template-rows:1fr] data-[etat=ici]:motion-safe:[transition:grid-template-rows_320ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none! data-[etat=sorti]:motion-safe:[transition:grid-template-rows_360ms_460ms_cubic-bezier(.65,_0,_.35,_1)]"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-etat]="etat()"
+  [attr.data-genre]="genre()"
+  [attr.inert]="visible() ? null : ''"
+>
+  <div class="min-h-0 overflow-hidden">
+    <div
+      class="flex items-start gap-3.5 p-3 rounded-[1.75rem] [background:var(--fond)] [clip-path:inset(.75rem_calc(100%_-_3.25rem)_calc(100%_-_3.25rem)_.75rem_round_1.25rem)] opacity-0 group-data-[etat=ici]/racine:[clip-path:inset(0rem_0%_0%_0rem_round_1.75rem)] group-data-[etat=ici]/racine:opacity-100 group-data-[etat=ici]/racine:motion-safe:[transition:clip-path_720ms_260ms_cubic-bezier(.22,_1,_.36,_1),_opacity_1ms] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/racine:motion-safe:[transition:clip-path_420ms_cubic-bezier(.65,_0,_.35,_1),_opacity_120ms_520ms]"
+    >
+      <span
+        class="grid place-items-center flex-none w-10 h-10 rounded-full [background:var(--teinte)] [color:var(--sur)] [scale:0] group-data-[etat=ici]/racine:[scale:1] group-data-[etat=ici]/racine:motion-safe:[transition:scale_460ms_cubic-bezier(.2,_1.7,_.4,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/racine:motion-safe:[transition:scale_240ms_400ms_cubic-bezier(.6,_-.4,_.8,_.4)]"
+        aria-hidden="true"
+      >
+        <svg class="w-6 h-6" viewBox="0 0 24 24">
+          <path
+            class="fill-none stroke-current [stroke-width:2.25] [stroke-linecap:round] [stroke-linejoin:round] [stroke-dasharray:1] [stroke-dashoffset:1] group-data-[etat=ici]/racine:[stroke-dashoffset:0] group-data-[etat=ici]/racine:motion-safe:[transition:stroke-dashoffset_520ms_320ms_cubic-bezier(.65,_0,_.35,_1)] in-[.ngs-sans-animation]:transition-none!"
+            pathLength="1"
+            [attr.d]="traces[genre()]"
+          />
+        </svg>
+      </span>
+      <div
+        class="flex-1 min-w-0 py-2 px-0 opacity-0 [translate:0_1.25rem] group-data-[etat=ici]/racine:opacity-100 group-data-[etat=ici]/racine:[translate:0_0] group-data-[etat=ici]/racine:motion-safe:[transition:opacity_320ms_480ms_ease-out,_translate_620ms_440ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/racine:motion-safe:[transition:opacity_160ms_ease-in,_translate_260ms_ease-in]"
+        [attr.role]="genre() === 'danger' ? 'alert' : 'status'"
+      >
+        @if (visible()) {
+          <p class="m-0 text-[1.125rem] font-[620] leading-[1.35] tracking-[-.01em]">
+            {{ titre() }}
+          </p>
+          @if (texte()) {
+            <p class="m-[.125rem_0_0] text-[1.0625rem] leading-[1.5]">{{ texte() }}</p>
+          }
+        }
+      </div>
+      @if (fermable()) {
+        <button
+          type="button"
+          class="grid place-items-center flex-none w-11 h-11 m-[-.125rem_-.125rem_-.125rem_0] p-0 border-0 rounded-full bg-transparent [color:inherit] cursor-pointer hover:[background:color-mix(in_srgb,_var(--color-ngs-text)_8%,_transparent)] focus-visible:[outline:2px_solid_var(--teinte)] focus-visible:[outline-offset:-3px]"
+          aria-label="Fermer l’alerte"
+          (click)="visible.set(false)"
+        >
+          <svg class="w-6 h-6" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              class="fill-none stroke-current [stroke-width:2] [stroke-linecap:round]"
+              d="M7 7l10 10M17 7 7 17"
+            />
+          </svg>
+        </button>
+      }
+    </div>
+  </div>
+</div>

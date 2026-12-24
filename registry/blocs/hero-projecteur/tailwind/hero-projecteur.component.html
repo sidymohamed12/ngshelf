@@ -1,0 +1,70 @@
+<section
+  #racine
+  class="group/racine relative isolate flex items-end w-full min-h-[min(100svh,_60rem)] overflow-clip [background:#0b0b0c] [color:#fff] touch-pan-y"
+  [attr.aria-labelledby]="id"
+  [attr.data-faisceau]="faisceau() ? '' : null"
+  (pointermove)="viser($event)"
+  (pointerdown)="viser($event)"
+>
+  <img
+    class="absolute inset-0 -z-2 w-full h-full object-cover [filter:grayscale(1)_brightness(.24)_contrast(1.15)]"
+    [src]="image()"
+    alt=""
+  />
+  <img
+    class="absolute inset-0 -z-1 w-full h-full object-cover [filter:brightness(.72)] group-data-faisceau/racine:[mask-image:radial-gradient(circle_var(--r,_0)_at_var(--x,_72%)_var(--y,_42%),_#000_55%,_rgb(0_0_0_/_.55)_78%,_transparent)]"
+    [src]="image()"
+    alt=""
+  />
+  <div
+    class="w-full max-w-384 mx-auto p-[clamp(5rem,_9cqi,_9rem)_max(1.25rem,_5cqi)_clamp(2.5rem,_5cqi,_5rem)]"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="max-w-[11ch] m-0 text-[clamp(3rem,_1.2rem_+_8cqi,_10rem)] font-bold leading-[.94] tracking-[-.045em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="max-w-[11ch] m-0 text-[clamp(3rem,_1.2rem_+_8cqi,_10rem)] font-bold leading-[.94] tracking-[-.045em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="max-w-[42ch] m-[1.5rem_0_0] text-[clamp(1.1rem,_1rem_+_.5cqi,_1.5rem)] leading-[1.5] text-pretty"
+      >
+        {{ texte() }}
+      </p>
+    }
+    <div class="flex flex-wrap gap-3 mt-[clamp(1.75rem,_3cqi,_2.75rem)]">
+      @if (action(); as action) {
+        <a
+          class="grid content-center min-h-13 py-0 px-6 rounded-ngs [background:#fff] [color:#0b0b0c] text-[1.0625rem] font-semibold leading-[1.2] no-underline hover:[background:#e8e8ea] focus-visible:[outline:3px_solid_#fff] focus-visible:outline-offset-3"
+          [href]="action.href"
+          >{{ action.libelle }}</a
+        >
+      }
+      @if (faisceau()) {
+        <button
+          type="button"
+          class="flex items-center gap-2.5 min-h-13 py-0 px-5 [border:1.5px_solid_#fff] rounded-ngs [background:rgb(11_11_12_/_.55)] [color:#fff] font-[inherit] text-[1.0625rem] font-semibold leading-[1.2] cursor-pointer hover:[background:#0b0b0c] focus-visible:[outline:3px_solid_#fff] focus-visible:outline-offset-3"
+          (click)="allume.set(!allume())"
+        >
+          <svg
+            class="w-5.5 h-5.5 fill-none stroke-current [stroke-width:2.2] [stroke-linecap:round] [stroke-linejoin:round]"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M12 3v10M6.5 6.8a8 8 0 1 0 11 0" />
+          </svg>
+          {{ allume() ? libelleEteindre() : libelleAllumer() }}
+        </button>
+      }
+    </div>
+  </div>
+</section>

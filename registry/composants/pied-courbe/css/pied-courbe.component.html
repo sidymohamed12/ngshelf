@@ -1,0 +1,23 @@
+<footer class="pcb" [class.ngs-sans-animation]="!animations()">
+  <svg class="pcb__fond" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">
+    <path #trace d="M0 0 H100 V400 H0 Z" />
+  </svg>
+  <div class="pcb__contenu">
+    @if (phrase()) {
+      <p class="pcb__phrase">{{ phrase() }}</p>
+    }
+    <nav aria-label="Pied de page">
+      <ul class="pcb__liens" role="list">
+        @for (lien of liens(); track $index) {
+          <li>
+            <a class="pcb__lien" [href]="lien.href">{{ lien.libelle }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+    <p class="pcb__marque" [style.--c]="marque().length">{{ marque() }}</p>
+    @if (mentions()) {
+      <p class="pcb__mentions">{{ mentions() }}</p>
+    }
+  </div>
+</footer>

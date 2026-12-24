@@ -1,0 +1,126 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.cqu {
+  display: inline-grid;
+  gap: 0.75rem;
+  justify-items: center;
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.cqu__libelle {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.cqu__cadre {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.375rem;
+  border-radius: 999px;
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+}
+.cqu__bouton {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.cqu__bouton[aria-disabled='true'] {
+  color: var(--ngs-color-text-muted, #5f5f66);
+  background: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cqu__bouton {
+    transition:
+      scale 180ms cubic-bezier(0.2, 1.6, 0.4, 1),
+      background-color 180ms ease-out;
+  }
+}
+.cqu__bouton:active {
+  scale: 0.88;
+}
+.cqu__signe {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+}
+.cqu__valeur {
+  display: grid;
+  place-items: center;
+  min-width: 6.5rem;
+  border-radius: var(--ngs-radius, 10px);
+  font-size: 3rem;
+  font-weight: 680;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.cqu__valeur:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 2px;
+}
+.cqu__cadran {
+  display: flex;
+  justify-content: center;
+}
+.cqu__case {
+  display: inline-grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+}
+.cqu__case[data-utile] {
+  grid-template-columns: 1fr;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cqu__case {
+    transition:
+      grid-template-columns 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 260ms ease-out;
+  }
+}
+.cqu__fenetre {
+  min-width: 0;
+  height: 1.1em;
+  overflow: hidden;
+}
+.cqu__rouleau {
+  display: block;
+  translate: 0 calc(var(--v) * -1.1em);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cqu__rouleau {
+    transition: translate 620ms cubic-bezier(0.2, 1.15, 0.3, 1);
+  }
+}
+.cqu__chiffre {
+  display: block;
+  height: 1.1em;
+  line-height: 1.1;
+}
+:host-context(.ngs-sans-animation) .cqu__bouton,
+:host-context(.ngs-sans-animation) .cqu__case,
+:host-context(.ngs-sans-animation) .cqu__rouleau {
+  transition: none;
+}

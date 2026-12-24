@@ -1,0 +1,43 @@
+<section
+  class="aru"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+  [style.--n]="rubans()"
+>
+  <div class="aru__scene">
+    <p class="aru__question">{{ question() }}</p>
+    @if (fin()) {
+      <p class="aru__fin">{{ fin() }}</p>
+    }
+    <div class="aru__nappe" aria-hidden="true">
+      @for (i of rangs(); track i) {
+        <span class="aru__ruban" [style.--i]="i" [style.--sens]="i % 2 ? 1 : -1"></span>
+      }
+    </div>
+    <div class="aru__appel">
+      <div class="aru__masque">
+        <div class="aru__monte" style="--r: 0">
+          @if (niveauTitre() === 1) {
+            <h1 class="aru__titre" [id]="id">{{ titre() }}</h1>
+          } @else {
+            <h2 class="aru__titre" [id]="id">{{ titre() }}</h2>
+          }
+        </div>
+      </div>
+      @if (texte()) {
+        <div class="aru__masque">
+          <p class="aru__texte aru__monte" style="--r: 1">{{ texte() }}</p>
+        </div>
+      }
+      <div class="aru__masque" data-action>
+        <div class="aru__monte" style="--r: 2">
+          <a class="aru__action" [href]="action().href" (focus)="centrer()">{{
+            action().libelle
+          }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

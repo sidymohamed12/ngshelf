@@ -1,0 +1,62 @@
+<section
+  class="nfe"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+  [attr.data-ouverte]="ouverte() ? '' : null"
+  [attr.data-inscrit]="inscrit() ? '' : null"
+  (keydown.escape)="fermer()"
+>
+  @if (niveauTitre() === 1) {
+    <h1 class="nfe__lu" [id]="id">{{ titre() }}</h1>
+  } @else {
+    <h2 class="nfe__lu" [id]="id">{{ titre() }}</h2>
+  }
+  <form
+    class="nfe__fond"
+    novalidate
+    [id]="id + '-formulaire'"
+    [attr.inert]="ouverte() ? null : ''"
+    (submit)="envoyer($event)"
+  >
+    <div class="nfe__formulaire">
+      @if (texte()) {
+        <p class="nfe__texte">{{ texte() }}</p>
+      }
+      <label class="nfe__libelle" [for]="id + '-champ'">Votre adresse e-mail</label>
+      <div class="nfe__rangee">
+        <input
+          #champ
+          class="nfe__champ"
+          type="email"
+          autocomplete="email"
+          [id]="id + '-champ'"
+          [attr.aria-invalid]="erreur() ? true : null"
+          [attr.aria-describedby]="erreur() ? id + '-erreur' : null"
+        />
+        <button type="submit" class="nfe__envoyer">{{ libelleEnvoyer() }}</button>
+      </div>
+      <p class="nfe__erreur" role="alert" [id]="id + '-erreur'">{{ erreur() }}</p>
+      <button type="button" class="nfe__fermer" (click)="fermer()">Refermer</button>
+    </div>
+  </form>
+  @for (moitie of ['haut', 'bas']; track moitie) {
+    <div class="nfe__moitie" aria-hidden="true" [attr.data-moitie]="moitie">
+      <span class="nfe__geant" data-titre>{{ titre() }}</span>
+      <span class="nfe__geant" data-merci>{{ merci() }}</span>
+    </div>
+  }
+  <div class="nfe__devant">
+    <button
+      #bouton
+      type="button"
+      class="nfe__ouvrir"
+      [attr.aria-expanded]="ouverte()"
+      [attr.aria-controls]="id + '-formulaire'"
+      [attr.inert]="ouverte() || inscrit() ? '' : null"
+      (click)="ouvrir()"
+    >
+      {{ libelleOuvrir() }}
+    </button>
+    <p #annonce class="nfe__lu" role="status" tabindex="-1">{{ inscrit() ? merci() : '' }}</p>
+  </div>
+</section>

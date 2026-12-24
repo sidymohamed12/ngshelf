@@ -1,0 +1,73 @@
+<section
+  class="group/racine w-full h-[calc(var(--longueur,_3)_*_100svh)] bg-ngs-surface data-fige:h-auto"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+>
+  <div
+    class="sticky top-0 w-full h-[100svh] overflow-hidden group-data-fige/racine:grid group-data-fige/racine:relative group-data-fige/racine:h-auto"
+  >
+    @if (suite()) {
+      <p
+        class="absolute inset-0 grid place-content-center m-0 p-[max(1.25rem,_6cqi)] text-[clamp(2rem,_1rem_+_4.4cqi,_5.5rem)] font-[640] leading-[1.05] tracking-[-.035em] text-center text-balance [scale:calc(.86_+_var(--p,_0)_*_.14)] group-data-fige/racine:relative group-data-fige/racine:[grid-area:2_/_1] group-data-fige/racine:p-[clamp(4rem,_10cqi,_9rem)_max(1.25rem,_6cqi)] group-data-fige/racine:[scale:1]"
+      >
+        {{ suite() }}
+      </p>
+    }
+    <div
+      class="absolute inset-0 group-data-fige/racine:relative group-data-fige/racine:[grid-area:1/1] group-data-fige/racine:h-[100svh]"
+      [attr.role]="description() ? 'img' : null"
+      [attr.aria-label]="description() || null"
+      [attr.aria-hidden]="description() ? null : true"
+      [style.--n]="lames()"
+    >
+      @for (i of rangs(); track i) {
+        <div
+          #lame
+          class="[--s:clamp(0,_var(--p,_0)_*_1.75_-_var(--i)_/_var(--n)_*_.7,_1)] absolute inset-0 [clip-path:inset(0_calc(100%_-_(var(--i)_+_1)_*_100%_/_var(--n)_-_.6px)_0_calc(var(--i)_*_100%_/_var(--n)))] [translate:0_calc(var(--sens)_*_var(--s)_*_var(--s)_*_101%)] [will-change:translate] after:content-[''] after:absolute after:inset-0 after:[background:linear-gradient(to_top,_rgb(0_0_0_/_.72),_rgb(0_0_0_/_.12)_65%)]"
+          [style.--i]="i"
+          [style.--sens]="i % 2 ? 1 : -1"
+        >
+          <img class="block w-full h-full object-cover" [src]="image()" alt="" />
+        </div>
+      }
+    </div>
+    <div
+      class="absolute inset-[auto_0_0_0] p-[max(1.25rem,_4cqi)] [color:#ffffff] group-data-fige/racine:relative group-data-fige/racine:[grid-area:1/1] group-data-fige/racine:self-end"
+    >
+      <h1
+        class="m-0 text-[clamp(3rem,_11.5cqi,_13rem)] font-bold leading-[.95] tracking-[-.05em]"
+        [id]="id"
+      >
+        @for (ligne of lignes(); track $index) {
+          <span class="block overflow-hidden m-0 pb-[.12em] data-action:mt-4 data-action:p-1"
+            ><span
+              #texte
+              class="[--s:clamp(0,_var(--p,_0)_*_3.4_-_var(--i)_*_.16,_1)] block [translate:0_calc(var(--s)_*_-125%)]"
+              [style.--i]="$index"
+              >{{ ligne }}</span
+            ></span
+          >
+        }
+      </h1>
+      @if (action(); as action) {
+        <p
+          class="block overflow-hidden m-0 pb-[.12em] data-action:mt-4 data-action:p-1"
+          data-action
+        >
+          <span
+            #texte
+            class="[--s:clamp(0,_var(--p,_0)_*_3.4_-_var(--i)_*_.16,_1)] block [translate:0_calc(var(--s)_*_-125%)]"
+            [style.--i]="lignes().length"
+            ><a
+              class="inline-flex items-center min-h-13 py-0 px-7 rounded-ngs [background:#ffffff] [color:#0b0b0c] text-[1.0625rem] font-semibold no-underline hover:[background:#e4e4e7] motion-safe:[transition:background-color_150ms_ease-out,_scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.97] focus-visible:[outline:3px_solid_#ffffff] focus-visible:[outline-offset:-6px]"
+              [href]="action.href"
+              >{{ action.libelle }}</a
+            ></span
+          >
+        </p>
+      }
+    </div>
+  </div>
+</section>

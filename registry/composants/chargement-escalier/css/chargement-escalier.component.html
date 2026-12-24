@@ -1,0 +1,30 @@
+<div class="ces" [class.ngs-sans-animation]="!animations()" [attr.data-fini]="fini() ? '' : null">
+  <div class="ces__scene" aria-hidden="true">
+    <div #escalier class="ces__escalier">
+      @for (marche of marches; track marche) {
+        <span class="ces__marche" [style.--i]="marche"></span>
+      }
+    </div>
+    <span class="ces__place">
+      <span #bille class="ces__bille"
+        ><svg class="ces__icone" viewBox="0 0 24 24">
+          <path class="ces__trace" pathLength="1" d="M5 12.5 10 17.5 19 7" /></svg
+      ></span>
+    </span>
+  </div>
+  <div class="ces__textes" role="status">
+    <span
+      class="ces__texte"
+      [attr.data-ici]="fini() ? null : ''"
+      [attr.aria-hidden]="fini() ? true : null"
+      >{{ libelle() }}</span
+    >
+    <span
+      class="ces__texte"
+      data-fin
+      [attr.data-ici]="fini() ? '' : null"
+      [attr.aria-hidden]="fini() ? null : true"
+      >{{ libelleFini() }}</span
+    >
+  </div>
+</div>

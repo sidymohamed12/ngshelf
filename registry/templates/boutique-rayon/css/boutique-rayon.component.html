@@ -1,0 +1,74 @@
+<div class="bra" [class.ngs-sans-animation]="!animations()">
+  <header class="bra__entete">
+    <p class="bra__marque">{{ marque() }}</p>
+    <p #sac class="bra__sac">
+      <svg class="bra__icone" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 8h14l-1 12H6L5 8Zm4 0V7a3 3 0 0 1 6 0v1" />
+      </svg>
+      <span class="bra__lu">Articles dans le panier : </span
+      ><span role="status">{{ nombre() }}</span>
+    </p>
+  </header>
+  <main class="bra__page">
+    <div class="bra__tete">
+      <h1 class="bra__titre">{{ titre() }}</h1>
+      <div class="bra__filtres" role="group" aria-label="Rayons">
+        @for (un of rayons(); track un) {
+          <button
+            type="button"
+            class="bra__filtre"
+            [attr.aria-pressed]="rayon() === un"
+            (click)="filtrer(un)"
+          >
+            {{ un }}
+          </button>
+        }
+      </div>
+    </div>
+    <ul class="bra__etal" role="list">
+      @for (produit of visibles(); track produit.id) {
+        <li
+          class="bra__produit"
+          [attr.data-produit]="produit.id"
+          [attr.data-part]="part(produit) ? '' : null"
+        >
+          <div class="bra__cadre">
+            <img class="bra__photo" [src]="produit.image" [alt]="produit.nom" loading="lazy" />
+          </div>
+          <div class="bra__ligne">
+            <div>
+              <h2 class="bra__nom">{{ produit.nom }}</h2>
+              <p class="bra__detail">{{ produit.detail }}</p>
+            </div>
+            <p class="bra__prix">{{ prix(produit.prix) }}</p>
+          </div>
+          <div class="bra__actions">
+            <button type="button" class="bra__ajouter" (click)="ajouter(produit, $event)">
+              Ajouter<span class="bra__lu"> {{ produit.nom }}</span>
+            </button>
+            <button
+              type="button"
+              class="bra__retirer"
+              [attr.data-utile]="panier()[produit.id] ? '' : null"
+              [attr.inert]="panier()[produit.id] ? null : ''"
+              [attr.aria-label]="'Retirer un ' + produit.nom"
+              (click)="retirer(produit)"
+            >
+              <span aria-hidden="true">−</span> {{ panier()[produit.id] ?? 0 }}
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  </main>
+  <div
+    class="bra__barre"
+    [attr.data-pleine]="nombre() ? '' : null"
+    [attr.inert]="nombre() ? null : ''"
+  >
+    <p class="bra__total">{{ prix(total()) }}</p>
+    <button type="button" class="bra__commander" (click)="commander.emit(panier())">
+      Commander
+    </button>
+  </div>
+</div>

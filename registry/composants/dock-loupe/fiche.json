@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-dock-loupe\n  libelle=\"Espace de travail\"\n  [elements]=\"[{ libelle: 'Accueil', trace: 'M3 10.5 12 3l9 7.5V21H3z', route: '/' }]\"\n  [(actif)]=\"actif\"\n/>",
+  "api": [
+    {
+      "nom": "elements",
+      "type": "input.required<readonly ElementDock[]>()",
+      "defaut": "—",
+      "role": "Tuiles : `{ libelle, trace, couleur?, route? }`. `trace` est un tracé SVG 24 × 24 ; avec `route`, la tuile est un lien."
+    },
+    {
+      "nom": "actif",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Index de la tuile active, à liaison bidirectionnelle `[(actif)]`."
+    },
+    {
+      "nom": "libelle",
+      "type": "input<string>()",
+      "defaut": "'Navigation principale'",
+      "role": "Nom de la navigation pour les lecteurs d’écran."
+    },
+    {
+      "nom": "grossissement",
+      "type": "input<number>()",
+      "defaut": "180",
+      "role": "Taille de la tuile visée, en pourcentage ; réduite si la place manque."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

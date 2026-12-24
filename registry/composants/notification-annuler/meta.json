@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "slug": "notification-annuler",
+  "categorie": "composant",
+  "type": "notification",
+  "titre": {
+    "fr": "Notification à annuler"
+  },
+  "description": {
+    "fr": "Un message qui laisse le temps de changer d'avis : son fond se vide comme un sablier, et « Annuler » le retourne sur une confirmation."
+  },
+  "tags": ["notification", "toast", "annuler", "délai", "message", "sablier"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le message monte du bas, son fond se vide de droite à gauche ; annulé, il bascule sur sa confirmation puis repart."
+    },
+    "moments": ["entree", "sortie", "changement"],
+    "technique": "délai suspendu au survol et au focus, remplissage en Web Animations, bascule rotateX en transition CSS"
+  },
+  "parametres": [
+    {
+      "nom": "duree",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Délai pour annuler"
+      },
+      "min": 2,
+      "max": 12,
+      "pas": 1,
+      "unite": "s",
+      "defaut": 6
+    }
+  ],
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

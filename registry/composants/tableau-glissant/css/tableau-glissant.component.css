@@ -1,0 +1,127 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.tgl {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--ngs-radius, 10px);
+}
+.tgl:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 4px;
+}
+.tgl__tableau {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.375rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.tgl__legende {
+  padding-bottom: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-align: left;
+  white-space: nowrap;
+}
+.tgl__entete {
+  padding: 0;
+  text-align: left;
+}
+.tgl__bouton {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: var(--ngs-radius, 10px);
+  background: none;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tgl__bouton[data-nombre] {
+  flex-direction: row-reverse;
+}
+.tgl__bouton[data-sens] {
+  color: var(--ngs-color-text, #0b0b0c);
+  font-weight: 650;
+}
+@media (hover: hover) {
+  .tgl__bouton:hover {
+    color: var(--ngs-color-text, #0b0b0c);
+  }
+}
+.tgl__bouton:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: -2px;
+}
+.tgl__fleche {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+@media (hover: hover) {
+  .tgl__bouton:hover .tgl__fleche {
+    opacity: 0.5;
+  }
+}
+.tgl__bouton[data-sens] .tgl__fleche {
+  opacity: 1;
+}
+.tgl__bouton[data-sens='ascending'] .tgl__fleche {
+  rotate: -180deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tgl__fleche {
+    transition:
+      rotate 360ms cubic-bezier(0.2, 1.6, 0.4, 1),
+      opacity 160ms;
+  }
+}
+.tgl__rang {
+  position: relative;
+}
+.tgl__cellule {
+  height: 3.25rem;
+  padding: 0 1rem;
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  white-space: nowrap;
+}
+.tgl__cellule:first-child {
+  border-radius: var(--ngs-radius, 10px) 0 0 var(--ngs-radius, 10px);
+  font-weight: 600;
+}
+.tgl__cellule:last-child {
+  border-radius: 0 var(--ngs-radius, 10px) var(--ngs-radius, 10px) 0;
+}
+.tgl__cellule[data-nombre] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+:host-context(.ngs-sans-animation) .tgl__fleche {
+  transition: none;
+}

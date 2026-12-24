@@ -1,0 +1,20 @@
+<section
+  class="acp"
+  [attr.aria-labelledby]="id"
+  (pointermove)="viser($event)"
+  (pointerleave)="quitter()"
+  (pointerdown)="frapper($event)"
+>
+  <canvas #toile class="acp__toile" aria-hidden="true" (transitionend)="repeindre()"></canvas>
+  <div class="acp__contenu">
+    @if (niveauTitre() === 1) {
+      <h1 class="acp__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="acp__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="acp__texte">{{ texte() }}</p>
+    }
+    <a class="acp__action" [href]="action().href">{{ action().libelle }}</a>
+  </div>
+</section>

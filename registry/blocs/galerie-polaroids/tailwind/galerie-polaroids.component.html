@@ -1,0 +1,75 @@
+<section
+  class="w-full overflow-clip bg-ngs-surface-alt p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)]"
+  [attr.aria-labelledby]="id"
+>
+  <div
+    class="flex flex-wrap items-end justify-between gap-y-6 gap-x-12 max-w-360 m-[0_auto_clamp(2rem,_4cqi,_3.5rem)]"
+  >
+    <div class="min-w-0">
+      @if (niveauTitre() === 1) {
+        <h1
+          class="max-w-[16ch] m-0 text-[clamp(2.5rem,_1.2rem_+_4.6cqi,_5.75rem)] font-[680] leading-none tracking-[-.04em] text-balance"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h1>
+      } @else {
+        <h2
+          class="max-w-[16ch] m-0 text-[clamp(2.5rem,_1.2rem_+_4.6cqi,_5.75rem)] font-[680] leading-none tracking-[-.04em] text-balance"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h2>
+      }
+      @if (texte()) {
+        <p
+          class="max-w-[48ch] m-[1rem_0_0] text-ngs-text-muted text-[clamp(1.05rem,_1rem_+_.3cqi,_1.25rem)] leading-[1.5] text-pretty"
+        >
+          {{ texte() }}
+        </p>
+      }
+    </div>
+    @if (actif()) {
+      <button
+        type="button"
+        class="min-h-13 py-0 px-6 border-0 rounded-ngs bg-ngs-action text-ngs-on-action font-[inherit] text-[1.0625rem] font-semibold leading-[1.2] cursor-pointer focus-visible:[outline:3px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3 active:[scale:.97]"
+        (click)="rangees.set(!rangees())"
+      >
+        {{ rangees() ? libelleEparpiller() : libelleRanger() }}
+      </button>
+    }
+  </div>
+  <ul
+    #table
+    class="relative grid [grid-template-columns:repeat(2,_minmax(0,_1fr))] gap-[clamp(.75rem,_2cqi,_2rem)] max-w-360 my-0 mx-auto p-0 list-none @[48rem]:[grid-template-columns:repeat(4,_minmax(0,_1fr))]"
+    role="list"
+  >
+    @for (photo of photos(); track $index) {
+      <li
+        #tirage
+        class="group/tirage relative min-w-0 data-actif:cursor-grab data-actif:touch-pan-y data-actif:select-none data-actif:active:cursor-grabbing"
+        [attr.data-actif]="actif() ? '' : null"
+        (pointerdown)="saisir($event, $index)"
+        (pointermove)="tirer($event)"
+        (pointerup)="lacher($event)"
+        (pointercancel)="lacher($event)"
+      >
+        <figure
+          class="m-0 p-[clamp(.5rem,_.9cqi,_.875rem)_clamp(.5rem,_.9cqi,_.875rem)_0] rounded-[.25rem] [background:#fff] [color:#17171a] [box-shadow:0_1px_2px_rgb(0_0_0_/_.16),_0_10px_24px_-8px_rgb(0_0_0_/_.28)] motion-safe:[transition:scale_220ms_cubic-bezier(.2,_.8,_.2,_1),_box-shadow_220ms] in-[.ngs-sans-animation]:transition-none! group-data-actif/tirage:group-active/tirage:motion-safe:[scale:1.05] in-[.ngs-sans-animation]:animation-none!"
+        >
+          <img
+            class="block w-full aspect-[1] rounded-[.125rem] object-cover pointer-events-none"
+            draggable="false"
+            [src]="photo.image"
+            [alt]="photo.description"
+          />
+          <figcaption
+            class="p-[.75rem_.25rem_.875rem] text-[clamp(1rem,_.9rem_+_.35cqi,_1.1875rem)] font-[550] leading-[1.3] [overflow-wrap:anywhere]"
+          >
+            {{ photo.legende }}
+          </figcaption>
+        </figure>
+      </li>
+    }
+  </ul>
+</section>

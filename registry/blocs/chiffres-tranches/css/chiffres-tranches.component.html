@@ -1,0 +1,38 @@
+<section
+  class="ctr"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+  [style.--n]="chiffres().length"
+  [style.--m]="tranches()"
+>
+  <div class="ctr__scene">
+    @if (niveauTitre() === 1) {
+      <h1 class="ctr__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="ctr__titre" [id]="id">{{ titre() }}</h2>
+    }
+    <ul class="ctr__liste" role="list">
+      @for (chiffre of chiffres(); track $index) {
+        <li class="ctr__chiffre" [style.--i]="$index" [style.--c]="chiffre.valeur.length">
+          <p class="ctr__valeur">
+            <span class="ctr__entier">{{ chiffre.valeur }}</span>
+            @for (k of rangs(); track k) {
+              <span
+                class="ctr__tranche"
+                aria-hidden="true"
+                [style.--k]="k"
+                [style.--sens]="k % 2 ? 1 : -1"
+                >{{ chiffre.valeur }}</span
+              >
+            }
+          </p>
+          <p class="ctr__masque">
+            <span class="ctr__libelle">{{ chiffre.libelle }}</span>
+          </p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

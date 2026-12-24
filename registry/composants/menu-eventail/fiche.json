@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-menu-eventail\n  libelle=\"Ajouter\"\n  [actions]=\"[{ libelle: 'Une photo', trace: 'M4 7h16v12H4z' }]\"\n  (choisie)=\"ajouter($event)\"\n/>",
+  "api": [
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom du bouton pour les lecteurs d’écran."
+    },
+    {
+      "nom": "actions",
+      "type": "input.required<readonly ActionEventail[]>()",
+      "defaut": "—",
+      "role": "Deux à six actions : `{ libelle, trace }`, où `trace` est le `d` d’une icône 24 × 24."
+    },
+    {
+      "nom": "courbure",
+      "type": "input<number>()",
+      "defaut": "5",
+      "role": "Courbure de l’éventail ; 0 : une colonne droite."
+    },
+    {
+      "nom": "ouvert",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Vrai quand le menu est ouvert. Liaison `[(ouvert)]`."
+    },
+    {
+      "nom": "choisie",
+      "type": "output<number>()",
+      "defaut": "—",
+      "role": "Émis avec le rang de l’action choisie."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

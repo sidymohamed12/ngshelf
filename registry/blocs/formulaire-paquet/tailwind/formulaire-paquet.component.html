@@ -1,0 +1,149 @@
+<section
+  class="grid gap-10 w-full overflow-hidden p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)] bg-ngs-surface text-ngs-text @[60rem]:[grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)] @[60rem]:items-center @[60rem]:gap-[clamp(3rem,_8cqi,_9rem)]"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+>
+  <div class="min-w-0">
+    @if (niveauTitre() === 1) {
+      <h1
+        class="max-w-[12ch] m-0 text-[clamp(2.5rem,_1.3rem_+_4.6cqi,_6.25rem)] font-[660] leading-[.98] tracking-[-.045em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="max-w-[12ch] m-0 text-[clamp(2.5rem,_1.3rem_+_4.6cqi,_6.25rem)] font-[660] leading-[.98] tracking-[-.045em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="max-w-[38ch] m-[1.25rem_0_0] text-ngs-text-muted text-[clamp(1.0625rem,_1rem_+_.3cqi,_1.3125rem)] leading-[1.5]"
+      >
+        {{ texte() }}
+      </p>
+    }
+    <ol
+      class="flex flex-wrap min-h-14 m-[1.5rem_0_0] p-0 list-none"
+      role="list"
+      aria-label="Vos réponses"
+    >
+      @for (question of questions(); track question.cle) {
+        <li
+          class="inline-grid [grid-template-columns:0fr] opacity-0 [scale:.6] data-faite:[grid-template-columns:1fr] data-faite:opacity-100 data-faite:[scale:1] motion-safe:[transition:grid-template-columns_420ms_cubic-bezier(.22,_1,_.36,_1),_opacity_200ms_ease-out,_scale_520ms_cubic-bezier(.2,_1.5,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+          [attr.data-faite]="$index < rang() ? '' : null"
+        >
+          <button
+            type="button"
+            class="min-w-0 overflow-hidden py-1 px-0 border-0 bg-transparent [color:inherit] font-[inherit] text-[1.0625rem] font-[560] cursor-pointer focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:[outline-offset:-1px] focus-visible:rounded-full"
+            [attr.inert]="$index < rang() && !finie() ? null : ''"
+            [attr.aria-label]="'Modifier : ' + question.question"
+            (click)="revenir($index)"
+          >
+            <span
+              class="block w-[max-content] max-w-64 mr-2 overflow-hidden py-0 px-4.5 rounded-full bg-ngs-surface-alt leading-[2.75rem] [text-overflow:ellipsis] whitespace-nowrap"
+              >{{ reponses()[question.cle] || '…' }}</span
+            >
+          </button>
+        </li>
+      }
+    </ol>
+  </div>
+  <div class="relative grid pt-12">
+    @for (question of questions(); track question.cle) {
+      <form
+        #carte
+        class="group/carte [grid-area:1/1] flex flex-col justify-center min-h-92 p-[clamp(1.5rem,_4cqi,_3rem)] [border:1px_solid_var(--color-ngs-border)] rounded-[calc(var(--ngs-radius)_+_1rem)] bg-ngs-surface-alt [outline:none] [transform-origin:50%_0] data-merci:[border-color:var(--color-ngs-action)] data-merci:bg-ngs-action data-merci:text-ngs-on-action data-passee:[translate:0_calc(var(--d)_*_1.25rem)] data-passee:[scale:calc(1_+_var(--d)_*_.05)] data-passee:[opacity:clamp(0,_3_+_var(--d),_1)] data-venir:[translate:0_34rem] data-venir:[rotate:7deg] data-venir:invisible motion-safe:[transition:translate_760ms_cubic-bezier(.22,_1.1,_.36,_1),_scale_620ms_cubic-bezier(.22,_1,_.36,_1),_rotate_860ms_cubic-bezier(.2,_1.3,_.4,_1),_opacity_300ms_ease-out] in-[.ngs-sans-animation]:transition-none! data-venir:motion-safe:[transition:translate_420ms_cubic-bezier(.6,_0,_.9,_.35),_rotate_420ms_ease-in,_visibility_0s_420ms]"
+        novalidate
+        tabindex="-1"
+        [id]="id + '-' + question.cle"
+        [style.--d]="$index - rang()"
+        [style.z-index]="$index"
+        [attr.data-passee]="$index < rang() ? '' : null"
+        [attr.data-venir]="$index > rang() ? '' : null"
+        [attr.inert]="$index === rang() ? null : ''"
+        [attr.aria-label]="question.question"
+        (submit)="valider($event, question, champ)"
+      >
+        <label
+          class="block m-0 text-[clamp(1.75rem,_1.2rem_+_2cqi,_3rem)] font-[640] leading-[1.08] tracking-[-.035em] text-balance"
+          [for]="id + '-c-' + question.cle"
+          >{{ question.question }}</label
+        >
+        @if (question.aide) {
+          <p
+            class="m-[.625rem_0_0] text-ngs-text-muted text-[1.0625rem] leading-[1.5]"
+            [id]="id + '-a-' + question.cle"
+          >
+            {{ question.aide }}
+          </p>
+        }
+        <div
+          class="flex flex-wrap gap-2 mt-7 [hidden]:hidden"
+          role="group"
+          [attr.aria-label]="question.question"
+          [hidden]="!question.choix"
+        >
+          @for (choix of question.choix; track choix) {
+            <button
+              type="button"
+              class="self-start min-h-13 py-0 px-5.5 [border:1px_solid_var(--color-ngs-border)] rounded-full bg-ngs-surface text-ngs-text font-[inherit] text-[1.0625rem] font-[580] cursor-pointer aria-pressed:[border-color:var(--color-ngs-action)] aria-pressed:bg-ngs-action aria-pressed:text-ngs-on-action motion-safe:[transition:scale_180ms_cubic-bezier(.2,_1.6,_.4,_1)] in-[.ngs-sans-animation]:transition-none! active:[scale:.94] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3 group-data-merci/carte:mt-7"
+              [attr.aria-pressed]="reponses()[question.cle] === choix"
+              (click)="repondre(question, choix)"
+            >
+              {{ choix }}
+            </button>
+          }
+        </div>
+        <div class="grid gap-2.5 mt-7 [hidden]:hidden" [hidden]="question.choix">
+          <input
+            #champ
+            class="w-full min-w-0 h-15 py-0 px-4.5 [border:1px_solid_var(--color-ngs-border)] rounded-ngs bg-ngs-surface text-ngs-text font-[inherit] text-[1.1875rem] aria-invalid:[border-color:var(--color-ngs-danger)] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-2"
+            autocomplete="off"
+            [type]="question.type ?? 'text'"
+            [id]="id + '-c-' + question.cle"
+            [attr.aria-invalid]="$index === rang() && erreur() ? true : null"
+            [attr.aria-describedby]="question.aide ? id + '-a-' + question.cle : null"
+          />
+          <button
+            type="submit"
+            class="justify-self-start min-h-14 py-0 px-7 border-0 rounded-ngs bg-ngs-action text-ngs-on-action font-[inherit] text-[1.0625rem] font-[620] cursor-pointer motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.97] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3"
+          >
+            Continuer
+          </button>
+        </div>
+        @if ($index === rang()) {
+          <p class="min-h-6 m-[.625rem_0_0] text-ngs-danger text-[1rem] leading-[1.5]" role="alert">
+            {{ erreur() }}
+          </p>
+        }
+      </form>
+    }
+    <div
+      #carte
+      class="group/carte [grid-area:1/1] flex flex-col justify-center min-h-92 p-[clamp(1.5rem,_4cqi,_3rem)] [border:1px_solid_var(--color-ngs-border)] rounded-[calc(var(--ngs-radius)_+_1rem)] bg-ngs-surface-alt [outline:none] [transform-origin:50%_0] data-merci:[border-color:var(--color-ngs-action)] data-merci:bg-ngs-action data-merci:text-ngs-on-action data-passee:[translate:0_calc(var(--d)_*_1.25rem)] data-passee:[scale:calc(1_+_var(--d)_*_.05)] data-passee:[opacity:clamp(0,_3_+_var(--d),_1)] data-venir:[translate:0_34rem] data-venir:[rotate:7deg] data-venir:invisible motion-safe:[transition:translate_760ms_cubic-bezier(.22,_1.1,_.36,_1),_scale_620ms_cubic-bezier(.22,_1,_.36,_1),_rotate_860ms_cubic-bezier(.2,_1.3,_.4,_1),_opacity_300ms_ease-out] in-[.ngs-sans-animation]:transition-none! data-venir:motion-safe:[transition:translate_420ms_cubic-bezier(.6,_0,_.9,_.35),_rotate_420ms_ease-in,_visibility_0s_420ms]"
+      tabindex="-1"
+      data-merci
+      [style.--d]="questions().length - rang()"
+      [style.z-index]="questions().length"
+      [attr.data-venir]="finie() ? null : ''"
+      [attr.inert]="finie() ? null : ''"
+    >
+      <p
+        class="block m-0 text-[clamp(1.75rem,_1.2rem_+_2cqi,_3rem)] font-[640] leading-[1.08] tracking-[-.035em] text-balance"
+      >
+        {{ merci() }}
+      </p>
+      <button
+        type="button"
+        class="self-start min-h-13 py-0 px-5.5 [border:1px_solid_var(--color-ngs-border)] rounded-full bg-ngs-surface text-ngs-text font-[inherit] text-[1.0625rem] font-[580] cursor-pointer aria-pressed:[border-color:var(--color-ngs-action)] aria-pressed:bg-ngs-action aria-pressed:text-ngs-on-action motion-safe:[transition:scale_180ms_cubic-bezier(.2,_1.6,_.4,_1)] in-[.ngs-sans-animation]:transition-none! active:[scale:.94] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3 group-data-merci/carte:mt-7"
+        (click)="revenir(0)"
+      >
+        Modifier mes réponses
+      </button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "slug": "chiffres-tranches",
+  "categorie": "bloc",
+  "type": "statistiques",
+  "titre": {
+    "fr": "Chiffres géants en tranches"
+  },
+  "description": {
+    "fr": "Un chiffre à la fois, géant : ses tranches arrivent des deux bords de l'écran, s'emboîtent, puis repartent chacune de l'autre côté."
+  },
+  "tags": ["statistiques", "chiffres", "géant", "tranches", "défilement", "plein-écran"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Au défilement, les tranches du chiffre se croisent et s'emboîtent au centre, puis filent du côté opposé pendant que le chiffre suivant arrive."
+    },
+    "moments": ["entree", "sortie", "changement"],
+    "technique": "copies découpées en clip-path, translate calculé en CSS d'après l'avancement de la section épinglée"
+  },
+  "parametres": [
+    {
+      "nom": "longueur",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Longueur du défilement"
+      },
+      "min": 2,
+      "max": 8,
+      "pas": 0.5,
+      "unite": "×",
+      "defaut": 4.5
+    },
+    {
+      "nom": "tranches",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Tranches"
+      },
+      "min": 3,
+      "max": 9,
+      "pas": 1,
+      "defaut": 6
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

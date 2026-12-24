@@ -120,10 +120,11 @@ describe('SEO des pages (titres et descriptions uniques)', () => {
     }
   });
 
-  it('une catégorie sans ressource est noindex et le dit dans sa description', async () => {
+  it('/templates est indexable depuis qu’elle a des ressources', async () => {
     const page = await lire('/templates');
-    expect(page.robots).toBe('noindex, follow');
-    expect(page.description).toContain('aucune ressource');
+    expect(page.robots).toBeNull();
+    expect(page.canonique).toBe('/templates');
+    expect(page.description).not.toContain('aucune ressource');
   });
 
   it('/catalogue?c=blocs : canonique /blocs et noindex ; la page sans paramètre reste indexable (ADR 0012)', async () => {

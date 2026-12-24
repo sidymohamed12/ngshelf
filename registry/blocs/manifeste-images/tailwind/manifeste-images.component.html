@@ -1,0 +1,42 @@
+<section
+  class="w-full p-[max(14svh,_5rem)_max(1.25rem,_5cqi)] bg-ngs-surface"
+  [class.ngs-sans-animation]="!animations()"
+>
+  @if (niveauTitre() === 1) {
+    <h1
+      class="max-w-352 my-0 mx-auto text-[clamp(2.6rem,_8.6cqi,_9.5rem)] font-[680] leading-[1.06] tracking-[-.045em]"
+    >
+      <ng-container [ngTemplateOutlet]="mots" />
+    </h1>
+  } @else {
+    <h2
+      class="max-w-352 my-0 mx-auto text-[clamp(2.6rem,_8.6cqi,_9.5rem)] font-[680] leading-[1.06] tracking-[-.045em]"
+    >
+      <ng-container [ngTemplateOutlet]="mots" />
+    </h2>
+  }
+</section>
+<ng-template #mots>
+  @for (morceau of suite(); track $index) {
+    @if (morceau.image; as image) {
+      <span #piece class="group/cadre inline-block w-[1.75em] h-[.78em] [vertical-align:-.06em]"
+        ><span
+          class="block w-full h-full overflow-hidden [clip-path:inset(0_0_0_0_round_.14em)] group-data-[etat=avant]/cadre:[clip-path:inset(0_51%_0_51%_round_.14em)] group-data-[etat=apres]/cadre:[clip-path:inset(0_0_100%_0_round_.14em)] motion-safe:[transition:clip-path_950ms_calc(120ms_+_var(--r,_0)_*_45ms)_cubic-bezier(.7,_0,_.15,_1)] in-[.ngs-sans-animation]:transition-none!"
+          ><img
+            class="block w-full h-full object-cover group-data-[etat=avant]/cadre:[scale:1.6] motion-safe:[transition:scale_1300ms_calc(120ms_+_var(--r,_0)_*_45ms)_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+            [src]="image.image"
+            [alt]="image.description" /></span
+      ></span>
+    } @else {
+      <span
+        #piece
+        class="group/masque inline-block overflow-hidden [vertical-align:bottom] p-[0_.05em_.12em] m-[0_-.05em_-.12em]"
+        ><span
+          class="block group-data-[etat=avant]/masque:[translate:0_112%] group-data-[etat=apres]/masque:[translate:0_-112%] motion-safe:[transition:translate_800ms_calc(var(--r,_0)_*_45ms)_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none!"
+          >{{ morceau.mot }}</span
+        ></span
+      >
+    }
+    {{ ' ' }}
+  }
+</ng-template>

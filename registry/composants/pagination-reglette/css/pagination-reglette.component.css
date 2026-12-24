@@ -1,0 +1,174 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.pre {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+.pre__bouton {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  color: var(--ngs-color-text, #0b0b0c);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .pre__bouton:hover {
+    background: var(--ngs-color-action, #0b0b0c);
+    color: var(--ngs-color-on-action, #ffffff);
+  }
+}
+.pre__bouton:focus-visible {
+  outline: 3px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 3px;
+}
+.pre__bouton:active {
+  scale: 0.92;
+}
+.pre__bouton:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pre__bouton {
+    transition:
+      scale 140ms,
+      background-color 160ms,
+      color 160ms;
+  }
+}
+.pre__fleche {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pre__centre {
+  min-width: 0;
+}
+.pre__compteur {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin: 0;
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.pre__colonne {
+  height: 1em;
+  overflow: hidden;
+}
+.pre__rouleau {
+  display: grid;
+  translate: 0 calc(var(--chiffre) * -1em);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pre__rouleau {
+    transition: translate 620ms calc(var(--rang) * 60ms) cubic-bezier(0.3, 1.1, 0.4, 1);
+  }
+}
+.pre__chiffre {
+  height: 1em;
+}
+.pre__total {
+  margin-left: 0.5rem;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.pre__reglette {
+  height: 3rem;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
+}
+.pre__bande {
+  position: relative;
+  left: 50%;
+  width: 0;
+  height: 100%;
+  translate: calc(var(--page) * -1.5rem) 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pre__bande {
+    transition: translate 560ms cubic-bezier(0.3, 1.1, 0.4, 1);
+  }
+}
+.pre__graduation {
+  position: absolute;
+  top: 0;
+  left: calc(var(--place) * 1.5rem - 0.75rem);
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.pre__trait {
+  width: 0.1875rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: var(--ngs-color-text-muted, #5f5f66);
+  scale: 1 var(--hauteur);
+}
+.pre__graduation[data-ici] .pre__trait {
+  background: var(--ngs-color-action, #0b0b0c);
+  scale: 1.6 1;
+}
+@media (hover: hover) {
+  .pre__graduation:hover .pre__trait {
+    background: var(--ngs-color-action, #0b0b0c);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pre__trait {
+    transition:
+      scale 420ms cubic-bezier(0.3, 1.4, 0.4, 1),
+      background-color 200ms;
+  }
+}
+.pre__annonce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host-context(.ngs-sans-animation) .pre__bouton,
+:host-context(.ngs-sans-animation) .pre__rouleau,
+:host-context(.ngs-sans-animation) .pre__bande,
+:host-context(.ngs-sans-animation) .pre__trait {
+  transition: none;
+}

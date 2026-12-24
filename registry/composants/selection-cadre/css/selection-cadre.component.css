@@ -1,0 +1,91 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.sca {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.sca__libelle {
+  margin-bottom: 0.875rem;
+  padding: 0;
+  font-size: 1.375rem;
+  font-weight: 640;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.sca__grille {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.5rem;
+}
+.sca__tuile {
+  display: grid;
+  align-content: end;
+  min-height: 6.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  cursor: pointer;
+}
+.sca__tuile:has(:focus-visible) {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 5px;
+}
+.sca__radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+.sca__nom {
+  font-size: 1.375rem;
+  font-weight: 640;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.sca__detail {
+  margin-top: 0.25rem;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.sca__cadre {
+  position: absolute;
+  top: var(--y, 0);
+  left: var(--x, 0);
+  width: var(--l, 100%);
+  height: var(--h, 100%);
+  border: 3px solid var(--ngs-color-action, #0b0b0c);
+  border-radius: var(--ngs-radius, 10px);
+  pointer-events: none;
+  opacity: 0;
+}
+.sca__cadre[data-pose] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sca__cadre[data-pose] {
+    transition:
+      left 520ms cubic-bezier(0.3, 1.25, 0.4, 1),
+      top 520ms cubic-bezier(0.3, 1.25, 0.4, 1),
+      width 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      height 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+:host-context(.ngs-sans-animation) .sca__cadre {
+  transition: none;
+}

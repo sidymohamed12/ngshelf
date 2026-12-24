@@ -1,0 +1,65 @@
+<section class="bde" [attr.aria-labelledby]="id">
+  <div class="bde__billet">
+    <div class="bde__corps">
+      @if (image()) {
+        <img class="bde__image" [src]="image()" alt="" />
+      }
+      <div class="bde__contenu">
+        @if (niveauTitre() === 1) {
+          <h1 class="bde__titre" [id]="id">{{ titre() }}</h1>
+        } @else {
+          <h2 class="bde__titre" [id]="id">{{ titre() }}</h2>
+        }
+        @if (texte()) {
+          <p class="bde__texte">{{ texte() }}</p>
+        }
+        @if (mentions().length) {
+          <dl class="bde__mentions">
+            @for (mention of mentions(); track $index) {
+              <div class="bde__mention">
+                <dt class="bde__libelle">{{ mention.libelle }}</dt>
+                <dd class="bde__valeur">{{ mention.valeur }}</dd>
+              </div>
+            }
+          </dl>
+        }
+      </div>
+    </div>
+    <div class="bde__souche">
+      <div #recu class="bde__recu" tabindex="-1" [attr.data-visible]="detache() ? '' : null">
+        <svg class="bde__coche" viewBox="0 0 48 48" aria-hidden="true">
+          <circle class="bde__rond" cx="24" cy="24" r="21" pathLength="1" />
+          <path class="bde__trait" d="m15 24.5 6.5 6.5L34 18" pathLength="1" />
+        </svg>
+        <div role="status">
+          @if (detache()) {
+            <p class="bde__confirmation">{{ confirmation() }}</p>
+            @if (confirmationTexte()) {
+              <p class="bde__precision">{{ confirmationTexte() }}</p>
+            }
+          }
+        </div>
+        @for (confetti of confettis; track confetti) {
+          <span class="bde__confetti" data-confetti aria-hidden="true"></span>
+        }
+      </div>
+      <button
+        #talon
+        type="button"
+        class="bde__talon"
+        [attr.data-detache]="detache() ? '' : null"
+        (pointerdown)="saisir($event)"
+        (pointermove)="tirer($event)"
+        (pointerup)="lacher()"
+        (pointercancel)="lacher()"
+        (click)="activer($event)"
+      >
+        <span class="bde__action">{{ action() }}</span>
+        <span class="bde__aide">{{ aide() }}</span>
+        <svg class="bde__fleche" viewBox="0 0 48 24" aria-hidden="true">
+          <path d="M3 12h40M34 4l9 8-9 8" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>

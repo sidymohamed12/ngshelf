@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "etapes-bille",
+  "categorie": "composant",
+  "type": "etapes",
+  "titre": {
+    "fr": "Étapes à bille sauteuse"
+  },
+  "description": {
+    "fr": "Un fil d'étapes où une bille saute de l'une à l'autre et écrase la borne où elle retombe."
+  },
+  "tags": ["étapes", "progression", "commande", "bille", "rebond", "formulaire"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La bille décrit un arc jusqu'à l'étape suivante, la borne s'écrase à l'arrivée et la ligne se remplit derrière elle."
+    },
+    "moments": ["changement"],
+    "technique": "deux animations Web Animations API superposées, une par axe, et ligne en scaleX"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

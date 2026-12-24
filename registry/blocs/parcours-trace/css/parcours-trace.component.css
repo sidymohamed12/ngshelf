@@ -1,0 +1,234 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.ptr {
+  width: 100%;
+  padding: clamp(4rem, 9cqi, 9rem) max(1.25rem, 5cqi);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.ptr__tete {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-bottom: clamp(6rem, 10cqi, 9rem);
+}
+.ptr__titre {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 1.3rem + 4cqi, 5.5rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.ptr__texte {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: clamp(1.05rem, 1rem + 0.25cqi, 1.25rem);
+  line-height: 1.5;
+}
+.ptr__piste {
+  position: relative;
+  max-width: 80rem;
+  margin-inline: auto;
+}
+.ptr__trace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ptr__fond {
+  fill: none;
+  stroke: color-mix(in oklab, var(--ngs-color-border, #8a8a93) 50%, transparent);
+  stroke-width: 2;
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+}
+.ptr__plein {
+  fill: none;
+  stroke: var(--ngs-color-action, #0b0b0c);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.ptr__curseur {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin: -1rem 0 0 -1rem;
+  border-radius: 50%;
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+}
+.ptr__fleche {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ptr__liste {
+  position: relative;
+  display: grid;
+  gap: clamp(3.5rem, 7cqi, 6rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ptr__etape {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  column-gap: clamp(1.25rem, 4cqi, 2.5rem);
+}
+.ptr__borne {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--ngs-color-border, #8a8a93);
+  border-radius: 50%;
+  background: var(--ngs-color-surface, #ffffff);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.ptr__etape[data-atteinte] .ptr__borne {
+  border-color: var(--ngs-color-action, #0b0b0c);
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+}
+.ptr__numero {
+  display: block;
+}
+.ptr__carte {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(2.5rem);
+}
+.ptr__etape[data-atteinte] .ptr__carte {
+  opacity: 1;
+  transform: none;
+}
+.ptr__cadre {
+  --rayon: calc(var(--ngs-radius, 10px) * 1.6);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--rayon);
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  clip-path: inset(18% 12% round var(--rayon));
+}
+.ptr__etape[data-atteinte] .ptr__cadre {
+  clip-path: inset(0 round var(--rayon));
+}
+.ptr__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.18);
+}
+.ptr__etape[data-atteinte] .ptr__image {
+  transform: none;
+}
+.ptr__corps {
+  max-width: 34rem;
+}
+.ptr__repere {
+  margin: 0 0 0.375rem;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.ptr__nom {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.1rem + 1.4cqi, 2.5rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.ptr__detail {
+  margin: 0.75rem 0 0;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: clamp(1rem, 0.95rem + 0.2cqi, 1.15rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+/* Large : les cartes alternent de part et d'autre, et les bornes s'écartent du centre pour courber le tracé. */
+@container (min-width: 48rem) {
+  .ptr__etape {
+    grid-template-columns: 1fr 11rem 1fr;
+    align-items: center;
+    column-gap: 0;
+  }
+  .ptr__borne {
+    grid-area: 1 / 2;
+    justify-self: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    translate: var(--ondulation) 0;
+  }
+  .ptr__etape:nth-child(odd) .ptr__borne {
+    translate: calc(var(--ondulation) * -1) 0;
+  }
+  .ptr__carte {
+    grid-area: 1 / 1;
+  }
+  .ptr__etape:nth-child(odd) .ptr__carte {
+    grid-area: 1 / 3;
+  }
+}
+@container (min-width: 64rem) {
+  .ptr__tete {
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 4rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ptr__borne {
+    transition:
+      border-color 240ms,
+      background-color 240ms,
+      color 240ms;
+  }
+  .ptr__carte {
+    transition:
+      opacity 420ms,
+      transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ptr__cadre {
+    transition: clip-path 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ptr__image {
+    transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+:host-context(.ngs-sans-animation) :is(.ptr__borne, .ptr__carte, .ptr__cadre, .ptr__image) {
+  transition: none;
+}

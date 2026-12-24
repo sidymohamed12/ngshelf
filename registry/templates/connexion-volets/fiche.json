@@ -1,0 +1,65 @@
+{
+  "usage": "<ngs-connexion-volets\n  marque=\"Rivage\"\n  image=\"fjord.jpg\"\n  [erreurServeur]=\"erreur()\"\n  (connexion)=\"ouvrir($event)\"\n  (inscription)=\"creer($event)\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "marque",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom du site."
+    },
+    {
+      "nom": "image",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Photo du volet, décorative."
+    },
+    {
+      "nom": "accroche",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase sur la photo ; vide pour la masquer."
+    },
+    {
+      "nom": "mode",
+      "type": "model<'connexion' / 'inscription'>()",
+      "defaut": "'connexion'",
+      "role": "Formulaire affiché. Liaison `[(mode)]`."
+    },
+    {
+      "nom": "lienOubli",
+      "type": "input<string>()",
+      "defaut": "'/mot-de-passe'",
+      "role": "Adresse du lien « Mot de passe oublié »."
+    },
+    {
+      "nom": "occupe",
+      "type": "input<boolean>()",
+      "defaut": "false",
+      "role": "Vrai pendant votre appel au serveur : l'envoi est suspendu."
+    },
+    {
+      "nom": "erreurServeur",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Message d'erreur renvoyé par le serveur."
+    },
+    {
+      "nom": "connexion / inscription",
+      "type": "output<Identifiants>()",
+      "defaut": "—",
+      "role": "`{ nom, email, motDePasse }` une fois les champs valables ; `nom` est vide à la connexion."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

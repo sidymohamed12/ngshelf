@@ -1,0 +1,207 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.caj {
+  display: grid;
+  justify-items: center;
+  gap: 2.25rem;
+  width: 100%;
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.caj__pile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(19rem, 78cqi);
+  aspect-ratio: 4 / 5;
+}
+.caj__carte {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(var(--ngs-radius, 10px) + 0.75rem);
+  background: var(--ngs-color-action, #0b0b0c);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.16);
+  user-select: none;
+  touch-action: pan-y;
+  translate: 0 calc(var(--d) * 0.875rem);
+  scale: calc(1 - var(--d) * 0.055);
+  rotate: calc(var(--d) * -2.5deg);
+}
+.caj__carte[data-loin] {
+  opacity: 0;
+}
+.caj__carte[data-dessus] {
+  cursor: grab;
+  translate: var(--x, 0px) var(--y, 0px);
+  scale: 1;
+  rotate: var(--r, 0deg);
+}
+.caj__carte[data-jetee] {
+  translate: calc(var(--sens) * 130cqi) calc(var(--y, 0px) - 4rem);
+  scale: 1;
+  rotate: calc(var(--sens) * 28deg);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .caj__carte {
+    transition:
+      translate 560ms cubic-bezier(0.2, 1.25, 0.35, 1),
+      scale 560ms cubic-bezier(0.2, 1.25, 0.35, 1),
+      rotate 560ms cubic-bezier(0.2, 1.25, 0.35, 1),
+      opacity 260ms ease-out;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .caj__carte[data-jetee] {
+    transition:
+      translate 620ms cubic-bezier(0.3, 0.5, 0.5, 1),
+      rotate 620ms cubic-bezier(0.3, 0.5, 0.5, 1),
+      scale 300ms ease-out,
+      opacity 200ms 380ms ease-in;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .caj__carte[data-tiree] {
+    transition: none;
+  }
+}
+.caj__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.caj__legende {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 5rem 1.25rem 1.125rem;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.78));
+  color: #fff;
+}
+.caj__titre {
+  margin: 0;
+  font-size: 1.625rem;
+  font-weight: 660;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.caj__texte {
+  margin: 0.25rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.caj__fin {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 620;
+  opacity: 0;
+  scale: 0.8;
+}
+.caj__fin[data-finie] {
+  opacity: 1;
+  scale: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .caj__fin[data-finie] {
+    transition:
+      opacity 320ms 320ms ease-out,
+      scale 520ms 320ms cubic-bezier(0.2, 1.5, 0.4, 1);
+  }
+}
+.caj__actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+}
+.caj__bouton {
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border: 1px solid var(--ngs-color-border, #d9d9de);
+  border-radius: 999px;
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.caj__bouton[data-plein] {
+  border-color: var(--ngs-color-action, #0b0b0c);
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+}
+.caj__bouton[aria-disabled='true'] {
+  border-color: var(--ngs-color-border, #d9d9de);
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  color: var(--ngs-color-text-muted, #5f5f66);
+  cursor: default;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .caj__bouton {
+    transition: scale 180ms ease-out;
+  }
+}
+.caj__bouton:active {
+  scale: 0.95;
+}
+.caj__bouton:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 3px;
+}
+.caj__rappel {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ngs-color-text, #0b0b0c);
+  cursor: pointer;
+}
+.caj__rappel[aria-disabled='true'] {
+  color: var(--ngs-color-text-muted, #5f5f66);
+  cursor: default;
+}
+.caj__rappel:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: -2px;
+}
+.caj__icone {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.caj__lu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host-context(.ngs-sans-animation) .caj__carte,
+:host-context(.ngs-sans-animation) .caj__fin,
+:host-context(.ngs-sans-animation) .caj__bouton {
+  transition: none;
+}

@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-equipe-prenoms\n  titre=\"Ceux qui vous répondent\"\n  [personnes]=\"[{ prenom: 'Awa', role: 'Accueil', image: 'awa.jpg' }]\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "personnes",
+      "type": "input.required<readonly PersonnePrenom[]>()",
+      "defaut": "—",
+      "role": "`{ prenom, role, image }`, de trois à huit."
+    },
+    {
+      "nom": "active",
+      "type": "model<number>()",
+      "defaut": "-1",
+      "role": "Rang de la personne visée, -1 pour montrer le titre. Liaison `[(active)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

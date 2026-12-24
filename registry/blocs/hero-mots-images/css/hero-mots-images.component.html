@@ -1,0 +1,34 @@
+<section
+  class="hmi"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+  [attr.data-cache]="cache() ? '' : null"
+>
+  @if (niveauTitre() === 1) {
+    <h1 class="hmi__titre" [id]="id"><ng-container [ngTemplateOutlet]="ligne" /></h1>
+  } @else {
+    <h2 class="hmi__titre" [id]="id"><ng-container [ngTemplateOutlet]="ligne" /></h2>
+  }
+  <div class="hmi__bas">
+    @if (texte()) {
+      <p class="hmi__texte">{{ texte() }}</p>
+    }
+    @if (action()) {
+      <a class="hmi__action" [href]="lien()">{{ action() }}</a>
+    }
+  </div>
+</section>
+<ng-template #ligne>
+  @for (morceau of morceaux(); track morceau.rang) {
+    @if (morceau.image; as image) {
+      <span class="hmi__fente" data-photo [style.--i]="morceau.rang"
+        ><img class="hmi__photo" [src]="image.src" [alt]="image.alt"
+      /></span>
+    } @else {
+      <span class="hmi__masque"
+        ><span class="hmi__mot" data-mot>{{ morceau.mot }}</span></span
+      >
+    }
+    {{ ' ' }}
+  }
+</ng-template>

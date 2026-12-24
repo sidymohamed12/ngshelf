@@ -1,0 +1,29 @@
+<section class="cli">
+  <div class="cli__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="cli__titre">{{ titre() }}</h1>
+    } @else {
+      <h2 class="cli__titre">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="cli__texte">{{ texte() }}</p>
+    }
+  </div>
+  <ul class="cli__liste" role="list">
+    @for (chiffre of chiffres(); track $index) {
+      <li class="cli__chiffre" (pointermove)="remuer($event, $index)">
+        <p class="cli__valeur">
+          <span class="cli__verre">{{ chiffre.valeur }}</span>
+          <span
+            #liquide
+            class="cli__liquide"
+            aria-hidden="true"
+            [style.--niveau]="chiffre.niveau / 100"
+            >{{ chiffre.valeur }}</span
+          >
+        </p>
+        <p class="cli__libelle">{{ chiffre.libelle }}</p>
+      </li>
+    }
+  </ul>
+</section>

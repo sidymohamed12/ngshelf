@@ -1,0 +1,207 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.epr {
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.5rem, 4cqi, 4rem);
+  width: 100%;
+  overflow: hidden;
+  padding: clamp(3.5rem, 7cqi, 7rem) max(1.25rem, 4cqi);
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.epr__portraits {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: clamp(9rem, 25cqi, 26rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Les places se partagent la largeur : celle qu'on vise en prend trois fois plus. */
+.epr__place {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 9.5rem;
+  height: 42%;
+  padding-inline: clamp(0.125rem, 0.4cqi, 0.5rem);
+}
+.epr__place[data-vise] {
+  flex-grow: 2.6;
+  max-width: 22rem;
+  height: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .epr__place {
+    transition:
+      flex-grow 620ms cubic-bezier(0.22, 1, 0.36, 1),
+      max-width 620ms cubic-bezier(0.22, 1, 0.36, 1),
+      height 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.epr__bouton {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  cursor: pointer;
+}
+.epr__bouton:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 2px;
+}
+.epr__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+.epr__scene {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+.epr__mot {
+  grid-area: 1 / 1;
+  align-self: start;
+  text-align: center;
+  visibility: hidden;
+}
+.epr__mot[data-etat='ici'] {
+  visibility: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .epr__mot[data-etat='sorti'] {
+    transition: visibility 0s 620ms;
+  }
+}
+.epr__titre {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(2.75rem, 1.2rem + 7cqi, 9.5rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+  opacity: 0;
+  translate: 0 3rem;
+}
+.epr__mot[data-etat='ici'] .epr__titre {
+  opacity: 1;
+  translate: 0 0;
+}
+.epr__mot[data-etat='sorti'] .epr__titre {
+  opacity: 0;
+  translate: 0 -3rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .epr__mot[data-etat='ici'] .epr__titre {
+    transition:
+      opacity 360ms 340ms ease-out,
+      translate 760ms 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .epr__mot[data-etat='sorti'] .epr__titre {
+    transition:
+      opacity 200ms ease-in,
+      translate 320ms ease-in;
+  }
+}
+.epr__prenom {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  font-size: min(calc(140cqi / var(--c)), 21rem);
+  font-weight: 780;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+.epr__case {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0.045em 0.1em;
+  margin-inline: -0.045em;
+}
+.epr__lettre {
+  display: block;
+  translate: 0 118%;
+  rotate: 10deg;
+}
+.epr__mot[data-etat='ici'] .epr__lettre {
+  translate: 0 0;
+  rotate: 0deg;
+}
+.epr__mot[data-etat='sorti'] .epr__lettre {
+  translate: 0 -118%;
+  rotate: -6deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .epr__mot[data-etat='ici'] .epr__lettre {
+    transition:
+      translate 760ms calc(90ms + var(--i) * 38ms) cubic-bezier(0.16, 1, 0.3, 1),
+      rotate 760ms calc(90ms + var(--i) * 38ms) cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .epr__mot[data-etat='sorti'] .epr__lettre {
+    transition:
+      translate 340ms calc(var(--i) * 22ms) cubic-bezier(0.6, 0, 0.9, 0.35),
+      rotate 340ms calc(var(--i) * 22ms) ease-in;
+  }
+}
+.epr__masque {
+  overflow: hidden;
+  margin: 0;
+}
+.epr__role {
+  display: block;
+  font-size: clamp(1.125rem, 1rem + 0.7cqi, 1.75rem);
+  font-weight: 560;
+  line-height: 1.4;
+  translate: 0 110%;
+}
+.epr__mot[data-etat='ici'] .epr__role {
+  translate: 0 0;
+}
+.epr__mot[data-etat='sorti'] .epr__role {
+  translate: 0 -110%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .epr__mot[data-etat='ici'] .epr__role {
+    transition: translate 620ms 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .epr__mot[data-etat='sorti'] .epr__role {
+    transition: translate 260ms ease-in;
+  }
+}
+:host-context(.ngs-sans-animation) .epr__place,
+:host-context(.ngs-sans-animation) .epr__mot,
+:host-context(.ngs-sans-animation) .epr__mot[data-etat='ici'] .epr__titre,
+:host-context(.ngs-sans-animation) .epr__mot[data-etat='sorti'] .epr__titre,
+:host-context(.ngs-sans-animation) .epr__mot[data-etat='ici'] .epr__lettre,
+:host-context(.ngs-sans-animation) .epr__mot[data-etat='sorti'] .epr__lettre,
+:host-context(.ngs-sans-animation) .epr__mot[data-etat='ici'] .epr__role,
+:host-context(.ngs-sans-animation) .epr__mot[data-etat='sorti'] .epr__role {
+  transition: none;
+}

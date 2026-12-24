@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "chiffres-liquides",
+  "categorie": "bloc",
+  "type": "statistiques",
+  "titre": {
+    "fr": "Chiffres clés liquides"
+  },
+  "description": {
+    "fr": "Des chiffres géants qui se remplissent d'un liquide jusqu'à leur niveau ; le pointeur et le défilement y font des vagues."
+  },
+  "tags": ["statistiques", "chiffres", "liquide", "vague", "physique", "typographie"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le liquide monte dans le chiffre, clapote d'un bord à l'autre puis se calme ; le pointeur et le défilement le remuent."
+    },
+    "moments": ["entree", "survol", "changement"],
+    "technique": "surface simulée en colonnes reliées, clip-path: polygon() en requestAnimationFrame, arrêtée au repos"
+  },
+  "parametres": [
+    {
+      "nom": "remous",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Force des vagues"
+      },
+      "min": 0,
+      "max": 200,
+      "pas": 10,
+      "unite": "%",
+      "defaut": 100
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

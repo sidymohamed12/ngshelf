@@ -1,0 +1,45 @@
+<section class="eco" [class.ngs-sans-animation]="!animations()" [attr.aria-labelledby]="id">
+  <div class="eco__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="eco__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="eco__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="eco__texte">{{ texte() }}</p>
+    }
+  </div>
+  <div class="eco__corps">
+    <div class="eco__choix" role="group" [attr.aria-labelledby]="id">
+      @for (groupe of groupes(); track $index) {
+        <button
+          type="button"
+          class="eco__bouton"
+          [attr.aria-pressed]="etatDe($index) === 'ici'"
+          (click)="actif.set($index)"
+        >
+          {{ groupe.nom }}
+        </button>
+      }
+    </div>
+    <div class="eco__plateau" aria-live="polite">
+      @for (groupe of groupes(); track $index) {
+        <ul class="eco__groupe" role="list" [attr.data-etat]="etatDe($index)">
+          @for (personne of groupe.personnes; track $index) {
+            <li class="eco__personne" [style.--i]="$index">
+              <div class="eco__cadre">
+                <img class="eco__portrait" [src]="personne.image" alt="" />
+              </div>
+              <div class="eco__masque">
+                <div class="eco__legende">
+                  <p class="eco__nom">{{ personne.nom }}</p>
+                  <p class="eco__role">{{ personne.role }}</p>
+                </div>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+</section>

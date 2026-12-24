@@ -26,7 +26,7 @@ const FAUX_INDEX: Record<Categorie, readonly EntreeIndex[]> = {
     entree({ slug: 'carte-b', statut: 'deprecie' }),
     entree({ slug: 'bouton-a', type: 'bouton' }),
   ],
-  bloc: [entree({ slug: 'nav-a', categorie: 'bloc', type: 'navbar' })],
+  bloc: [entree({ slug: 'nav-a', categorie: 'bloc', type: 'galerie' })],
   template: [],
 };
 
@@ -99,7 +99,7 @@ describe('RegistreService', () => {
   it('donne un paramètre de prérendu par fiche', async () => {
     const params = await service().parametresPrerendu();
     expect(params).toHaveLength(4);
-    expect(params).toContainEqual({ categorie: 'blocs', type: 'navbar', slug: 'nav-a' });
+    expect(params).toContainEqual({ categorie: 'blocs', type: 'galerie', slug: 'nav-a' });
   });
 });
 
@@ -118,7 +118,7 @@ describe('RegistreService avec les compteurs générés', () => {
 describe('chemins', () => {
   it('fabrique les URL du catalogue (ADR 0004)', () => {
     expect(cheminCategorie('composant')).toBe('/composants');
-    expect(cheminType('bloc', 'navbar')).toBe('/blocs/navbar');
+    expect(cheminType('bloc', 'galerie')).toBe('/blocs/galerie');
     expect(cheminFiche(entree({ slug: 'carte-a' }))).toBe('/composants/carte/carte-a');
   });
 });

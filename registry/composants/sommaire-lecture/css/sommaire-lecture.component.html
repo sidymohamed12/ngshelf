@@ -1,0 +1,20 @@
+<nav class="sle" [class.ngs-sans-animation]="!animations()" [attr.aria-label]="libelle()">
+  <p class="sle__libelle" aria-hidden="true">{{ libelle() }}</p>
+  <div class="sle__cadre">
+    <span #trait class="sle__trait" aria-hidden="true"></span>
+    <ol class="sle__liste" role="list">
+      @for (partie of parties(); track partie.id) {
+        <li>
+          <a
+            #lien
+            class="sle__lien"
+            [href]="'#' + partie.id"
+            [attr.aria-current]="lue() === $index ? 'true' : null"
+            (click)="aller($event, partie.id)"
+            ><span class="sle__texte">{{ partie.titre }}</span></a
+          >
+        </li>
+      }
+    </ol>
+  </div>
+</nav>

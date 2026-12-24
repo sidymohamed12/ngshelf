@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-pied-courbe\n  marque=\"Louve\"\n  phrase=\"On se retrouve au bord de l’eau.\"\n  [liens]=\"[{ libelle: 'Horaires', href: '/horaires' }]\"\n  mentions=\"© 2026 Louve\"\n/>",
+  "api": [
+    {
+      "nom": "marque",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom, en très grand."
+    },
+    {
+      "nom": "phrase",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase au-dessus des liens ; vide pour la masquer."
+    },
+    {
+      "nom": "liens",
+      "type": "input.required<readonly LienCourbe[]>()",
+      "defaut": "—",
+      "role": "`{ libelle, href }`, dans l'ordre."
+    },
+    {
+      "nom": "mentions",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Dernière ligne ; vide pour la masquer."
+    },
+    {
+      "nom": "bombe",
+      "type": "input<number>()",
+      "defaut": "130",
+      "role": "Hauteur du bombé à l'arrivée, en pixels."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

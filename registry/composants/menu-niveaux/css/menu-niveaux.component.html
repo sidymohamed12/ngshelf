@@ -1,0 +1,63 @@
+<div
+  class="mni"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-ouvert]="ouvert() ? '' : null"
+  [attr.data-dedans]="niveau() >= 0 ? '' : null"
+  (keydown)="frapper($event)"
+  (focusout)="quitter($event)"
+>
+  <button
+    #bouton
+    type="button"
+    class="mni__bouton"
+    [attr.aria-expanded]="ouvert()"
+    [attr.aria-controls]="id"
+    (click)="basculer()"
+  >
+    {{ libelle()
+    }}<svg class="mni__chevron" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 9l7 7 7-7" />
+    </svg>
+  </button>
+  <div class="mni__panneau" [id]="id" [style.height.px]="hauteur()">
+    <ul class="mni__liste" role="list" [attr.inert]="ouvert() && niveau() < 0 ? null : ''">
+      @for (entree of entrees(); track entree.libelle) {
+        <li>
+          <button type="button" class="mni__entree" (click)="toucher(entree, $index)">
+            {{ entree.libelle }}
+            @if (entree.enfants) {
+              <svg class="mni__signe" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            }
+          </button>
+        </li>
+      }
+    </ul>
+    @for (menu of sousMenus(); track menu.rang) {
+      <ul
+        class="mni__liste"
+        role="list"
+        data-sous
+        [attr.aria-label]="menu.libelle"
+        [attr.data-ici]="niveau() === menu.rang ? '' : null"
+        [attr.inert]="ouvert() && niveau() === menu.rang ? null : ''"
+      >
+        @for (entree of menu.enfants; track entree.libelle) {
+          <li>
+            <button type="button" class="mni__entree" (click)="toucher(entree, $index)">
+              {{ entree.libelle }}
+            </button>
+          </li>
+        }
+        <li>
+          <button type="button" class="mni__entree" data-retour (click)="remonter()">
+            <svg class="mni__signe" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" /></svg
+            >{{ menu.libelle }}
+          </button>
+        </li>
+      </ul>
+    }
+  </div>
+</div>

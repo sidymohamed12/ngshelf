@@ -1,0 +1,53 @@
+<section class="hvi" [class.ngs-sans-animation]="!animations()" [attr.aria-labelledby]="id">
+  @for (vue of vues(); track $index) {
+    <div #plan class="hvi__plan" [attr.data-etat]="etatDe($index)" aria-hidden="true">
+      <img class="hvi__photo" [src]="vue.image" alt="" />
+    </div>
+  }
+  <div class="hvi__devant">
+    @if (niveauTitre() === 1) {
+      <h1 class="hvi__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="hvi__titre" [id]="id">{{ titre() }}</h2>
+    }
+    <div class="hvi__bas">
+      <div class="hvi__fiches" aria-live="polite">
+        @for (vue of vues(); track $index) {
+          <div
+            class="hvi__fiche"
+            [attr.data-etat]="etatDe($index)"
+            [attr.inert]="$index === etat().ici ? null : ''"
+          >
+            <p class="hvi__masque">
+              <span class="hvi__ligne hvi__nom" style="--r: 0">{{ vue.nom }}</span>
+            </p>
+            <p class="hvi__masque">
+              <span class="hvi__ligne hvi__texte" style="--r: 1">{{ vue.texte }}</span>
+            </p>
+            <p class="hvi__masque">
+              <span class="hvi__ligne" style="--r: 2"
+                ><a class="hvi__action" [href]="vue.href">{{ libelleAction() }}</a></span
+              >
+            </p>
+          </div>
+        }
+      </div>
+      <ul class="hvi__vignettes" role="list">
+        @for (vue of vues(); track $index) {
+          <li>
+            <button
+              #vignette
+              type="button"
+              class="hvi__vignette"
+              [attr.aria-label]="vue.nom"
+              [attr.aria-pressed]="$index === etat().ici"
+              (click)="actif.set($index)"
+            >
+              <img class="hvi__mini" [src]="vue.image" alt="" />
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

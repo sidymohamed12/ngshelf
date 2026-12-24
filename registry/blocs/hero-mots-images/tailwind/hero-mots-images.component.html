@@ -1,0 +1,57 @@
+<section
+  class="group/racine grid content-between gap-[clamp(2.5rem,_6cqi,_5rem)] w-full min-h-[100svh] p-[clamp(2rem,_5cqi,_4.5rem)_max(1.25rem,_4cqi)] bg-ngs-surface"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+  [attr.data-cache]="cache() ? '' : null"
+>
+  @if (niveauTitre() === 1) {
+    <h1
+      class="m-0 text-[clamp(3rem,_1rem_+_8.4cqi,_11rem)] font-[680] leading-[1.02] tracking-[-.055em]"
+      [id]="id"
+    >
+      <ng-container [ngTemplateOutlet]="ligne" />
+    </h1>
+  } @else {
+    <h2
+      class="m-0 text-[clamp(3rem,_1rem_+_8.4cqi,_11rem)] font-[680] leading-[1.02] tracking-[-.055em]"
+      [id]="id"
+    >
+      <ng-container [ngTemplateOutlet]="ligne" />
+    </h2>
+  }
+  <div class="flex flex-wrap items-end justify-between gap-y-6 gap-x-12">
+    @if (texte()) {
+      <p class="max-w-[38ch] m-0 text-[clamp(1.125rem,_1rem_+_.5cqi,_1.5rem)] leading-[1.45]">
+        {{ texte() }}
+      </p>
+    }
+    @if (action()) {
+      <a
+        class="py-[1.133rem] px-8 rounded-ngs bg-ngs-action text-ngs-on-action text-[1.1875rem] font-[620] leading-[1.25] text-center no-underline motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.97] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3"
+        [href]="lien()"
+        >{{ action() }}</a
+      >
+    }
+  </div>
+</section>
+<ng-template #ligne>
+  @for (morceau of morceaux(); track morceau.rang) {
+    @if (morceau.image; as image) {
+      <span
+        class="group/fente inline-block w-[1.7em] max-w-full h-[.78em] overflow-hidden rounded-ngs [vertical-align:baseline] [translate:0_.04em] group-data-cache/racine:w-0 motion-safe:[transition:width_720ms_calc(var(--i)_*_140ms)_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none! group-data-cache/racine:motion-safe:[transition:width_460ms_calc(var(--i)_*_30ms)_cubic-bezier(.65,_0,_.35,_1)] hover:w-[2.7em]"
+        data-photo
+        [style.--i]="morceau.rang"
+        ><img
+          class="block w-[2.7em] max-w-[none] h-full object-cover ml-[-.5em] motion-safe:[transition:margin-left_720ms_calc(var(--i)_*_140ms)_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none! group-hover/fente:ml-[0em]"
+          [src]="image.src"
+          [alt]="image.alt"
+      /></span>
+    } @else {
+      <span
+        class="inline-block overflow-hidden [vertical-align:bottom] p-[.02em_.06em_.12em_0] mb-[-.12em]"
+        ><span class="inline-block" data-mot>{{ morceau.mot }}</span></span
+      >
+    }
+    {{ ' ' }}
+  }
+</ng-template>

@@ -37,7 +37,7 @@ const routesCategories: Route[] = CATEGORIES.map((categorie) => ({
     import('@features/categorie/pages/categorie.component').then((m) => m.CategorieComponent),
 }));
 
-/** Page d'un type : /composants/modale, /blocs/navbar… Un type inconnu reçoit le titre « introuvable ». */
+/** Page d'un type : /composants/modale, /blocs/hero… Un type inconnu reçoit le titre « introuvable ». */
 const routesTypes: Route[] = CATEGORIES.map((categorie) => ({
   path: `${SEGMENT_CATEGORIE[categorie]}/:type`,
   data: { categorie, [CLE_SEO]: seoType(categorie) },

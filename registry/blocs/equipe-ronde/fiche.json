@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-equipe-ronde titre=\"Qui fait le pain\" [membres]=\"[{ nom: 'Awa Ndiaye', role: 'Levain', photo: 'awa.jpg' }]\" />",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "membres",
+      "type": "input.required<readonly MembreRonde[]>()",
+      "defaut": "—",
+      "role": "`{ nom, role, photo }`, de cinq à neuf."
+    },
+    {
+      "nom": "actif",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Rang de la personne en haut. Liaison `[(actif)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

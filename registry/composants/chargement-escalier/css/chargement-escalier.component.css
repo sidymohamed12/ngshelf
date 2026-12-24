@@ -1,0 +1,130 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.ces {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.ces__scene {
+  position: relative;
+  width: 15rem;
+  height: 11rem;
+  overflow: hidden;
+}
+/* Cinq marches visibles, une sixième hors champ prend la relève. */
+.ces__escalier {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  width: 18rem;
+}
+.ces__marche {
+  flex: none;
+  width: 3rem;
+  height: calc((var(--i) + 1) * 0.75rem + 1.5rem);
+  margin-bottom: -0.75rem;
+  background: var(--ngs-color-action, #0b0b0c);
+  transform-origin: 50% 100%;
+}
+.ces[data-fini] .ces__marche {
+  scale: 1 calc(1.15 / (var(--i) * 0.75 + 2.25));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ces__marche {
+    transition: scale 620ms calc(var(--i) * 40ms) cubic-bezier(0.3, 1.3, 0.4, 1);
+  }
+}
+.ces__place {
+  position: absolute;
+  bottom: 3rem;
+  left: 6.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.ces[data-fini] .ces__place {
+  translate: 0 -1.5rem;
+  scale: 1.9;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ces__place {
+    transition:
+      translate 620ms cubic-bezier(0.3, 1.5, 0.4, 1),
+      scale 620ms cubic-bezier(0.3, 1.5, 0.4, 1);
+  }
+}
+.ces__bille {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  transform-origin: 50% 100%;
+}
+.ces__icone {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.ces__trace {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1.02 1;
+  stroke-dashoffset: 1.02;
+}
+.ces[data-fini] .ces__trace {
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ces[data-fini] .ces__trace {
+    transition: stroke-dashoffset 420ms 320ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+.ces__textes {
+  display: grid;
+  justify-items: center;
+  overflow: hidden;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+.ces__texte {
+  grid-area: 1 / 1;
+  translate: 0 -110%;
+}
+.ces__texte[data-fin] {
+  translate: 0 110%;
+}
+.ces__texte[data-ici] {
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ces__texte {
+    transition: translate 560ms cubic-bezier(0.65, 0, 0.2, 1);
+  }
+}
+:host-context(.ngs-sans-animation) .ces__marche,
+:host-context(.ngs-sans-animation) .ces__place,
+:host-context(.ngs-sans-animation) .ces[data-fini] .ces__trace,
+:host-context(.ngs-sans-animation) .ces__texte {
+  transition: none;
+}

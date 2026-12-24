@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-hero-vitrine\n  titre=\"Marcher loin\"\n  [vues]=\"[{ nom: 'Le fjord', texte: 'Six jours, sac léger.', image: 'fjord.jpg', href: '/fjord' }]\"\n  libelleAction=\"Voir l'itinéraire\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 / 2>()",
+      "defaut": "— / 1",
+      "role": "Titre de la page, au-dessus des vues."
+    },
+    {
+      "nom": "vues",
+      "type": "input.required<readonly VueVitrine[]>()",
+      "defaut": "—",
+      "role": "De trois à cinq : `{ nom, texte, image, href }`."
+    },
+    {
+      "nom": "libelleAction",
+      "type": "input<string>()",
+      "defaut": "'Découvrir'",
+      "role": "Texte du lien de chaque vue."
+    },
+    {
+      "nom": "actif",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Rang de la vue montrée. Liaison `[(actif)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

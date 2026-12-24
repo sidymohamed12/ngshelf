@@ -1,0 +1,75 @@
+<nav class="flex w-full justify-center pt-20" [attr.aria-label]="libelle()">
+  <div
+    #barre
+    class="relative touch-pan-y [--cote:2.5rem] @[24rem]:[--cote:3rem] @[40rem]:[--cote:3.5rem]"
+    (pointerenter)="suivre($event)"
+    (pointermove)="suivre($event)"
+    (pointerleave)="quitter()"
+    (pointerup)="lever($event)"
+    (pointercancel)="quitter()"
+    (focusout)="quitter()"
+  >
+    <span
+      #fond
+      class="absolute inset-0 rounded-[calc(var(--cote)*.42)] border border-ngs-border/40 bg-ngs-surface-alt"
+      aria-hidden="true"
+    ></span>
+    <ul
+      class="relative m-0 flex list-none gap-[calc(var(--cote)*.14)] px-[calc(var(--cote)*.2)] pt-[calc(var(--cote)*.2)] pb-[calc(var(--cote)*.3)]"
+    >
+      @for (element of elements(); track $index; let i = $index) {
+        <li class="size-(--cote) [transform-origin:0_100%] hover:z-1" data-tuile>
+          @if (element.route) {
+            <a
+              class="group/lien relative block size-full cursor-pointer rounded-[28%] border-0 bg-transparent p-0 text-inherit no-underline outline-none [-webkit-tap-highlight-color:transparent]"
+              [routerLink]="element.route"
+              routerLinkActive
+              ariaCurrentWhenActive="page"
+              (isActiveChange)="surActivation(i, $event)"
+              (focus)="viserFocus(i, $event)"
+              (click)="choisir(i, $event)"
+            >
+              <ng-container [ngTemplateOutlet]="tuile" [ngTemplateOutletContext]="{ element, i }" />
+            </a>
+          } @else {
+            <button
+              type="button"
+              class="group/lien relative block size-full cursor-pointer rounded-[28%] border-0 bg-transparent p-0 text-inherit no-underline outline-none [-webkit-tap-highlight-color:transparent]"
+              [attr.aria-current]="i === actif() ? 'page' : null"
+              (focus)="viserFocus(i, $event)"
+              (click)="choisir(i, $event)"
+            >
+              <ng-container [ngTemplateOutlet]="tuile" [ngTemplateOutletContext]="{ element, i }" />
+            </button>
+          }
+        </li>
+      }
+    </ul>
+  </div>
+</nav>
+
+<ng-template #tuile let-element="element" let-i="i">
+  <span
+    class="pointer-events-none absolute bottom-[calc(100%+.5rem*var(--inverse,1))] left-1/2 rounded-ngs bg-ngs-text px-2.5 py-1 text-sm font-medium whitespace-nowrap text-ngs-surface opacity-0 [transform-origin:50%_100%] [transform:translateX(-50%)_scale(var(--inverse,1))] group-hover/lien:opacity-100 group-focus-visible/lien:opacity-100 motion-safe:[transition:opacity_140ms] in-[.ngs-sans-animation]:transition-none!"
+    >{{ element.libelle }}</span
+  >
+  <span
+    class="grid size-full place-items-center rounded-[28%] border border-ngs-border/50 bg-ngs-surface text-ngs-text group-focus-visible/lien:outline-2 group-focus-visible/lien:outline-offset-2 group-focus-visible/lien:outline-ngs-action data-couleur:border-transparent data-couleur:text-white"
+    data-saut
+    [style.background-color]="element.couleur || null"
+    [attr.data-couleur]="element.couleur ? '' : null"
+  >
+    <svg
+      class="size-[54%] fill-none stroke-current stroke-[1.7] [stroke-linecap:round] [stroke-linejoin:round]"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path [attr.d]="element.trace" />
+    </svg>
+  </span>
+  <span
+    class="absolute top-[calc(100%+var(--cote)*.09)] left-[calc(50%-.125rem)] size-1 scale-0 rounded-full bg-ngs-text data-actif:scale-100 motion-safe:[transition:scale_260ms_cubic-bezier(.22,1,.36,1)] in-[.ngs-sans-animation]:transition-none!"
+    aria-hidden="true"
+    [attr.data-actif]="i === actif() ? '' : null"
+  ></span>
+</ng-template>

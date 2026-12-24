@@ -1,0 +1,99 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.fag {
+  width: 100%;
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.fag__liste {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.375rem;
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+  list-style: none;
+}
+.fag__maillon {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0fr;
+  margin-left: -1.25rem;
+}
+.fag__maillon[data-present] {
+  grid-template-columns: 1fr;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fag__maillon {
+    transition: grid-template-columns 460ms calc(var(--tour) * 70ms) cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fag__maillon[data-present] {
+    transition: grid-template-columns 620ms calc(var(--tour) * 70ms) cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+/* Chaque maillon dépasse de sous le précédent : c'est lui qui le cache quand il rentre. */
+.fag__cadre {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 0 999px 999px 0;
+}
+.fag__lien {
+  display: flex;
+  align-items: center;
+  flex: none;
+  min-height: 3.75rem;
+  padding: 0 1.75rem 0 2.75rem;
+  border-style: solid;
+  border-color: var(--ngs-color-surface, #ffffff);
+  border-width: 3px 3px 3px 0;
+  border-radius: 0 999px 999px 0;
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  color: var(--ngs-color-text, #0b0b0c);
+  font-size: 1.1875rem;
+  font-weight: 560;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.fag__maillon[data-premier] .fag__lien {
+  padding-left: 1.75rem;
+  border-radius: 999px;
+}
+.fag__lien[aria-current] {
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fag__lien {
+    transition:
+      background-color 320ms ease-out,
+      color 320ms ease-out;
+  }
+}
+@media (hover: hover) {
+  .fag__lien:hover {
+    background: var(--ngs-color-action, #0b0b0c);
+    color: var(--ngs-color-on-action, #ffffff);
+  }
+}
+.fag__lien:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -8px;
+}
+:host-context(.ngs-sans-animation) .fag__maillon,
+:host-context(.ngs-sans-animation) .fag__lien {
+  transition: none;
+}

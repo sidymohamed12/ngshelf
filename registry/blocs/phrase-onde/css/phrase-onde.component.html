@@ -1,0 +1,36 @@
+<section
+  class="pho"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+  [style.--houle]="houle() / 100"
+>
+  <div class="pho__scene">
+    @if (niveauTitre() === 1) {
+      <h1 class="pho__titre" [id]="id">
+        <span class="pho__lu">{{ phrase() }}</span>
+        <ng-container [ngTemplateOutlet]="onde" />
+      </h1>
+    } @else {
+      <h2 class="pho__titre" [id]="id">
+        <span class="pho__lu">{{ phrase() }}</span>
+        <ng-container [ngTemplateOutlet]="onde" />
+      </h2>
+    }
+    @if (texte()) {
+      <p class="pho__texte">{{ texte() }}</p>
+    }
+  </div>
+</section>
+<ng-template #onde>
+  <span #ligne class="pho__ligne" aria-hidden="true">
+    @for (mot of mots(); track $index) {
+      <span class="pho__mot">
+        @for (l of mot; track $index) {
+          <span class="pho__lettre" data-lettre [style.--x]="l.place">{{ l.lettre }}</span>
+        }
+      </span>
+    }
+  </span>
+</ng-template>

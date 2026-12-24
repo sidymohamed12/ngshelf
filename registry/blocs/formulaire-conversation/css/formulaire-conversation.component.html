@@ -1,0 +1,127 @@
+<section class="fco" [class.ngs-sans-animation]="!animations()" [attr.aria-labelledby]="id">
+  <div class="fco__cadre">
+    @if (niveauTitre() === 1) {
+      <h1 class="fco__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="fco__titre" [id]="id">{{ titre() }}</h2>
+    }
+    <div class="fco__avance" aria-hidden="true">
+      <span class="fco__trait" [style.--part]="part()"></span>
+    </div>
+    <form #formulaire class="fco__scene" novalidate (submit)="avancer($event)">
+      @for (question of questions(); track question.cle; let i = $index) {
+        <div
+          class="fco__etape"
+          [attr.data-ici]="i === rang() ? '' : null"
+          [attr.data-cote]="i < rang() ? 'avant' : i > rang() ? 'apres' : null"
+          [attr.inert]="i === rang() ? null : ''"
+        >
+          @if (question.genre === 'choix') {
+            <fieldset
+              class="fco__groupe"
+              [attr.aria-describedby]="i === rang() && erreur() ? id + '-erreur-' + i : null"
+            >
+              <legend class="fco__question">{{ question.question }}</legend>
+              <div class="fco__choix" data-reponse>
+                @for (choix of question.choix; track choix) {
+                  <label class="fco__option">
+                    <input
+                      class="fco__radio"
+                      type="radio"
+                      [attr.data-cible]="$first ? '' : null"
+                      [name]="id + '-' + question.cle"
+                      [value]="choix"
+                      [checked]="reponses()[question.cle] === choix"
+                      (change)="repondre(question.cle, $event)"
+                    />
+                    <span class="fco__pastille">{{ choix }}</span>
+                  </label>
+                }
+              </div>
+            </fieldset>
+          } @else {
+            <label class="fco__question" [attr.for]="id + '-' + question.cle">{{
+              question.question
+            }}</label>
+            @if (question.genre === 'long') {
+              <textarea
+                class="fco__long"
+                rows="3"
+                data-reponse
+                data-cible
+                [id]="id + '-' + question.cle"
+                [placeholder]="question.exemple ?? ''"
+                [value]="reponses()[question.cle] ?? ''"
+                [attr.aria-invalid]="i === rang() && erreur() ? 'true' : null"
+                [attr.aria-describedby]="i === rang() && erreur() ? id + '-erreur-' + i : null"
+                (input)="repondre(question.cle, $event)"
+              ></textarea>
+            } @else {
+              <input
+                class="fco__champ"
+                data-reponse
+                data-cible
+                [type]="question.genre === 'email' ? 'email' : 'text'"
+                [id]="id + '-' + question.cle"
+                [placeholder]="question.exemple ?? ''"
+                [value]="reponses()[question.cle] ?? ''"
+                [attr.aria-invalid]="i === rang() && erreur() ? 'true' : null"
+                [attr.aria-describedby]="i === rang() && erreur() ? id + '-erreur-' + i : null"
+                (input)="repondre(question.cle, $event)"
+              />
+            }
+          }
+          <p class="fco__erreur" role="alert" [id]="id + '-erreur-' + i">
+            {{ i === rang() ? erreur() : '' }}
+          </p>
+        </div>
+      }
+      <div
+        class="fco__etape"
+        data-recap
+        [attr.data-ici]="bilan() && !fini() ? '' : null"
+        [attr.data-cote]="fini() ? 'avant' : bilan() ? null : 'apres'"
+        [attr.inert]="bilan() && !fini() ? null : ''"
+      >
+        <p class="fco__question" tabindex="-1" data-cible>Tout est juste ?</p>
+        <dl class="fco__bilan">
+          @for (question of questions(); track question.cle; let i = $index) {
+            <div class="fco__ligne">
+              <dt class="fco__intitule">{{ question.question }}</dt>
+              <dd class="fco__reponse">{{ reponses()[question.cle] || 'Sans réponse' }}</dd>
+              <dd class="fco__corriger">
+                <button
+                  type="button"
+                  class="fco__lien"
+                  [attr.aria-label]="'Corriger : ' + question.question"
+                  (click)="aller(i)"
+                >
+                  Corriger
+                </button>
+              </dd>
+            </div>
+          }
+        </dl>
+      </div>
+      <div
+        class="fco__etape"
+        [attr.data-ici]="fini() ? '' : null"
+        [attr.data-cote]="fini() ? null : 'apres'"
+        [attr.inert]="fini() ? null : ''"
+      >
+        <p class="fco__question" tabindex="-1" data-cible>{{ merci() }}</p>
+      </div>
+      <div class="fco__actions" [attr.data-fini]="fini() ? '' : null">
+        <button type="submit" class="fco__suite">{{ bilan() ? action() : 'Continuer' }}</button>
+        @if (rang() > 0) {
+          <button type="button" class="fco__retour" (click)="aller(rang() - 1)">Revenir</button>
+        }
+        <p class="fco__compte" aria-hidden="true">
+          @if (!bilan()) {
+            {{ rang() + 1 }} sur {{ questions().length }}
+          }
+        </p>
+      </div>
+    </form>
+  </div>
+</section>

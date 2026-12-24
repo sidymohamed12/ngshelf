@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-chargement-escalier libelle=\"On prépare votre dossier\" libelleFini=\"C'est prêt\" [fini]=\"pret()\" />",
+  "api": [
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Texte pendant l'attente."
+    },
+    {
+      "nom": "libelleFini",
+      "type": "input<string>()",
+      "defaut": "'C’est prêt'",
+      "role": "Texte à la fin."
+    },
+    {
+      "nom": "fini",
+      "type": "input<boolean>()",
+      "defaut": "false",
+      "role": "Vrai quand le chargement est terminé."
+    },
+    {
+      "nom": "vitesse",
+      "type": "input<number>()",
+      "defaut": "620",
+      "role": "Durée d'une marche, en millisecondes."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

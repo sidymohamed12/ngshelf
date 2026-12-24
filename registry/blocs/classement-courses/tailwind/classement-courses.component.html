@@ -1,0 +1,85 @@
+<section
+  class="w-full p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)] bg-ngs-surface"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+>
+  <div
+    class="grid gap-5 max-w-360 mx-auto pb-[clamp(2rem,_4cqi,_4rem)] @[64rem]:[grid-template-columns:3fr_2fr] @[64rem]:items-end @[64rem]:gap-16"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="max-w-[42ch] m-0 text-ngs-text-muted text-[clamp(1.05rem,_1rem_+_.25cqi,_1.25rem)] leading-[1.5]"
+      >
+        {{ texte() }}
+      </p>
+    }
+  </div>
+  <div
+    class="[--h:clamp(3.5rem,_6cqi,_5.5rem)] relative max-w-360 h-[calc(var(--n)_*_(var(--h)_+_.375rem))] mx-auto"
+    aria-hidden="true"
+    [style.--n]="lignes().length"
+  >
+    @for (barre of barres(); track barre.nom) {
+      <div
+        class="group/ligne absolute top-0 right-0 left-0 flex items-center justify-between gap-4 h-[var(--h)] p-[0_clamp(.75rem,_1.6cqi,_1.5rem)] text-[clamp(1.25rem,_.9rem_+_1.5cqi,_2.375rem)] font-[660] leading-none tracking-[-.035em] [translate:0_calc(var(--rang)_*_(var(--h)_+_.375rem))] data-premier:z-1 data-premier:text-ngs-on-action motion-safe:[transition:translate_520ms_cubic-bezier(.3,_1.15,_.4,_1),_color_260ms_ease-out] in-[.ngs-sans-animation]:transition-none!"
+        [style.--rang]="barre.rang"
+        [attr.data-premier]="barre.rang === 0 ? '' : null"
+      >
+        <span
+          class="absolute inset-0 rounded-ngs bg-ngs-surface-alt [clip-path:inset(0_calc((1_-_max(var(--part),_.02))_*_100%)_0_0_round_var(--ngs-radius))] group-data-premier/ligne:bg-ngs-action motion-safe:[transition:background-color_260ms_ease-out] in-[.ngs-sans-animation]:transition-none!"
+          [style.--part]="barre.part"
+        ></span>
+        <span class="relative min-w-0 whitespace-nowrap">{{ barre.nom }}</span>
+        <span
+          class="relative flex-none py-1 px-2.5 rounded-ngs bg-ngs-surface text-ngs-text tabular-nums whitespace-nowrap"
+          >{{ barre.affiche }} {{ unite() }}</span
+        >
+      </div>
+    }
+  </div>
+  <ol
+    class="absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)] whitespace-nowrap"
+    aria-live="polite"
+  >
+    @for (ligne of resume(); track ligne) {
+      <li>{{ ligne }}</li>
+    }
+  </ol>
+  <div
+    class="relative grid [grid-template-columns:repeat(var(--n),_minmax(0,_1fr))] max-w-360 m-[2rem_auto_0] [border-top:3px_solid_var(--color-ngs-border)]"
+    role="group"
+    aria-label="Période"
+    [style.--n]="periodes().length"
+    [style.--a]="actif()"
+  >
+    <span
+      class="absolute top-[-3px] left-0 w-[calc(100%_/_var(--n))] h-[3px] bg-ngs-action [translate:calc(var(--a)_*_100%)_0] motion-safe:[transition:translate_620ms_cubic-bezier(.65,_0,_.2,_1)] in-[.ngs-sans-animation]:transition-none!"
+      aria-hidden="true"
+    ></span>
+    @for (periode of periodes(); track periode) {
+      <button
+        type="button"
+        class="min-h-16 p-0 border-0 bg-transparent text-ngs-text-muted font-[inherit] text-[clamp(1.25rem,_1rem_+_1cqi,_1.875rem)] font-[640] tracking-[-.03em] text-left tabular-nums cursor-pointer aria-pressed:text-ngs-text focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:[outline-offset:-4px]"
+        [attr.aria-pressed]="actif() === $index"
+        (click)="actif.set($index)"
+      >
+        {{ periode }}
+      </button>
+    }
+  </div>
+</section>

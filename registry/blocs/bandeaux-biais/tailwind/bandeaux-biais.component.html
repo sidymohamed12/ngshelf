@@ -1,0 +1,59 @@
+<section
+  class="relative w-full overflow-clip bg-ngs-surface py-[clamp(3rem,7cqi,7rem)]"
+  [attr.data-mobile]="mobile() ? '' : null"
+  [style.--pente.deg]="pente()"
+>
+  <p class="absolute m-0 size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]">
+    {{ lecture() }}
+  </p>
+  <div class="grid py-[calc(100cqi*sin(var(--pente))/2)]" aria-hidden="true">
+    @for (rangee of rangees(); track $index) {
+      <div
+        class="relative -ml-[4cqi] w-[108cqi] overflow-x-clip bg-ngs-action py-[clamp(.75rem,1.6cqi,1.75rem)] text-ngs-on-action [transform:rotate(calc(var(--pente)*var(--sens)*-1))] data-[ton=clair]:bg-ngs-surface-alt data-[ton=clair]:text-ngs-text even:z-1 not-first:mt-[calc(100cqi*sin(var(--pente))*.75)]"
+        [attr.data-ton]="rangee.ton"
+        [style.--sens]="rangee.sens"
+      >
+        <div #ruban class="flex w-max will-change-transform">
+          @for (copie of copies(); track copie) {
+            <div
+              class="flex flex-none items-center gap-[clamp(1rem,2.4cqi,2.75rem)] pr-[clamp(1rem,2.4cqi,2.75rem)]"
+            >
+              @for (element of rangee.elements; track $index) {
+                <span
+                  class="text-[clamp(2.5rem,1rem+6.5cqi,8rem)] leading-[1.05] font-[720] tracking-[-.04em] whitespace-nowrap"
+                  >{{ element.mot }}</span
+                >
+                @if (element.image) {
+                  <img
+                    class="h-[clamp(2.25rem,5.4cqi,6rem)] w-[clamp(4rem,10cqi,11rem)] flex-none rounded-full object-cover"
+                    [src]="element.image"
+                    alt=""
+                  />
+                } @else {
+                  <svg
+                    class="size-[clamp(1.5rem,3.6cqi,4rem)] flex-none fill-none stroke-current stroke-2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2 4.2 19.8" />
+                  </svg>
+                }
+              }
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+  @if (mobile()) {
+    <button
+      type="button"
+      class="relative z-2 mx-auto mt-[clamp(1.5rem,3cqi,3rem)] flex min-h-11 cursor-pointer items-center gap-2 rounded-ngs border-0 bg-transparent px-4 font-[inherit] text-base font-medium text-ngs-text hover:bg-ngs-surface-alt focus-visible:outline-2 focus-visible:outline-ngs-action"
+      (click)="basculer()"
+    >
+      <svg class="size-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <path [attr.d]="pause() ? 'M8 5v14l11-7z' : 'M7 5h3v14H7zM14 5h3v14h-3z'" />
+      </svg>
+      {{ pause() ? 'Relancer' : 'Mettre en pause' }}
+    </button>
+  }
+</section>

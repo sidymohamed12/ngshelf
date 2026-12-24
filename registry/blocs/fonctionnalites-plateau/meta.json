@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "fonctionnalites-plateau",
+  "categorie": "bloc",
+  "type": "fonctionnalites",
+  "titre": {
+    "fr": "Atouts sur un grand plateau"
+  },
+  "description": {
+    "fr": "Les atouts sont posés sur un immense plateau et la page devient une caméra : elle recule, file à droite, descend, puis se pose sur le suivant."
+  },
+  "tags": ["fonctionnalités", "caméra", "plateau", "défilement", "voyage", "atouts"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Entre deux arrêts, la vue prend du recul et glisse à droite ou vers le bas ; elle s'approche en arrivant, dans les deux sens."
+    },
+    "moments": ["entree", "sortie", "changement"],
+    "technique": "trajet de caméra écrit en calc() d'après l'avancement de la section épinglée"
+  },
+  "parametres": [
+    {
+      "nom": "longueur",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Longueur du défilement"
+      },
+      "min": 3,
+      "max": 8,
+      "pas": 0.5,
+      "unite": "×",
+      "defaut": 5
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

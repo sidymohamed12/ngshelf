@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "slug": "navbar-marches",
+  "categorie": "composant",
+  "type": "barre-navigation",
+  "titre": {
+    "fr": "Menu plein écran en marches"
+  },
+  "description": {
+    "fr": "Un bouton Menu fait descendre des colonnes en escalier sur tout l'écran ; les liens géants montent, et chacun montre sa photo."
+  },
+  "tags": ["navbar", "menu", "plein-écran", "colonnes", "escalier", "navigation"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les colonnes tombent en escalier et les liens montent dans leur masque ; à la fermeture, les liens s'échappent et les colonnes continuent leur chute."
+    },
+    "moments": ["entree", "sortie", "ouverture", "survol"],
+    "technique": "dialogue natif, colonnes et liens en transitions CSS décalées, photos en clip-path"
+  },
+  "parametres": [
+    {
+      "nom": "marches",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Colonnes"
+      },
+      "min": 3,
+      "max": 9,
+      "pas": 1,
+      "defaut": 5
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

@@ -1,0 +1,48 @@
+<section class="gpe" [class.ngs-sans-animation]="!animations()" [attr.aria-labelledby]="id">
+  <div class="gpe__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="gpe__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="gpe__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="gpe__texte">{{ texte() }}</p>
+    }
+  </div>
+  <div class="gpe__corps">
+    <div class="gpe__scene" aria-hidden="true" [style.--n]="lames()" [style.--tour]="pose().tour">
+      <div class="gpe__rangee">
+        @for (i of rangs(); track i) {
+          <div class="gpe__lame" [style.--i]="i">
+            @for (photo of pose().faces; track $index) {
+              @if (photos()[photo]; as posee) {
+                <div class="gpe__face" [style.--face]="$index">
+                  <img class="gpe__image" [src]="posee.image" alt="" />
+                </div>
+              }
+            }
+          </div>
+        }
+      </div>
+    </div>
+    <div class="gpe__pied">
+      <div class="gpe__legendes" aria-live="polite">
+        @for (photo of photos(); track $index) {
+          <p class="gpe__legende" [attr.data-etat]="etatDe($index)">{{ photo.legende }}</p>
+        }
+      </div>
+      <div class="gpe__pas">
+        <button type="button" class="gpe__bouton" aria-label="Photo précédente" (click)="aller(-1)">
+          <svg class="gpe__fleche" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 12H4M10 6l-6 6 6 6" />
+          </svg>
+        </button>
+        <button type="button" class="gpe__bouton" aria-label="Photo suivante" (click)="aller(1)">
+          <svg class="gpe__fleche" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12h16M14 6l6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

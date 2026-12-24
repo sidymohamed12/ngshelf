@@ -1,0 +1,166 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.gli {
+  width: 100%;
+  padding: clamp(3.5rem, 7cqi, 7rem) max(1.25rem, 5cqi);
+  background: var(--ngs-color-surface, #ffffff);
+  overflow: hidden;
+}
+.gli__tete {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-bottom: clamp(2rem, 4cqi, 4rem);
+}
+@container (min-width: 64rem) {
+  .gli__tete {
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 4rem;
+  }
+}
+.gli__titre {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 1.3rem + 4cqi, 5.5rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.gli__texte {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: clamp(1.05rem, 1rem + 0.25cqi, 1.25rem);
+  line-height: 1.5;
+}
+.gli__table {
+  display: grid;
+  justify-items: center;
+  perspective: 140rem;
+}
+/* La moitié droite porte les feuilles ; elles tournent autour du pli, au milieu. */
+.gli__livre {
+  position: relative;
+  width: min(100%, 66rem);
+  aspect-ratio: 3 / 2;
+  transform-style: preserve-3d;
+  translate: calc(var(--place) * 25%) 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gli__livre {
+    transition: translate 1000ms cubic-bezier(0.65, 0, 0.2, 1);
+  }
+}
+.gli__feuille {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 50%;
+  transform-style: preserve-3d;
+  transform-origin: 0 50%;
+  transform: translateZ(calc(var(--niveau) * 1px)) rotateY(0deg);
+  cursor: pointer;
+}
+.gli__feuille[data-tournee] {
+  transform: translateZ(calc(var(--niveau) * 1px)) rotateY(-180deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gli__feuille {
+    transition: transform 1000ms cubic-bezier(0.65, 0, 0.2, 1);
+  }
+}
+.gli__face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid var(--ngs-color-border, #d9d9de);
+  border-radius: 0 var(--ngs-radius, 10px) var(--ngs-radius, 10px) 0;
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  backface-visibility: hidden;
+}
+.gli__face[data-verso] {
+  border-radius: var(--ngs-radius, 10px) 0 0 var(--ngs-radius, 10px);
+  transform: rotateY(180deg);
+}
+.gli__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gli__legende {
+  position: absolute;
+  bottom: clamp(0.5rem, 1.6cqi, 1.5rem);
+  left: clamp(0.5rem, 1.6cqi, 1.5rem);
+  max-width: calc(100% - 1rem);
+  padding: 0.35em 0.6em;
+  border-radius: var(--ngs-radius, 10px);
+  background: white;
+  color: black;
+  font-size: clamp(0.9375rem, 0.7rem + 1.1cqi, 1.75rem);
+  font-weight: 640;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.gli__boutons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+.gli__bouton {
+  min-height: 3.5rem;
+  padding: 0 1.5rem;
+  border: 1px solid var(--ngs-color-text, #0b0b0c);
+  border-radius: var(--ngs-radius, 10px);
+  background: none;
+  color: var(--ngs-color-text, #0b0b0c);
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.gli__bouton[aria-disabled='true'] {
+  border-color: var(--ngs-color-border, #d9d9de);
+  color: var(--ngs-color-text-muted, #5f5f66);
+  cursor: default;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gli__bouton {
+    transition: scale 150ms ease-out;
+  }
+}
+.gli__bouton:active {
+  scale: 0.97;
+}
+.gli__bouton:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 3px;
+}
+.gli__lu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host-context(.ngs-sans-animation) .gli__livre,
+:host-context(.ngs-sans-animation) .gli__feuille,
+:host-context(.ngs-sans-animation) .gli__bouton {
+  transition: none;
+}

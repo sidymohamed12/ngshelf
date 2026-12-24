@@ -1,0 +1,42 @@
+<section
+  class="ggs"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+  [attr.data-cache]="cache() ? '' : null"
+>
+  <div class="ggs__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="ggs__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="ggs__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="ggs__texte">{{ texte() }}</p>
+    }
+  </div>
+  <div
+    class="ggs__grille"
+    [style.grid-template-columns]="parts().colonnes"
+    [style.grid-template-rows]="parts().lignes"
+    (pointerleave)="survoler($event, -1)"
+  >
+    @for (photo of photos(); track $index) {
+      <button
+        type="button"
+        class="ggs__case"
+        [style.--i]="$index"
+        [style.--r]="($index % 3) + ($index - ($index % 3)) / 3"
+        [attr.aria-pressed]="actif() === $index"
+        [attr.data-voisine]="actif() >= 0 && actif() !== $index ? '' : null"
+        (pointerenter)="survoler($event, $index)"
+        (focus)="viser($event, $index)"
+        (click)="actif.set($index)"
+      >
+        <img class="ggs__photo" [src]="photo.src" [alt]="photo.alt" loading="lazy" />
+        <span class="ggs__legende"
+          ><span class="ggs__nom">{{ photo.legende }}</span></span
+        >
+      </button>
+    }
+  </div>
+</section>

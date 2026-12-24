@@ -1,0 +1,77 @@
+<main class="cvo" [class.ngs-sans-animation]="!animations()" [attr.data-mode]="mode()">
+  @for (formulaire of formulaires; track formulaire.mode) {
+    <form
+      #page
+      class="cvo__page"
+      novalidate
+      [attr.data-cote]="formulaire.mode"
+      [attr.data-etat]="etatDe(formulaire.mode)"
+      [attr.inert]="mode() === formulaire.mode ? null : ''"
+      [attr.aria-labelledby]="id + formulaire.mode"
+      (submit)="envoyer($event, formulaire.mode, formulaire.champs)"
+    >
+      <h1 class="cvo__bloc cvo__titre" [id]="id + formulaire.mode" [style.--i]="0">
+        {{ formulaire.titre }}
+      </h1>
+      @for (champ of formulaire.champs; track champ) {
+        <div class="cvo__bloc" [style.--i]="$index + 1">
+          <label class="cvo__libelle" [for]="id + formulaire.mode + champ">{{
+            libelles[champ]
+          }}</label>
+          <div class="cvo__cadre">
+            <input
+              class="cvo__champ"
+              [id]="id + formulaire.mode + champ"
+              [name]="champ"
+              [type]="typeDe(champ)"
+              [attr.autocomplete]="completion(champ, formulaire.mode)"
+              [attr.data-secret]="champ === 'motDePasse' ? '' : null"
+              [attr.aria-invalid]="mode() === formulaire.mode && erreurs()[champ] ? true : null"
+              [attr.aria-describedby]="id + formulaire.mode + champ + '-e'"
+            />
+            @if (champ === 'motDePasse') {
+              <button
+                type="button"
+                class="cvo__montrer"
+                [attr.aria-pressed]="visible()"
+                (click)="visible.set(!visible())"
+              >
+                {{ visible() ? 'Masquer' : 'Montrer' }}
+              </button>
+            }
+          </div>
+          <p class="cvo__erreur" [id]="id + formulaire.mode + champ + '-e'">
+            {{ mode() === formulaire.mode ? erreurs()[champ] : '' }}
+          </p>
+        </div>
+      }
+      <div class="cvo__bloc" [style.--i]="4">
+        <button type="submit" class="cvo__envoyer" [attr.aria-disabled]="occupe() ? true : null">
+          {{ occupe() ? 'Un instant…' : formulaire.action }}
+        </button>
+        <p class="cvo__erreur" role="alert">
+          {{ mode() === formulaire.mode ? erreurServeur() : '' }}
+        </p>
+      </div>
+      <div class="cvo__bloc cvo__bas" [style.--i]="5">
+        <p class="cvo__question">
+          {{ formulaire.question }}
+          <button type="button" class="cvo__autre" (click)="changer()">
+            {{ formulaire.autre }}
+          </button>
+        </p>
+        @if (formulaire.mode === 'connexion') {
+          <a class="cvo__autre" [href]="lienOubli()">Mot de passe oublié</a>
+        }
+      </div>
+    </form>
+  }
+  <div class="cvo__volet">
+    <img class="cvo__photo" [src]="image()" alt="" />
+    <div class="cvo__ombre"></div>
+    <p class="cvo__marque">{{ marque() }}</p>
+    @if (accroche()) {
+      <p class="cvo__accroche">{{ accroche() }}</p>
+    }
+  </div>
+</main>

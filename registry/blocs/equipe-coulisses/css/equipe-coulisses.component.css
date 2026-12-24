@@ -1,0 +1,200 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.eco {
+  width: 100%;
+  padding: clamp(3.5rem, 7cqi, 7rem) max(1.25rem, 5cqi);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.eco__tete {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-bottom: clamp(2rem, 4cqi, 4rem);
+}
+@container (min-width: 64rem) {
+  .eco__tete {
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 4rem;
+  }
+}
+.eco__titre {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 1.3rem + 4cqi, 5.5rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.eco__texte {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: clamp(1.05rem, 1rem + 0.25cqi, 1.25rem);
+  line-height: 1.5;
+}
+.eco__corps {
+  max-width: 90rem;
+  margin-inline: auto;
+}
+.eco__choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: clamp(2rem, 4cqi, 3.5rem);
+}
+.eco__bouton {
+  min-height: 2.875rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--ngs-color-border, #d9d9de);
+  border-radius: 999px;
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 560;
+  cursor: pointer;
+}
+.eco__bouton[aria-pressed='true'] {
+  border-color: var(--ngs-color-action, #0b0b0c);
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eco__bouton {
+    transition:
+      background-color 180ms ease-out,
+      color 180ms ease-out,
+      scale 150ms ease-out;
+  }
+}
+.eco__bouton:active {
+  scale: 0.96;
+}
+.eco__bouton:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 3px;
+}
+.eco__plateau {
+  display: grid;
+}
+.eco__groupe {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 1.5rem clamp(0.75rem, 2cqi, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  visibility: hidden;
+}
+@container (min-width: 48rem) {
+  .eco__groupe {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.eco__groupe[data-etat='ici'] {
+  visibility: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eco__groupe[data-etat='sorti'] {
+    transition: visibility 0s 900ms;
+  }
+}
+.eco__personne {
+  min-width: 0;
+}
+.eco__cadre {
+  overflow: hidden;
+  border-bottom: 2px solid var(--ngs-color-text, #0b0b0c);
+}
+/* En attente, le portrait est sous la ligne ; il y retourne en sortant, tourné de l'autre côté. */
+.eco__portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px 0 0;
+  object-fit: cover;
+  transform-origin: 50% 100%;
+  translate: 0 104%;
+  rotate: 9deg;
+}
+.eco__groupe[data-etat='ici'] .eco__portrait {
+  translate: 0 0;
+  rotate: 0deg;
+}
+.eco__groupe[data-etat='sorti'] .eco__portrait {
+  translate: 0 104%;
+  rotate: -7deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eco__groupe[data-etat='ici'] .eco__portrait {
+    transition:
+      translate 900ms calc(300ms + var(--i) * 85ms) cubic-bezier(0.2, 1.15, 0.35, 1),
+      rotate 1100ms calc(300ms + var(--i) * 85ms) cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eco__groupe[data-etat='sorti'] .eco__portrait {
+    transition:
+      translate 460ms calc(var(--i) * 55ms) cubic-bezier(0.6, 0, 0.9, 0.35),
+      rotate 460ms calc(var(--i) * 55ms) ease-in;
+  }
+}
+.eco__masque {
+  overflow: hidden;
+  padding-top: 0.875rem;
+}
+.eco__legende {
+  translate: 0 110%;
+}
+.eco__groupe[data-etat='ici'] .eco__legende {
+  translate: 0 0;
+}
+.eco__groupe[data-etat='sorti'] .eco__legende {
+  translate: 0 -125%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eco__groupe[data-etat='ici'] .eco__legende {
+    transition: translate 700ms calc(480ms + var(--i) * 85ms) cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eco__groupe[data-etat='sorti'] .eco__legende {
+    transition: translate 360ms calc(var(--i) * 55ms) cubic-bezier(0.6, 0, 0.9, 0.35);
+  }
+}
+.eco__nom {
+  margin: 0;
+  font-size: clamp(1.0625rem, 0.95rem + 0.6cqi, 1.5rem);
+  font-weight: 640;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.eco__role {
+  margin: 0.25rem 0 0;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+:host-context(.ngs-sans-animation) .eco__bouton,
+:host-context(.ngs-sans-animation) .eco__groupe,
+:host-context(.ngs-sans-animation) .eco__groupe[data-etat='ici'] .eco__portrait,
+:host-context(.ngs-sans-animation) .eco__groupe[data-etat='sorti'] .eco__portrait,
+:host-context(.ngs-sans-animation) .eco__groupe[data-etat='ici'] .eco__legende,
+:host-context(.ngs-sans-animation) .eco__groupe[data-etat='sorti'] .eco__legende {
+  transition: none;
+}

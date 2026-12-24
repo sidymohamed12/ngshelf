@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-logos-vitesse\n  titre=\"Ils roulent avec nous\"\n  [logos]=\"[{ nom: 'Halo', trace: 'M12 3a9 9 0 1 0 .01 0Z' }]\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "logos",
+      "type": "input.required<readonly LogoVitesse[]>()",
+      "defaut": "—",
+      "role": "`{ nom, trace }` ; `trace` est un tracé SVG dans un cadre de 24 × 24."
+    },
+    {
+      "nom": "course",
+      "type": "input<number>()",
+      "defaut": "0.5",
+      "role": "Distance parcourue par les rangées, en part du défilement."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

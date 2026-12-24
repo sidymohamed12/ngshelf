@@ -1,0 +1,67 @@
+<nav
+  class="group/racine w-full text-ngs-text text-[1.0625rem] leading-[1.5]"
+  aria-label="Fil d’Ariane"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-deplie]="deplie() ? '' : null"
+  [style.--n]="niveaux().length"
+>
+  <ol class="flex flex-wrap items-center m-0 p-0 list-none" role="list">
+    @for (niveau of niveaux(); track $index) {
+      <li
+        class="group/niveau inline-grid [grid-template-columns:1fr] data-cache:[grid-template-columns:0fr] group-data-deplie/racine:data-cache:[grid-template-columns:1fr] motion-safe:[transition:grid-template-columns_340ms_calc((var(--n)_-_var(--i))_*_30ms)_cubic-bezier(.65,_0,_.35,_1)] in-[.ngs-sans-animation]:transition-none! group-data-deplie/racine:motion-safe:[transition:grid-template-columns_520ms_calc((var(--i)_-_1)_*_70ms)_cubic-bezier(.22,_1,_.36,_1)]"
+        [style.--i]="$index"
+        [attr.data-cache]="cache($index) ? '' : null"
+        [attr.inert]="cache($index) && !deplie() ? '' : null"
+      >
+        <span class="min-w-0 overflow-hidden">
+          <span
+            class="flex items-center w-[max-content] max-w-[100cqi] group-data-cache/niveau:[translate:0_110%] group-data-deplie/racine:[translate:0_0] motion-safe:[transition:translate_240ms_calc((var(--n)_-_var(--i))_*_30ms)_ease-in] in-[.ngs-sans-animation]:transition-none! group-data-deplie/racine:motion-safe:[transition:translate_560ms_calc(60ms_+_(var(--i)_-_1)_*_70ms)_cubic-bezier(.2,_1.2,_.35,_1)]"
+          >
+            @if ($index > 0) {
+              <svg
+                class="flex-none w-4 h-4 mx-0.5 fill-none stroke-ngs-text-muted [stroke-width:1.75] [stroke-linecap:round] [stroke-linejoin:round]"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path d="M6 3.5 10.5 8 6 12.5" />
+              </svg>
+            }
+            @if ($index === dernier()) {
+              <span class="py-2.5 px-1.5 font-[620]" aria-current="page">{{ niveau.libelle }}</span>
+            } @else {
+              <a
+                class="py-2.5 px-1.5 text-ngs-text-muted no-underline motion-safe:[transition:color_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! hover:text-ngs-text hover:[text-decoration:underline] hover:[text-underline-offset:.25em] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:[outline-offset:-3px] focus-visible:rounded-[6px]"
+                [href]="niveau.href ?? '#'"
+                >{{ niveau.libelle }}</a
+              >
+            }
+          </span>
+        </span>
+      </li>
+      @if ($index === 0 && repliable()) {
+        <li class="block px-1">
+          <button
+            type="button"
+            class="flex items-center justify-center gap-[.1875rem] w-11 h-8 border-0 rounded-full bg-ngs-surface-alt text-ngs-text cursor-pointer motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.94] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-2"
+            [attr.aria-expanded]="deplie()"
+            [attr.aria-label]="deplie() ? 'Replier le chemin' : 'Afficher tout le chemin'"
+            (click)="deplie.set(!deplie())"
+          >
+            <span
+              class="w-1 h-1 rounded-full [background:currentColor] group-data-deplie/racine:data-[point=1]:[translate:.21875rem_0] group-data-deplie/racine:data-[point=1]:[scale:2_.5] group-data-deplie/racine:data-[point=3]:[translate:-.21875rem_0] group-data-deplie/racine:data-[point=3]:[scale:2_.5] group-data-deplie/racine:data-[point=2]:[scale:2_.5] motion-safe:[transition:translate_360ms_cubic-bezier(.22,_1,_.36,_1),_scale_360ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+              data-point="1"
+            ></span
+            ><span
+              class="w-1 h-1 rounded-full [background:currentColor] group-data-deplie/racine:data-[point=1]:[translate:.21875rem_0] group-data-deplie/racine:data-[point=1]:[scale:2_.5] group-data-deplie/racine:data-[point=3]:[translate:-.21875rem_0] group-data-deplie/racine:data-[point=3]:[scale:2_.5] group-data-deplie/racine:data-[point=2]:[scale:2_.5] motion-safe:[transition:translate_360ms_cubic-bezier(.22,_1,_.36,_1),_scale_360ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+              data-point="2"
+            ></span
+            ><span
+              class="w-1 h-1 rounded-full [background:currentColor] group-data-deplie/racine:data-[point=1]:[translate:.21875rem_0] group-data-deplie/racine:data-[point=1]:[scale:2_.5] group-data-deplie/racine:data-[point=3]:[translate:-.21875rem_0] group-data-deplie/racine:data-[point=3]:[scale:2_.5] group-data-deplie/racine:data-[point=2]:[scale:2_.5] motion-safe:[transition:translate_360ms_cubic-bezier(.22,_1,_.36,_1),_scale_360ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+              data-point="3"
+            ></span>
+          </button>
+        </li>
+      }
+    }
+  </ol>
+</nav>

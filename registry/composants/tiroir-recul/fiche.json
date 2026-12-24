@@ -1,0 +1,47 @@
+{
+  "usage": "<main #page>…</main>\n<ngs-tiroir-recul titre=\"Votre panier\" [(ouvert)]=\"ouvert\" [page]=\"page\">\n  <p>Un sac en toile</p>\n  <p>Une gourde</p>\n</ngs-tiroir-recul>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "titre",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Titre du tiroir."
+    },
+    {
+      "nom": "ouvert",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Vrai quand le tiroir est ouvert. Liaison `[(ouvert)]`."
+    },
+    {
+      "nom": "page",
+      "type": "input<HTMLElement / null>()",
+      "defaut": "null",
+      "role": "Élément qui recule derrière le tiroir ; sans lui, rien ne recule."
+    },
+    {
+      "nom": "cote",
+      "type": "input<'droite' / 'gauche'>()",
+      "defaut": "'droite'",
+      "role": "Bord d'où vient le tiroir."
+    },
+    {
+      "nom": "ng-content",
+      "type": "—",
+      "defaut": "—",
+      "role": "Contenu ; chaque enfant direct entre à son tour. `[pied]` pour le bas du tiroir."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

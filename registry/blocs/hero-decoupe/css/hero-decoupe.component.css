@@ -1,0 +1,135 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.hde {
+  width: 100%;
+  height: calc(var(--longueur, 3) * 100svh);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.hde[data-fige] {
+  height: auto;
+}
+.hde__scene {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+.hde__scene {
+  --z: clamp(0, var(--p, 0.6) * 2.1, 1);
+  --e: clamp(0, (var(--p, 0.6) - 0.42) * 6, 1);
+  --s: clamp(0, (var(--p, 0.6) - 0.8) * 5, 1);
+}
+.hde__monde {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: black;
+  clip-path: inset(0 0 calc(var(--s) * 100%) 0);
+}
+.hde[data-fige] .hde__monde {
+  clip-path: none;
+}
+.hde__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: calc(1.25 - var(--z) * 0.25);
+}
+.hde__ombre {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 30%, rgb(0 0 0 / 0.7));
+  opacity: var(--e);
+}
+/* Voile noir, lettres blanches, produit : la photo ne passe que dans les lettres. */
+.hde__voile {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: black;
+  color: white;
+  mix-blend-mode: multiply;
+  opacity: clamp(0, (0.98 - var(--z)) * 9, 1);
+}
+.hde[data-fige] .hde__voile {
+  place-items: start;
+  padding: max(1.5rem, 5cqi);
+  background: none;
+  mix-blend-mode: normal;
+  opacity: 1;
+}
+/* L'échelle va de 1 à 45 : le cube donne un départ lent et une vraie plongée. */
+.hde__titre {
+  margin: 0;
+  font-size: min(calc(140cqi / var(--c)), 70svh);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  transform-origin: 50% 54%;
+  scale: calc(1 + var(--z) * var(--z) * var(--z) * 44);
+}
+.hde[data-fige] .hde__titre {
+  font-size: min(calc(120cqi / var(--c)), 14rem);
+  scale: 1;
+}
+.hde__suite {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: max(1.5rem, 5cqi);
+  color: white;
+}
+.hde__masque {
+  overflow: hidden;
+  margin: 0;
+  padding-top: 0.25rem;
+}
+.hde__phrase {
+  display: block;
+  max-width: 17ch;
+  padding-bottom: 0.12em;
+  font-size: clamp(2.25rem, 1.2rem + 4.6cqi, 6.5rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  translate: 0 calc((1 - var(--e)) * 110% - var(--s) * 110%);
+}
+.hde[data-fige] .hde__phrase {
+  translate: none;
+}
+.hde__action {
+  display: inline-block;
+  margin: 1.5rem 0.25rem 0.25rem 0;
+  padding: 0 1.75rem;
+  border-radius: var(--ngs-radius, 10px);
+  background: white;
+  color: black;
+  font-size: 1.125rem;
+  font-weight: 620;
+  line-height: 3.5rem;
+  text-decoration: none;
+  translate: 0 calc((1 - var(--e)) * 160% + var(--s) * 160%);
+}
+.hde[data-fige] .hde__action {
+  translate: none;
+}
+.hde__action:focus-visible {
+  outline: 3px solid black;
+  outline-offset: -6px;
+}

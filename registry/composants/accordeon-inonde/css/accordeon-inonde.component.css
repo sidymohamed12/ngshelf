@@ -1,0 +1,190 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.ain {
+  width: 100%;
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.ain__ligne {
+  --x: 50%;
+  --y: 50%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-top: 1px solid var(--ngs-color-border, #d9d9de);
+}
+.ain__ligne:last-child {
+  border-bottom: 1px solid var(--ngs-color-border, #d9d9de);
+}
+/* La couleur : un disque centré sur le point touché. */
+.ain__ligne::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ngs-color-action, #0b0b0c);
+  clip-path: circle(0px at var(--x) var(--y));
+}
+.ain__ligne[data-ouverte]::before {
+  clip-path: circle(140cqi at var(--x) var(--y));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ain__ligne::before {
+    transition: clip-path 460ms cubic-bezier(0.3, 0, 0.1, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ain__ligne[data-ouverte]::before {
+    transition: clip-path 900ms cubic-bezier(0.3, 0, 0.2, 1);
+  }
+}
+.ain__bouton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  width: 100%;
+  min-height: 5.5rem;
+  padding: 1rem clamp(0.25rem, 2cqi, 1.25rem);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ain__ligne[data-ouverte] .ain__bouton {
+  color: var(--ngs-color-on-action, #ffffff);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ain__bouton {
+    transition: color 260ms ease-out;
+  }
+}
+.ain__bouton:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -6px;
+}
+.ain__titre {
+  font-size: clamp(1.75rem, 1rem + 4cqi, 3.25rem);
+  font-weight: 640;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+.ain__ligne[data-ouverte] .ain__titre {
+  translate: 0.75rem 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ain__titre {
+    transition: translate 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.ain__signe {
+  position: relative;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.ain__signe::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 1.5px);
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: currentColor;
+}
+.ain__signe::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 1.5px);
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: currentColor;
+  rotate: 90deg;
+}
+.ain__ligne[data-ouverte] .ain__signe {
+  rotate: 180deg;
+}
+.ain__ligne[data-ouverte] .ain__signe::after {
+  rotate: 0deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ain__signe {
+    transition: rotate 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ain__signe::after {
+    transition: rotate 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.ain__volet {
+  display: grid;
+  grid-template-rows: 0fr;
+  color: var(--ngs-color-on-action, #ffffff);
+}
+.ain__ligne[data-ouverte] .ain__volet {
+  grid-template-rows: 1fr;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ain__volet {
+    transition: grid-template-rows 420ms cubic-bezier(0.3, 0, 0.1, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ain__ligne[data-ouverte] .ain__volet {
+    transition: grid-template-rows 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.ain__cadre {
+  min-height: 0;
+  overflow: hidden;
+}
+.ain__texte {
+  max-width: 46ch;
+  margin: 0;
+  padding: 0 clamp(1rem, 4cqi, 2rem) 2rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  translate: 0 2.5rem;
+  opacity: 0;
+}
+.ain__ligne[data-ouverte] .ain__texte {
+  translate: 0 0;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ain__texte {
+    transition:
+      translate 320ms ease-in,
+      opacity 180ms ease-in;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ain__ligne[data-ouverte] .ain__texte {
+    transition:
+      translate 760ms 120ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 320ms 160ms ease-out;
+  }
+}
+:host-context(.ngs-sans-animation) .ain__ligne,
+:host-context(.ngs-sans-animation) .ain__bouton,
+:host-context(.ngs-sans-animation) .ain__titre,
+:host-context(.ngs-sans-animation) .ain__signe,
+:host-context(.ngs-sans-animation) .ain__volet,
+:host-context(.ngs-sans-animation) .ain__ligne[data-ouverte] .ain__volet,
+:host-context(.ngs-sans-animation) .ain__texte,
+:host-context(.ngs-sans-animation) .ain__ligne[data-ouverte] .ain__texte {
+  transition: none;
+}

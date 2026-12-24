@@ -1,0 +1,15 @@
+<span
+  class="ipe"
+  (pointerenter)="entrer($event)"
+  (pointermove)="suivre($event)"
+  (pointerleave)="ouverte.set(false)"
+  (focusin)="cibler()"
+  (focusout)="ouverte.set(false)"
+>
+  <span #ancre class="ipe__ancre"><ng-content /></span>
+  <span class="ipe__pont" [attr.data-ouverte]="ouverte() ? '' : null">
+    <span #bulle class="ipe__bulle">
+      <span class="ipe__corps" role="tooltip" [id]="id">{{ texte() }}</span>
+    </span>
+  </span>
+</span>

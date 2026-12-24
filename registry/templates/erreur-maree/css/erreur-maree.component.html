@@ -1,0 +1,35 @@
+<div class="ema" [class.ngs-sans-animation]="!animations()">
+  @if (marque()) {
+    <header class="ema__entete">
+      <a class="ema__marque" [href]="accueil()">{{ marque() }}</a>
+    </header>
+  }
+  <main class="ema__page" (pointermove)="remuer($event)" (pointerleave)="quitter()">
+    <div #bassin class="ema__bassin" aria-hidden="true" [style.--n]="chiffres().length">
+      @for (chiffre of chiffres(); track $index) {
+        <span #bouee class="ema__bouee" [style.--i]="$index">{{ chiffre }}</span>
+      }
+      <svg class="ema__mer" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+        <path #eau d="M0 0H1000V1000H0Z" />
+      </svg>
+    </div>
+    <div class="ema__message">
+      <h1 class="ema__titre">{{ titre() }}</h1>
+      @if (texte()) {
+        <p class="ema__texte">{{ texte() }}</p>
+      }
+      @if (liens().length) {
+        <nav class="ema__liens" aria-label="Retour au site">
+          @for (lien of liens(); track lien.href) {
+            <a
+              class="ema__lien"
+              [href]="lien.href"
+              [attr.data-premier]="$index === 0 ? '' : null"
+              >{{ lien.libelle }}</a
+            >
+          }
+        </nav>
+      }
+    </div>
+  </main>
+</div>

@@ -1,0 +1,5 @@
+# Navbars et pieds de page passés des blocs aux composants (ADR 0034) : les anciennes adresses suivent.
+/blocs/navbar /composants/barre-navigation 301
+/blocs/navbar/* /composants/barre-navigation/:splat 301
+/blocs/footer /composants/footer 301
+/blocs/footer/* /composants/footer/:splat 301

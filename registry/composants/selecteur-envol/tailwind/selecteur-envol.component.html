@@ -1,0 +1,61 @@
+<div
+  class="group/racine relative w-full max-w-104 text-ngs-text"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-ouverte]="ouverte() ? '' : null"
+  (focusout)="quitter($event)"
+>
+  <span class="block mb-2 text-[1.0625rem] font-semibold leading-[1.4]" [id]="id">{{
+    libelle()
+  }}</span>
+  <button
+    #bouton
+    type="button"
+    class="relative z-2 flex items-center justify-between gap-4 w-full h-16 py-0 px-5 [border:1px_solid_var(--color-ngs-border)] rounded-ngs bg-ngs-surface text-ngs-text font-[inherit] text-[1.25rem] font-[580] text-left cursor-pointer group-data-ouverte/racine:[border-color:var(--color-ngs-action)] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-2"
+    role="combobox"
+    aria-haspopup="listbox"
+    [attr.aria-expanded]="ouverte()"
+    [attr.aria-controls]="id + '-l'"
+    [attr.aria-labelledby]="id + ' ' + id + '-v'"
+    [attr.aria-activedescendant]="ouverte() ? id + '-' + visee() : null"
+    (click)="basculer()"
+    (keydown)="frapper($event)"
+  >
+    <span
+      #texte
+      class="data-vide:text-ngs-text-muted data-vide:font-[480]"
+      [id]="id + '-v'"
+      [attr.data-vide]="valeur() ? null : ''"
+      >{{ valeur() || invite() }}</span
+    >
+    <svg
+      class="flex-none w-5.5 h-5.5 fill-none stroke-current [stroke-width:2.25] [stroke-linecap:round] [stroke-linejoin:round] group-data-ouverte/racine:[rotate:180deg] motion-safe:[transition:rotate_420ms_cubic-bezier(.2,_1.5,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path d="M5 9l7 7 7-7" />
+    </svg>
+  </button>
+  <ul
+    class="absolute top-[calc(100%_+_.375rem)] left-0 right-0 z-10 max-h-76 m-0 p-1.5 [overflow-y:auto] rounded-ngs bg-ngs-action text-ngs-on-action list-none invisible [clip-path:inset(0_0_100%_0_round_var(--ngs-radius))] group-data-ouverte/racine:visible group-data-ouverte/racine:[clip-path:inset(0_0_0%_0_round_var(--ngs-radius))] motion-safe:[transition:clip-path_280ms_cubic-bezier(.65,_0,_.35,_1),_visibility_0s_280ms] in-[.ngs-sans-animation]:transition-none! group-data-ouverte/racine:motion-safe:[transition:clip-path_520ms_cubic-bezier(.22,_1,_.36,_1),_visibility_0s]"
+    role="listbox"
+    [id]="id + '-l'"
+    [attr.aria-labelledby]="id"
+    [style.--n]="options().length"
+  >
+    @for (option of options(); track option) {
+      <li
+        class="flex items-center min-h-13 py-0 px-3.5 rounded-[calc(var(--ngs-radius)_-_.25rem)] text-[1.1875rem] font-[540] cursor-pointer [translate:0_-1.75rem] opacity-0 group-data-ouverte/racine:[translate:0_0] group-data-ouverte/racine:opacity-100 group-data-ouverte/racine:motion-safe:[transition:translate_560ms_calc(var(--i)_*_45ms)_cubic-bezier(.2,_1.25,_.35,_1),_opacity_180ms_calc(var(--i)_*_45ms)_ease-out] in-[.ngs-sans-animation]:transition-none! data-visee:bg-ngs-on-action data-visee:text-ngs-action"
+        role="option"
+        [id]="id + '-' + $index"
+        [style.--i]="$index"
+        [attr.aria-selected]="valeur() === option"
+        [attr.data-visee]="visee() === $index ? '' : null"
+        (pointerenter)="visee.set($index)"
+        (pointerdown)="$event.preventDefault()"
+        (click)="choisir($index)"
+      >
+        <span data-mot>{{ option }}</span>
+      </li>
+    }
+  </ul>
+</div>

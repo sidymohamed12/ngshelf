@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-avatars-ressort\n  libelle=\"Participants\"\n  [personnes]=\"[{ nom: 'Awa Ndiaye', image: 'awa.jpg' }]\"\n  [visibles]=\"5\"\n/>",
+  "api": [
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom du groupe pour les lecteurs d’écran."
+    },
+    {
+      "nom": "personnes",
+      "type": "input.required<readonly PersonneAvatar[]>()",
+      "defaut": "—",
+      "role": "Personnes : `{ nom, image }`."
+    },
+    {
+      "nom": "visibles",
+      "type": "input<number>()",
+      "defaut": "5",
+      "role": "Avatars montrés avant le bouton « +N »."
+    },
+    {
+      "nom": "ecart",
+      "type": "input<number>()",
+      "defaut": "16",
+      "role": "Écart pris par les voisins de l’avatar visé, en pixels."
+    },
+    {
+      "nom": "choisie",
+      "type": "output<number>()",
+      "defaut": "—",
+      "role": "Émis avec le rang de l’avatar cliqué."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

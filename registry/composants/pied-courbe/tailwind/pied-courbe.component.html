@@ -1,0 +1,49 @@
+<footer
+  class="relative isolate w-full text-ngs-on-action before:content-[''] before:absolute before:inset-[399px_0_0] before:-z-1 before:bg-ngs-action"
+  [class.ngs-sans-animation]="!animations()"
+>
+  <svg
+    class="absolute inset-[0_0_auto_0] -z-1 block w-full h-[400px] overflow-visible fill-ngs-action"
+    viewBox="0 0 100 400"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <path #trace d="M0 0 H100 V400 H0 Z" />
+  </svg>
+  <div
+    class="p-[clamp(4rem,_9cqi,_9rem)_max(1.25rem,_5cqi)_clamp(1.5rem,_3cqi,_2.5rem)] [translate:0_calc((1_-_var(--vu,_1))_*_7rem)]"
+  >
+    @if (phrase()) {
+      <p
+        class="max-w-[16ch] m-[0_0_clamp(2rem,_5cqi,_4.5rem)] text-[clamp(2rem,_1.2rem_+_3.4cqi,_4.75rem)] font-[620] leading-[1.05] tracking-[-.04em] text-balance"
+      >
+        {{ phrase() }}
+      </p>
+    }
+    <nav aria-label="Pied de page">
+      <ul
+        class="flex flex-wrap gap-[.25rem_clamp(1.5rem,_4cqi,_4rem)] m-0 p-0 list-none"
+        role="list"
+      >
+        @for (lien of liens(); track $index) {
+          <li>
+            <a
+              class="block [background:linear-gradient(currentColor,_currentColor)_0_calc(50%_+_.75em)_/_0_1.5px_no-repeat] [color:inherit] text-[1.1875rem] font-[520] leading-[2.75rem] no-underline motion-safe:[transition:background-size_360ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none! hover:[background-size:100%_1.5px] focus-visible:[outline:2px_solid_currentColor] focus-visible:outline-offset-3 focus-visible:rounded-[2px]"
+              [href]="lien.href"
+              >{{ lien.libelle }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+    <p
+      class="m-[clamp(2rem,_6cqi,_6rem)_0_0] text-[length:min(calc(150cqi_/_var(--c)),_26rem)] font-[780] leading-[.86] tracking-[-.06em] whitespace-nowrap"
+      [style.--c]="marque().length"
+    >
+      {{ marque() }}
+    </p>
+    @if (mentions()) {
+      <p class="m-[clamp(1.5rem,_3cqi,_3rem)_0_0] text-[1rem] leading-[1.5]">{{ mentions() }}</p>
+    }
+  </div>
+</footer>

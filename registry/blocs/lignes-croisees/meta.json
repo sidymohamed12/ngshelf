@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "lignes-croisees",
+  "categorie": "bloc",
+  "type": "section-contenu",
+  "titre": {
+    "fr": "Phrase en lignes croisées"
+  },
+  "description": {
+    "fr": "Les lignes d'une grande phrase arrivent chacune d'un bord de l'écran, se croisent, s'alignent le temps d'être lues, puis repartent en face."
+  },
+  "tags": ["phrase", "citation", "lignes", "défilement", "typographie", "manifeste"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Une ligne vient de gauche, la suivante de droite ; elles se rangent au centre, tiennent, et sortent par le bord opposé."
+    },
+    "moments": ["entree", "sortie"],
+    "technique": "translate en calc() d'après l'avancement de la section épinglée, courbe cubique écrite en CSS"
+  },
+  "parametres": [
+    {
+      "nom": "longueur",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Longueur du défilement"
+      },
+      "min": 2,
+      "max": 6,
+      "pas": 0.5,
+      "unite": "×",
+      "defaut": 3
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

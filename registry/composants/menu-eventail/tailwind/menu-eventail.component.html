@@ -1,0 +1,56 @@
+<div
+  class="group/racine relative w-16 h-16 mx-auto"
+  [attr.data-ouvert]="ouvert() ? '' : null"
+  [class.ngs-sans-animation]="!animations()"
+  (keydown)="clavier($event)"
+>
+  <div class="absolute inset-0" role="menu" [id]="id" [attr.aria-label]="libelle()">
+    @for (action of places(); track $index) {
+      <button
+        #element
+        type="button"
+        role="menuitem"
+        class="group/action absolute right-1 bottom-1 flex items-center gap-3 min-h-11 p-0 border-0 bg-transparent text-ngs-text font-[inherit] text-[1rem] font-semibold leading-[1.5] whitespace-nowrap cursor-pointer [outline:none] opacity-0 invisible [scale:.5] [transform-origin:calc(100%_-_1.75rem)_50%] group-data-ouvert/racine:opacity-100 group-data-ouvert/racine:visible group-data-ouvert/racine:[scale:1] group-data-ouvert/racine:[translate:var(--x)_var(--y)] group-data-ouvert/racine:[rotate:var(--angle)] motion-safe:[transition:translate_260ms_var(--retour)_cubic-bezier(.5,_0,_.8,_.5),_rotate_260ms_var(--retour),_scale_260ms_var(--retour),_opacity_160ms_calc(var(--retour)_+_100ms),_visibility_0s_calc(var(--retour)_+_260ms)] in-[.ngs-sans-animation]:transition-none! group-data-ouvert/racine:motion-safe:[transition:translate_460ms_var(--retard)_cubic-bezier(.2,_1.4,_.4,_1),_rotate_460ms_var(--retard)_cubic-bezier(.2,_1.4,_.4,_1),_scale_340ms_var(--retard)_cubic-bezier(.2,_1.4,_.4,_1),_opacity_120ms_var(--retard)]"
+        tabindex="-1"
+        [style.--x.px]="action.x"
+        [style.--y.px]="action.y"
+        [style.--angle.deg]="action.angle"
+        [style.--retard.ms]="action.retard"
+        [style.--retour.ms]="action.retour"
+        (click)="choisir($index)"
+      >
+        <span
+          class="py-1 px-3 rounded-ngs bg-ngs-surface-alt group-hover/action:bg-ngs-action group-hover/action:text-ngs-on-action group-focus-visible/action:bg-ngs-action group-focus-visible/action:text-ngs-on-action"
+          >{{ action.libelle }}</span
+        >
+        <span
+          class="grid place-items-center flex-none w-13 h-13 rounded-full bg-ngs-surface-alt group-hover/action:bg-ngs-action group-hover/action:text-ngs-on-action group-focus-visible/action:bg-ngs-action group-focus-visible/action:text-ngs-on-action"
+          ><svg
+            class="w-6 h-6 fill-none stroke-current [stroke-width:2] [stroke-linecap:round] [stroke-linejoin:round]"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path [attr.d]="action.trace" /></svg
+        ></span>
+      </button>
+    }
+  </div>
+  <button
+    #bouton
+    type="button"
+    class="relative z-1 grid place-items-center w-16 h-16 p-0 border-0 rounded-full bg-ngs-action text-ngs-on-action cursor-pointer focus-visible:[outline:3px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3 active:[scale:.92] motion-safe:[transition:scale_140ms] in-[.ngs-sans-animation]:transition-none!"
+    aria-haspopup="menu"
+    [attr.aria-label]="libelle()"
+    [attr.aria-expanded]="ouvert()"
+    [attr.aria-controls]="id"
+    (click)="basculer($event)"
+  >
+    <svg
+      class="w-7 h-7 fill-none stroke-current [stroke-width:2.4] [stroke-linecap:round] group-data-ouvert/racine:[rotate:135deg] motion-safe:[transition:rotate_420ms_cubic-bezier(.2,_1.4,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  </button>
+</div>

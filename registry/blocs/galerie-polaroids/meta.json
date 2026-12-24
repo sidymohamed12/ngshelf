@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "galerie-polaroids",
+  "categorie": "bloc",
+  "type": "galerie",
+  "titre": {
+    "fr": "Tirages jetés sur la table"
+  },
+  "description": {
+    "fr": "Des tirages photo éparpillés que l'on attrape, lance et fait tourner, puis qu'un bouton range en planche bien alignée."
+  },
+  "tags": ["galerie", "photos", "polaroid", "glisser", "inertie", "table"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les tirages tombent en vrac sur la table ; lancés, ils glissent et tournent selon l'endroit où on les tient, puis un bouton les range d'un ressort."
+    },
+    "moments": ["entree", "changement", "survol"],
+    "technique": "ressorts et frottement en requestAnimationFrame, Pointer Events, arrêt au repos"
+  },
+  "parametres": [
+    {
+      "nom": "desordre",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Désordre"
+      },
+      "min": 20,
+      "max": 100,
+      "pas": 10,
+      "unite": "%",
+      "defaut": 100
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

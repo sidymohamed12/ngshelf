@@ -1,0 +1,51 @@
+<nav
+  class="group/racine relative w-full overflow-hidden bg-ngs-surface text-ngs-text"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-label]="libelle()"
+  [attr.data-ouvert]="ouvert() ? '' : null"
+  (pointermove)="suivre($event)"
+  (pointerleave)="fermer()"
+  (focusout)="fermer()"
+>
+  <ul class="m-0 p-[0_max(1.25rem,_5cqi)] list-none" role="list">
+    @for (lien of liens(); track $index) {
+      <li class="[border-bottom:1px_solid_var(--color-ngs-border)]">
+        <a
+          class="group/lien grid gap-1 p-[clamp(1.25rem,_3cqi,_2.75rem)_0] [color:inherit] no-underline @[48rem]:[grid-template-columns:1fr_auto] @[48rem]:items-baseline @[48rem]:gap-8 group-data-ouvert/racine:text-ngs-text-muted group-data-ouvert/racine:data-vise:text-ngs-text motion-safe:[transition:color_260ms_ease-out] in-[.ngs-sans-animation]:transition-none! focus-visible:[outline:3px_solid_var(--color-ngs-action)] focus-visible:[outline-offset:-3px] focus-visible:rounded-[4px]"
+          [href]="lien.href"
+          [attr.data-vise]="vise().ici === $index ? '' : null"
+          (pointerenter)="entrer($index, $event)"
+          (focus)="cibler($index, $event)"
+        >
+          <span
+            class="text-[clamp(2rem,_1rem_+_4.6cqi,_6rem)] font-[660] leading-[1.02] tracking-[-.045em] group-data-vise/lien:[translate:clamp(.5rem,_1.5cqi,_1.5rem)_0] motion-safe:[transition:translate_520ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+            >{{ lien.libelle }}</span
+          >
+          @if (lien.note) {
+            <span class="text-ngs-text-muted text-[1.0625rem] leading-[1.5]">{{ lien.note }}</span>
+          }
+        </a>
+      </li>
+    }
+  </ul>
+  <div
+    #cadre
+    class="absolute top-0 left-0 w-[clamp(13rem,_24cqi,_25rem)] aspect-[4_/_5] pointer-events-none"
+    aria-hidden="true"
+  >
+    <div
+      class="relative h-full overflow-hidden rounded-ngs [clip-path:inset(50%_50%_50%_50%)] [scale:.7] group-data-ouvert/racine:[clip-path:inset(0%_0%_0%_0%)] group-data-ouvert/racine:[scale:1] motion-safe:[transition:clip-path_420ms_cubic-bezier(.7,_0,_.2,_1),_scale_420ms_cubic-bezier(.7,_0,_.2,_1)] in-[.ngs-sans-animation]:transition-none! group-data-ouvert/racine:motion-safe:[transition:clip-path_640ms_cubic-bezier(.22,_1,_.36,_1),_scale_640ms_cubic-bezier(.22,_1,_.36,_1)]"
+      [style.--sens]="sens()"
+    >
+      @for (lien of liens(); track $index) {
+        <img
+          class="absolute inset-0 w-full h-full object-cover [translate:0_calc(var(--sens)_*_101%)] z-0 data-[etat=sorti]:[translate:0_calc(var(--sens)_*_-30%)] data-[etat=sorti]:z-1 data-[etat=ici]:[translate:0_0] data-[etat=ici]:z-2 group-data-ouvert/racine:data-[etat=ici]:motion-safe:[transition:translate_620ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none! group-data-ouvert/racine:data-[etat=sorti]:motion-safe:[transition:translate_620ms_cubic-bezier(.22,_1,_.36,_1)]"
+          [src]="lien.image"
+          alt=""
+          loading="lazy"
+          [attr.data-etat]="etatDe($index)"
+        />
+      }
+    </div>
+  </div>
+</nav>

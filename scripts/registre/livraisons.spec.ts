@@ -58,7 +58,7 @@ const META = {
   schema: 1,
   slug: 'barre',
   categorie: 'bloc',
-  type: 'navbar',
+  type: 'galerie',
   titre: { fr: 'Barre' },
   description: { fr: 'Une barre.' },
   tags: [],

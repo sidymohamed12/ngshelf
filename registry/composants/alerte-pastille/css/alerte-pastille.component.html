@@ -1,0 +1,30 @@
+<div
+  class="apa"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-ouverte]="ouverte() ? '' : null"
+  [attr.data-genre]="genre()"
+>
+  <div
+    class="apa__corps"
+    [attr.role]="genre() === 'danger' ? 'alert' : 'status'"
+    [attr.inert]="ouverte() ? null : ''"
+  >
+    <p class="apa__titre">{{ titre() }}</p>
+    @if (texte()) {
+      <p class="apa__texte">{{ texte() }}</p>
+    }
+  </div>
+  <button
+    type="button"
+    class="apa__bouton"
+    [attr.aria-expanded]="ouverte()"
+    [attr.aria-label]="ouverte() ? 'Ranger l’annonce' : 'Rouvrir l’annonce : ' + titre()"
+    (click)="ouverte.set(!ouverte())"
+  >
+    <svg class="apa__icone" viewBox="0 0 24 24" aria-hidden="true">
+      <path class="apa__barre" data-barre="haut" d="M12 5v9" />
+      <path class="apa__barre" data-barre="bas" d="M12 19v0.01" />
+      <path class="apa__croix" d="M6 6l12 12M18 6 6 18" />
+    </svg>
+  </button>
+</div>

@@ -1,0 +1,73 @@
+<section
+  class="group/racine w-full h-[calc(var(--longueur,_3)_*_100svh)] bg-ngs-surface data-fige:h-auto"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+  [style.--n]="cartes().length"
+>
+  <div
+    class="sticky top-0 w-full h-[100svh] overflow-hidden flex flex-col gap-[clamp(1rem,_4svh,_3rem)] p-[clamp(1.5rem,_7svh,_5rem)_max(1.25rem,_5cqi)] bg-ngs-surface-alt group-data-fige/racine:relative group-data-fige/racine:h-auto group-data-fige/racine:overflow-visible"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="flex-none max-w-[18ch] m-0 text-[clamp(2rem,_1.2rem_+_4cqi,_5rem)] font-[680] leading-none tracking-[-.04em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="flex-none max-w-[18ch] m-0 text-[clamp(2rem,_1.2rem_+_4cqi,_5rem)] font-[680] leading-none tracking-[-.04em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    <ul
+      #grille
+      class="relative flex-1 grid [grid-template-columns:repeat(2,_minmax(0,_1fr))] [grid-auto-rows:minmax(0,_1fr)] gap-[clamp(.625rem,_1.6cqi,_1.5rem)] min-h-0 m-0 p-0 list-none @[56rem]:[grid-template-columns:repeat(var(--n),_minmax(0,_1fr))] @[56rem]:max-h-136 @[56rem]:my-auto group-data-fige/racine:[grid-auto-rows:auto]"
+      role="list"
+    >
+      @for (carte of cartes(); track $index) {
+        <li
+          #place
+          class="[--e:clamp(0,_var(--p,_.5)_*_4.6_-_.2_-_var(--i)_*_.3,_1)] [--s:clamp(0,_(var(--p,_.5)_-_.64)_*_5_-_(var(--n)_-_1_-_var(--i))_*_.24,_1)] [--a:calc(var(--e)_*_var(--e)_*_(3_-_2_*_var(--e)))] [--q:calc(var(--s)_*_var(--s)_*_(3_-_2_*_var(--s)))] [--k:calc(var(--a)_*_(1_-_var(--q)))] [--v:calc(1_-_var(--k))] relative min-h-0 [perspective:80rem] z-[var(--i)]"
+          [style.--i]="$index"
+        >
+          <div
+            class="relative h-full [transform-style:preserve-3d] [will-change:transform] [transform:translate(calc(var(--x,_0px)_*_var(--v)),_calc(var(--y,_0px)_*_var(--v)_-_var(--k)_*_var(--v)_*_18rem))_rotate(calc(var(--v)_*_(var(--i)_-_var(--n)_/_2_+_.5)_*_5deg))_rotateY(calc(var(--v)_*_180deg))]"
+          >
+            <div
+              class="absolute inset-0 flex flex-col overflow-hidden rounded-[calc(var(--ngs-radius)_*_1.6)] bg-ngs-surface [box-shadow:0_1.25rem_2.5rem_-1.5rem_rgb(0_0_0_/_.35)] [backface-visibility:hidden] group-data-fige/racine:relative group-data-fige/racine:h-full"
+            >
+              @if (carte.image) {
+                <img
+                  class="flex-1 w-full min-h-0 object-cover group-data-fige/racine:flex-none group-data-fige/racine:h-48"
+                  [src]="carte.image"
+                  alt=""
+                />
+              }
+              <div class="p-[clamp(.75rem,_1.6cqi,_1.75rem)]">
+                <h3
+                  class="m-0 text-[clamp(1.0625rem,_.9rem_+_.9cqi,_1.75rem)] font-[660] leading-[1.15] tracking-[-.025em]"
+                >
+                  {{ carte.nom }}
+                </h3>
+                <p
+                  class="m-[.375rem_0_0] text-ngs-text-muted text-[clamp(.9375rem,_.88rem_+_.3cqi,_1.125rem)] leading-[1.4] text-pretty"
+                >
+                  {{ carte.texte }}
+                </p>
+              </div>
+            </div>
+            <div
+              class="absolute inset-0 [border:clamp(.5rem,_1cqi,_.875rem)_solid_var(--color-ngs-surface)] rounded-[calc(var(--ngs-radius)_*_1.6)] [background:repeating-linear-gradient(45deg,_var(--color-ngs-action)_0_.5rem,_transparent_.5rem_1rem),_var(--color-ngs-surface-alt)] [box-shadow:0_1.25rem_2.5rem_-1.5rem_rgb(0_0_0_/_.35)] [backface-visibility:hidden] [transform:rotateY(180deg)]"
+              aria-hidden="true"
+            ></div>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

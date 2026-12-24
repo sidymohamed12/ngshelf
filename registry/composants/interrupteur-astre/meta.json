@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "interrupteur-astre",
+  "categorie": "composant",
+  "type": "interrupteur",
+  "titre": {
+    "fr": "Interrupteur jour et nuit"
+  },
+  "description": {
+    "fr": "Un interrupteur de thème où le soleil rentre ses rayons, traverse le ciel et ressort en lune, pendant que les étoiles s'allument."
+  },
+  "tags": ["interrupteur", "thème", "sombre", "clair", "soleil", "lune"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les rayons rentrent, le disque glisse et une ombre le creuse en croissant ; les étoiles entrent une à une et ressortent au lever du jour."
+    },
+    "moments": ["changement", "entree", "sortie"],
+    "technique": "SVG masqué, translate, scale et rotate en transitions CSS à courbe élastique"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

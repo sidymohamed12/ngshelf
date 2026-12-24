@@ -1,0 +1,158 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.ppa {
+  position: relative;
+  width: 100%;
+  overflow: clip;
+  background: var(--ngs-color-surface, #ffffff);
+}
+.ppa__ciel {
+  position: relative;
+  height: clamp(15rem, 34cqi, 32rem);
+}
+.ppa__soleil {
+  position: absolute;
+  top: 12%;
+  left: 62%;
+  width: clamp(6rem, 15cqi, 14rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(
+    in oklab,
+    var(--ngs-color-action, #0b0b0c) 24%,
+    var(--ngs-color-surface, #ffffff)
+  );
+  translate: calc(var(--vue, 0) * -0.6rem) calc(var(--recul, 0) * -7rem);
+}
+/* Plus large que l'écran : le décalage du pointeur ne montre jamais le bord d'un plan. */
+.ppa__colline {
+  position: absolute;
+  bottom: -1px;
+  left: -4%;
+  width: 108%;
+}
+.ppa__colline[data-plan='loin'] {
+  height: 78%;
+  fill: color-mix(
+    in oklab,
+    var(--ngs-color-action, #0b0b0c) 38%,
+    var(--ngs-color-surface, #ffffff)
+  );
+  translate: calc(var(--vue, 0) * -0.9rem) calc(var(--recul, 0) * 5rem);
+}
+.ppa__colline[data-plan='milieu'] {
+  height: 58%;
+  fill: color-mix(
+    in oklab,
+    var(--ngs-color-action, #0b0b0c) 66%,
+    var(--ngs-color-surface, #ffffff)
+  );
+  translate: calc(var(--vue, 0) * -1.7rem) calc(var(--recul, 0) * 9rem);
+}
+.ppa__colline[data-plan='pres'] {
+  height: 34%;
+  fill: var(--ngs-color-action, #0b0b0c);
+  translate: calc(var(--vue, 0) * -3rem) calc(var(--recul, 0) * 13rem);
+}
+.ppa__terre {
+  position: relative;
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+}
+.ppa__contenu {
+  display: grid;
+  gap: clamp(2.5rem, 5cqi, 4.5rem);
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 2cqi, 2rem) max(1.25rem, 5cqi) 2.5rem;
+}
+@container (min-width: 56rem) {
+  .ppa__contenu {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+  }
+}
+.ppa__identite {
+  min-width: 0;
+}
+.ppa__marque {
+  margin: 0;
+  font-size: clamp(4rem, 17cqi, 15rem);
+  font-weight: 720;
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+}
+.ppa__phrase {
+  max-width: 32ch;
+  margin: 1.5rem 0 0;
+  font-size: clamp(1.1rem, 1rem + 0.4cqi, 1.35rem);
+  line-height: 1.5;
+}
+.ppa__colonnes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem clamp(2.5rem, 5cqi, 5rem);
+}
+@container (min-width: 56rem) {
+  .ppa__colonnes {
+    justify-content: flex-end;
+    padding-top: 1.5rem;
+  }
+}
+.ppa__rubrique {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.ppa__liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ppa__lien {
+  display: inline-block;
+  padding: 0.375rem 0;
+  color: inherit;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  text-decoration: underline transparent;
+  text-underline-offset: 0.25em;
+}
+@media (hover: hover) {
+  .ppa__lien:hover {
+    text-decoration-color: currentColor;
+  }
+}
+.ppa__lien:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ppa__lien {
+    transition: text-decoration-color 160ms;
+  }
+}
+.ppa__mentions {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+@container (min-width: 56rem) {
+  .ppa__mentions {
+    grid-column: 1 / -1;
+  }
+}
+:host-context(.ngs-sans-animation) .ppa__lien {
+  transition: none;
+}

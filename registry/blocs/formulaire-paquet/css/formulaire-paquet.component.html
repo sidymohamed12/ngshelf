@@ -1,0 +1,97 @@
+<section class="fpa" [class.ngs-sans-animation]="!animations()" [attr.aria-labelledby]="id">
+  <div class="fpa__cote">
+    @if (niveauTitre() === 1) {
+      <h1 class="fpa__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="fpa__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="fpa__texte">{{ texte() }}</p>
+    }
+    <ol class="fpa__resume" role="list" aria-label="Vos réponses">
+      @for (question of questions(); track question.cle) {
+        <li class="fpa__ligne" [attr.data-faite]="$index < rang() ? '' : null">
+          <button
+            type="button"
+            class="fpa__retour"
+            [attr.inert]="$index < rang() && !finie() ? null : ''"
+            [attr.aria-label]="'Modifier : ' + question.question"
+            (click)="revenir($index)"
+          >
+            <span class="fpa__reponse">{{ reponses()[question.cle] || '…' }}</span>
+          </button>
+        </li>
+      }
+    </ol>
+  </div>
+  <div class="fpa__paquet">
+    @for (question of questions(); track question.cle) {
+      <form
+        #carte
+        class="fpa__carte"
+        novalidate
+        tabindex="-1"
+        [id]="id + '-' + question.cle"
+        [style.--d]="$index - rang()"
+        [style.z-index]="$index"
+        [attr.data-passee]="$index < rang() ? '' : null"
+        [attr.data-venir]="$index > rang() ? '' : null"
+        [attr.inert]="$index === rang() ? null : ''"
+        [attr.aria-label]="question.question"
+        (submit)="valider($event, question, champ)"
+      >
+        <label class="fpa__question" [for]="id + '-c-' + question.cle">{{
+          question.question
+        }}</label>
+        @if (question.aide) {
+          <p class="fpa__aide" [id]="id + '-a-' + question.cle">{{ question.aide }}</p>
+        }
+        <div
+          class="fpa__choix"
+          role="group"
+          [attr.aria-label]="question.question"
+          [hidden]="!question.choix"
+        >
+          @for (choix of question.choix; track choix) {
+            <button
+              type="button"
+              class="fpa__option"
+              [attr.aria-pressed]="reponses()[question.cle] === choix"
+              (click)="repondre(question, choix)"
+            >
+              {{ choix }}
+            </button>
+          }
+        </div>
+        <div class="fpa__saisie" [hidden]="question.choix">
+          <input
+            #champ
+            class="fpa__champ"
+            autocomplete="off"
+            [type]="question.type ?? 'text'"
+            [id]="id + '-c-' + question.cle"
+            [attr.aria-invalid]="$index === rang() && erreur() ? true : null"
+            [attr.aria-describedby]="question.aide ? id + '-a-' + question.cle : null"
+          />
+          <button type="submit" class="fpa__suivant">Continuer</button>
+        </div>
+        @if ($index === rang()) {
+          <p class="fpa__erreur" role="alert">{{ erreur() }}</p>
+        }
+      </form>
+    }
+    <div
+      #carte
+      class="fpa__carte"
+      tabindex="-1"
+      data-merci
+      [style.--d]="questions().length - rang()"
+      [style.z-index]="questions().length"
+      [attr.data-venir]="finie() ? null : ''"
+      [attr.inert]="finie() ? null : ''"
+    >
+      <p class="fpa__question">{{ merci() }}</p>
+      <button type="button" class="fpa__option" (click)="revenir(0)">Modifier mes réponses</button>
+    </div>
+  </div>
+</section>

@@ -121,7 +121,7 @@ export const TEXTES = {
       h1: $localize`:@@apropos.h1:Des pièces Angular libres, sans compte ni achat`,
       lead: $localize`:@@apropos.lead:${NOM}:nom: rassemble des composants et des blocs Angular. Vous les essayez dans la page, puis vous copiez leur code ou vous le téléchargez. Ce code est sous licence MIT : il est à vous dès que vous le prenez.`,
     },
-    /** Pages de liste prérendues : catégorie (/composants) et type (/blocs/navbar). */
+    /** Pages de liste prérendues : catégorie (/composants) et type (/blocs/hero). */
     listes: {
       /** « Navbar Angular — NgShelf » : le nom d'une catégorie ou d'un type. */
       titrePage: (nom: string) => $localize`:@@liste.titre-page:${nom}:nom: Angular — ${NOM}:site:`,
@@ -251,8 +251,8 @@ export const LIBELLES_TYPE: Record<TypeRessource, string> = {
   'navigation-mobile': $localize`:@@type.navigation-mobile:Navigation mobile`,
   'barre-navigation': $localize`:@@type.barre-navigation:Barre de navigation`,
   'barre-laterale': $localize`:@@type.barre-laterale:Barre latérale`,
-  navbar: $localize`:@@type.navbar:Navbar`,
-  footer: $localize`:@@type.footer:Footer`,
+  liens: $localize`:@@type.liens:Liens de navigation`,
+  footer: $localize`:@@type.footer:Pied de page`,
   hero: $localize`:@@type.hero:Hero`,
   fonctionnalites: $localize`:@@type.fonctionnalites:Fonctionnalités`,
   pricing: $localize`:@@type.pricing:Tarifs`,

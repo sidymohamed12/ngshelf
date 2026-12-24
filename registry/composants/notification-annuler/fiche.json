@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-notification-annuler texte=\"Photo supprimée\" [(visible)]=\"visible\" (annuler)=\"remettre()\" (expirer)=\"supprimer()\" />",
+  "api": [
+    {
+      "nom": "texte",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Message."
+    },
+    {
+      "nom": "texteAnnule",
+      "type": "input<string>()",
+      "defaut": "'C'est annulé'",
+      "role": "Confirmation après l'annulation."
+    },
+    {
+      "nom": "visible",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Vrai tant que le message est là. Liaison `[(visible)]`."
+    },
+    {
+      "nom": "duree",
+      "type": "input<number>()",
+      "defaut": "6",
+      "role": "Délai pour annuler, en secondes."
+    },
+    {
+      "nom": "annuler / expirer",
+      "type": "output<void>()",
+      "defaut": "—",
+      "role": "Annulation, ou fin du délai."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

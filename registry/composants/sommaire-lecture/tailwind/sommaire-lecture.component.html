@@ -1,0 +1,33 @@
+<nav
+  class="w-full text-ngs-text"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-label]="libelle()"
+>
+  <p class="m-[0_0_.875rem] text-[1.0625rem] font-[640] leading-[1.4]" aria-hidden="true">
+    {{ libelle() }}
+  </p>
+  <div class="relative [border-left:2px_solid_var(--color-ngs-border)]">
+    <span
+      #trait
+      class="absolute top-0 left-[-2px] w-[2px] h-[1px] bg-ngs-action [transform-origin:0_0] [transform:scaleY(0)]"
+      aria-hidden="true"
+    ></span>
+    <ol class="m-0 p-0 list-none" role="list">
+      @for (partie of parties(); track partie.id) {
+        <li>
+          <a
+            #lien
+            class="group/lien block p-[.625rem_0_.625rem_1rem] text-ngs-text-muted text-[1.0625rem] leading-[1.5rem] no-underline aria-current:text-ngs-text aria-current:font-semibold motion-safe:[transition:color_220ms_ease-out] in-[.ngs-sans-animation]:transition-none! hover:text-ngs-text focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:[outline-offset:-2px] focus-visible:rounded-[4px]"
+            [href]="'#' + partie.id"
+            [attr.aria-current]="lue() === $index ? 'true' : null"
+            (click)="aller($event, partie.id)"
+            ><span
+              class="block group-aria-current/lien:[translate:.5rem_0] motion-safe:[transition:translate_420ms_cubic-bezier(.2,_1.3,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+              >{{ partie.titre }}</span
+            ></a
+          >
+        </li>
+      }
+    </ol>
+  </div>
+</nav>

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "slug": "interrupteur-pancarte",
+  "categorie": "composant",
+  "type": "interrupteur",
+  "titre": {
+    "fr": "Interrupteur en pancarte"
+  },
+  "description": {
+    "fr": "La pancarte d'une vitrine, pendue à son fil : on la touche, elle se retourne d'« Ouvert » à « Fermé » et se balance jusqu'au repos."
+  },
+  "tags": ["interrupteur", "pancarte", "ouvert", "fermé", "vitrine"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La pancarte pivote sur son fil, dépasse, revient et se balance de moins en moins."
+    },
+    "moments": ["changement"],
+    "technique": "ressort amorti calculé image par image pour la rotation et le balancement, arrêté au repos"
+  },
+  "parametres": [
+    {
+      "nom": "elan",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Force du balancement"
+      },
+      "min": 0,
+      "max": 200,
+      "pas": 10,
+      "unite": "%",
+      "defaut": 100
+    }
+  ],
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

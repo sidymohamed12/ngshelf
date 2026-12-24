@@ -1,0 +1,48 @@
+@if (lien()) {
+  <a
+    class="inline-block p-0 border-0 rounded-ngs bg-transparent text-ngs-text font-[inherit] text-[clamp(1.25rem,_1rem_+_1.4cqi,_1.625rem)] font-[640] leading-none tracking-[-.025em] no-underline cursor-pointer motion-safe:[transition:scale_180ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.97] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-4"
+    [href]="lien()"
+    [class.ngs-sans-animation]="!animations()"
+    [attr.data-rempli]="rempli() ? '' : null"
+    (click)="activer.emit()"
+    (pointerenter)="entrer($event)"
+    (pointerleave)="sortir($event)"
+    (focus)="viser($event)"
+    (blur)="rempli.set(false)"
+    ><ng-container [ngTemplateOutlet]="dedans"
+  /></a>
+} @else {
+  <button
+    type="button"
+    class="inline-block p-0 border-0 rounded-ngs bg-transparent text-ngs-text font-[inherit] text-[clamp(1.25rem,_1rem_+_1.4cqi,_1.625rem)] font-[640] leading-none tracking-[-.025em] no-underline cursor-pointer motion-safe:[transition:scale_180ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.97] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-4"
+    [class.ngs-sans-animation]="!animations()"
+    [attr.data-rempli]="rempli() ? '' : null"
+    (click)="activer.emit()"
+    (pointerenter)="entrer($event)"
+    (pointerleave)="sortir($event)"
+    (focus)="viser($event)"
+    (blur)="rempli.set(false)"
+  >
+    <ng-container [ngTemplateOutlet]="dedans" />
+  </button>
+}
+<ng-template #dedans>
+  <span
+    #surface
+    class="group/surface [--x:-101%] [--y:0%] relative grid place-items-center min-h-18 py-0 px-9 overflow-hidden [border:2px_solid_var(--color-ngs-text)] rounded-[inherit]"
+    [attr.data-rempli]="rempli() ? '' : null"
+  >
+    <span
+      class="text-center group-data-rempli/surface:[translate:calc(var(--x)_*_-.5)_calc(var(--y)_*_-.5)] motion-safe:[transition:translate_460ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+      >{{ texte() }}</span
+    >
+    <span
+      class="absolute inset-0 grid place-items-center overflow-hidden bg-ngs-action text-ngs-on-action [translate:var(--x)_var(--y)] group-data-rempli/surface:[translate:0_0] motion-safe:[transition:translate_460ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+      aria-hidden="true"
+      ><span
+        class="grid place-items-center w-full h-full [translate:calc(var(--x)_*_-.6)_calc(var(--y)_*_-.6)] group-data-rempli/surface:[translate:0_0] motion-safe:[transition:translate_620ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+        >{{ texte() }}</span
+      ></span
+    >
+  </span>
+</ng-template>

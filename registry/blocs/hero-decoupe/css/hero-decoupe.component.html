@@ -1,0 +1,34 @@
+<section
+  class="hde"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+  [style.--c]="titre().length"
+>
+  <div class="hde__scene">
+    <div class="hde__monde">
+      <img class="hde__photo" [src]="image()" alt="" fetchpriority="high" />
+      <div class="hde__ombre"></div>
+      <div class="hde__voile">
+        @if (niveauTitre() === 1) {
+          <h1 class="hde__titre" [id]="id">{{ titre() }}</h1>
+        } @else {
+          <h2 class="hde__titre" [id]="id">{{ titre() }}</h2>
+        }
+      </div>
+    </div>
+    <div class="hde__suite">
+      @if (phrase()) {
+        <p class="hde__masque">
+          <span class="hde__phrase">{{ phrase() }}</span>
+        </p>
+      }
+      @if (action()) {
+        <p class="hde__masque">
+          <a class="hde__action" [href]="lien()">{{ action() }}</a>
+        </p>
+      }
+    </div>
+  </div>
+</section>

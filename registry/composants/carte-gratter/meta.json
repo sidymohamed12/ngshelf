@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "slug": "carte-gratter",
+  "categorie": "composant",
+  "type": "carte",
+  "titre": {
+    "fr": "Carte à gratter"
+  },
+  "description": {
+    "fr": "Une pellicule métallisée à gratter du doigt ou à la souris pour découvrir une offre, un code ou un résultat."
+  },
+  "tags": ["carte", "gratter", "jeu", "promotion", "code", "surprise"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La pellicule s'efface sous le pointeur et perd des copeaux qui tombent ; assez grattée, le reste éclate et le contenu rebondit."
+    },
+    "moments": ["changement"],
+    "technique": "canvas 2D effacé en destination-out, copeaux simulés en requestAnimationFrame et arrêtés au repos"
+  },
+  "parametres": [
+    {
+      "nom": "metal",
+      "genre": "choix",
+      "libelle": {
+        "fr": "Pellicule"
+      },
+      "options": [
+        {
+          "valeur": "argent",
+          "libelle": {
+            "fr": "Argent"
+          }
+        },
+        {
+          "valeur": "or",
+          "libelle": {
+            "fr": "Or"
+          }
+        },
+        {
+          "valeur": "theme",
+          "libelle": {
+            "fr": "Thème"
+          }
+        }
+      ],
+      "defaut": "argent"
+    },
+    {
+      "nom": "seuil",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Part à gratter"
+      },
+      "min": 20,
+      "max": 90,
+      "pas": 5,
+      "unite": "%",
+      "defaut": 55
+    }
+  ],
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-pied-devoile\n  marque=\"Halte\"\n  phrase=\"Un café, une cour et des livres.\"\n  [colonnes]=\"[{ titre: 'Venir', liens: [{ libelle: 'Horaires', href: '/horaires' }] }]\"\n  mentions=\"© 2026 Halte.\"\n/>",
+  "api": [
+    {
+      "nom": "marque",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom géant, court."
+    },
+    {
+      "nom": "phrase",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase d'accueil ; vide pour la masquer."
+    },
+    {
+      "nom": "colonnes",
+      "type": "input.required<readonly ColonneDevoilee[]>()",
+      "defaut": "—",
+      "role": "`{ titre, liens: { libelle, href }[] }`."
+    },
+    {
+      "nom": "mentions",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Dernière ligne."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

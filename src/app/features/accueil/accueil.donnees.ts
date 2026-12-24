@@ -28,7 +28,7 @@ export function estDesignAccueil(valeur: string): valeur is DesignAccueil {
  * l'index : le hero est le LCP, il ne dépend d'aucun chargement. Un test les compare au registre.
  */
 export const PIECES_HERO = {
-  navbar: { slug: 'navbar-restaurant', categorie: 'bloc', type: 'navbar' },
+  navbar: { slug: 'navbar-restaurant', categorie: 'composant', type: 'barre-navigation' },
   hero: { slug: 'hero-restaurant', categorie: 'bloc', type: 'hero' },
   calendrier: { slug: 'calendrier', categorie: 'composant', type: 'calendrier' },
 } as const satisfies Record<string, PieceVitrine>;
@@ -53,8 +53,9 @@ export const SLUGS_PLANCHE: readonly string[] = [
   'curseur',
 ];
 
-/** Ressources montrées dans le panneau de chaque famille (les templates ont leur propre vue). */
+/** Ressources montrées dans le panneau de chaque famille. */
 export const SLUGS_FAMILLES = {
   composant: ['interrupteur', 'curseur'],
   bloc: ['galerie-accordeon', 'questions-frequentes'],
+  template: ['connexion-volets', 'portfolio-planches'],
 } as const;

@@ -1,0 +1,47 @@
+{
+  "usage": "<ngs-carte-gratter consigne=\"Grattez ici\" metal=\"or\" [(grattee)]=\"grattee\">\n  <p>Votre code : <strong>HIVER20</strong></p>\n</ngs-carte-gratter>",
+  "api": [
+    {
+      "nom": "(contenu)",
+      "type": "ng-content",
+      "defaut": "—",
+      "role": "Ce que cache la pellicule."
+    },
+    {
+      "nom": "consigne",
+      "type": "input<string>()",
+      "defaut": "'Grattez ici'",
+      "role": "Texte imprimé sur la pellicule."
+    },
+    {
+      "nom": "libelleBouton",
+      "type": "input<string>()",
+      "defaut": "'Découvrir sans gratter'",
+      "role": "Bouton pour le clavier et les lecteurs d’écran."
+    },
+    {
+      "nom": "metal",
+      "type": "input<'argent' | 'or' | 'theme'>()",
+      "defaut": "'argent'",
+      "role": "Teinte de la pellicule ; `theme` : la couleur d’action."
+    },
+    {
+      "nom": "seuil",
+      "type": "input<number>()",
+      "defaut": "55",
+      "role": "Part à gratter avant que le reste s’enlève, en pourcentage."
+    },
+    {
+      "nom": "grattee",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Vrai une fois la carte découverte ; remettez-le à faux pour une pellicule neuve. Liaison `[(grattee)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

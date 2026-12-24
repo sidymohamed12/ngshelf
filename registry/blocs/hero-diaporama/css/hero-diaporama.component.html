@@ -1,0 +1,38 @@
+<section class="hdi" [class.ngs-sans-animation]="!animations()" [attr.aria-label]="libelle()">
+  @for (vue of vues(); track $index) {
+    <div
+      class="hdi__vue"
+      [attr.data-etat]="etatDe($index)"
+      [attr.inert]="actif() === $index ? null : ''"
+    >
+      <div class="hdi__fond" aria-hidden="true">
+        @for (lame of lames; track lame) {
+          <span class="hdi__lame" [style.--i]="lame" [style.--d]="lame % 2 ? -1 : 1"
+            ><span class="hdi__contre"><img class="hdi__photo" [src]="vue.image" alt="" /></span
+          ></span>
+        }
+      </div>
+      <div class="hdi__texte">
+        <div class="hdi__titre" role="heading" [attr.aria-level]="niveauTitre()">
+          <span class="hdi__ligne">{{ vue.titre }}</span>
+        </div>
+        <div class="hdi__masque">
+          <p class="hdi__phrase">{{ vue.texte }}</p>
+        </div>
+        <a class="hdi__action" [href]="vue.lien">{{ vue.action }}</a>
+      </div>
+    </div>
+  }
+  <div class="hdi__choix" role="group" aria-label="Changer de vue">
+    @for (vue of vues(); track $index) {
+      <button
+        type="button"
+        class="hdi__bouton"
+        [attr.aria-pressed]="actif() === $index"
+        (click)="actif.set($index)"
+      >
+        {{ vue.titre }}
+      </button>
+    }
+  </div>
+</section>

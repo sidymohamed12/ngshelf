@@ -1,0 +1,75 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.lcr {
+  width: 100%;
+  height: calc(var(--longueur, 3) * 100svh);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.lcr[data-fige] {
+  height: auto;
+}
+.lcr__scene {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+.lcr__scene {
+  container-type: inline-size;
+  display: grid;
+  align-content: center;
+}
+.lcr[data-fige] .lcr__scene {
+  position: relative;
+  height: auto;
+  padding: clamp(3.5rem, 7cqi, 7rem) 0;
+}
+.lcr__phrase {
+  margin: 0;
+  font-size: min(calc(170cqi / var(--c)), 17svh);
+  font-weight: 720;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  text-align: center;
+  white-space: nowrap;
+}
+/* --e va de 1 à 0 à l'arrivée, --s de 0 à 1 au départ ; le cube adoucit les deux. */
+.lcr__ligne {
+  --e: clamp(0, 1 - (var(--p, 0.5) * 3.2 - var(--i) * 0.09), 1);
+  --s: clamp(0, (var(--p, 0.5) - 0.62) * 3.4 - var(--i) * 0.07, 1);
+  display: block;
+  translate: calc(
+      (var(--e) * var(--e) * var(--e) * 80cqi - var(--s) * var(--s) * var(--s) * 125cqi) * var(--d)
+    )
+    0;
+  rotate: calc((var(--e) * var(--e) * var(--e) - var(--s) * var(--s) * var(--s)) * var(--d) * 6deg);
+}
+.lcr__signature {
+  margin: 2rem 0 0;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: clamp(1.125rem, 1rem + 0.5cqi, 1.5rem);
+  line-height: 1.4;
+  text-align: center;
+  opacity: calc(
+    clamp(0, (var(--p, 0.5) - 0.32) * 10, 1) - clamp(0, (var(--p, 0.5) - 0.62) * 10, 1)
+  );
+}
+.lcr__lu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

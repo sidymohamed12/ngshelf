@@ -1,0 +1,59 @@
+<section class="len" [class.ngs-sans-animation]="!animations()" [attr.aria-labelledby]="id">
+  <div class="len__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="len__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="len__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="len__texte">{{ texte() }}</p>
+    }
+  </div>
+  <ul class="len__grille" role="list">
+    @for (logo of logos(); track $index) {
+      <li class="len__place">
+        @if (logo.href) {
+          <a
+            class="len__case"
+            [href]="logo.href"
+            (pointerenter)="entrer($event)"
+            (pointerleave)="sortir($event)"
+            (focus)="viser($event)"
+            (blur)="quitter($event)"
+          >
+            <ng-container
+              [ngTemplateOutlet]="contenu"
+              [ngTemplateOutletContext]="{ $implicit: logo }"
+            />
+          </a>
+        } @else {
+          <div class="len__case" (pointerenter)="entrer($event)" (pointerleave)="sortir($event)">
+            <ng-container
+              [ngTemplateOutlet]="contenu"
+              [ngTemplateOutletContext]="{ $implicit: logo }"
+            />
+          </div>
+        }
+      </li>
+    }
+  </ul>
+</section>
+<ng-template #contenu let-logo>
+  <span class="len__marque">
+    <span
+      class="len__dessin"
+      aria-hidden="true"
+      [style.mask-image]="'url(&quot;' + logo.image + '&quot;)'"
+    ></span>
+    <span class="len__nom">{{ logo.nom }}</span>
+  </span>
+  <span class="len__encre" data-encre>
+    <span class="len__marque" aria-hidden="true">
+      <span class="len__dessin" [style.mask-image]="'url(&quot;' + logo.image + '&quot;)'"></span>
+      <span class="len__nom">{{ logo.nom }}</span>
+    </span>
+    @if (logo.phrase) {
+      <span class="len__phrase">{{ logo.phrase }}</span>
+    }
+  </span>
+</ng-template>

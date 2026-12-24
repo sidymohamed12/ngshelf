@@ -1,0 +1,192 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.jca {
+  width: 100%;
+  height: calc(var(--longueur, 3) * 100svh);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.jca[data-fige] {
+  height: auto;
+}
+.jca__scene {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+.jca[data-fige] .jca__scene {
+  position: relative;
+  height: auto;
+  padding: clamp(3rem, 6cqi, 6rem) max(1.25rem, 4cqi);
+}
+.jca__titres {
+  position: absolute;
+  top: max(1.25rem, 4cqi);
+  left: max(1.25rem, 4cqi);
+  z-index: 1;
+}
+.jca[data-fige] .jca__titres {
+  position: static;
+}
+.jca__titre {
+  max-width: 11ch;
+  margin: 0;
+  font-size: clamp(1.75rem, 1rem + 2.6cqi, 3.75rem);
+  font-weight: 660;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+/* Le cadran déborde : on n'en voit qu'une part, comme de tout près. */
+.jca__cadran {
+  --t: min(100cqi, 38svh);
+  position: absolute;
+  top: 18svh;
+  left: 50%;
+  width: var(--t);
+  height: var(--t);
+  translate: -50% 0;
+}
+@container (min-width: 56rem) {
+  .jca__cadran {
+    --t: min(66cqi, 118svh);
+    top: 50%;
+    left: auto;
+    right: -9cqi;
+    translate: 0 -50%;
+  }
+}
+.jca[data-fige] .jca__cadran {
+  display: none;
+}
+.jca__trait {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 3%;
+  background: var(--ngs-color-border, #d9d9de);
+  transform-origin: 50% calc(var(--t) / 2);
+  rotate: calc(var(--i) * 6deg);
+}
+.jca__trait[data-heure] {
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 7%;
+  background: var(--ngs-color-text, #0b0b0c);
+}
+.jca__heures {
+  position: absolute;
+  bottom: 47%;
+  left: calc(50% - 0.5rem);
+  width: 1rem;
+  height: 29%;
+  border-radius: 999px;
+  background: var(--ngs-color-text, #0b0b0c);
+  transform-origin: 50% 89.7%;
+  rotate: calc(var(--m) * 0.5deg);
+}
+.jca__minutes {
+  position: absolute;
+  bottom: 47%;
+  left: calc(50% - 0.25rem);
+  width: 0.5rem;
+  height: 43%;
+  border-radius: 999px;
+  background: var(--ngs-color-danger, #b42318);
+  transform-origin: 50% 93%;
+  rotate: calc(var(--m) * 6deg);
+}
+.jca__axe {
+  position: absolute;
+  top: calc(50% - 1rem);
+  left: calc(50% - 1rem);
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--ngs-color-danger, #b42318);
+}
+.jca__moments {
+  position: absolute;
+  right: max(1.25rem, 4cqi);
+  bottom: max(1.25rem, 4cqi);
+  left: max(1.25rem, 4cqi);
+  display: grid;
+  align-items: end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@container (min-width: 56rem) {
+  .jca__moments {
+    right: auto;
+    width: 46cqi;
+  }
+}
+.jca[data-fige] .jca__moments {
+  position: static;
+  gap: 3rem;
+  width: auto;
+  margin-top: 2.5rem;
+}
+.jca__moment {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 0.25rem;
+  visibility: visible;
+}
+.jca[data-fige] .jca__moment {
+  grid-area: auto;
+}
+.jca__masque {
+  margin: 0;
+  overflow: hidden;
+  font-weight: inherit;
+}
+.jca__heure {
+  display: block;
+  font-size: clamp(4rem, 2rem + 8cqi, 11rem);
+  font-weight: 740;
+  line-height: 1;
+  letter-spacing: -0.065em;
+  font-variant-numeric: tabular-nums;
+  translate: 0 calc((clamp(0, (1 - var(--e)) * 2, 1) - clamp(0, var(--s) * 2, 1)) * 105%);
+}
+.jca[data-fige] .jca__heure {
+  translate: none;
+}
+.jca__nom {
+  display: block;
+  max-width: 18ch;
+  padding-bottom: 0.1em;
+  font-size: clamp(1.75rem, 1.2rem + 2.2cqi, 3.5rem);
+  font-weight: 640;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  translate: 0 calc((clamp(0, (1 - var(--e)) * 2, 1) - clamp(0, var(--s) * 2, 1)) * 105%);
+}
+.jca[data-fige] .jca__nom {
+  translate: none;
+}
+.jca__texte {
+  display: block;
+  max-width: 38ch;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: clamp(1.125rem, 1rem + 0.4cqi, 1.375rem);
+  line-height: 1.45;
+  translate: 0 calc((clamp(0, (1 - var(--e)) * 2, 1) - clamp(0, var(--s) * 2, 1)) * 105%);
+}
+.jca[data-fige] .jca__texte {
+  translate: none;
+}

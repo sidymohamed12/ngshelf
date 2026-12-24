@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "journee-cadran",
+  "categorie": "bloc",
+  "type": "section-contenu",
+  "titre": {
+    "fr": "Journée au cadran"
+  },
+  "description": {
+    "fr": "Une horloge plein écran que la page remonte : en défilant, les aiguilles tournent d'heure en heure et chaque moment de la journée se remplace."
+  },
+  "tags": ["horloge", "journée", "déroulé", "défilement", "étapes", "programme"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les aiguilles filent jusqu'à l'heure suivante, l'ancien moment sort par le haut et le nouveau monte ; en remontant, le temps recule."
+    },
+    "moments": ["entree", "sortie", "changement"],
+    "technique": "minutes additionnées en calc() d'après l'avancement de la section épinglée, aiguilles en rotate"
+  },
+  "parametres": [
+    {
+      "nom": "longueur",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Longueur du défilement"
+      },
+      "min": 3,
+      "max": 8,
+      "pas": 0.5,
+      "unite": "×",
+      "defaut": 5
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

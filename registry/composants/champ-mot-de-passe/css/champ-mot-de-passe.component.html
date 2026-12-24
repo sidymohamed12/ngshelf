@@ -1,0 +1,48 @@
+<div class="cmp" [class.ngs-sans-animation]="!animations()">
+  <label class="cmp__libelle" [for]="id">{{ libelle() }}</label>
+  <div class="cmp__cadre" [style.--part]="tenues() / (regles().length || 1)">
+    <input
+      #champ
+      class="cmp__champ"
+      [id]="id"
+      [type]="visible() ? 'text' : 'password'"
+      [value]="valeur()"
+      [attr.autocomplete]="autocomplete()"
+      [attr.aria-describedby]="id + '-r'"
+      autocapitalize="none"
+      spellcheck="false"
+      (input)="saisir($event)"
+    />
+    <button
+      type="button"
+      class="cmp__bouton"
+      [attr.aria-pressed]="visible()"
+      aria-label="Montrer la saisie"
+      [attr.aria-controls]="id"
+      (click)="basculer()"
+    >
+      <svg class="cmp__oeil" viewBox="0 0 48 48" aria-hidden="true">
+        <g class="cmp__ouvert">
+          <path
+            class="cmp__contour"
+            d="M5 24c5-8.5 11.5-12.5 19-12.5S38 15.5 43 24c-5 8.5-11.5 12.5-19 12.5S10 32.5 5 24Z"
+          />
+          <circle class="cmp__iris" cx="24" cy="24" r="6.500" />
+        </g>
+        <path
+          class="cmp__cils"
+          d="M5 24c5 6 11.5 9 19 9s14-3 19-9M24 33v6M12.5 30l-3.5 5M35.5 30l3.5 5"
+        />
+      </svg>
+    </button>
+  </div>
+  <ul class="cmp__regles" role="list" [id]="id + '-r'">
+    @for (regle of etats(); track regle.texte) {
+      <li class="cmp__regle" [attr.data-tenue]="regle.tenue ? '' : null">
+        <span class="cmp__texte">{{ regle.texte }}</span><span class="cmp__lu">{{
+          regle.tenue ? ', c’est bon' : ', à faire'
+        }}</span>
+      </li>
+    }
+  </ul>
+</div>

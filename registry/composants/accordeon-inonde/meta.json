@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "accordeon-inonde",
+  "categorie": "composant",
+  "type": "accordeon",
+  "titre": {
+    "fr": "Accordéon qui se remplit"
+  },
+  "description": {
+    "fr": "Une liste de grands titres : on en touche un, la couleur se répand depuis le doigt sur toute la ligne et le texte monte dedans."
+  },
+  "tags": ["accordéon", "remplissage", "couleur", "questions", "titres"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La couleur part du point touché, gagne la ligne pendant qu'elle s'ouvre, et se retire au même endroit à la fermeture."
+    },
+    "moments": ["ouverture", "entree", "sortie"],
+    "technique": "clip-path circulaire depuis le pointeur et grid-template-rows en transitions CSS"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

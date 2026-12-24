@@ -1,0 +1,33 @@
+<span
+  class="group/racine relative inline-block text-ngs-text"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-present]="present() ? '' : null"
+>
+  <span #porteur class="block [transform-origin:50%_0]"><ng-content /></span>
+  <span
+    class="absolute top-0 right-0 grid place-items-center [translate:35%_-30%] pointer-events-none"
+    aria-hidden="true"
+  >
+    <span
+      #eclat
+      class="[grid-area:1/1] w-9 h-9 [border:0_solid_var(--color-ngs-danger)] rounded-full opacity-0"
+    ></span>
+    <span
+      class="[grid-area:1/1] grid min-w-9 h-9 py-0 px-2 overflow-hidden [border:3px_solid_var(--color-ngs-surface)] rounded-full bg-ngs-danger text-ngs-surface text-[1.0625rem] font-[720] leading-none tabular-nums [scale:0] group-data-present/racine:[scale:1] motion-safe:[transition:scale_160ms_ease-in] in-[.ngs-sans-animation]:transition-none! group-data-present/racine:motion-safe:[transition:scale_520ms_cubic-bezier(.2,_2,_.4,_1)]"
+      [style.--sens]="sens()"
+    >
+      @for (face of faces(); track $index) {
+        <span
+          class="[grid-area:1/1] grid place-items-center [translate:0_calc(var(--sens)_*_-110%)] data-ici:[translate:0_0] motion-safe:[transition:translate_420ms_cubic-bezier(.3,_1.2,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+          [attr.data-ici]="face.ici ? '' : null"
+          >{{ face.texte }}</span
+        >
+      }
+    </span>
+  </span>
+  <span
+    class="absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)] whitespace-nowrap"
+    role="status"
+    >{{ nombre() }} {{ annonce() }}</span
+  >
+</span>

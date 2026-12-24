@@ -1,0 +1,135 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.fdo {
+  width: 100%;
+  padding: clamp(3.5rem, 7cqi, 7rem) max(1.25rem, 5cqi);
+  background: var(--ngs-color-surface, #ffffff);
+  overflow: hidden;
+}
+.fdo__tete {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-bottom: clamp(2rem, 4cqi, 4rem);
+}
+@container (min-width: 64rem) {
+  .fdo__tete {
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 4rem;
+  }
+}
+.fdo__titre {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 1.3rem + 4cqi, 5.5rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.fdo__texte {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: clamp(1.05rem, 1rem + 0.25cqi, 1.25rem);
+  line-height: 1.5;
+}
+.fdo__grille {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 90rem;
+  margin: 0;
+  margin-inline: auto;
+  padding: 0;
+  list-style: none;
+  perspective: 90rem;
+}
+@container (min-width: 44rem) {
+  .fdo__grille {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+.fdo__tuile {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  min-height: clamp(15rem, 27cqi, 26rem);
+  padding: clamp(1.25rem, 2.4cqi, 2.25rem);
+  overflow: hidden;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  transform-origin: 0 50%;
+}
+@container (min-width: 44rem) {
+  .fdo__tuile {
+    grid-column: span 2;
+  }
+}
+@container (min-width: 44rem) {
+  .fdo__tuile[data-large] {
+    grid-column: span 3;
+  }
+}
+.fdo__tuile[data-pleine] {
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+}
+.fdo__tuile[data-image] {
+  background: black;
+  color: white;
+}
+/* Cachée, la tuile est debout sur sa charnière gauche. */
+.fdo[data-cache] .fdo__tuile {
+  transform: rotateY(-96deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fdo__tuile {
+    transition: transform 820ms calc(var(--i) * 130ms) cubic-bezier(0.34, 1.35, 0.5, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fdo[data-cache] .fdo__tuile {
+    transition: transform 420ms calc((var(--n) - var(--i)) * 45ms) cubic-bezier(0.6, 0, 0.8, 0.3);
+  }
+}
+.fdo__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: black;
+  filter: brightness(0.58);
+}
+.fdo__nom {
+  margin: 0;
+  font-size: clamp(1.875rem, 1.2rem + 2.2cqi, 3.5rem);
+  font-weight: 660;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.fdo__detail {
+  max-width: 36ch;
+  margin: 0.75rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+:host-context(.ngs-sans-animation) .fdo__tuile,
+:host-context(.ngs-sans-animation) .fdo[data-cache] .fdo__tuile {
+  transition: none;
+}

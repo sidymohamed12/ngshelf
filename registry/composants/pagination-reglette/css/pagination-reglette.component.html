@@ -1,0 +1,57 @@
+<nav class="pre" [class.ngs-sans-animation]="!animations()" [attr.aria-label]="libelle()">
+  <button
+    type="button"
+    class="pre__bouton"
+    [attr.aria-label]="libellePrecedent()"
+    [disabled]="courante() === 1"
+    (click)="aller(courante() - 1)"
+  >
+    <svg class="pre__fleche" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M14.5 5.5 8 12l6.5 6.5" />
+    </svg>
+  </button>
+  <div class="pre__centre">
+    <p class="pre__compteur" aria-hidden="true">
+      @for (chiffre of chiffres(); track $index) {
+        <span class="pre__colonne">
+          <span class="pre__rouleau" [style.--chiffre]="chiffre" [style.--rang]="$index">
+            @for (n of rouleau; track n) {
+              <span class="pre__chiffre">{{ n }}</span>
+            }
+          </span>
+        </span>
+      }
+      <span class="pre__total">/ {{ total() }}</span>
+    </p>
+    <div class="pre__reglette">
+      <div class="pre__bande" [style.--page]="courante()">
+        @for (graduation of graduations(); track graduation.page) {
+          <button
+            type="button"
+            class="pre__graduation"
+            tabindex="-1"
+            aria-hidden="true"
+            [attr.data-page]="graduation.page"
+            [attr.data-ici]="graduation.page === courante() ? '' : null"
+            [style.--place]="graduation.page"
+            (click)="aller(graduation.page)"
+          >
+            <span class="pre__trait" [style.--hauteur]="graduation.hauteur"></span>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+  <button
+    type="button"
+    class="pre__bouton"
+    [attr.aria-label]="libelleSuivant()"
+    [disabled]="courante() === total()"
+    (click)="aller(courante() + 1)"
+  >
+    <svg class="pre__fleche" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9.5 5.5 16 12l-6.5 6.5" />
+    </svg>
+  </button>
+  <p class="pre__annonce" role="status">Page {{ courante() }} sur {{ total() }}</p>
+</nav>

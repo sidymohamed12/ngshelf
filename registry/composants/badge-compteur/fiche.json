@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-badge-compteur [nombre]=\"messages()\" annonce=\"messages non lus\"><svg>…</svg></ngs-badge-compteur>",
+  "api": [
+    {
+      "nom": "nombre",
+      "type": "input.required<number>()",
+      "defaut": "—",
+      "role": "Nombre affiché ; à 0, la pastille disparaît."
+    },
+    {
+      "nom": "annonce",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Ce que l'on compte, lu avec le nombre par les lecteurs d'écran."
+    },
+    {
+      "nom": "maximum",
+      "type": "input<number>()",
+      "defaut": "99",
+      "role": "Au-delà, la pastille affiche « 99+ »."
+    },
+    {
+      "nom": "ng-content",
+      "type": "—",
+      "defaut": "—",
+      "role": "Icône ou bouton qui porte la pastille."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

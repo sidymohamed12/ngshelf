@@ -1,0 +1,42 @@
+<section
+  class="hri"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+>
+  <div class="hri__scene">
+    @if (suite()) {
+      <p class="hri__suite">{{ suite() }}</p>
+    }
+    <div
+      class="hri__rideau"
+      [attr.role]="description() ? 'img' : null"
+      [attr.aria-label]="description() || null"
+      [attr.aria-hidden]="description() ? null : true"
+      [style.--n]="lames()"
+    >
+      @for (i of rangs(); track i) {
+        <div #lame class="hri__lame" [style.--i]="i" [style.--sens]="i % 2 ? 1 : -1">
+          <img class="hri__photo" [src]="image()" alt="" />
+        </div>
+      }
+    </div>
+    <div class="hri__propos">
+      <h1 class="hri__titre" [id]="id">
+        @for (ligne of lignes(); track $index) {
+          <span class="hri__masque"
+            ><span #texte class="hri__ligne" [style.--i]="$index">{{ ligne }}</span></span
+          >
+        }
+      </h1>
+      @if (action(); as action) {
+        <p class="hri__masque" data-action>
+          <span #texte class="hri__ligne" [style.--i]="lignes().length"
+            ><a class="hri__action" [href]="action.href">{{ action.libelle }}</a></span
+          >
+        </p>
+      }
+    </div>
+  </div>
+</section>

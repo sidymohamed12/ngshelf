@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-panneau-departs\n  titre=\"Ce qui se joue\"\n  [jours]=\"[{ nom: 'Vendredi', lignes: [{ heure: '20:30', lieu: 'Cour', titre: 'Kora et cordes' }] }]\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "texte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase d’introduction ; vide pour la masquer."
+    },
+    {
+      "nom": "jours",
+      "type": "input.required<readonly JourPanneau[]>()",
+      "defaut": "—",
+      "role": "`{ nom, lignes: { heure, lieu, titre }[] }` ; textes courts, vingt lettres au plus."
+    },
+    {
+      "nom": "actif",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Rang du jour affiché. Liaison `[(actif)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

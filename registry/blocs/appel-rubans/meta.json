@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "slug": "appel-rubans",
+  "categorie": "bloc",
+  "type": "appel-a-l-action",
+  "titre": {
+    "fr": "Appel à l'action en rubans"
+  },
+  "description": {
+    "fr": "Une question sur fond clair ; des rubans de couleur la recouvrent en se croisant, portent l'invitation, puis filent de l'autre côté."
+  },
+  "tags": ["appel", "rubans", "bandes", "défilement", "plein-écran"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Au défilement, les rubans arrivent des deux bords et ferment l'écran, l'invitation monte dedans ; puis elle sort et les rubans filent en découvrant le mot de la fin."
+    },
+    "moments": ["entree", "sortie"],
+    "technique": "translate calculé en CSS d'après l'avancement de la section épinglée"
+  },
+  "parametres": [
+    {
+      "nom": "longueur",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Longueur du défilement"
+      },
+      "min": 2,
+      "max": 6,
+      "pas": 0.5,
+      "unite": "×",
+      "defaut": 3.5
+    },
+    {
+      "nom": "rubans",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Rubans"
+      },
+      "min": 3,
+      "max": 12,
+      "pas": 1,
+      "defaut": 7
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

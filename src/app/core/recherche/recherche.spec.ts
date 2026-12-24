@@ -38,10 +38,10 @@ const ENTREES: readonly EntreeIndex[] = [
     tags: ['formulaire', 'input'],
   }),
   entree({
-    slug: 'navbar-restaurant',
+    slug: 'hero-restaurant',
     categorie: 'bloc',
-    type: 'navbar',
-    titre: { fr: 'Barre de navigation' },
+    type: 'hero',
+    titre: { fr: 'Accueil de restaurant' },
     tags: ['menu'],
   }),
   entree({
@@ -80,11 +80,11 @@ describe('chercher', () => {
   });
 
   it('cherche dans le titre, la description, les tags, le type et la catégorie', () => {
-    expect(slugs('barre')).toEqual(['navbar-restaurant']);
+    expect(slugs('accueil')).toEqual(['hero-restaurant']);
     expect(slugs('choisir')).toEqual(['calendrier']);
     expect(slugs('input')).toEqual(['champ-email']);
-    expect(slugs('navbar')).toEqual(['navbar-restaurant']);
-    expect(slugs('blocs')).toEqual(['navbar-restaurant']);
+    expect(slugs('hero')).toEqual(['hero-restaurant']);
+    expect(slugs('blocs')).toEqual(['hero-restaurant']);
   });
 
   it('exige tous les mots de la requête, dans n’importe quel ordre', () => {

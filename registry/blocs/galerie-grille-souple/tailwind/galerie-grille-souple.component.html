@@ -1,0 +1,67 @@
+<section
+  class="group/racine w-full p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)] bg-ngs-surface"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+  [attr.data-cache]="cache() ? '' : null"
+>
+  <div
+    class="grid gap-5 max-w-360 mx-auto pb-[clamp(2rem,_4cqi,_4rem)] @[64rem]:[grid-template-columns:3fr_2fr] @[64rem]:items-end @[64rem]:gap-16"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="max-w-[42ch] m-0 text-ngs-text-muted text-[clamp(1.05rem,_1rem_+_.25cqi,_1.25rem)] leading-[1.5]"
+      >
+        {{ texte() }}
+      </p>
+    }
+  </div>
+  <div
+    class="grid gap-2 max-w-360 h-[clamp(30rem,_66cqi,_86svh)] mx-auto motion-safe:[transition:grid-template-columns_720ms_cubic-bezier(.22,_1,_.36,_1),_grid-template-rows_720ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+    [style.grid-template-columns]="parts().colonnes"
+    [style.grid-template-rows]="parts().lignes"
+    (pointerleave)="survoler($event, -1)"
+  >
+    @for (photo of photos(); track $index) {
+      <button
+        type="button"
+        class="group/case relative min-w-0 min-h-0 p-0 overflow-hidden border-0 rounded-ngs [background:black] [color:white] font-[inherit] cursor-pointer [clip-path:inset(0%_round_var(--ngs-radius))] group-data-cache/racine:[clip-path:inset(50%_round_var(--ngs-radius))] motion-safe:[transition:clip-path_900ms_calc(var(--r)_*_90ms)_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none! group-data-cache/racine:motion-safe:[transition:clip-path_360ms_calc(var(--r)_*_30ms)_cubic-bezier(.6,_0,_.8,_.3)] focus-visible:[outline:3px_solid_white] focus-visible:[outline-offset:-6px]"
+        [style.--i]="$index"
+        [style.--r]="($index % 3) + ($index - ($index % 3)) / 3"
+        [attr.aria-pressed]="actif() === $index"
+        [attr.data-voisine]="actif() >= 0 && actif() !== $index ? '' : null"
+        (pointerenter)="survoler($event, $index)"
+        (focus)="viser($event, $index)"
+        (click)="actif.set($index)"
+      >
+        <img
+          class="absolute inset-0 w-full h-full object-cover [scale:1.12] group-aria-pressed/case:[scale:1] group-data-voisine/case:opacity-50 motion-safe:[transition:scale_900ms_cubic-bezier(.22,_1,_.36,_1),_opacity_420ms_ease-out] in-[.ngs-sans-animation]:transition-none!"
+          [src]="photo.src"
+          [alt]="photo.alt"
+          loading="lazy"
+        />
+        <span
+          class="absolute right-0 bottom-0 left-0 overflow-hidden p-[clamp(.75rem,_1.8cqi,_1.75rem)] text-left"
+          ><span
+            class="block w-[max-content] max-w-[min(16ch,_50cqi)] py-[.35em] px-[.6em] rounded-ngs [background:white] [color:black] text-[clamp(1.125rem,_.8rem_+_1.5cqi,_2.25rem)] font-[660] leading-[1.05] tracking-[-.035em] [translate:0_200%] group-aria-pressed/case:[translate:0_0] motion-safe:[transition:translate_300ms_cubic-bezier(.6,_0,_.8,_.3)] in-[.ngs-sans-animation]:transition-none! group-aria-pressed/case:motion-safe:[transition:translate_620ms_120ms_cubic-bezier(.2,_1.25,_.35,_1)]"
+            >{{ photo.legende }}</span
+          ></span
+        >
+      </button>
+    }
+  </div>
+</section>

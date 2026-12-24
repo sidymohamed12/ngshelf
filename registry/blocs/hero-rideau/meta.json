@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "slug": "hero-rideau",
+  "categorie": "bloc",
+  "type": "hero",
+  "titre": {
+    "fr": "Hero en lames de rideau"
+  },
+  "description": {
+    "fr": "Une photo plein écran posée en lames verticales qui tombent en place à l'ouverture, puis repartent une à une quand on descend."
+  },
+  "tags": ["hero", "photo", "rideau", "lames", "défilement", "plein-écran"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "À l'ouverture, les lames arrivent d'en haut et d'en bas pour former la photo et le titre monte ; au défilement, elles repartent en cascade et laissent place à la phrase suivante."
+    },
+    "moments": ["entree", "sortie"],
+    "technique": "lames en clip-path, entrée en Web Animations API, sortie en translate calculé d'après le défilement"
+  },
+  "parametres": [
+    {
+      "nom": "lames",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Lames"
+      },
+      "min": 4,
+      "max": 14,
+      "pas": 1,
+      "defaut": 9
+    },
+    {
+      "nom": "longueur",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Longueur du défilement"
+      },
+      "min": 1.4,
+      "max": 3,
+      "pas": 0.1,
+      "unite": "×",
+      "defaut": 2
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

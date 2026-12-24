@@ -1,0 +1,102 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.lma {
+  width: 100%;
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.lma__liste {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ngs-color-border, #d9d9de);
+  list-style: none;
+}
+.lma__ligne {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--ngs-color-border, #d9d9de);
+}
+.lma__lien {
+  display: block;
+  padding: 0.22em max(1.25rem, 5cqi) 0.28em;
+  color: inherit;
+  font-size: clamp(2.5rem, 8.5cqi, 8.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+}
+.lma__lien:focus-visible {
+  outline: 3px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: -5px;
+}
+/* La bande et son contenu glissent en sens contraires : le texte reste en place pendant qu'on le découvre. */
+.lma__bande {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  pointer-events: none;
+  translate: 0 calc(var(--bord, 1) * 101%);
+}
+.lma__ligne[data-actif] .lma__bande {
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lma__bande {
+    transition: translate 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.lma__fenetre {
+  height: 100%;
+  translate: 0 calc(var(--bord, 1) * -101%);
+}
+.lma__ligne[data-actif] .lma__fenetre {
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lma__fenetre {
+    transition: translate 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.lma__piste {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  height: 100%;
+}
+.lma__motif {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.3em;
+  padding-right: 0.3em;
+  font-size: clamp(2.5rem, 8.5cqi, 8.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+.lma__detail {
+  padding: 0.45em 1em 0.5em;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.24em;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+}
+:host-context(.ngs-sans-animation) .lma__bande,
+:host-context(.ngs-sans-animation) .lma__fenetre {
+  transition: none;
+}

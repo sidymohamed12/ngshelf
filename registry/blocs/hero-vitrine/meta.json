@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "slug": "hero-vitrine",
+  "categorie": "bloc",
+  "type": "hero",
+  "titre": {
+    "fr": "Hero en vitrine de destinations"
+  },
+  "description": {
+    "fr": "Un hero plein écran et ses vignettes : choisir une vignette l'agrandit jusqu'à remplir la page, pendant que l'ancien titre sort et que le nouveau entre."
+  },
+  "tags": ["hero", "vignettes", "photo", "plein-écran", "transition", "voyage"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La vignette choisie s'ouvre depuis sa place jusqu'à couvrir l'écran ; le texte sort par le haut ligne par ligne, puis le nouveau monte à son tour."
+    },
+    "moments": ["entree", "sortie", "changement"],
+    "technique": "clip-path animé en Web Animations API depuis la place réelle de la vignette, lignes masquées en transitions CSS"
+  },
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

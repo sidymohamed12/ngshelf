@@ -1,0 +1,62 @@
+<div
+  class="ccr"
+  role="group"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-label]="libelle()"
+  [style.--sens]="sens()"
+  [style.--n]="jours().length"
+  [style.--a]="actif()"
+>
+  <div
+    class="ccr__semaine"
+    role="tablist"
+    [attr.aria-label]="libelle()"
+    (keydown)="frapper($event)"
+  >
+    <span class="ccr__repere" aria-hidden="true"></span>
+    @for (jour of semaine(); track jour.date) {
+      <button
+        type="button"
+        class="ccr__jour"
+        role="tab"
+        [attr.data-rang]="$index"
+        [id]="id + '-j' + $index"
+        [attr.aria-label]="jour.long"
+        [attr.aria-selected]="actif() === $index"
+        [attr.aria-controls]="id + '-h' + $index"
+        [tabindex]="actif() === $index ? 0 : -1"
+        (click)="actif.set($index)"
+      >
+        <span class="ccr__court">{{ jour.court }}</span><span class="ccr__numero">{{
+          jour.numero
+        }}</span>
+      </button>
+    }
+  </div>
+  <div class="ccr__pile">
+    @for (jour of semaine(); track jour.date) {
+      <div
+        class="ccr__heures"
+        role="tabpanel"
+        [id]="id + '-h' + $index"
+        [attr.aria-labelledby]="id + '-j' + $index"
+        [attr.data-etat]="etatDe($index)"
+        [attr.inert]="actif() === $index ? null : ''"
+      >
+        @for (heure of jour.heures; track heure) {
+          <button
+            type="button"
+            class="ccr__heure"
+            [style.--i]="$index"
+            [attr.aria-pressed]="choix() === jour.date + 'T' + heure"
+            (click)="choix.set(jour.date + 'T' + heure)"
+          >
+            {{ heure }}
+          </button>
+        } @empty {
+          <p class="ccr__vide">Complet ce jour-là. Essayez le lendemain.</p>
+        }
+      </div>
+    }
+  </div>
+</div>

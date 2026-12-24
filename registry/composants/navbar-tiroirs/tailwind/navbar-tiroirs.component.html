@@ -1,0 +1,82 @@
+<header
+  class="group/racine w-full p-[1rem_max(.5rem,_3cqi)]"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-ouverte]="ouverte() ? '' : null"
+  (keydown.escape)="echapper()"
+  (focusout)="quitter($event)"
+>
+  <nav
+    class="max-w-248 mx-auto overflow-hidden [border:1px_solid_var(--color-ngs-border)] rounded-[calc(var(--ngs-radius)_+_.5rem)] bg-ngs-surface text-ngs-text"
+    aria-label="Principale"
+  >
+    <div class="grid [grid-template-columns:auto_1fr_auto] items-center gap-2 min-h-16 p-2">
+      <button
+        #bouton
+        type="button"
+        class="relative w-12 h-12 border-0 rounded-ngs bg-transparent [color:inherit] cursor-pointer focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:[outline-offset:-3px]"
+        aria-label="Menu"
+        [attr.aria-expanded]="ouverte()"
+        [attr.aria-controls]="id"
+        (click)="ouverte.set(!ouverte())"
+      >
+        <span
+          class="absolute top-[calc(50%_-_1px)] left-3 w-6 h-[2px] [background:currentColor] data-[trait=haut]:[translate:0_-4px] data-[trait=bas]:[translate:0_4px] group-data-ouverte/racine:data-[trait=haut]:[translate:0_0] group-data-ouverte/racine:data-[trait=haut]:[rotate:45deg] group-data-ouverte/racine:data-[trait=bas]:[translate:0_0] group-data-ouverte/racine:data-[trait=bas]:[rotate:-45deg] motion-safe:[transition:translate_300ms_cubic-bezier(.22,_1,_.36,_1),_rotate_420ms_cubic-bezier(.2,_1.5,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+          data-trait="haut"
+        ></span>
+        <span
+          class="absolute top-[calc(50%_-_1px)] left-3 w-6 h-[2px] [background:currentColor] data-[trait=haut]:[translate:0_-4px] data-[trait=bas]:[translate:0_4px] group-data-ouverte/racine:data-[trait=haut]:[translate:0_0] group-data-ouverte/racine:data-[trait=haut]:[rotate:45deg] group-data-ouverte/racine:data-[trait=bas]:[translate:0_0] group-data-ouverte/racine:data-[trait=bas]:[rotate:-45deg] motion-safe:[transition:translate_300ms_cubic-bezier(.22,_1,_.36,_1),_rotate_420ms_cubic-bezier(.2,_1.5,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+          data-trait="bas"
+        ></span>
+      </button>
+      <a
+        class="[grid-column:2] justify-self-center [color:inherit] text-[1.5rem] font-[720] leading-[3rem] tracking-[-.04em] no-underline focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-2 focus-visible:rounded-[2px]"
+        [href]="accueil()"
+        >{{ marque() }}</a
+      >
+      @if (action()) {
+        <a
+          class="[grid-column:3] justify-self-end py-0 px-3.5 rounded-ngs bg-ngs-action text-ngs-on-action text-[1.0625rem] font-semibold leading-[3rem] no-underline whitespace-nowrap @[44rem]:py-0 @[44rem]:px-5 motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.97] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-2"
+          [href]="lienAction()"
+          >{{ action() }}</a
+        >
+      }
+    </div>
+    <div
+      class="grid [grid-template-rows:0fr] group-data-ouverte/racine:[grid-template-rows:1fr] motion-safe:[transition:grid-template-rows_460ms_140ms_cubic-bezier(.65,_0,_.35,_1)] in-[.ngs-sans-animation]:transition-none! group-data-ouverte/racine:motion-safe:[transition:grid-template-rows_620ms_cubic-bezier(.22,_1,_.36,_1)]"
+      [id]="id"
+      [attr.inert]="ouverte() ? null : ''"
+    >
+      <div class="min-h-0 overflow-hidden">
+        <ul
+          class="grid gap-2 m-0 p-[0_.5rem_.5rem] list-none @[44rem]:[grid-template-columns:repeat(var(--n),_minmax(0,_1fr))]"
+          role="list"
+          [style.--n]="rubriques().length"
+        >
+          @for (rubrique of rubriques(); track $index) {
+            <li
+              class="flex flex-col justify-between gap-6 p-5 rounded-ngs bg-ngs-surface-alt [transform-origin:0_100%] [translate:0_5rem] [rotate:5deg] opacity-0 data-pleine:bg-ngs-action data-pleine:text-ngs-on-action @[44rem]:min-h-52 group-data-ouverte/racine:[translate:0_0] group-data-ouverte/racine:[rotate:0deg] group-data-ouverte/racine:opacity-100 motion-safe:[transition:translate_320ms_calc((var(--n)_-_1_-_var(--i))_*_50ms)_cubic-bezier(.6,_0,_.9,_.35),_rotate_320ms_calc((var(--n)_-_1_-_var(--i))_*_50ms)_ease-in,_opacity_220ms_calc(80ms_+_(var(--n)_-_1_-_var(--i))_*_50ms)_ease-in] in-[.ngs-sans-animation]:transition-none! group-data-ouverte/racine:motion-safe:[transition:translate_760ms_calc(90ms_+_var(--i)_*_80ms)_cubic-bezier(.2,_1.2,_.35,_1),_rotate_860ms_calc(90ms_+_var(--i)_*_80ms)_cubic-bezier(.2,_1.4,_.4,_1),_opacity_200ms_calc(90ms_+_var(--i)_*_80ms)_ease-out]"
+              [style.--i]="$index"
+              [attr.data-pleine]="$index === 0 ? '' : null"
+            >
+              <p class="m-0 text-[1.625rem] font-[660] leading-[1.15] tracking-[-.035em]">
+                {{ rubrique.titre }}
+              </p>
+              <ul class="m-0 p-0 list-none" role="list">
+                @for (lien of rubrique.liens; track $index) {
+                  <li>
+                    <a
+                      class="block [color:inherit] text-[1.0625rem] font-[520] leading-[2.75rem] no-underline motion-safe:[transition:translate_260ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none! hover:[translate:.375rem_0] hover:[text-decoration:underline] hover:[text-underline-offset:.25em] focus-visible:[outline:2px_solid_currentColor] focus-visible:[outline-offset:-2px] focus-visible:rounded-[4px]"
+                      [href]="lien.href"
+                      (click)="ouverte.set(false)"
+                      >{{ lien.libelle }}</a
+                    >
+                  </li>
+                }
+              </ul>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

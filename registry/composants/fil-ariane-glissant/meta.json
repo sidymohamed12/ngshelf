@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "fil-ariane-glissant",
+  "categorie": "composant",
+  "type": "fil-d-ariane",
+  "titre": {
+    "fr": "Fil d'Ariane emboîté"
+  },
+  "description": {
+    "fr": "Un chemin en maillons emboîtés : descendre pousse un nouveau maillon de sous le précédent, remonter le fait rentrer."
+  },
+  "tags": ["fil", "ariane", "chemin", "navigation", "maillons", "dossiers"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Chaque nouveau maillon sort de derrière le précédent ; en remontant, les derniers rentrent l'un après l'autre."
+    },
+    "moments": ["entree", "sortie", "changement"],
+    "technique": "maillons gardés le temps de leur sortie, translate et grid-template-columns en transitions CSS"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

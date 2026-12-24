@@ -1,0 +1,192 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.ebi {
+  position: relative;
+  width: 100%;
+  padding-top: 5rem;
+}
+.ebi__ligne {
+  position: absolute;
+  top: 6rem;
+  right: calc(50% / var(--nombre));
+  left: calc(50% / var(--nombre));
+  height: 0.25rem;
+  margin-top: -0.125rem;
+  border-radius: 999px;
+  background: var(--ngs-color-border, #d9d9de);
+}
+.ebi__faite {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ngs-color-action, #0b0b0c);
+  scale: calc(var(--rang) / (var(--nombre) - 1)) 1;
+  transform-origin: 0 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ebi__faite {
+    transition: scale 480ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+.ebi__bille {
+  position: absolute;
+  top: 3.5rem;
+  left: calc((var(--rang) + 0.5) / var(--nombre) * 100%);
+  z-index: 1;
+  width: 0;
+  height: 0;
+}
+.ebi__balle {
+  position: absolute;
+  top: 0;
+  left: -0.625rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--ngs-color-action, #0b0b0c);
+  transform-origin: 50% 100%;
+}
+.ebi__liste {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--nombre), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ebi__etape {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.75rem;
+  text-align: center;
+}
+.ebi__borne {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 3px solid var(--ngs-color-border, #d9d9de);
+  border-radius: 50%;
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-on-action, #ffffff);
+  transform-origin: 50% 100%;
+}
+.ebi__etape[data-faite] .ebi__borne {
+  border-color: var(--ngs-color-action, #0b0b0c);
+  background: var(--ngs-color-action, #0b0b0c);
+}
+.ebi__etape[data-ici] .ebi__borne {
+  border-color: var(--ngs-color-action, #0b0b0c);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ebi__borne {
+    transition:
+      background-color 200ms 120ms,
+      border-color 200ms 120ms;
+  }
+}
+.ebi__coche {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.ebi__etape[data-faite] .ebi__coche {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ebi__coche {
+    transition:
+      stroke-dashoffset 260ms 200ms ease-out,
+      opacity 40ms 200ms;
+  }
+}
+/* En étroit, les autres noms restent lus, mais ne se voient plus. */
+.ebi__nom {
+  position: absolute;
+  top: 2.75rem;
+  width: max-content;
+  max-width: 40cqi;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  opacity: 0;
+}
+.ebi__etape[data-ici] .ebi__nom {
+  position: static;
+  font-weight: 650;
+  opacity: 1;
+}
+@container (min-width: 30rem) {
+  .ebi__nom {
+    position: static;
+    width: auto;
+    max-width: 100%;
+    opacity: 1;
+  }
+}
+.ebi__retour {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.375rem 0 0 -1.375rem;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--ngs-radius, 10px);
+  background: none;
+  color: var(--ngs-color-text, #0b0b0c);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-indent: 200%;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ebi__retour:focus-visible {
+  outline: 3px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 2px;
+}
+@container (min-width: 30rem) {
+  .ebi__retour {
+    position: static;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    margin: -0.375rem 0 0;
+    padding: 0.375rem 0.625rem;
+    text-indent: 0;
+    white-space: normal;
+  }
+}
+@media (hover: hover) {
+  .ebi__retour:hover {
+    text-decoration: underline;
+  }
+}
+:host-context(.ngs-sans-animation) .ebi__faite,
+:host-context(.ngs-sans-animation) .ebi__borne,
+:host-context(.ngs-sans-animation) .ebi__coche {
+  transition: none;
+}

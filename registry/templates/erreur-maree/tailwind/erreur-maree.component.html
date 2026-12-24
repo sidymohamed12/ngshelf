@@ -1,0 +1,65 @@
+<div
+  class="relative flex flex-col w-full min-h-[max(100svh,_38rem)] overflow-hidden bg-ngs-surface text-ngs-text"
+  [class.ngs-sans-animation]="!animations()"
+>
+  @if (marque()) {
+    <header class="absolute inset-[0_0_auto_0] z-3 p-[1rem_max(1.25rem,_5cqi)]">
+      <a
+        class="[color:inherit] text-[1.5rem] font-[720] leading-[2.75rem] tracking-[-.04em] no-underline focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3 focus-visible:rounded-[2px]"
+        [href]="accueil()"
+        >{{ marque() }}</a
+      >
+    </header>
+  }
+  <main
+    class="flex-1 grid [grid-template-rows:minmax(16rem,_1fr)_auto]"
+    (pointermove)="remuer($event)"
+    (pointerleave)="quitter()"
+  >
+    <div #bassin class="relative select-none" aria-hidden="true" [style.--n]="chiffres().length">
+      @for (chiffre of chiffres(); track $index) {
+        <span
+          #bouee
+          class="absolute bottom-[-.2em] left-[calc((var(--i)_+_1)_*_100%_/_(var(--n)_+_1))] text-[min(34cqi,_46svh)] font-extrabold leading-[.86] tracking-[-.04em] [transform:translate(-50%,_0)] [transform-origin:50%_80%]"
+          [style.--i]="$index"
+          >{{ chiffre }}</span
+        >
+      }
+      <svg
+        class="absolute top-full left-0 z-1 w-full h-[1000px] overflow-visible fill-ngs-action"
+        viewBox="0 0 1000 1000"
+        preserveAspectRatio="none"
+      >
+        <path #eau d="M0 0H1000V1000H0Z" />
+      </svg>
+    </div>
+    <div
+      class="relative z-2 p-[clamp(3rem,_6cqi,_5.5rem)_max(1.25rem,_5cqi)_max(2rem,_4cqi)] text-ngs-on-action"
+    >
+      <h1
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.2rem_+_4cqi,_5.5rem)] font-[660] leading-none tracking-[-.045em] text-balance"
+      >
+        {{ titre() }}
+      </h1>
+      @if (texte()) {
+        <p
+          class="max-w-[44ch] m-[1rem_0_0] text-[clamp(1.0625rem,_1rem_+_.3cqi,_1.3125rem)] leading-[1.5]"
+        >
+          {{ texte() }}
+        </p>
+      }
+      @if (liens().length) {
+        <nav class="flex flex-wrap gap-2 mt-7" aria-label="Retour au site">
+          @for (lien of liens(); track lien.href) {
+            <a
+              class="py-0 px-6 [border:1px_solid_currentColor] rounded-ngs [color:inherit] text-[1.0625rem] font-semibold leading-[3.25rem] no-underline data-premier:[border-color:var(--color-ngs-on-action)] data-premier:bg-ngs-on-action data-premier:text-ngs-action motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.97] focus-visible:[outline:2px_solid_currentColor] focus-visible:outline-offset-3"
+              [href]="lien.href"
+              [attr.data-premier]="$index === 0 ? '' : null"
+              >{{ lien.libelle }}</a
+            >
+          }
+        </nav>
+      }
+    </div>
+  </main>
+</div>

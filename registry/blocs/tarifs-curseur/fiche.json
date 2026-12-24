@@ -1,0 +1,65 @@
+{
+  "usage": "<ngs-tarifs-curseur\n  titre=\"Payez pour qui travaille\"\n  [formules]=\"[{ nom: 'Atelier', jusqua: 10, prix: 9, atouts: ['Projets illimités'] }]\"\n  (choisir)=\"souscrire($event)\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "texte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase d’introduction ; vide pour la masquer."
+    },
+    {
+      "nom": "formules",
+      "type": "input.required<readonly FormuleCurseur[]>()",
+      "defaut": "—",
+      "role": "Par taille croissante : `{ nom, jusqua, prix, atouts }`. `prix` : par personne et par mois."
+    },
+    {
+      "nom": "quantite",
+      "type": "model<number>()",
+      "defaut": "8",
+      "role": "Taille choisie. Liaison `[(quantite)]`."
+    },
+    {
+      "nom": "max",
+      "type": "input<number>()",
+      "defaut": "60",
+      "role": "Taille maximale du curseur, 100 au plus."
+    },
+    {
+      "nom": "unite",
+      "type": "input<string>()",
+      "defaut": "'personnes'",
+      "role": "Ce que l’on compte."
+    },
+    {
+      "nom": "devise",
+      "type": "input<string>()",
+      "defaut": "'€'",
+      "role": "Symbole placé après le prix."
+    },
+    {
+      "nom": "action",
+      "type": "input<string>()",
+      "defaut": "'Commencer'",
+      "role": "Texte du bouton."
+    },
+    {
+      "nom": "choisir",
+      "type": "output<number>()",
+      "defaut": "—",
+      "role": "Émis avec la taille choisie."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

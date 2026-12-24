@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-fonctionnalites-suivies\n  titre=\"Du bois au bol\"\n  [etapes]=\"[{ titre: 'Choisir la bille', texte: 'Un frêne tombé cet hiver.', image: 'bois.jpg' }]\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "texte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase d’introduction ; vide pour la masquer."
+    },
+    {
+      "nom": "etapes",
+      "type": "input.required<readonly EtapeSuivie[]>()",
+      "defaut": "—",
+      "role": "`{ titre, texte, image }`, dans l'ordre ; les photos sont décoratives."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+<button
+  #racine
+  type="button"
+  class="ipa"
+  role="switch"
+  [attr.aria-checked]="actif()"
+  [attr.aria-label]="libelle()"
+  [style.--repos]="actif() ? '0deg' : '180deg'"
+  (click)="actif.set(!actif())"
+>
+  <span class="ipa__clou" aria-hidden="true"></span>
+  <span class="ipa__pendule" aria-hidden="true">
+    <svg class="ipa__fil" viewBox="0 0 200 60" preserveAspectRatio="none">
+      <path d="M100 3 24 60M100 3l76 57" />
+    </svg>
+    <span class="ipa__pancarte">
+      <span class="ipa__face">{{ texteActif() }}</span>
+      <span class="ipa__face" data-dos>{{ texteInactif() }}</span>
+    </span>
+  </span>
+</button>

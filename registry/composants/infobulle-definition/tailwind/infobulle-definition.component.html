@@ -1,0 +1,30 @@
+<span
+  class="group/racine relative inline-block"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-ouverte]="ouverte() ? '' : null"
+  (pointerenter)="survoler($event, true)"
+  (pointerleave)="survoler($event, false)"
+  (keydown.escape)="ouverte.set(false)"
+>
+  <button
+    #mot
+    type="button"
+    class="py-0 px-[.12em] border-0 [background:linear-gradient(var(--color-ngs-action),_var(--color-ngs-action))_0_100%_/_100%_.09em_no-repeat] [color:inherit] font-[inherit] tracking-[inherit] [cursor:help] group-data-ouverte/racine:[background-size:100%_100%] group-data-ouverte/racine:text-ngs-on-action motion-safe:[transition:background-size_320ms_cubic-bezier(.22,_1,_.36,_1),_color_200ms_ease-out] in-[.ngs-sans-animation]:transition-none! focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3"
+    [attr.aria-describedby]="id"
+    (focus)="ouvrir()"
+    (blur)="ouverte.set(false)"
+    (click)="ouvrir()"
+  >
+    <ng-content />
+  </button>
+  <span
+    #bulle
+    class="[--dx:0px] absolute bottom-full left-[50%] z-10 w-[max-content] max-w-[min(19rem,_82vw)] py-3.5 px-4.5 rounded-[var(--ngs-radius)_var(--ngs-radius)_0_0] bg-ngs-action text-ngs-on-action text-[1.0625rem] font-[480] leading-[1.45] tracking-[0] text-left [translate:calc(-50%_+_var(--dx))_1px] [scale:0] invisible [clip-path:inset(100%_calc(50%_-_1.5rem)_0_calc(50%_-_1.5rem))] pointer-events-none group-data-ouverte/racine:[scale:1] group-data-ouverte/racine:visible group-data-ouverte/racine:[clip-path:inset(0%_0%_0%_0%)] motion-safe:[transition:clip-path_260ms_cubic-bezier(.65,_0,_.35,_1),_scale_0s_260ms,_visibility_0s_260ms] in-[.ngs-sans-animation]:transition-none! group-data-ouverte/racine:motion-safe:[transition:clip-path_520ms_80ms_cubic-bezier(.22,_1,_.36,_1),_scale_0s,_visibility_0s]"
+    role="tooltip"
+    [id]="id"
+    ><span
+      class="block [translate:0_1.5rem] opacity-0 group-data-ouverte/racine:[translate:0_0] group-data-ouverte/racine:opacity-100 motion-safe:[transition:translate_260ms_ease-in,_opacity_160ms_ease-in] in-[.ngs-sans-animation]:transition-none! group-data-ouverte/racine:motion-safe:[transition:translate_620ms_140ms_cubic-bezier(.16,_1,_.3,_1),_opacity_240ms_160ms_ease-out]"
+      >{{ definition() }}</span
+    ></span
+  >
+</span>

@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-navbar-ile\n  marque=\"Cabane\"\n  [liens]=\"[{ libelle: 'Séjours', href: '/sejours' }, { libelle: 'Carnet', href: '/carnet' }]\"\n  [action]=\"{ libelle: 'Réserver', href: '/reserver' }\"\n/>",
+  "api": [
+    {
+      "nom": "marque",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom du site, lien vers l’accueil."
+    },
+    {
+      "nom": "accueil",
+      "type": "input<string>()",
+      "defaut": "'/'",
+      "role": "Adresse de l’accueil."
+    },
+    {
+      "nom": "liens",
+      "type": "input.required<readonly LienIle[]>()",
+      "defaut": "—",
+      "role": "Liens : `{ libelle, href }`."
+    },
+    {
+      "nom": "action",
+      "type": "input<LienIle \\| null>()",
+      "defaut": "null",
+      "role": "Lien mis en avant, toujours visible."
+    },
+    {
+      "nom": "actif",
+      "type": "input<number>()",
+      "defaut": "0",
+      "role": "Rang de la page en cours, montrée dans l’île."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

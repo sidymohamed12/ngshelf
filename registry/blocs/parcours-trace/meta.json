@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "parcours-trace",
+  "categorie": "bloc",
+  "type": "section-contenu",
+  "titre": {
+    "fr": "Étapes reliées par un tracé"
+  },
+  "description": {
+    "fr": "Une méthode en étapes, reliées par un tracé sinueux qui se dessine en défilant : chaque étape s'ouvre quand sa tête l'atteint."
+  },
+  "tags": ["étapes", "méthode", "processus", "défilement", "tracé", "svg"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La tête du tracé reste à hauteur de lecture et tourne avec la courbe ; à son passage, la borne se remplit, la photo s'ouvre et le texte monte."
+    },
+    "moments": ["ouverture"],
+    "technique": "tracé SVG calculé d'après la place réelle des étapes, longueur lissée en requestAnimationFrame, sans épinglage"
+  },
+  "parametres": [
+    {
+      "nom": "ondulation",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Ondulation"
+      },
+      "min": 0,
+      "max": 120,
+      "pas": 10,
+      "unite": "px",
+      "defaut": 70
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

@@ -1,0 +1,58 @@
+<section class="gli" [class.ngs-sans-animation]="!animations()" [attr.aria-labelledby]="id">
+  <div class="gli__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="gli__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="gli__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="gli__texte">{{ texte() }}</p>
+    }
+  </div>
+  <div class="gli__table">
+    <div class="gli__livre" [style.--place]="place()">
+      @for (feuille of feuilles(); track feuille.rang) {
+        <div
+          class="gli__feuille"
+          [style.--niveau]="feuille.niveau"
+          [attr.data-tournee]="feuille.tournee ? '' : null"
+          (click)="tourner(feuille.tournee ? -1 : 1)"
+        >
+          @for (face of feuille.faces; track $index) {
+            <div
+              class="gli__face"
+              [attr.data-verso]="$index ? '' : null"
+              [attr.aria-hidden]="face.visible ? null : true"
+            >
+              @if (face.page; as page) {
+                <img class="gli__photo" [src]="page.src" [alt]="page.alt" draggable="false" />
+                @if (page.legende) {
+                  <span class="gli__legende">{{ page.legende }}</span>
+                }
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+  <div class="gli__boutons">
+    <button
+      type="button"
+      class="gli__bouton"
+      [attr.aria-disabled]="tournees() === 0 ? true : null"
+      (click)="tourner(-1)"
+    >
+      Page d’avant
+    </button>
+    <button
+      type="button"
+      class="gli__bouton"
+      [attr.aria-disabled]="tournees() === feuilles().length ? true : null"
+      (click)="tourner(1)"
+    >
+      Tourner la page
+    </button>
+    <span class="gli__lu" role="status">{{ annonce() }}</span>
+  </div>
+</section>

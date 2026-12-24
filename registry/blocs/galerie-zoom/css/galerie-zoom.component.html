@@ -1,0 +1,29 @@
+<section
+  class="gzo"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+>
+  <div class="gzo__scene">
+    <div class="gzo__tete">
+      @if (niveauTitre() === 1) {
+        <h1 class="gzo__titre" [id]="id">{{ titre() }}</h1>
+      } @else {
+        <h2 class="gzo__titre" [id]="id">{{ titre() }}</h2>
+      }
+    </div>
+    <ul class="gzo__mosaique" role="list">
+      @for (photo of visibles(); track $index) {
+        <li class="gzo__case" [attr.data-place]="$index">
+          <img class="gzo__photo" [src]="photo.src" [alt]="photo.alt" />
+        </li>
+      }
+    </ul>
+    @if (legende()) {
+      <p class="gzo__masque">
+        <span class="gzo__legende">{{ legende() }}</span>
+      </p>
+    }
+  </div>
+</section>

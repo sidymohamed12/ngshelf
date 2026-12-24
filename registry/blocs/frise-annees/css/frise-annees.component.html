@@ -1,0 +1,41 @@
+<section class="fan" [class.ngs-sans-animation]="!animations()" [attr.aria-labelledby]="id">
+  <div class="fan__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="fan__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="fan__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="fan__texte">{{ texte() }}</p>
+    }
+  </div>
+  <div class="fan__grille">
+    <div class="fan__colonne" aria-hidden="true">
+      <p class="fan__annee">
+        @for (chiffre of chiffres(); track $index) {
+          <span class="fan__fente">
+            <span class="fan__rouleau" [style.--chiffre]="chiffre" [style.--rang]="$index">
+              @for (n of rouleau; track n) {
+                <span class="fan__chiffre">{{ n }}</span>
+              }
+            </span>
+          </span>
+        }
+      </p>
+    </div>
+    <ol class="fan__recits" role="list">
+      @for (date of dates(); track $index) {
+        <li #recit class="fan__recit" [attr.data-passe]="$index <= rang() ? '' : null">
+          @if (date.image) {
+            <div class="fan__cadre">
+              <img class="fan__photo" [src]="date.image" [alt]="date.description ?? ''" />
+            </div>
+          }
+          <p class="fan__date">{{ date.annee }}</p>
+          <p class="fan__nom">{{ date.titre }}</p>
+          <p class="fan__propos">{{ date.texte }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

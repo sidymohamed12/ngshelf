@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-pied-paysage\n  marque=\"Refuge\"\n  phrase=\"Ouvert de mai à octobre.\"\n  [colonnes]=\"[{ titre: 'Venir', liens: [{ libelle: 'Accès', href: '/acces' }] }]\"\n  mentions=\"© 2026 Refuge\"\n/>",
+  "api": [
+    {
+      "nom": "marque",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom du site, en très grand."
+    },
+    {
+      "nom": "phrase",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase sous le nom."
+    },
+    {
+      "nom": "colonnes",
+      "type": "input<readonly ColonnePied[]>()",
+      "defaut": "[]",
+      "role": "Colonnes de liens : `{ titre, liens: { libelle, href }[] }`."
+    },
+    {
+      "nom": "mentions",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Mentions légales, en bas."
+    },
+    {
+      "nom": "relief",
+      "type": "input<number>()",
+      "defaut": "100",
+      "role": "Écart entre les plans, en pourcentage ; 0 : paysage plat."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+<section
+  class="relative grid w-full h-[100svh] min-h-136 overflow-hidden [background:black] [color:white]"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-label]="libelle()"
+>
+  @for (vue of vues(); track $index) {
+    <div
+      class="group/vue [grid-area:1/1] relative grid content-end overflow-hidden invisible data-[etat=ici]:z-1 data-[etat=ici]:visible data-[etat=sorti]:visible"
+      [attr.data-etat]="etatDe($index)"
+      [attr.inert]="actif() === $index ? null : ''"
+    >
+      <div class="absolute inset-0" aria-hidden="true">
+        @for (lame of lames; track lame) {
+          <span
+            class="absolute top-0 bottom-0 left-[calc(var(--i)_*_20%)] w-[calc(20%_+_1px)] overflow-hidden [background:black] [translate:0_calc(var(--d)_*_100%)] group-data-[etat=ici]/vue:[translate:0_0] group-data-[etat=sorti]/vue:[translate:0_0] group-data-[etat=ici]/vue:motion-safe:[transition:translate_1100ms_calc(var(--i)_*_70ms)_cubic-bezier(.76,_0,_.18,_1)] in-[.ngs-sans-animation]:transition-none!"
+            [style.--i]="lame"
+            [style.--d]="lame % 2 ? -1 : 1"
+            ><span
+              class="absolute inset-0 [translate:0_calc(var(--d)_*_-70%)] group-data-[etat=ici]/vue:[translate:0_0] group-data-[etat=sorti]/vue:[translate:0_0] group-data-[etat=ici]/vue:motion-safe:[transition:translate_1100ms_calc(var(--i)_*_70ms)_cubic-bezier(.76,_0,_.18,_1)] in-[.ngs-sans-animation]:transition-none!"
+              ><img
+                class="absolute top-0 left-[calc(var(--i)_*_-100cqi_/_5)] w-[100cqi] max-w-[none] h-full object-cover opacity-62"
+                [src]="vue.image"
+                alt="" /></span
+          ></span>
+        }
+      </div>
+      <div class="relative p-[0_max(1.25rem,_4cqi)_clamp(8rem,_12cqi,_11rem)]">
+        <div
+          class="overflow-hidden text-[clamp(3.25rem,_1.4rem_+_8.6cqi,_11rem)] font-bold leading-[1.04] tracking-[-.06em]"
+          role="heading"
+          [attr.aria-level]="niveauTitre()"
+        >
+          <span
+            class="block pb-[.08em] [translate:0_110%] group-data-[etat=ici]/vue:[translate:0_0] group-data-[etat=sorti]/vue:[translate:0_-110%] group-data-[etat=ici]/vue:motion-safe:[transition:translate_900ms_480ms_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/vue:motion-safe:[transition:translate_460ms_cubic-bezier(.7,_0,_.8,_.3)]"
+            >{{ vue.titre }}</span
+          >
+        </div>
+        <div class="overflow-hidden mt-2">
+          <p
+            class="max-w-[40ch] m-0 text-[clamp(1.125rem,_1rem_+_.5cqi,_1.5rem)] leading-[1.45] [translate:0_110%] group-data-[etat=ici]/vue:[translate:0_0] group-data-[etat=sorti]/vue:[translate:0_-110%] group-data-[etat=ici]/vue:motion-safe:[transition:translate_900ms_600ms_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/vue:motion-safe:[transition:translate_380ms_cubic-bezier(.7,_0,_.8,_.3)]"
+          >
+            {{ vue.texte }}
+          </p>
+        </div>
+        <a
+          class="inline-block mt-6 py-[1.047rem] px-7 rounded-ngs [background:white] [color:black] text-[1.125rem] font-[620] leading-[1.25] text-center no-underline opacity-0 group-data-[etat=ici]/vue:opacity-100 group-data-[etat=ici]/vue:motion-safe:[transition:opacity_420ms_900ms_ease-out] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/vue:motion-safe:[transition:opacity_180ms_ease-in] focus-visible:[outline:3px_solid_black] focus-visible:[outline-offset:-6px]"
+          [href]="vue.lien"
+          >{{ vue.action }}</a
+        >
+      </div>
+    </div>
+  }
+  <div
+    class="absolute right-[max(1.25rem,_4cqi)] bottom-[clamp(1.25rem,_2.5cqi,_2.5rem)] left-[max(1.25rem,_4cqi)] z-2 grid [grid-template-columns:repeat(auto-fit,_minmax(0,_1fr))] gap-4"
+    role="group"
+    aria-label="Changer de vue"
+  >
+    @for (vue of vues(); track $index) {
+      <button
+        type="button"
+        class="relative min-h-14 p-0 overflow-hidden border-0 [border-top:2px_solid_rgb(255_255_255_/_.4)] bg-transparent [color:white] font-[inherit] text-[clamp(1rem,_.9rem_+_.4cqi,_1.25rem)] font-[580] text-left [text-overflow:ellipsis] whitespace-nowrap cursor-pointer before:content-[''] before:absolute before:top-[-2px] before:left-0 before:right-0 before:h-[4px] before:[background:white] before:[transform-origin:0_50%] before:[scale:0_1] aria-pressed:before:[scale:1_1] motion-safe:before:[transition:scale_420ms_cubic-bezier(.65,_0,_.35,_1)] in-[.ngs-sans-animation]:transition-none! aria-pressed:motion-safe:before:[transition:scale_1100ms_cubic-bezier(.65,_0,_.35,_1)] focus-visible:[outline:2px_solid_white] focus-visible:[outline-offset:-4px]"
+        [attr.aria-pressed]="actif() === $index"
+        (click)="actif.set($index)"
+      >
+        {{ vue.titre }}
+      </button>
+    }
+  </div>
+</section>

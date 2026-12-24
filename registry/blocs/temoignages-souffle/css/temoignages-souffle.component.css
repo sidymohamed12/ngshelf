@@ -1,0 +1,235 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.tso {
+  width: 100%;
+  overflow: clip;
+  padding: clamp(3.5rem, 7cqi, 7rem) max(1.25rem, 5cqi);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.tso__corps {
+  max-width: 90rem;
+  margin-inline: auto;
+}
+.tso__barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.5rem, 6cqi, 6rem);
+}
+.tso__titre {
+  margin: 0;
+  font-size: clamp(1.25rem, 1rem + 0.9cqi, 2rem);
+  font-weight: 620;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.tso__pas {
+  display: flex;
+  flex: none;
+  gap: 0.5rem;
+}
+.tso__bouton {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  border: 1px solid var(--ngs-color-border, #d9d9de);
+  border-radius: 50%;
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tso__bouton {
+    transition:
+      background-color 150ms ease-out,
+      color 150ms ease-out,
+      scale 150ms ease-out;
+  }
+}
+@media (hover: hover) {
+  .tso__bouton:hover {
+    background: var(--ngs-color-action, #0b0b0c);
+    color: var(--ngs-color-on-action, #ffffff);
+  }
+}
+.tso__bouton:active {
+  scale: 0.94;
+}
+.tso__bouton:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 3px;
+}
+.tso__fleche {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tso__pile {
+  display: grid;
+}
+.tso__avis {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(2rem, 4cqi, 4rem);
+  margin: 0;
+  visibility: hidden;
+}
+.tso__avis[data-etat='ici'] {
+  visibility: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tso__avis[data-etat='sorti'] {
+    transition: visibility 0s 1100ms;
+  }
+}
+.tso__citation {
+  margin: 0;
+}
+.tso__lu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.tso__phrase {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.24em;
+  max-width: 24em;
+  margin: 0;
+  font-size: clamp(2rem, 1.1rem + 3.9cqi, 5.25rem);
+  font-weight: 620;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+/* En attente, le mot est flou et un peu plus bas ; emporté, il file à droite, d'autant plus tard qu'il est loin dans la phrase. */
+.tso__mot {
+  display: block;
+  opacity: 0;
+  filter: blur(14px);
+  translate: 0 0.6em;
+  rotate: -4deg;
+}
+.tso__avis[data-etat='ici'] .tso__mot {
+  opacity: 1;
+  filter: blur(0px);
+  translate: 0 0;
+  rotate: 0deg;
+}
+.tso__avis[data-etat='sorti'] .tso__mot {
+  opacity: 0;
+  filter: blur(9px);
+  translate: 2.6em -0.9em;
+  rotate: 16deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tso__avis[data-etat='ici'] .tso__mot {
+    transition:
+      opacity 500ms calc(480ms + var(--i) * 38ms) ease-out,
+      filter 700ms calc(480ms + var(--i) * 38ms) ease-out,
+      translate 900ms calc(480ms + var(--i) * 38ms) cubic-bezier(0.16, 1, 0.3, 1),
+      rotate 900ms calc(480ms + var(--i) * 38ms) cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tso__avis[data-etat='sorti'] .tso__mot {
+    transition:
+      opacity 420ms calc(80ms + var(--i) * 18ms) ease-in,
+      filter 480ms calc(var(--i) * 18ms) ease-in,
+      translate 620ms calc(var(--i) * 18ms) cubic-bezier(0.5, 0, 0.9, 0.5),
+      rotate 620ms calc(var(--i) * 18ms) ease-in;
+  }
+}
+.tso__auteur {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+}
+.tso__portrait {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  clip-path: circle(0% at 50% 50%);
+}
+.tso__avis[data-etat='ici'] .tso__portrait {
+  clip-path: circle(50% at 50% 50%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tso__avis[data-etat='ici'] .tso__portrait {
+    transition: clip-path 800ms 620ms cubic-bezier(0.2, 1.1, 0.35, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tso__avis[data-etat='sorti'] .tso__portrait {
+    transition: clip-path 420ms 120ms ease-in;
+  }
+}
+.tso__masque {
+  display: block;
+  overflow: hidden;
+}
+.tso__identite {
+  display: block;
+  translate: 0 110%;
+}
+.tso__avis[data-etat='ici'] .tso__identite {
+  translate: 0 0;
+}
+.tso__avis[data-etat='sorti'] .tso__identite {
+  translate: 0 -110%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tso__avis[data-etat='ici'] .tso__identite {
+    transition: translate 700ms 720ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tso__avis[data-etat='sorti'] .tso__identite {
+    transition: translate 380ms 80ms ease-in;
+  }
+}
+.tso__nom {
+  display: block;
+  font-size: 1.1875rem;
+  font-weight: 620;
+  line-height: 1.35;
+}
+.tso__role {
+  display: block;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+:host-context(.ngs-sans-animation) .tso__bouton,
+:host-context(.ngs-sans-animation) .tso__avis,
+:host-context(.ngs-sans-animation) .tso__avis[data-etat='ici'] .tso__mot,
+:host-context(.ngs-sans-animation) .tso__avis[data-etat='sorti'] .tso__mot,
+:host-context(.ngs-sans-animation) .tso__avis[data-etat='ici'] .tso__portrait,
+:host-context(.ngs-sans-animation) .tso__avis[data-etat='sorti'] .tso__portrait,
+:host-context(.ngs-sans-animation) .tso__avis[data-etat='ici'] .tso__identite,
+:host-context(.ngs-sans-animation) .tso__avis[data-etat='sorti'] .tso__identite {
+  transition: none;
+}

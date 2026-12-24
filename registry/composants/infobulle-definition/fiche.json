@@ -1,0 +1,23 @@
+{
+  "usage": "<p>Une terre <ngs-infobulle-definition definition=\"Cuite une première fois, avant l’émail.\">biscuitée</ngs-infobulle-definition> se tient mieux.</p>",
+  "api": [
+    {
+      "nom": "definition",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Texte de la bulle."
+    },
+    {
+      "nom": "ng-content",
+      "type": "—",
+      "defaut": "—",
+      "role": "Mot ou groupe de mots."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

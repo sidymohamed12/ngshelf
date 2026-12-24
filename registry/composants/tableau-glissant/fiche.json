@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-tableau-glissant\n  legende=\"Ventes du mois\"\n  [colonnes]=\"[{ cle: 'nom', libelle: 'Produit' }, { cle: 'ventes', libelle: 'Ventes', nombre: true }]\"\n  [lignes]=\"[{ nom: 'Pain complet', ventes: 412 }]\"\n/>",
+  "api": [
+    {
+      "nom": "legende",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Titre du tableau, affiché."
+    },
+    {
+      "nom": "colonnes",
+      "type": "input.required<readonly ColonneTableau[]>()",
+      "defaut": "—",
+      "role": "`{ cle, libelle, nombre?, unite? }` ; `nombre` aligne à droite et met en forme."
+    },
+    {
+      "nom": "lignes",
+      "type": "input.required<readonly LigneTableau[]>()",
+      "defaut": "—",
+      "role": "Une valeur par clé de colonne."
+    },
+    {
+      "nom": "langue",
+      "type": "input<string>()",
+      "defaut": "'fr'",
+      "role": "Langue du tri et des nombres."
+    },
+    {
+      "nom": "tri",
+      "type": "model<TriTableau \\| null>()",
+      "defaut": "null",
+      "role": "Colonne et sens du tri : `{ cle, sens }`. Liaison `[(tri)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

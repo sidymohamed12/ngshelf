@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { COMPTEURS } from '@core/registre/registre.donnees';
 import { RegistreService } from '@core/registre/registre.service';
 import { MegaMenuComponent } from './mega-menu.component';
 
@@ -10,8 +11,13 @@ describe('MegaMenuComponent', () => {
   const bouton = (): HTMLButtonElement => racine().querySelector('button') as HTMLButtonElement;
   const panneau = (): HTMLElement => racine().querySelector('.ngs-mega') as HTMLElement;
 
-  async function monter(): Promise<void> {
-    TestBed.configureTestingModule({ providers: [provideRouter([{ path: '**', children: [] }])] });
+  async function monter(compteurs = COMPTEURS): Promise<void> {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([{ path: '**', children: [] }]),
+        { provide: RegistreService, useValue: { compteurs } },
+      ],
+    });
     fixture = TestBed.createComponent(MegaMenuComponent);
     document.body.appendChild(fixture.nativeElement);
     await fixture.whenStable();
@@ -42,18 +48,18 @@ describe('MegaMenuComponent', () => {
     const composants = panneau().querySelector('a[href="/composants"]') as HTMLElement;
     expect(composants.textContent).toContain('Composants');
     expect(composants.textContent).toContain(`${compteurs.categories.composant} ressources`);
-    expect(panneau().querySelector('a[href="/blocs/navbar"]')).not.toBeNull();
+    expect(panneau().querySelector('a[href="/blocs/galerie"]')).not.toBeNull();
     expect(panneau().querySelector('a[href="/catalogue"]')?.textContent).toContain(
       'Tout le catalogue',
     );
   });
 
   it('ne lie pas un type sans ressource, mais l’affiche avec un compteur à zéro', async () => {
-    await monter();
-    expect(panneau().querySelector('a[href="/composants/modale"]')).toBeNull();
+    await monter({ ...COMPTEURS, types: { ...COMPTEURS.types, tiroir: 0 } });
+    expect(panneau().querySelector('a[href="/composants/tiroir"]')).toBeNull();
     const vides = [...panneau().querySelectorAll('span.ngs-mega__lien')];
-    const modale = vides.find((el) => el.textContent?.includes('Modale'));
-    expect(modale?.textContent).toContain('0 ressource');
+    const tiroir = vides.find((el) => el.textContent?.includes('Tiroir'));
+    expect(tiroir?.textContent).toContain('0 ressource');
   });
 
   it('s’ouvre au clic souris sans déplacer le focus, et se referme au second clic', async () => {

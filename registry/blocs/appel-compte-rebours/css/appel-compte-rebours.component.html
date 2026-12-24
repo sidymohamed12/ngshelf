@@ -1,0 +1,37 @@
+<section
+  class="acr"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+  [attr.data-passe]="passe() ? '' : null"
+>
+  @if (niveauTitre() === 1) {
+    <h1 class="acr__titre" [id]="id">{{ titre() }}</h1>
+  } @else {
+    <h2 class="acr__titre" [id]="id">{{ titre() }}</h2>
+  }
+  <p class="acr__lu">{{ passe() ? fini() : annonce() }}</p>
+  <div class="acr__place" aria-hidden="true">
+    <div class="acr__compte">
+      @for (bloc of blocs(); track bloc.nom) {
+        <div class="acr__bloc">
+          <span class="acr__nombre">
+            @for (case of bloc.cases; track $index) {
+              <span class="acr__case" [style.--i]="$index">
+                @for (chiffre of chiffres; track chiffre) {
+                  <span class="acr__chiffre" [attr.data-etat]="etatDe(chiffre, case)">{{
+                    chiffre
+                  }}</span>
+                }
+              </span>
+            }
+          </span>
+          <span class="acr__unite">{{ bloc.nom }}</span>
+        </div>
+      }
+    </div>
+    <p class="acr__fin">
+      <span class="acr__monte">{{ fini() }}</span>
+    </p>
+  </div>
+  <a class="acr__action" [href]="lien()">{{ action() }}</a>
+</section>

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "galerie-zoom",
+  "categorie": "bloc",
+  "type": "galerie",
+  "titre": {
+    "fr": "Galerie qui s'écarte sur une photo"
+  },
+  "description": {
+    "fr": "Une mosaïque de sept photos : au défilement, celle du centre grandit jusqu'à remplir l'écran et chasse les autres, puis elle se replie en bandeau."
+  },
+  "tags": ["galerie", "mosaïque", "photos", "zoom", "défilement", "plein-écran"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les photos entrent en se rassemblant, celle du centre les pousse dehors en grandissant ; son titre monte puis la photo se referme."
+    },
+    "moments": ["entree", "sortie", "changement"],
+    "technique": "scale et translate calculés en CSS d'après l'avancement de la section épinglée"
+  },
+  "parametres": [
+    {
+      "nom": "longueur",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Longueur du défilement"
+      },
+      "min": 2,
+      "max": 7,
+      "pas": 0.5,
+      "unite": "×",
+      "defaut": 4
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

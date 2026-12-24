@@ -1,0 +1,22 @@
+<nav class="pch" [class.ngs-sans-animation]="!animations()" [attr.aria-label]="libelle()">
+  <button type="button" class="pch__fleche" aria-label="Page précédente" (click)="avancer(-1)">
+    <svg class="pch__signe" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+  </button>
+  <div class="pch__piste" [style.--a]="actif()" [style.--n]="pages().length">
+    @for (page of pages(); track page) {
+      <button
+        type="button"
+        class="pch__page"
+        [attr.aria-label]="'Page ' + (page + 1)"
+        [attr.aria-current]="actif() === page ? 'page' : null"
+        (click)="actif.set(page)"
+      >
+        <span class="pch__point"></span>
+      </button>
+    }
+    <span class="pch__pastille" aria-hidden="true" [attr.data-sens]="sens()"></span>
+  </div>
+  <button type="button" class="pch__fleche" aria-label="Page suivante" (click)="avancer(1)">
+    <svg class="pch__signe" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+  </button>
+</nav>

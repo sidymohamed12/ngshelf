@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-cartes-a-jeter\n  libelle=\"Vos prochaines balades\"\n  [cartes]=\"[{ titre: 'Le phare', texte: '12 km', image: 'phare.jpg' }]\"\n  (trier)=\"noter($event)\"\n/>",
+  "api": [
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom de la pile, lu par les lecteurs d'écran."
+    },
+    {
+      "nom": "cartes",
+      "type": "input.required<readonly CarteAJeter[]>()",
+      "defaut": "—",
+      "role": "`{ titre, texte, image }`, la première est au-dessus."
+    },
+    {
+      "nom": "libelleNon / libelleOui",
+      "type": "input<string>()",
+      "defaut": "'Passer' / 'Garder'",
+      "role": "Boutons, équivalents du geste vers la gauche et la droite."
+    },
+    {
+      "nom": "trier",
+      "type": "output<TriCarte>()",
+      "defaut": "—",
+      "role": "`{ rang, garde }` à chaque carte jetée."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "usage": "<ngs-boutique-rayon\n  marque=\"Halle\"\n  titre=\"Ce matin sur l’étal\"\n  [produits]=\"[{ id: 'miel', nom: 'Miel', detail: 'Le pot', prix: 9, rayon: 'Placard', image: 'miel.jpg' }]\"\n  (commander)=\"payer($event)\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "marque / titre",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom de la boutique et titre de la page (`h1`)."
+    },
+    {
+      "nom": "produits",
+      "type": "input.required<readonly ProduitRayon[]>()",
+      "defaut": "—",
+      "role": "`{ id, nom, detail, prix, rayon, image }` ; les rayons deviennent les filtres."
+    },
+    {
+      "nom": "devise",
+      "type": "input<string>()",
+      "defaut": "'EUR'",
+      "role": "Code de la devise, pour écrire les prix."
+    },
+    {
+      "nom": "panier",
+      "type": "model<Readonly<Record<string, number>>>()",
+      "defaut": "{}",
+      "role": "Quantité par `id`. Liaison `[(panier)]`."
+    },
+    {
+      "nom": "commander",
+      "type": "output<Readonly<Record<string, number>>>()",
+      "defaut": "—",
+      "role": "Panier, au clic sur le bouton du total."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

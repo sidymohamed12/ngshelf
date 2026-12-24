@@ -1,0 +1,53 @@
+<section
+  class="group/racine w-full h-[calc(var(--longueur,_3)_*_100svh)] bg-ngs-surface data-fige:h-auto"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+  [style.--n]="photos().length"
+>
+  <div
+    class="sticky top-0 w-full h-[100svh] overflow-hidden grid place-items-center group-data-fige/racine:relative group-data-fige/racine:h-auto group-data-fige/racine:p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)]"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="relative z-1 [--q:clamp(0,_(var(--p,_0)_-_.9)_*_10,_1)] [grid-area:1/1] max-w-[min(11ch,_90cqi)] m-0 text-[clamp(2.75rem,_9cqi,_10rem)] font-[740] leading-[.92] tracking-[-.055em] text-center text-balance [scale:calc(.72_+_var(--p,_0)_*_.3_+_var(--q)_*_var(--q)_*_2.6)] [opacity:calc(1_-_var(--q)_*_var(--q))] group-data-fige/racine:static group-data-fige/racine:[grid-area:auto] group-data-fige/racine:max-w-[none] group-data-fige/racine:mb-[clamp(2rem,_4cqi,_4rem)] group-data-fige/racine:[scale:1] group-data-fige/racine:opacity-100"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="relative z-1 [--q:clamp(0,_(var(--p,_0)_-_.9)_*_10,_1)] [grid-area:1/1] max-w-[min(11ch,_90cqi)] m-0 text-[clamp(2.75rem,_9cqi,_10rem)] font-[740] leading-[.92] tracking-[-.055em] text-center text-balance [scale:calc(.72_+_var(--p,_0)_*_.3_+_var(--q)_*_var(--q)_*_2.6)] [opacity:calc(1_-_var(--q)_*_var(--q))] group-data-fige/racine:static group-data-fige/racine:[grid-area:auto] group-data-fige/racine:max-w-[none] group-data-fige/racine:mb-[clamp(2rem,_4cqi,_4rem)] group-data-fige/racine:[scale:1] group-data-fige/racine:opacity-100"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    <ul
+      class="[--t:calc(var(--p,_0)_*_(var(--n)_+_1.4)_-_1)] absolute inset-0 m-0 p-0 list-none [perspective:900px] [transform-style:preserve-3d] pointer-events-none group-data-fige/racine:static group-data-fige/racine:grid group-data-fige/racine:[grid-template-columns:repeat(auto-fill,_minmax(min(100%,_18rem),_1fr))] group-data-fige/racine:gap-6 group-data-fige/racine:w-full group-data-fige/racine:[perspective:none]"
+      role="list"
+    >
+      @for (photo of placees(); track $index) {
+        <li
+          class="[--d:calc(var(--t)_-_var(--i))] [--loin:calc(1_+_max(0,_var(--d)_*_-1)_*_.42)] absolute top-[50%] left-[50%] w-[clamp(9rem,_24cqi,_25rem)] m-0 [transform:translate(-50%,_-50%)_translate3d(calc(var(--x)_*_var(--loin)_*_1cqi),_calc(var(--y)_*_var(--loin)_*_1svh),_calc(var(--d)_*_600px))] [opacity:calc(clamp(0,_(var(--d)_+_5.5)_*_.4,_1)_*_clamp(0,_(1.36_-_var(--d))_*_5,_1))] [will-change:transform] group-data-fige/racine:static group-data-fige/racine:w-auto group-data-fige/racine:[transform:none] group-data-fige/racine:opacity-100"
+          [style.--i]="$index"
+          [style.--x]="photo.x"
+          [style.--y]="photo.y"
+        >
+          <img
+            class="block w-full aspect-[4_/_3] rounded-ngs object-cover"
+            [src]="photo.image"
+            [alt]="photo.legende"
+          />
+          <p
+            class="hidden m-[.625rem_0_0] text-ngs-text-muted text-[1rem] leading-[1.4] group-data-fige/racine:block"
+            aria-hidden="true"
+          >
+            {{ photo.legende }}
+          </p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "avatar-nouvelles",
+  "categorie": "composant",
+  "type": "avatar",
+  "titre": {
+    "fr": "Avatar à nouvelles"
+  },
+  "description": {
+    "fr": "Un portrait cerclé d'un arc par nouvelle : on touche, l'arc se remplit, la photo s'ouvre en iris sur la suivante et le cercle respire."
+  },
+  "tags": ["avatar", "portrait", "nouvelles", "stories", "anneau", "photo"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Un arc se remplit à chaque nouvelle, la photo suivante s'ouvre en iris par-dessus l'ancienne et l'avatar rebondit sous le doigt."
+    },
+    "moments": ["changement", "entree", "sortie"],
+    "technique": "arcs SVG en stroke-dashoffset, iris en clip-path, transitions CSS"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

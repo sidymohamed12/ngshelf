@@ -1,0 +1,97 @@
+<header
+  class="w-full p-[.75rem_max(.75rem,_2cqi)] pointer-events-none"
+  [class.ngs-sans-animation]="!animations()"
+>
+  <div
+    class="group/ile relative w-full max-w-360 mx-auto overflow-hidden rounded-[1.75rem] bg-ngs-surface text-ngs-text pointer-events-auto data-detachee:bg-ngs-text data-detachee:text-ngs-surface data-ile:max-w-108 motion-safe:[transition:max-width_560ms_cubic-bezier(.3,_1.2,_.4,_1),_background-color_260ms,_color_260ms] in-[.ngs-sans-animation]:transition-none!"
+    [attr.data-detachee]="detachee() ? '' : null"
+    [attr.data-ile]="ile() ? '' : null"
+    [attr.data-menu]="menu() ? '' : null"
+    [style.--lecture]="lecture()"
+    (pointerenter)="visee.set(true)"
+    (pointerleave)="visee.set(false)"
+    (focusin)="visee.set(true)"
+    (focusout)="quitter($event)"
+    (keydown.escape)="menu.set(false)"
+  >
+    <div class="flex items-center gap-3 min-h-14 p-[.375rem_.375rem_.375rem_1.25rem]">
+      <a
+        class="flex-none rounded-ngs [color:inherit] text-[1.25rem] font-bold leading-[1.2] tracking-[-.03em] no-underline focus-visible:[outline:2px_solid_currentColor] focus-visible:outline-offset-4"
+        [href]="accueil()"
+        >{{ marque() }}</a
+      >
+      <p
+        class="flex-1 min-w-0 m-0 overflow-hidden text-[1rem] font-medium leading-[1.5] whitespace-nowrap [text-overflow:ellipsis] opacity-0 group-data-ile/ile:opacity-100 motion-safe:[transition:opacity_220ms] in-[.ngs-sans-animation]:transition-none!"
+        aria-hidden="true"
+      >
+        {{ liens()[actif()]?.libelle }}
+      </p>
+      <nav
+        class="hidden @[48rem]:absolute @[48rem]:top-0 @[48rem]:right-34 @[48rem]:flex @[48rem]:items-center @[48rem]:h-14"
+        aria-label="Principale"
+      >
+        <ul
+          class="flex gap-1 m-0 p-0 list-none group-data-ile/ile:opacity-0 group-data-ile/ile:[translate:1.5rem_0] group-data-ile/ile:pointer-events-none motion-safe:[transition:opacity_220ms,_translate_420ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+          role="list"
+        >
+          @for (lien of liens(); track $index) {
+            <li>
+              <a
+                class="relative block py-2.5 px-3.5 rounded-full [color:inherit] text-[1rem] font-medium leading-[1.5] whitespace-nowrap no-underline after:content-[''] after:absolute after:right-3.5 after:bottom-2 after:left-3.5 after:h-[2px] after:[background:currentColor] after:[scale:0_1] after:[transform-origin:0_50%] hover:after:[scale:1_1] [&[aria-current]]:after:[scale:1_1] after:motion-safe:[transition:scale_260ms_cubic-bezier(.2,_.8,_.2,_1)] in-[.ngs-sans-animation]:transition-none! focus-visible:[outline:2px_solid_currentColor] focus-visible:[outline-offset:-2px]"
+                [href]="lien.href"
+                [attr.aria-current]="$index === actif() ? 'page' : null"
+                >{{ lien.libelle }}</a
+              >
+            </li>
+          }
+        </ul>
+      </nav>
+      @if (action(); as action) {
+        <a
+          class="relative flex-none grid content-center min-h-11 py-0 px-5 rounded-full bg-ngs-action text-ngs-on-action text-[1rem] font-semibold leading-[1.2] no-underline group-data-detachee/ile:bg-ngs-surface group-data-detachee/ile:text-ngs-text focus-visible:[outline:2px_solid_currentColor] focus-visible:[outline-offset:-5px]"
+          [href]="action.href"
+          >{{ action.libelle }}</a
+        >
+      }
+      <button
+        type="button"
+        class="grid place-content-center gap-1.5 flex-none w-11 h-11 p-0 border-0 rounded-full bg-transparent [color:inherit] cursor-pointer focus-visible:[outline:2px_solid_currentColor] focus-visible:[outline-offset:-2px] @[48rem]:hidden"
+        [attr.aria-expanded]="menu()"
+        [attr.aria-controls]="id"
+        [attr.aria-label]="menu() ? 'Fermer le menu' : 'Ouvrir le menu'"
+        (click)="menu.set(!menu())"
+      >
+        <span
+          class="w-5.5 h-[2px] rounded-[2px] [background:currentColor] group-data-menu/ile:data-[rang=haut]:[transform:translateY(4px)_rotate(45deg)] group-data-menu/ile:data-[rang=bas]:[transform:translateY(-4px)_rotate(-45deg)] motion-safe:[transition:transform_320ms_cubic-bezier(.2,_1.4,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+          data-rang="haut"
+        ></span>
+        <span
+          class="w-5.5 h-[2px] rounded-[2px] [background:currentColor] group-data-menu/ile:data-[rang=haut]:[transform:translateY(4px)_rotate(45deg)] group-data-menu/ile:data-[rang=bas]:[transform:translateY(-4px)_rotate(-45deg)] motion-safe:[transition:transform_320ms_cubic-bezier(.2,_1.4,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+          data-rang="bas"
+        ></span>
+      </button>
+    </div>
+    <div
+      class="grid [grid-template-rows:0fr] invisible group-data-menu/ile:[grid-template-rows:1fr] group-data-menu/ile:visible motion-safe:[transition:grid-template-rows_460ms_cubic-bezier(.2,_.9,_.25,_1),_visibility_460ms] in-[.ngs-sans-animation]:transition-none! @[48rem]:hidden"
+      [id]="id"
+    >
+      <ul class="min-h-0 m-0 py-0 px-5 overflow-hidden list-none" role="list">
+        @for (lien of liens(); track $index) {
+          <li>
+            <a
+              class="block py-2.5 px-0 [color:inherit] text-[1.75rem] font-[650] leading-[1.2] tracking-[-.03em] no-underline focus-visible:[outline:2px_solid_currentColor] focus-visible:[outline-offset:-2px] [&[aria-current]]:[text-decoration:underline] [&[aria-current]]:[text-underline-offset:.2em]"
+              [href]="lien.href"
+              [attr.aria-current]="$index === actif() ? 'page' : null"
+              (click)="menu.set(false)"
+              >{{ lien.libelle }}</a
+            >
+          </li>
+        }
+      </ul>
+    </div>
+    <span
+      class="absolute right-7 bottom-0 left-7 h-[3px] rounded-[3px] [background:currentColor] [scale:var(--lecture)_1] [transform-origin:0_50%] pointer-events-none"
+      aria-hidden="true"
+    ></span>
+  </div>
+</header>

@@ -1,0 +1,63 @@
+<section
+  class="group/racine w-full p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)] bg-ngs-surface overflow-hidden"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+  [attr.data-cache]="cache() ? '' : null"
+>
+  <div
+    class="grid gap-5 max-w-360 mx-auto pb-[clamp(2rem,_4cqi,_4rem)] @[64rem]:[grid-template-columns:3fr_2fr] @[64rem]:items-end @[64rem]:gap-16"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="max-w-[42ch] m-0 text-ngs-text-muted text-[clamp(1.05rem,_1rem_+_.25cqi,_1.25rem)] leading-[1.5]"
+      >
+        {{ texte() }}
+      </p>
+    }
+  </div>
+  <ul
+    class="grid gap-2 max-w-360 m-0 mx-auto p-0 list-none [perspective:90rem] @[44rem]:[grid-template-columns:repeat(5,_minmax(0,_1fr))]"
+    role="list"
+    [style.--n]="atouts().length"
+  >
+    @for (atout of atouts(); track atout.titre) {
+      <li
+        class="relative isolate grid content-end min-h-[clamp(15rem,_27cqi,_26rem)] p-[clamp(1.25rem,_2.4cqi,_2.25rem)] overflow-hidden rounded-ngs bg-ngs-surface-alt [transform-origin:0_50%] @[44rem]:[grid-column:span_2] data-large:@[44rem]:[grid-column:span_3] data-pleine:bg-ngs-action data-pleine:text-ngs-on-action data-image:[background:black] data-image:[color:white] group-data-cache/racine:[transform:rotateY(-96deg)] motion-safe:[transition:transform_820ms_calc(var(--i)_*_130ms)_cubic-bezier(.34,_1.35,_.5,_1)] in-[.ngs-sans-animation]:transition-none! group-data-cache/racine:motion-safe:[transition:transform_420ms_calc((var(--n)_-_var(--i))_*_45ms)_cubic-bezier(.6,_0,_.8,_.3)]"
+        [style.--i]="$index"
+        [attr.data-large]="$index % 4 === 0 || $index % 4 === 3 ? '' : null"
+        [attr.data-image]="atout.image ? '' : null"
+        [attr.data-pleine]="!atout.image && $index % 4 === 0 ? '' : null"
+      >
+        @if (atout.image) {
+          <img
+            class="absolute inset-0 -z-1 w-full h-full object-cover [background:black] [filter:brightness(.58)]"
+            [src]="atout.image"
+            alt=""
+            loading="lazy"
+          />
+        }
+        <h3
+          class="m-0 text-[clamp(1.875rem,_1.2rem_+_2.2cqi,_3.5rem)] font-[660] leading-[1.02] tracking-[-.045em] text-balance"
+        >
+          {{ atout.titre }}
+        </h3>
+        <p class="max-w-[36ch] m-[.75rem_0_0] text-[1.125rem] leading-[1.45]">{{ atout.texte }}</p>
+      </li>
+    }
+  </ul>
+</section>

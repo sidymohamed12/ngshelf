@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-galerie-livre titre=\"Carnet de Gorée\" [pages]=\"[{ src: 'port.jpg', alt: 'Le port' }, { src: 'rue.jpg', alt: 'Une rue' }]\" />",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "texte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase d’introduction ; vide pour la masquer."
+    },
+    {
+      "nom": "pages",
+      "type": "input.required<readonly PageLivre[]>()",
+      "defaut": "—",
+      "role": "`{ src, alt, legende? }`, en nombre pair : couverture, pages, dos."
+    },
+    {
+      "nom": "tournees",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Nombre de feuilles tournées. Liaison `[(tournees)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

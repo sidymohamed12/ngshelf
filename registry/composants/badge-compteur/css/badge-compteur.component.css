@@ -1,0 +1,96 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.bco {
+  position: relative;
+  display: inline-block;
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.bco__porteur {
+  display: block;
+  transform-origin: 50% 0;
+}
+.bco__place {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  translate: 35% -30%;
+  pointer-events: none;
+}
+.bco__eclat {
+  grid-area: 1 / 1;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0 solid var(--ngs-color-danger, #b42318);
+  border-radius: 50%;
+  opacity: 0;
+}
+.bco__pastille {
+  grid-area: 1 / 1;
+  display: grid;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 0.5rem;
+  overflow: hidden;
+  border: 3px solid var(--ngs-color-surface, #ffffff);
+  border-radius: 999px;
+  background: var(--ngs-color-danger, #b42318);
+  color: var(--ngs-color-surface, #ffffff);
+  font-size: 1.0625rem;
+  font-weight: 720;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  scale: 0;
+}
+.bco[data-present] .bco__pastille {
+  scale: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bco__pastille {
+    transition: scale 160ms ease-in;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bco[data-present] .bco__pastille {
+    transition: scale 520ms cubic-bezier(0.2, 2, 0.4, 1);
+  }
+}
+/* La face cachée attend toujours du côté où elle entrera. */
+.bco__chiffre {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  translate: 0 calc(var(--sens) * -110%);
+}
+.bco__chiffre[data-ici] {
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bco__chiffre {
+    transition: translate 420ms cubic-bezier(0.3, 1.2, 0.4, 1);
+  }
+}
+.bco__lu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host-context(.ngs-sans-animation) .bco__pastille,
+:host-context(.ngs-sans-animation) .bco[data-present] .bco__pastille,
+:host-context(.ngs-sans-animation) .bco__chiffre {
+  transition: none;
+}

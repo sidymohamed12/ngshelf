@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-faq-filtre titre=\"Avant de venir\" [questions]=\"[{ question: 'Peut-on payer sur place ?', reponse: 'Oui, en espèces ou par carte.' }]\" />",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "questions",
+      "type": "input.required<readonly QuestionFiltre[]>()",
+      "defaut": "—",
+      "role": "`{ question, reponse }`."
+    },
+    {
+      "nom": "invite",
+      "type": "input<string>()",
+      "defaut": "'Chercher un mot'",
+      "role": "Libellé du champ de recherche."
+    },
+    {
+      "nom": "recherche",
+      "type": "model<string>()",
+      "defaut": "''",
+      "role": "Texte cherché. Liaison `[(recherche)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

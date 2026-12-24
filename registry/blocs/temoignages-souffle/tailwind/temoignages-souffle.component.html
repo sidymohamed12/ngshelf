@@ -1,0 +1,99 @@
+<section
+  class="w-full overflow-clip p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)] bg-ngs-surface"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+>
+  <div class="max-w-360 mx-auto">
+    <div class="flex items-center justify-between gap-6 mb-[clamp(2.5rem,_6cqi,_6rem)]">
+      @if (niveauTitre() === 1) {
+        <h1
+          class="m-0 text-[clamp(1.25rem,_1rem_+_.9cqi,_2rem)] font-[620] leading-[1.2] tracking-[-.02em]"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h1>
+      } @else {
+        <h2
+          class="m-0 text-[clamp(1.25rem,_1rem_+_.9cqi,_2rem)] font-[620] leading-[1.2] tracking-[-.02em]"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h2>
+      }
+      <div class="flex flex-none gap-2">
+        <button
+          type="button"
+          class="grid place-items-center w-13 h-13 p-0 [border:1px_solid_var(--color-ngs-border)] rounded-full bg-ngs-surface text-ngs-text cursor-pointer motion-safe:[transition:background-color_150ms_ease-out,_color_150ms_ease-out,_scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! hover:bg-ngs-action hover:text-ngs-on-action active:[scale:.94] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3"
+          aria-label="Témoignage précédent"
+          (click)="aller(-1)"
+        >
+          <svg
+            class="w-5.5 h-5.5 fill-none stroke-current [stroke-width:1.75] [stroke-linecap:round] [stroke-linejoin:round]"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M20 12H4M10 6l-6 6 6 6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="grid place-items-center w-13 h-13 p-0 [border:1px_solid_var(--color-ngs-border)] rounded-full bg-ngs-surface text-ngs-text cursor-pointer motion-safe:[transition:background-color_150ms_ease-out,_color_150ms_ease-out,_scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! hover:bg-ngs-action hover:text-ngs-on-action active:[scale:.94] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3"
+          aria-label="Témoignage suivant"
+          (click)="aller(1)"
+        >
+          <svg
+            class="w-5.5 h-5.5 fill-none stroke-current [stroke-width:1.75] [stroke-linecap:round] [stroke-linejoin:round]"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M4 12h16M14 6l6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="grid" aria-live="polite">
+      @for (un of avis(); track $index) {
+        <figure
+          class="group/avis [grid-area:1/1] flex flex-col justify-between gap-[clamp(2rem,_4cqi,_4rem)] m-0 invisible data-[etat=ici]:visible data-[etat=sorti]:motion-safe:[transition:visibility_0s_1100ms] in-[.ngs-sans-animation]:transition-none!"
+          [attr.data-etat]="etatDe($index)"
+        >
+          <blockquote class="m-0">
+            <p
+              class="absolute w-[1px] h-[1px] m-0 overflow-hidden [clip-path:inset(50%)] whitespace-nowrap"
+            >
+              {{ un.texte }}
+            </p>
+            <p
+              class="flex flex-wrap gap-y-0 gap-x-[.24em] max-w-[24em] m-0 text-[clamp(2rem,_1.1rem_+_3.9cqi,_5.25rem)] font-[620] leading-[1.1] tracking-[-.04em]"
+              aria-hidden="true"
+            >
+              @for (mot of textes()[$index]; track $index) {
+                <span
+                  class="block opacity-0 [filter:blur(14px)] [translate:0_.6em] [rotate:-4deg] group-data-[etat=ici]/avis:opacity-100 group-data-[etat=ici]/avis:[filter:blur(0px)] group-data-[etat=ici]/avis:[translate:0_0] group-data-[etat=ici]/avis:[rotate:0deg] group-data-[etat=sorti]/avis:opacity-0 group-data-[etat=sorti]/avis:[filter:blur(9px)] group-data-[etat=sorti]/avis:[translate:2.6em_-.9em] group-data-[etat=sorti]/avis:[rotate:16deg] group-data-[etat=ici]/avis:motion-safe:[transition:opacity_500ms_calc(480ms_+_var(--i)_*_38ms)_ease-out,_filter_700ms_calc(480ms_+_var(--i)_*_38ms)_ease-out,_translate_900ms_calc(480ms_+_var(--i)_*_38ms)_cubic-bezier(.16,_1,_.3,_1),_rotate_900ms_calc(480ms_+_var(--i)_*_38ms)_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/avis:motion-safe:[transition:opacity_420ms_calc(80ms_+_var(--i)_*_18ms)_ease-in,_filter_480ms_calc(var(--i)_*_18ms)_ease-in,_translate_620ms_calc(var(--i)_*_18ms)_cubic-bezier(.5,_0,_.9,_.5),_rotate_620ms_calc(var(--i)_*_18ms)_ease-in]"
+                  [style.--i]="$index"
+                  >{{ mot }}</span
+                >
+              }
+            </p>
+          </blockquote>
+          <figcaption class="flex items-center gap-4.5">
+            <img
+              class="w-18 h-18 rounded-full object-cover [clip-path:circle(0%_at_50%_50%)] group-data-[etat=ici]/avis:[clip-path:circle(50%_at_50%_50%)] group-data-[etat=ici]/avis:motion-safe:[transition:clip-path_800ms_620ms_cubic-bezier(.2,_1.1,_.35,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/avis:motion-safe:[transition:clip-path_420ms_120ms_ease-in]"
+              [src]="un.image"
+              alt=""
+            />
+            <span class="block overflow-hidden"
+              ><span
+                class="block [translate:0_110%] group-data-[etat=ici]/avis:[translate:0_0] group-data-[etat=sorti]/avis:[translate:0_-110%] group-data-[etat=ici]/avis:motion-safe:[transition:translate_700ms_720ms_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/avis:motion-safe:[transition:translate_380ms_80ms_ease-in]"
+                ><span class="block text-[1.1875rem] font-[620] leading-[1.35]">{{ un.nom }}</span
+                ><span class="block text-ngs-text-muted text-[1.0625rem] leading-[1.4]">{{
+                  un.role
+                }}</span></span
+              ></span
+            >
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>

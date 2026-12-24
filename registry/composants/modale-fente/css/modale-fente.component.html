@@ -1,0 +1,18 @@
+<dialog
+  #dialogue
+  class="mfe"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-etat]="etat()"
+  [attr.aria-labelledby]="id"
+  (cancel)="annuler($event)"
+  (click)="toucherFond($event)"
+>
+  <div class="mfe__voile" (click)="ouverte.set(false)"></div>
+  <div class="mfe__trait">
+    <div class="mfe__cadre">
+      <h2 class="mfe__titre" [id]="id">{{ titre() }}</h2>
+      <div class="mfe__corps"><ng-content /></div>
+      <div class="mfe__pied"><ng-content select="[pied]" /></div>
+    </div>
+  </div>
+</dialog>

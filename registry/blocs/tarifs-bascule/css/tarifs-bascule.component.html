@@ -1,0 +1,78 @@
+<section
+  class="tba"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+  [attr.data-annuel]="annuel() ? '' : null"
+>
+  <div class="tba__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="tba__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="tba__titre" [id]="id">{{ titre() }}</h2>
+    }
+    <div class="tba__reglage">
+      @if (texte()) {
+        <p class="tba__texte">{{ texte() }}</p>
+      }
+      <div class="tba__bascule" role="group" aria-label="Paiement">
+        <span class="tba__curseur" aria-hidden="true"></span>
+        <button
+          type="button"
+          class="tba__periode"
+          [attr.aria-pressed]="!annuel()"
+          (click)="annuel.set(false)"
+        >
+          Au mois
+        </button>
+        <button
+          type="button"
+          class="tba__periode"
+          [attr.aria-pressed]="annuel()"
+          (click)="annuel.set(true)"
+        >
+          À l’année
+        </button>
+      </div>
+    </div>
+  </div>
+  <ul class="tba__liste" role="list">
+    @for (ligne of lignes(); track ligne.nom) {
+      <li class="tba__formule" [style.--i]="$index" [attr.data-phare]="ligne.phare ? '' : null">
+        <h3 class="tba__nom">{{ ligne.nom }}</h3>
+        <p class="tba__prix">
+          <span class="tba__lu">{{ ligne.prix }} {{ devise() }} par mois</span>
+          <span class="tba__cadran" aria-hidden="true">
+            @for (rouleau of ligne.rouleaux; track rouleau.cle) {
+              <span
+                class="tba__case"
+                [style.--r]="$index"
+                [attr.data-utile]="rouleau.utile ? '' : null"
+              >
+                <span class="tba__fenetre"
+                  ><span class="tba__rouleau" [style.--v]="rouleau.chiffre">
+                    @for (chiffre of chiffres; track chiffre) {
+                      <span class="tba__chiffre">{{ chiffre }}</span>
+                    }
+                  </span></span
+                >
+              </span>
+            }
+            <span class="tba__devise">{{ devise() }}</span>
+          </span>
+          <span class="tba__unite" aria-hidden="true">par mois</span>
+        </p>
+        @if (ligne.gain) {
+          <p class="tba__tampon" [attr.aria-hidden]="annuel() ? null : true">
+            {{ ligne.gain }} {{ devise() }} gagnés par an
+          </p>
+        }
+        <ul class="tba__points" role="list">
+          @for (point of ligne.points; track point) {
+            <li class="tba__point">{{ point }}</li>
+          }
+        </ul>
+        <a class="tba__action" [href]="ligne.lien">{{ ligne.action }}</a>
+      </li>
+    }
+  </ul>
+</section>

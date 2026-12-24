@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "fonctionnalites-distribution",
+  "categorie": "bloc",
+  "type": "fonctionnalites",
+  "titre": {
+    "fr": "Avantages distribués en cartes"
+  },
+  "description": {
+    "fr": "Un paquet de cartes posé au centre se distribue sur la table, montre chaque avantage, puis se ramasse et se retourne."
+  },
+  "tags": ["fonctionnalités", "cartes", "paquet", "distribution", "défilement", "3d"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Au défilement, les cartes quittent le paquet une à une, se retournent en l'air et se posent en grille ; en sortant, elles se ramassent dans l'ordre inverse."
+    },
+    "moments": ["entree", "sortie"],
+    "technique": "rotateY et translate calculés en CSS d'après l'avancement, places de la grille mesurées une fois"
+  },
+  "parametres": [
+    {
+      "nom": "longueur",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Longueur du défilement"
+      },
+      "min": 2,
+      "max": 6,
+      "pas": 0.5,
+      "unite": "×",
+      "defaut": 3.5
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

@@ -1,0 +1,259 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.bde {
+  width: 100%;
+  padding: clamp(4rem, 9cqi, 9rem) max(1.25rem, 5cqi);
+  overflow: clip;
+  background: var(--ngs-color-surface, #ffffff);
+}
+.bde__billet {
+  --pas: 22px;
+  --trou: 6px;
+  --rayon: calc(var(--ngs-radius, 10px) * 2.2);
+  display: grid;
+  max-width: 84rem;
+  margin-inline: auto;
+}
+/* Les perforations sont des demi-ronds découpés dans le bord commun des deux parties. */
+.bde__corps {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(26rem, 42cqi, 38rem);
+  overflow: hidden;
+  border-radius: var(--rayon) var(--rayon) 0 0;
+  background: var(--ngs-color-text, #0b0b0c);
+  color: var(--ngs-color-surface, #ffffff);
+  mask: radial-gradient(circle at 50% 100%, transparent var(--trou), #000 calc(var(--trou) + 0.6px))
+    50% 100% / var(--pas) 100% round;
+}
+.bde__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bde__contenu {
+  width: 100%;
+  padding: clamp(1.5rem, 4cqi, 3.5rem);
+  color: #fff;
+}
+.bde__contenu::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.86), rgb(0 0 0 / 0.55) 55%, rgb(0 0 0 / 0.12));
+}
+.bde__titre {
+  max-width: 12ch;
+  margin: 0;
+  font-size: clamp(2.5rem, 1.2rem + 5cqi, 6.5rem);
+  font-weight: 680;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.bde__texte {
+  max-width: 44ch;
+  margin: 1rem 0 0;
+  font-size: clamp(1.05rem, 1rem + 0.25cqi, 1.25rem);
+  line-height: 1.5;
+}
+.bde__mentions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem clamp(1.75rem, 4cqi, 3.5rem);
+  margin: clamp(1.5rem, 3cqi, 2.5rem) 0 0;
+}
+.bde__mention {
+  min-width: 0;
+}
+.bde__libelle {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.bde__valeur {
+  margin: 0;
+  font-size: clamp(1.2rem, 1rem + 0.8cqi, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.bde__souche {
+  position: relative;
+  display: grid;
+  min-height: 14rem;
+}
+.bde__recu {
+  position: relative;
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  outline: none;
+}
+.bde__coche {
+  width: 4rem;
+  height: 4rem;
+  opacity: 0;
+  rotate: -90deg;
+}
+.bde__recu[data-visible] .bde__coche {
+  opacity: 1;
+}
+.bde__rond,
+.bde__trait {
+  fill: none;
+  stroke: var(--ngs-color-action, #0b0b0c);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.bde__trait {
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  rotate: 90deg;
+  transform-origin: center;
+}
+.bde__recu[data-visible] :is(.bde__rond, .bde__trait) {
+  stroke-dashoffset: 0;
+}
+.bde__confirmation {
+  margin: 0;
+  font-size: clamp(1.4rem, 1.1rem + 1cqi, 2rem);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.bde__precision {
+  margin: 0.5rem 0 0;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.bde__confetti {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--ngs-color-action, #0b0b0c);
+  opacity: 0;
+  pointer-events: none;
+}
+.bde__talon {
+  position: relative;
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.25rem;
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 0 0 var(--rayon) var(--rayon);
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  font: inherit;
+  outline: none;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transform-origin: 100% 0;
+  mask: radial-gradient(circle at 50% 0, transparent var(--trou), #000 calc(var(--trou) + 0.6px))
+    50% 0 / var(--pas) 100% round;
+}
+.bde__talon:active {
+  cursor: grabbing;
+}
+.bde__talon[data-detache] {
+  visibility: hidden;
+}
+.bde__action {
+  padding-inline: 0.75rem;
+  border-radius: var(--ngs-radius, 10px);
+  font-size: clamp(1.6rem, 1.1rem + 1.6cqi, 2.75rem);
+  font-weight: 680;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+/* Le masque du talon couperait un contour posé sur lui : il se dessine autour de l'action. */
+.bde__talon:focus-visible .bde__action {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+.bde__aide {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.bde__fleche {
+  width: 3rem;
+  height: 1.5rem;
+  margin-top: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  rotate: 90deg;
+}
+@container (min-width: 48rem) {
+  .bde__billet {
+    grid-template-columns: 1fr clamp(15rem, 24cqi, 22rem);
+  }
+  .bde__corps {
+    border-radius: var(--rayon) 0 0 var(--rayon);
+    mask: radial-gradient(
+        circle at 100% 50%,
+        transparent var(--trou),
+        #000 calc(var(--trou) + 0.6px)
+      )
+      100% 50% / 100% var(--pas) round;
+  }
+  .bde__talon {
+    border-radius: 0 var(--rayon) var(--rayon) 0;
+    transform-origin: 0 100%;
+    mask: radial-gradient(circle at 0 50%, transparent var(--trou), #000 calc(var(--trou) + 0.6px))
+      0 50% / 100% var(--pas) round;
+  }
+  .bde__fleche {
+    rotate: 0deg;
+  }
+}
+@media (hover: hover) {
+  @container (min-width: 48rem) {
+    .bde__talon:hover .bde__fleche {
+      translate: 0.5rem 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bde__rond {
+    transition: stroke-dashoffset 520ms ease-out;
+  }
+  .bde__trait {
+    transition: stroke-dashoffset 380ms 320ms ease-out;
+  }
+  .bde__fleche {
+    transition: translate 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+:host-context(.ngs-sans-animation) :is(.bde__rond, .bde__trait, .bde__fleche) {
+  transition: none;
+}

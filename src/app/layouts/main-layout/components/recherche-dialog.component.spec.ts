@@ -90,10 +90,12 @@ describe('recherche : dialogue et déclencheur', () => {
     const titres = [...racine().querySelectorAll('[role="group"]')].map((g) =>
       document.getElementById(g.getAttribute('aria-labelledby') ?? '')?.textContent?.trim(),
     );
-    expect(titres).toEqual(['Composants', 'Blocs']);
+    expect(titres).toEqual(['Composants', 'Blocs', 'Templates']);
     // Au plus 6 ressources montrées par groupe : les suivantes sont derrière le lien « Voir tout ».
-    const { composant, bloc } = compteurs.categories;
-    expect(options()).toHaveLength([composant, bloc].reduce((n, c) => n + Math.min(c, 6), 0));
+    const { composant, bloc, template } = compteurs.categories;
+    expect(options()).toHaveLength(
+      [composant, bloc, template].reduce((n, c) => n + Math.min(c, 6), 0),
+    );
     expect(racine().querySelector('a[href="/composants"]')?.textContent).toContain(
       `(${composant})`,
     );
@@ -105,10 +107,12 @@ describe('recherche : dialogue et déclencheur', () => {
     await monter();
     await ouvrir();
     await saisir('calend');
-    expect(options()).toHaveLength(1);
+    expect(options()).toHaveLength(2);
     expect(options()[0].querySelector('mark')?.textContent).toBe('Calend');
-    expect(racine().querySelector('[role="status"]')?.textContent).toContain('1 résultat');
-    expect(options()[0].getAttribute('href')).toBe('/composants/calendrier/calendrier');
+    expect(racine().querySelector('[role="status"]')?.textContent).toContain('2 résultats');
+    expect([...options()].map((option) => option.getAttribute('href'))).toContain(
+      '/composants/calendrier/calendrier',
+    );
   });
 
   it('ne propose plus les designs, retirés du catalogue (ADR 0032)', async () => {

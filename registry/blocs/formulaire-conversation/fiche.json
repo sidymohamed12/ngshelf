@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-formulaire-conversation\n  titre=\"Parlez-nous de votre projet\"\n  [questions]=\"[{ cle: 'nom', question: 'Comment vous appelez-vous ?' }]\"\n  (envoye)=\"envoyer($event)\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "questions",
+      "type": "input.required<readonly QuestionConversation[]>()",
+      "defaut": "—",
+      "role": "`{ cle, question, genre?, choix?, exemple?, facultative? }` ; `genre` : `texte`, `email`, `long` ou `choix`."
+    },
+    {
+      "nom": "action",
+      "type": "input<string>()",
+      "defaut": "'Envoyer'",
+      "role": "Texte du bouton d’envoi."
+    },
+    {
+      "nom": "merci",
+      "type": "input<string>()",
+      "defaut": "'C’est envoyé, merci.'",
+      "role": "Message affiché après l’envoi."
+    },
+    {
+      "nom": "envoye",
+      "type": "output<Readonly<Record<string, string>>>()",
+      "defaut": "—",
+      "role": "Émis avec une réponse par clé."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

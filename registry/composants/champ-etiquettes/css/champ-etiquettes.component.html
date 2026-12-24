@@ -1,0 +1,43 @@
+<div class="cet" [class.ngs-sans-animation]="!animations()">
+  <label class="cet__libelle" [for]="id">{{ libelle() }}</label>
+  <div class="cet__cadre" (click)="champ.focus()">
+    <ul class="cet__liste" role="list" [attr.aria-label]="libelle()">
+      @for (une of etiquettes(); track une.cle) {
+        <li
+          class="cet__case"
+          [attr.data-part]="une.part ? '' : null"
+          [attr.inert]="une.part ? '' : null"
+        >
+          <span class="cet__fenetre">
+            <span class="cet__etiquette" [attr.data-cle]="une.cle">
+              {{ une.texte }}
+              <button
+                type="button"
+                class="cet__retirer"
+                [attr.aria-label]="'Retirer ' + une.texte"
+                (click)="retirer(une.texte)"
+              >
+                <svg class="cet__croix" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M4 4l8 8M12 4l-8 8" />
+                </svg>
+              </button>
+            </span>
+          </span>
+        </li>
+      }
+    </ul>
+    <input
+      #champ
+      class="cet__champ"
+      type="text"
+      autocomplete="off"
+      enterkeyhint="done"
+      [id]="id"
+      [attr.aria-describedby]="id + '-aide'"
+      (keydown)="frapper($event)"
+      (blur)="ajouter()"
+    />
+  </div>
+  <p class="cet__aide" [id]="id + '-aide'">{{ aide() }}</p>
+  <p class="cet__annonce" role="status">{{ message() }}</p>
+</div>

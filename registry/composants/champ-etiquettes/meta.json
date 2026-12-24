@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "champ-etiquettes",
+  "categorie": "composant",
+  "type": "champ",
+  "titre": {
+    "fr": "Champ à étiquettes"
+  },
+  "description": {
+    "fr": "Un champ où chaque mot validé devient une étiquette qui bondit à sa place ; retirée, elle se vide et les autres se resserrent."
+  },
+  "tags": ["champ", "étiquettes", "tags", "saisie", "mots-clés", "formulaire"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "L'étiquette naît du texte saisi en rebondissant ; au retrait elle rétrécit et la ligne se referme sur elle."
+    },
+    "moments": ["entree", "sortie"],
+    "technique": "entrée en Web Animations, sortie en grid-template-columns, retrait après la transition"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

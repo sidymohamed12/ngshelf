@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "etapes-ruban",
+  "categorie": "composant",
+  "type": "etapes",
+  "titre": {
+    "fr": "Étapes au fil d'un ruban"
+  },
+  "description": {
+    "fr": "Un ruban plein avance d'étape en étape : le numéro atteint roule en coche, et le nom de l'étape en cours se remplace dans sa ligne."
+  },
+  "tags": ["étapes", "progression", "ruban", "formulaire", "parcours"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le ruban s'allonge, le numéro franchi bascule en coche et le nom de l'étape sort par le haut pendant que le suivant monte."
+    },
+    "moments": ["changement", "entree", "sortie"],
+    "technique": "scaleX du ruban et rouleaux en translate, transitions CSS décalées"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

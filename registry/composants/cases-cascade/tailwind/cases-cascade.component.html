@@ -1,0 +1,77 @@
+<div
+  class="[--d:0ms] w-full max-w-120 text-ngs-text data-cascade:[--d:70ms]"
+  [class.ngs-sans-animation]="!animations()"
+  role="group"
+  [attr.aria-label]="libelle()"
+  [attr.data-cascade]="cascade() ? '' : null"
+>
+  <label
+    class="group/ligne [--i:0] relative flex items-center gap-4 min-h-16 [border-bottom:1px_solid_var(--color-ngs-border)] text-[1.25rem] leading-[1.3] cursor-pointer data-tout:[border-bottom:2px_solid_var(--color-ngs-text)] data-tout:font-[660] data-tout:tracking-[-.02em] last:[border-bottom:0] has-focus-visible:[outline:2px_solid_var(--color-ngs-action)] has-focus-visible:outline-offset-2 has-focus-visible:rounded-[4px]"
+    data-tout
+    [attr.data-etat]="etatTout()"
+  >
+    <input
+      type="checkbox"
+      class="absolute w-[1px] h-[1px] m-0 opacity-0"
+      [checked]="etatTout() === 'toutes'"
+      [indeterminate]="etatTout() === 'partie'"
+      (change)="toutBasculer()"
+    />
+    <span
+      class="relative isolate grid place-items-center flex-none w-8 h-8 overflow-hidden [border:2px_solid_var(--color-ngs-text)] rounded-[.5rem] text-ngs-on-action before:content-[''] before:absolute before:inset-[-2px] before:-z-1 before:bg-ngs-action before:[clip-path:circle(0%_at_0%_100%)] group-data-[etat=toutes]/ligne:before:[clip-path:circle(150%_at_0%_100%)] group-data-[etat=partie]/ligne:before:[clip-path:circle(150%_at_0%_100%)] motion-safe:before:[transition:clip-path_460ms_calc(var(--i)_*_var(--d))_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+      aria-hidden="true"
+      ><svg
+        class="w-5.5 h-5.5 fill-none stroke-current [stroke-width:3] [stroke-linecap:round] [stroke-linejoin:round]"
+        viewBox="0 0 24 24"
+      >
+        <path
+          class="[stroke-dasharray:1.02_1] [stroke-dashoffset:1.02] group-data-[etat=toutes]/ligne:[stroke-dashoffset:0] motion-safe:[transition:stroke-dashoffset_360ms_calc(var(--i)_*_var(--d)_+_90ms)_cubic-bezier(.65,_0,_.35,_1)] in-[.ngs-sans-animation]:transition-none!"
+          pathLength="1"
+          d="M5 12.5 10 17.5 19 7"
+        />
+        <path
+          class="[stroke-dasharray:1.02_1] [stroke-dashoffset:1.02] group-data-[etat=partie]/ligne:[stroke-dashoffset:0] motion-safe:[transition:stroke-dashoffset_300ms_60ms_cubic-bezier(.65,_0,_.35,_1)] in-[.ngs-sans-animation]:transition-none!"
+          pathLength="1"
+          d="M6 12h12"
+        /></svg
+    ></span>
+    <span
+      class="flex-1 min-w-0 [transform-origin:0_50%] group-data-[etat=toutes]/ligne:[translate:.375rem_0] motion-safe:[transition:translate_460ms_calc(var(--i)_*_var(--d))_cubic-bezier(.2,_1.5,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+      >{{ libelle() }}</span
+    >
+    <span class="text-ngs-text-muted text-[1.125rem] font-[560] tabular-nums" aria-hidden="true"
+      >{{ choisies().length }}/{{ options().length }}</span
+    >
+  </label>
+  @for (option of options(); track option) {
+    <label
+      class="group/ligne [--i:0] relative flex items-center gap-4 min-h-16 [border-bottom:1px_solid_var(--color-ngs-border)] text-[1.25rem] leading-[1.3] cursor-pointer data-tout:[border-bottom:2px_solid_var(--color-ngs-text)] data-tout:font-[660] data-tout:tracking-[-.02em] last:[border-bottom:0] has-focus-visible:[outline:2px_solid_var(--color-ngs-action)] has-focus-visible:outline-offset-2 has-focus-visible:rounded-[4px]"
+      [style.--i]="$index"
+      [attr.data-etat]="choisies().includes(option) ? 'toutes' : 'aucune'"
+    >
+      <input
+        type="checkbox"
+        class="absolute w-[1px] h-[1px] m-0 opacity-0"
+        [checked]="choisies().includes(option)"
+        (change)="basculer(option)"
+      />
+      <span
+        class="relative isolate grid place-items-center flex-none w-8 h-8 overflow-hidden [border:2px_solid_var(--color-ngs-text)] rounded-[.5rem] text-ngs-on-action before:content-[''] before:absolute before:inset-[-2px] before:-z-1 before:bg-ngs-action before:[clip-path:circle(0%_at_0%_100%)] group-data-[etat=toutes]/ligne:before:[clip-path:circle(150%_at_0%_100%)] group-data-[etat=partie]/ligne:before:[clip-path:circle(150%_at_0%_100%)] motion-safe:before:[transition:clip-path_460ms_calc(var(--i)_*_var(--d))_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+        aria-hidden="true"
+        ><svg
+          class="w-5.5 h-5.5 fill-none stroke-current [stroke-width:3] [stroke-linecap:round] [stroke-linejoin:round]"
+          viewBox="0 0 24 24"
+        >
+          <path
+            class="[stroke-dasharray:1.02_1] [stroke-dashoffset:1.02] group-data-[etat=toutes]/ligne:[stroke-dashoffset:0] motion-safe:[transition:stroke-dashoffset_360ms_calc(var(--i)_*_var(--d)_+_90ms)_cubic-bezier(.65,_0,_.35,_1)] in-[.ngs-sans-animation]:transition-none!"
+            pathLength="1"
+            d="M5 12.5 10 17.5 19 7"
+          /></svg
+      ></span>
+      <span
+        class="flex-1 min-w-0 [transform-origin:0_50%] group-data-[etat=toutes]/ligne:[translate:.375rem_0] motion-safe:[transition:translate_460ms_calc(var(--i)_*_var(--d))_cubic-bezier(.2,_1.5,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+        >{{ option }}</span
+      >
+    </label>
+  }
+</div>

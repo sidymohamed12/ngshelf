@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "slug": "modale-deployee",
+  "categorie": "composant",
+  "type": "modale",
+  "titre": {
+    "fr": "Modale déployée du bouton"
+  },
+  "description": {
+    "fr": "Une boîte de dialogue qui naît du bouton qui l'ouvre : il s'agrandit jusqu'à devenir la fenêtre, et y retourne à la fermeture."
+  },
+  "tags": ["modale", "dialogue", "bouton", "morphing", "confirmation"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le bouton s'étire jusqu'aux dimensions de la fenêtre en changeant de couleur, puis le contenu monte ligne après ligne ; la fermeture fait le chemin inverse."
+    },
+    "moments": ["ouverture", "sortie"],
+    "technique": "<dialog> natif, fond animé depuis le rectangle du bouton en Web Animations API"
+  },
+  "parametres": [
+    {
+      "nom": "duree",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Durée"
+      },
+      "min": 250,
+      "max": 900,
+      "pas": 50,
+      "unite": "ms",
+      "defaut": 480
+    }
+  ],
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-23",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

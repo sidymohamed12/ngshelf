@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-galerie-persiennes\n  titre=\"Carnet de route\"\n  [photos]=\"[{ image: 'col.jpg', legende: 'Le col, au matin' }]\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "texte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase d’introduction ; vide pour la masquer."
+    },
+    {
+      "nom": "photos",
+      "type": "input.required<readonly PhotoPersienne[]>()",
+      "defaut": "—",
+      "role": "`{ image, legende }` ; la légende décrit la photo."
+    },
+    {
+      "nom": "actif",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Rang de la photo montrée. Liaison `[(actif)]`."
+    },
+    {
+      "nom": "lames",
+      "type": "input<number>()",
+      "defaut": "9",
+      "role": "Nombre de lames."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

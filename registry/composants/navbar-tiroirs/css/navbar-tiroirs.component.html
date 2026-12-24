@@ -1,0 +1,52 @@
+<header
+  class="nti"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-ouverte]="ouverte() ? '' : null"
+  (keydown.escape)="echapper()"
+  (focusout)="quitter($event)"
+>
+  <nav class="nti__barre" aria-label="Principale">
+    <div class="nti__ligne">
+      <button
+        #bouton
+        type="button"
+        class="nti__bouton"
+        aria-label="Menu"
+        [attr.aria-expanded]="ouverte()"
+        [attr.aria-controls]="id"
+        (click)="ouverte.set(!ouverte())"
+      >
+        <span class="nti__trait" data-trait="haut"></span>
+        <span class="nti__trait" data-trait="bas"></span>
+      </button>
+      <a class="nti__marque" [href]="accueil()">{{ marque() }}</a>
+      @if (action()) {
+        <a class="nti__action" [href]="lienAction()">{{ action() }}</a>
+      }
+    </div>
+    <div class="nti__volet" [id]="id" [attr.inert]="ouverte() ? null : ''">
+      <div class="nti__pli">
+        <ul class="nti__cartes" role="list" [style.--n]="rubriques().length">
+          @for (rubrique of rubriques(); track $index) {
+            <li
+              class="nti__carte"
+              [style.--i]="$index"
+              [attr.data-pleine]="$index === 0 ? '' : null"
+            >
+              <p class="nti__titre">{{ rubrique.titre }}</p>
+              <ul class="nti__liens" role="list">
+                @for (lien of rubrique.liens; track $index) {
+                  <li>
+                    <a class="nti__lien" [href]="lien.href" (click)="ouverte.set(false)">{{
+                      lien.libelle
+                    }}</a>
+                  </li>
+                }
+              </ul>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

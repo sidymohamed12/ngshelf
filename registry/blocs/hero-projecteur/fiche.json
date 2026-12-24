@@ -1,0 +1,47 @@
+{
+  "usage": "<ngs-hero-projecteur\n  titre=\"Une nuit dans le phare\"\n  texte=\"Deux chambres, 214 marches.\"\n  image=\"phare.jpg\"\n  [action]=\"{ libelle: 'Réserver une nuit', href: '/reserver' }\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "image",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Photo du fond, décorative."
+    },
+    {
+      "nom": "action",
+      "type": "input<ActionProjecteur \\| null>()",
+      "defaut": "null",
+      "role": "Lien principal : `{ libelle, href }`."
+    },
+    {
+      "nom": "rayon",
+      "type": "input<number>()",
+      "defaut": "21",
+      "role": "Rayon du faisceau, en pourcentage de la largeur."
+    },
+    {
+      "nom": "allume",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Vrai quand toute la photo est éclairée. Liaison `[(allume)]`."
+    },
+    {
+      "nom": "libelleAllumer / libelleEteindre",
+      "type": "input<string>()",
+      "defaut": "'Allumer la lumière' / 'Éteindre la lumière'",
+      "role": "Textes du bouton de lumière."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.fan {
+  width: 100%;
+  padding: clamp(3.5rem, 7cqi, 7rem) max(1.25rem, 5cqi);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.fan__tete {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-bottom: clamp(2rem, 4cqi, 4rem);
+}
+@container (min-width: 64rem) {
+  .fan__tete {
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 4rem;
+  }
+}
+.fan__titre {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 1.3rem + 4cqi, 5.5rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.fan__texte {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: clamp(1.05rem, 1rem + 0.25cqi, 1.25rem);
+  line-height: 1.5;
+}
+.fan__grille {
+  display: grid;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+@container (min-width: 56rem) {
+  .fan__grille {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5cqi, 5rem);
+  }
+}
+.fan__colonne {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  align-self: start;
+  padding: 0.75rem 0;
+  background: var(--ngs-color-surface, #ffffff);
+}
+@container (min-width: 56rem) {
+  .fan__colonne {
+    top: 0;
+    display: grid;
+    align-content: center;
+    height: min(100svh, 60rem);
+    padding: 0;
+  }
+}
+.fan__annee {
+  display: flex;
+  margin: 0;
+  font-size: clamp(4.5rem, 24cqi, 9rem);
+  font-weight: 740;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+@container (min-width: 56rem) {
+  .fan__annee {
+    font-size: min(17cqi, 17rem);
+  }
+}
+.fan__fente {
+  height: 0.9em;
+  overflow: hidden;
+}
+.fan__rouleau {
+  display: grid;
+  translate: 0 calc(var(--chiffre) * -0.9em);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fan__rouleau {
+    transition: translate 760ms calc((3 - var(--rang)) * 70ms) cubic-bezier(0.3, 1.05, 0.35, 1);
+  }
+}
+.fan__chiffre {
+  height: 0.9em;
+  padding-right: 0.04em;
+}
+.fan__recits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@container (min-width: 56rem) {
+  .fan__recits {
+    padding: 20svh 0 14svh;
+  }
+}
+.fan__recit {
+  padding: 1.5rem 0 clamp(3rem, 8cqi, 7rem);
+}
+.fan__cadre {
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  border-radius: calc(var(--ngs-radius, 10px) * 1.5);
+}
+.fan__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  scale: 1.18;
+}
+.fan__recit[data-passe] .fan__photo {
+  scale: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fan__photo {
+    transition: scale 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.fan__date {
+  margin: 0;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.fan__nom {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.3rem + 1.5cqi, 2.75rem);
+  font-weight: 660;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.fan__propos {
+  max-width: 46ch;
+  margin: 0.875rem 0 0;
+  font-size: clamp(1.05rem, 1rem + 0.25cqi, 1.25rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+:host-context(.ngs-sans-animation) .fan__rouleau,
+:host-context(.ngs-sans-animation) .fan__photo {
+  transition: none;
+}
