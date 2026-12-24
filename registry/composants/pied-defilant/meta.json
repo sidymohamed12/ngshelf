@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "pied-defilant",
+  "categorie": "composant",
+  "type": "footer",
+  "titre": {
+    "fr": "Pied de page au nom lancé"
+  },
+  "description": {
+    "fr": "Un pied de page dont le nom géant file avec la page : il prend l'élan du défilement, dans son sens, puis ralentit et s'arrête."
+  },
+  "tags": ["footer", "pied-de-page", "défilant", "géant", "inertie", "colonnes"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le nom entre avec l'élan du défilement et ralentit jusqu'à l'arrêt ; en remontant, il repart dans l'autre sens."
+    },
+    "moments": ["entree", "sortie"],
+    "technique": "vitesse du défilement intégrée en requestAnimationFrame avec frottement, arrêtée au repos"
+  },
+  "parametres": [
+    {
+      "nom": "elan",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Élan"
+      },
+      "min": 0.2,
+      "max": 3,
+      "pas": 0.1,
+      "unite": "×",
+      "defaut": 1
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

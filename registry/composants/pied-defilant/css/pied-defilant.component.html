@@ -1,0 +1,31 @@
+<footer class="pdf" [class.ngs-sans-animation]="!animations()">
+  <div class="pdf__colonnes">
+    @for (colonne of colonnes(); track $index) {
+      <nav [attr.aria-label]="colonne.titre">
+        <p class="pdf__titre">{{ colonne.titre }}</p>
+        <ul class="pdf__liens" role="list">
+          @for (lien of colonne.liens; track $index) {
+            <li>
+              <a class="pdf__lien" [href]="lien.href">{{ lien.libelle }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+    }
+  </div>
+  <p class="pdf__lu">{{ marque() }}</p>
+  <div class="pdf__bande" aria-hidden="true">
+    <div #piste class="pdf__piste">
+      @for (copie of copies; track copie) {
+        <span class="pdf__nom"
+          >{{ marque()
+          }}<svg class="pdf__astre" viewBox="0 0 24 24">
+            <path d="M12 0v24M0 12h24M3.5 3.5l17 17M20.5 3.5l-17 17" /></svg
+        ></span>
+      }
+    </div>
+  </div>
+  @if (mentions()) {
+    <p class="pdf__mentions">{{ mentions() }}</p>
+  }
+</footer>
