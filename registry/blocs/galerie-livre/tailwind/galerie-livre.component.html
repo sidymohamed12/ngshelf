@@ -1,0 +1,93 @@
+<section
+  class="w-full p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)] bg-ngs-surface overflow-hidden"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+>
+  <div
+    class="grid gap-5 max-w-360 mx-auto pb-[clamp(2rem,_4cqi,_4rem)] @[64rem]:[grid-template-columns:3fr_2fr] @[64rem]:items-end @[64rem]:gap-16"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="max-w-[42ch] m-0 text-ngs-text-muted text-[clamp(1.05rem,_1rem_+_.25cqi,_1.25rem)] leading-[1.5]"
+      >
+        {{ texte() }}
+      </p>
+    }
+  </div>
+  <div class="grid justify-items-center [perspective:140rem]">
+    <div
+      class="relative w-[min(100%,_66rem)] aspect-[3_/_2] [transform-style:preserve-3d] [translate:calc(var(--place)_*_25%)_0] motion-safe:[transition:translate_1000ms_cubic-bezier(.65,_0,_.2,_1)] in-[.ngs-sans-animation]:transition-none!"
+      [style.--place]="place()"
+    >
+      @for (feuille of feuilles(); track feuille.rang) {
+        <div
+          class="absolute top-0 bottom-0 left-[50%] w-[50%] [transform-style:preserve-3d] [transform-origin:0_50%] [transform:translateZ(calc(var(--niveau)_*_1px))_rotateY(0deg)] cursor-pointer data-tournee:[transform:translateZ(calc(var(--niveau)_*_1px))_rotateY(-180deg)] motion-safe:[transition:transform_1000ms_cubic-bezier(.65,_0,_.2,_1)] in-[.ngs-sans-animation]:transition-none!"
+          [style.--niveau]="feuille.niveau"
+          [attr.data-tournee]="feuille.tournee ? '' : null"
+          (click)="tourner(feuille.tournee ? -1 : 1)"
+        >
+          @for (face of feuille.faces; track $index) {
+            <div
+              class="absolute inset-0 overflow-hidden [border:1px_solid_var(--color-ngs-border)] rounded-[0_var(--ngs-radius)_var(--ngs-radius)_0] bg-ngs-surface-alt [backface-visibility:hidden] data-verso:rounded-[var(--ngs-radius)_0_0_var(--ngs-radius)] data-verso:[transform:rotateY(180deg)]"
+              [attr.data-verso]="$index ? '' : null"
+              [attr.aria-hidden]="face.visible ? null : true"
+            >
+              @if (face.page; as page) {
+                <img
+                  class="w-full h-full object-cover"
+                  [src]="page.src"
+                  [alt]="page.alt"
+                  draggable="false"
+                />
+                @if (page.legende) {
+                  <span
+                    class="absolute bottom-[clamp(.5rem,_1.6cqi,_1.5rem)] left-[clamp(.5rem,_1.6cqi,_1.5rem)] max-w-[calc(100%_-_1rem)] py-[.35em] px-[.6em] rounded-ngs [background:white] [color:black] text-[clamp(.9375rem,_.7rem_+_1.1cqi,_1.75rem)] font-[640] leading-[1.1] tracking-[-.03em]"
+                    >{{ page.legende }}</span
+                  >
+                }
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+  <div class="flex flex-wrap justify-center gap-2 mt-8">
+    <button
+      type="button"
+      class="min-h-14 py-0 px-6 [border:1px_solid_var(--color-ngs-text)] rounded-ngs bg-transparent text-ngs-text font-[inherit] text-[1.125rem] font-semibold cursor-pointer aria-disabled:[border-color:var(--color-ngs-border)] aria-disabled:text-ngs-text-muted aria-disabled:[cursor:default] motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.97] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3"
+      [attr.aria-disabled]="tournees() === 0 ? true : null"
+      (click)="tourner(-1)"
+    >
+      Page d’avant
+    </button>
+    <button
+      type="button"
+      class="min-h-14 py-0 px-6 [border:1px_solid_var(--color-ngs-text)] rounded-ngs bg-transparent text-ngs-text font-[inherit] text-[1.125rem] font-semibold cursor-pointer aria-disabled:[border-color:var(--color-ngs-border)] aria-disabled:text-ngs-text-muted aria-disabled:[cursor:default] motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.97] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3"
+      [attr.aria-disabled]="tournees() === feuilles().length ? true : null"
+      (click)="tourner(1)"
+    >
+      Tourner la page
+    </button>
+    <span
+      class="absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)] whitespace-nowrap"
+      role="status"
+      >{{ annonce() }}</span
+    >
+  </div>
+</section>
