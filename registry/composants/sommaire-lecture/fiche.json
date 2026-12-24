@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-sommaire-lecture\n  libelle=\"Dans cette page\"\n  [parties]=\"[{ id: 'pose', titre: 'La pose' }, { id: 'entretien', titre: 'L’entretien' }]\"\n/>",
+  "api": [
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom du sommaire, affiché au-dessus."
+    },
+    {
+      "nom": "parties",
+      "type": "input.required<readonly PartieSommaire[]>()",
+      "defaut": "—",
+      "role": "`{ id, titre }`, dans l'ordre ; `id` est celui de l'élément visé dans la page."
+    },
+    {
+      "nom": "repere",
+      "type": "input<number>()",
+      "defaut": "0.35",
+      "role": "Hauteur de l'écran, de 0 à 1, où une partie devient la partie lue."
+    },
+    {
+      "nom": "active",
+      "type": "output<string>()",
+      "defaut": "—",
+      "role": "Identifiant de la partie lue, à chaque changement."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

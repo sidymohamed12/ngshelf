@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "sommaire-lecture",
+  "categorie": "composant",
+  "type": "liens",
+  "titre": {
+    "fr": "Sommaire qui suit la lecture"
+  },
+  "description": {
+    "fr": "Le sommaire d'une longue page : un trait glisse d'une partie à l'autre pendant la lecture, et le titre en cours s'avance."
+  },
+  "tags": ["sommaire", "liens", "ancres", "lecture", "défilement", "progression"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le trait s'étire vers la partie suivante puis se resserre sur elle ; son titre s'avance pendant que le précédent se retire."
+    },
+    "moments": ["changement"],
+    "technique": "partie lue calculée au défilement, trait posé par deux ressorts en requestAnimationFrame"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
