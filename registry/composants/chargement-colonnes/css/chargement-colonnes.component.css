@@ -1,0 +1,155 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.chc {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.chc__contenu {
+  scale: 1.06;
+  translate: 0 3rem;
+}
+.chc[data-pret] .chc__contenu {
+  scale: 1;
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chc[data-pret] .chc__contenu {
+    transition:
+      scale 1300ms 260ms cubic-bezier(0.16, 1, 0.3, 1),
+      translate 1300ms 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+.chc__rideau {
+  position: absolute;
+  inset: 0;
+  color: var(--ngs-color-on-action, #ffffff);
+}
+.chc[data-pret] .chc__rideau {
+  pointer-events: none;
+}
+.chc__colonne {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--i) * 100% / var(--n) - 0.5px);
+  width: calc(100% / var(--n) + 1px);
+  background: var(--ngs-color-action, #0b0b0c);
+}
+.chc[data-pret] .chc__colonne {
+  translate: 0 -101%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chc__colonne {
+    transition: translate 620ms calc(var(--i) * 45ms) cubic-bezier(0.76, 0, 0.18, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chc[data-pret] .chc__colonne {
+    transition: translate 860ms calc(420ms + var(--i) * 75ms) cubic-bezier(0.76, 0, 0.18, 1);
+  }
+}
+.chc__compteur {
+  position: absolute;
+  right: max(1.25rem, 5cqi);
+  bottom: max(1rem, 3cqi);
+  display: flex;
+  font-size: clamp(6rem, 25cqi, 26rem);
+  font-weight: 760;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.chc[data-pret] .chc__compteur {
+  opacity: 0;
+}
+/* Le compteur attend que le rideau soit descendu, puis part avant lui. */
+@media (prefers-reduced-motion: no-preference) {
+  .chc__compteur {
+    transition: opacity 200ms 560ms ease-out;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chc[data-pret] .chc__compteur {
+    transition: opacity 0s 800ms;
+  }
+}
+.chc__case {
+  display: block;
+  height: 1em;
+  overflow: hidden;
+  opacity: 0;
+}
+.chc__case[data-utile] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chc__case {
+    transition: opacity 200ms ease-out;
+  }
+}
+.chc__rouleau {
+  display: block;
+  translate: 0 calc(var(--v) * -1em);
+}
+.chc[data-pret] .chc__rouleau {
+  translate: 0 -10.2em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chc__rouleau {
+    transition: translate 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chc[data-pret] .chc__rouleau {
+    transition: translate 620ms calc(var(--i) * 60ms) cubic-bezier(0.7, 0, 0.84, 0);
+  }
+}
+.chc__chiffre {
+  display: block;
+  height: 1em;
+}
+.chc__masque {
+  position: absolute;
+  top: max(1.25rem, 3cqi);
+  left: max(1.25rem, 5cqi);
+  overflow: hidden;
+  margin: 0;
+}
+.chc__libelle {
+  display: block;
+  font-size: clamp(1.125rem, 1rem + 0.6cqi, 1.625rem);
+  font-weight: 580;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+.chc[data-pret] .chc__libelle {
+  translate: 0 -110%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chc__libelle {
+    transition: translate 460ms cubic-bezier(0.7, 0, 0.84, 0);
+  }
+}
+:host-context(.ngs-sans-animation) .chc[data-pret] .chc__contenu,
+:host-context(.ngs-sans-animation) .chc__colonne,
+:host-context(.ngs-sans-animation) .chc[data-pret] .chc__colonne,
+:host-context(.ngs-sans-animation) .chc__compteur,
+:host-context(.ngs-sans-animation) .chc[data-pret] .chc__compteur,
+:host-context(.ngs-sans-animation) .chc__case,
+:host-context(.ngs-sans-animation) .chc__rouleau,
+:host-context(.ngs-sans-animation) .chc[data-pret] .chc__rouleau,
+:host-context(.ngs-sans-animation) .chc__libelle {
+  transition: none;
+}

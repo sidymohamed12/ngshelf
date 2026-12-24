@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-chargement-colonnes [valeur]=\"avancement()\" libelle=\"Chargement de la visite\">\n  <main>…</main>\n</ngs-chargement-colonnes>",
+  "api": [
+    {
+      "nom": "valeur",
+      "type": "input.required<number>()",
+      "defaut": "—",
+      "role": "Avancement de 0 à 100 ; à 100, le rideau se lève."
+    },
+    {
+      "nom": "libelle",
+      "type": "input<string>()",
+      "defaut": "'Chargement'",
+      "role": "Texte sous le rideau, lu par les lecteurs d'écran."
+    },
+    {
+      "nom": "colonnes",
+      "type": "input<number>()",
+      "defaut": "5",
+      "role": "Nombre de colonnes du rideau."
+    },
+    {
+      "nom": "ng-content",
+      "type": "—",
+      "defaut": "—",
+      "role": "Contenu révélé ; inerte pendant le chargement."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

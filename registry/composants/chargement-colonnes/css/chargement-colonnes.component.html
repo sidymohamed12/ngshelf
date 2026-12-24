@@ -1,0 +1,36 @@
+<div
+  class="chc"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-pret]="pret() ? '' : null"
+  [attr.aria-busy]="!pret()"
+>
+  <div class="chc__contenu" [attr.inert]="pret() ? null : ''"><ng-content /></div>
+  <div
+    class="chc__rideau"
+    role="progressbar"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    [attr.aria-valuenow]="borne()"
+    [attr.aria-label]="libelle()"
+    [attr.aria-hidden]="pret() ? true : null"
+    [style.--n]="colonnes()"
+  >
+    @for (i of rangs(); track i) {
+      <span class="chc__colonne" [style.--i]="i"></span>
+    }
+    <div class="chc__compteur" aria-hidden="true">
+      @for (rouleau of rouleaux(); track rouleau.cle; let i = $index) {
+        <span class="chc__case" [style.--i]="i" [attr.data-utile]="rouleau.utile ? '' : null">
+          <span class="chc__rouleau" [style.--v]="rouleau.chiffre">
+            @for (chiffre of chiffres; track chiffre) {
+              <span class="chc__chiffre">{{ chiffre }}</span>
+            }
+          </span>
+        </span>
+      }
+    </div>
+    <p class="chc__masque" aria-hidden="true">
+      <span class="chc__libelle">{{ libelle() }}</span>
+    </p>
+  </div>
+</div>

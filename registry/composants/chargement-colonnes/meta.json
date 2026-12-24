@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "slug": "chargement-colonnes",
+  "categorie": "composant",
+  "type": "chargement",
+  "titre": {
+    "fr": "Chargement qui s'ouvre en colonnes"
+  },
+  "description": {
+    "fr": "Un écran de chargement plein cadre : le pourcentage grimpe chiffre par chiffre, puis le rideau se lève colonne après colonne sur la page."
+  },
+  "tags": ["chargement", "écran", "préchargement", "pourcentage", "rideau", "plein-écran"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le rideau descend, les chiffres roulent jusqu'à cent, puis ils s'échappent et les colonnes se lèvent en vague sur le contenu."
+    },
+    "moments": ["entree", "sortie", "changement"],
+    "technique": "chiffres et colonnes en translate, transitions CSS décalées, sans minuterie"
+  },
+  "parametres": [
+    {
+      "nom": "colonnes",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Colonnes"
+      },
+      "min": 1,
+      "max": 9,
+      "pas": 1,
+      "defaut": 5
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
