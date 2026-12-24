@@ -1,0 +1,125 @@
+<section
+  class="group/racine w-full p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)] bg-ngs-surface overflow-hidden"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+  [attr.data-etat]="etat()"
+>
+  <div
+    class="grid gap-5 max-w-360 mx-auto pb-[clamp(2rem,_4cqi,_4rem)] @[64rem]:[grid-template-columns:3fr_2fr] @[64rem]:items-end @[64rem]:gap-16"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="max-w-[42ch] m-0 text-ngs-text-muted text-[clamp(1.05rem,_1rem_+_.25cqi,_1.25rem)] leading-[1.5]"
+      >
+        {{ texte() }}
+      </p>
+    }
+  </div>
+  <div class="grid justify-items-center [perspective:120rem]">
+    <div #carte class="w-[min(100%,_58rem)] [transform-style:preserve-3d]">
+      <div
+        class="grid [transform-style:preserve-3d] group-data-[etat=dos]/racine:[transform:rotateY(180deg)] motion-safe:[transition:transform_1000ms_cubic-bezier(.65,_0,_.2,_1)] in-[.ngs-sans-animation]:transition-none!"
+      >
+        <div
+          class="relative [grid-area:1/1] grid gap-6 min-h-104 p-[clamp(1.25rem,_3.4cqi,_3rem)] overflow-hidden rounded-ngs bg-ngs-surface-alt [backface-visibility:hidden] @[44rem]:[grid-template-columns:minmax(0,_1fr)_auto] @[44rem]:min-h-100 data-dos:gap-0 data-dos:p-0 data-dos:[transform:rotateY(180deg)] data-dos:[grid-template-columns:minmax(0,_1fr)]"
+          [attr.inert]="etat() === 'dos' ? '' : null"
+        >
+          <form
+            class="[order:2] grid content-end gap-3 @[44rem]:[order:0]"
+            novalidate
+            (submit)="soumettre($event)"
+          >
+            <label class="text-[1.125rem] font-semibold leading-[1.3]" [for]="id + '-c'"
+              >Votre adresse e-mail</label
+            >
+            <input
+              #champ
+              class="w-full h-16 p-0 border-0 [border-bottom:3px_solid_var(--color-ngs-text)] rounded-[0] bg-transparent text-ngs-text font-[inherit] text-[clamp(1.5rem,_1.1rem_+_2cqi,_2.5rem)] font-[620] tracking-[-.035em] focus-visible:[border-color:var(--color-ngs-action)] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-4"
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              [id]="id + '-c'"
+              [attr.aria-invalid]="erreur() ? true : null"
+              [attr.aria-describedby]="erreur() ? id + '-e' : null"
+              (input)="erreur.set('')"
+            />
+            @if (erreur()) {
+              <p
+                class="m-0 text-ngs-danger text-[1.0625rem] font-[560] leading-[1.4]"
+                role="alert"
+                [id]="id + '-e'"
+              >
+                {{ erreur() }}
+              </p>
+            }
+            <button
+              type="submit"
+              class="justify-self-start h-15 mt-2 py-0 px-7 border-0 rounded-ngs bg-ngs-action text-ngs-on-action font-[inherit] text-[1.1875rem] font-[620] cursor-pointer motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.97] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3"
+            >
+              {{ action() }}
+            </button>
+          </form>
+          <div class="relative justify-self-end self-start" aria-hidden="true">
+            <div
+              class="w-[clamp(6rem,_13cqi,_9.5rem)] aspect-[4_/_5] p-2 bg-ngs-surface [rotate:3deg]"
+            >
+              <img class="block w-full h-full object-cover" [src]="image()" alt="" />
+            </div>
+            <svg
+              #cachet
+              class="absolute top-[22%] right-[18%] w-[clamp(11rem,_25cqi,_17rem)] fill-none stroke-ngs-danger [stroke-width:4] [stroke-linecap:round] [rotate:-14deg] opacity-0 group-data-[etat=cachet]/racine:opacity-100 group-data-[etat=dos]/racine:opacity-100"
+              viewBox="0 0 200 120"
+            >
+              <circle cx="60" cy="60" r="50" />
+              <circle cx="60" cy="60" r="36" />
+              <path
+                d="M38 60h44M44 49h32M44 71h32M112 30q14-9 28 0t28 0 28 0M114 50q14-9 28 0t28 0 28 0M114 70q14-9 28 0t28 0 28 0M112 90q14-9 28 0t28 0 28 0"
+              />
+            </svg>
+          </div>
+        </div>
+        <div
+          class="relative [grid-area:1/1] grid gap-6 min-h-104 p-[clamp(1.25rem,_3.4cqi,_3rem)] overflow-hidden rounded-ngs bg-ngs-surface-alt [backface-visibility:hidden] @[44rem]:[grid-template-columns:minmax(0,_1fr)_auto] @[44rem]:min-h-100 data-dos:gap-0 data-dos:p-0 data-dos:[transform:rotateY(180deg)] data-dos:[grid-template-columns:minmax(0,_1fr)]"
+          data-dos
+          [attr.inert]="etat() === 'dos' ? null : ''"
+        >
+          <img class="block w-full h-full object-cover" [src]="image()" alt="" />
+          <div
+            class="absolute right-0 bottom-0 left-0 flex flex-wrap items-end justify-between gap-4 p-[clamp(1.25rem,_3cqi,_2.5rem)]"
+          >
+            <p
+              #retour
+              class="max-w-[13ch] m-0 py-[.25em] px-[.45em] rounded-ngs [background:white] [color:black] text-[clamp(1.75rem,_1.2rem_+_2.6cqi,_3.75rem)] font-[670] leading-[1.02] tracking-[-.045em] [outline:none]"
+              tabindex="-1"
+            >
+              {{ merci() }}
+            </p>
+            <button
+              type="button"
+              class="min-h-13 py-0 px-5 border-0 rounded-ngs [background:white] [color:black] font-[inherit] text-[1.0625rem] font-semibold cursor-pointer focus-visible:[outline:3px_solid_black] focus-visible:[outline-offset:-6px]"
+              (click)="recommencer()"
+            >
+              Écrire une autre adresse
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

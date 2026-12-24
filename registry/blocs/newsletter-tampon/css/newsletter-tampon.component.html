@@ -1,0 +1,63 @@
+<section
+  class="nta"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+  [attr.data-etat]="etat()"
+>
+  <div class="nta__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="nta__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="nta__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="nta__texte">{{ texte() }}</p>
+    }
+  </div>
+  <div class="nta__table">
+    <div #carte class="nta__carte">
+      <div class="nta__pivot">
+        <div class="nta__face" [attr.inert]="etat() === 'dos' ? '' : null">
+          <form class="nta__adresse" novalidate (submit)="soumettre($event)">
+            <label class="nta__libelle" [for]="id + '-c'">Votre adresse e-mail</label>
+            <input
+              #champ
+              class="nta__champ"
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              [id]="id + '-c'"
+              [attr.aria-invalid]="erreur() ? true : null"
+              [attr.aria-describedby]="erreur() ? id + '-e' : null"
+              (input)="erreur.set('')"
+            />
+            @if (erreur()) {
+              <p class="nta__erreur" role="alert" [id]="id + '-e'">{{ erreur() }}</p>
+            }
+            <button type="submit" class="nta__bouton">{{ action() }}</button>
+          </form>
+          <div class="nta__coin" aria-hidden="true">
+            <div class="nta__timbre"><img class="nta__photo" [src]="image()" alt="" /></div>
+            <svg #cachet class="nta__cachet" viewBox="0 0 200 120">
+              <circle cx="60" cy="60" r="50" />
+              <circle cx="60" cy="60" r="36" />
+              <path
+                d="M38 60h44M44 49h32M44 71h32M112 30q14-9 28 0t28 0 28 0M114 50q14-9 28 0t28 0 28 0M114 70q14-9 28 0t28 0 28 0M112 90q14-9 28 0t28 0 28 0"
+              />
+            </svg>
+          </div>
+        </div>
+        <div class="nta__face" data-dos [attr.inert]="etat() === 'dos' ? null : ''">
+          <img class="nta__photo" [src]="image()" alt="" />
+          <div class="nta__merci">
+            <p #retour class="nta__bravo" tabindex="-1">{{ merci() }}</p>
+            <button type="button" class="nta__encore" (click)="recommencer()">
+              Écrire une autre adresse
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
