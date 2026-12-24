@@ -57,7 +57,8 @@ export type CleImages =
   | 'fonctionnalites-distribution'
   | 'fonctionnalites-orbite'
   | 'hero-vitrine'
-  | 'manifeste-images';
+  | 'manifeste-images'
+  | 'temoignages-souffle';
 
 const PHOTO = (numero: number): string => `Photographie de démonstration ${numero}`;
 
@@ -209,6 +210,7 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
     picsum(431, 480, 300),
     picsum(1044, 480, 300),
   ]),
+  'temoignages-souffle': portraitsExternes(PORTRAITS_UNSPLASH),
   'avatars-ressort': portraitsExternes(PORTRAITS_BADGES),
   'temoignages-surligneur': portraitsExternes(PORTRAITS_UNSPLASH),
   'fonctionnalites-pile': externes([1018, 1044, 1036, 870].map((id) => picsum(id, 1400, 1000))),
@@ -309,6 +311,7 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   ]),
   'hero-vitrine': locales(['foret-verte', 'nuit-bleue', 'or-chaud', 'ciel-clair']),
   'manifeste-images': locales(['foret-verte', 'ciel-clair', 'or-chaud', 'nuit-bleue']),
+  'temoignages-souffle': portraitsLocaux(),
   'avatars-ressort': [...portraitsLocaux(), ...portraitsLocaux().slice(0, 2)],
   'temoignages-surligneur': portraitsLocaux(),
   'fonctionnalites-pile': locales(['foret-verte', 'ciel-clair', 'nuit-bleue', 'crepuscule']),

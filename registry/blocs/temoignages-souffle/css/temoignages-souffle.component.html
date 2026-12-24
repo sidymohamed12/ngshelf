@@ -1,0 +1,56 @@
+<section class="tso" [class.ngs-sans-animation]="!animations()" [attr.aria-labelledby]="id">
+  <div class="tso__corps">
+    <div class="tso__barre">
+      @if (niveauTitre() === 1) {
+        <h1 class="tso__titre" [id]="id">{{ titre() }}</h1>
+      } @else {
+        <h2 class="tso__titre" [id]="id">{{ titre() }}</h2>
+      }
+      <div class="tso__pas">
+        <button
+          type="button"
+          class="tso__bouton"
+          aria-label="Témoignage précédent"
+          (click)="aller(-1)"
+        >
+          <svg class="tso__fleche" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 12H4M10 6l-6 6 6 6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="tso__bouton"
+          aria-label="Témoignage suivant"
+          (click)="aller(1)"
+        >
+          <svg class="tso__fleche" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12h16M14 6l6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="tso__pile" aria-live="polite">
+      @for (un of avis(); track $index) {
+        <figure class="tso__avis" [attr.data-etat]="etatDe($index)">
+          <blockquote class="tso__citation">
+            <p class="tso__lu">{{ un.texte }}</p>
+            <p class="tso__phrase" aria-hidden="true">
+              @for (mot of textes()[$index]; track $index) {
+                <span class="tso__mot" [style.--i]="$index">{{ mot }}</span>
+              }
+            </p>
+          </blockquote>
+          <figcaption class="tso__auteur">
+            <img class="tso__portrait" [src]="un.image" alt="" />
+            <span class="tso__masque"
+              ><span class="tso__identite"
+                ><span class="tso__nom">{{ un.nom }}</span
+                ><span class="tso__role">{{ un.role }}</span></span
+              ></span
+            >
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>

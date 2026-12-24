@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "slug": "temoignages-souffle",
+  "categorie": "bloc",
+  "type": "temoignages",
+  "titre": {
+    "fr": "Témoignages emportés par le vent"
+  },
+  "description": {
+    "fr": "Un témoignage à la fois : ses mots se posent un à un en sortant du flou, puis un souffle les emporte pour laisser place au suivant."
+  },
+  "tags": ["témoignages", "avis", "mots", "flou", "vent", "transition"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les mots s'envolent vers la droite en tournant et en se brouillant, puis ceux du témoignage suivant se posent l'un après l'autre ; le portrait s'ouvre et se ferme en cercle."
+    },
+    "moments": ["entree", "sortie", "changement"],
+    "technique": "un délai par mot en transitions CSS sur translate, rotate et filter, états entrée, présent et sortie"
+  },
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
