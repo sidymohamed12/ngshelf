@@ -1,0 +1,44 @@
+<section class="tde" [class.ngs-sans-animation]="!animations()" [attr.aria-labelledby]="id">
+  <div class="tde__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="tde__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="tde__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="tde__texte">{{ texte() }}</p>
+    }
+  </div>
+  <ul class="tde__liste" role="list">
+    @for (formule of formules(); track $index) {
+      <li
+        #depliant
+        class="tde__depliant"
+        [style.--i]="$index"
+        [attr.data-vedette]="formule.vedette ? '' : null"
+        (focusin)="ouvrir($event)"
+      >
+        <div class="tde__haut">
+          <h3 class="tde__nom">{{ formule.nom }}</h3>
+          <p class="tde__prix">{{ formule.prix }}</p>
+          <p class="tde__unite">{{ formule.unite }}</p>
+        </div>
+        <div class="tde__milieu">
+          <ul class="tde__inclus" role="list">
+            @for (point of formule.inclus; track $index) {
+              <li class="tde__point">{{ point }}</li>
+            }
+          </ul>
+          <div class="tde__bas">
+            <a
+              class="tde__action"
+              [href]="formule.action.href"
+              [attr.aria-label]="formule.action.libelle + ', ' + formule.nom"
+              >{{ formule.action.libelle }}</a
+            >
+          </div>
+        </div>
+      </li>
+    }
+  </ul>
+</section>

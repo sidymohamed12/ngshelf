@@ -1,0 +1,86 @@
+<section
+  class="w-full p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)] bg-ngs-surface"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+>
+  <div
+    class="grid gap-5 max-w-360 mx-auto pb-[clamp(2rem,_4cqi,_4rem)] @[64rem]:[grid-template-columns:3fr_2fr] @[64rem]:items-end @[64rem]:gap-16"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="max-w-[42ch] m-0 text-ngs-text-muted text-[clamp(1.05rem,_1rem_+_.25cqi,_1.25rem)] leading-[1.5]"
+      >
+        {{ texte() }}
+      </p>
+    }
+  </div>
+  <ul
+    class="grid gap-[clamp(1.25rem,_2.5cqi,_2.5rem)] max-w-360 my-0 mx-auto p-0 list-none @[56rem]:[grid-template-columns:repeat(auto-fit,_minmax(0,_1fr))]"
+    role="list"
+  >
+    @for (formule of formules(); track $index) {
+      <li
+        #depliant
+        class="group/depliant [--fond:var(--color-ngs-surface-alt)] [--encre:var(--color-ngs-text)] [--bouton:var(--color-ngs-action)] [--sur:var(--color-ngs-on-action)] flex flex-col [perspective:70rem] [color:var(--encre)] data-vedette:[--fond:var(--color-ngs-action)] data-vedette:[--encre:var(--color-ngs-on-action)] data-vedette:[--bouton:var(--color-ngs-on-action)] data-vedette:[--sur:var(--color-ngs-action)]"
+        [style.--i]="$index"
+        [attr.data-vedette]="formule.vedette ? '' : null"
+        (focusin)="ouvrir($event)"
+      >
+        <div
+          class="p-[clamp(1.5rem,_2.4cqi,_2.5rem)] rounded-[calc(var(--ngs-radius)_*_1.6)_calc(var(--ngs-radius)_*_1.6)_0_0] [background:var(--fond)]"
+        >
+          <h3 class="m-0 text-[1.375rem] font-[620] leading-[1.25] tracking-[-.02em]">
+            {{ formule.nom }}
+          </h3>
+          <p
+            class="m-[clamp(1.5rem,_4cqi,_4rem)_0_0] text-[clamp(3.75rem,_1.6rem_+_6cqi,_7.5rem)] font-[720] leading-[.9] tracking-[-.055em] tabular-nums"
+          >
+            {{ formule.prix }}
+          </p>
+          <p class="m-[.75rem_0_0] text-[1.0625rem] leading-[1.5]">{{ formule.unite }}</p>
+        </div>
+        <div
+          class="relative flex flex-col flex-1 [transform-style:preserve-3d] [transform-origin:50%_0] group-data-plie/depliant:[transform:rotateX(-104deg)] motion-safe:[transition:transform_760ms_calc(var(--i)_*_110ms)_cubic-bezier(.3,_1.25,_.45,_1)] in-[.ngs-sans-animation]:transition-none! group-data-plie/depliant:motion-safe:[transition:transform_480ms_calc(260ms_+_var(--i)_*_60ms)_cubic-bezier(.55,_0,_.85,_.35)]"
+        >
+          <ul
+            class="flex-1 m-0 p-[.5rem_clamp(1.5rem,_2.4cqi,_2.5rem)_1.5rem] [background:var(--fond)] list-none [backface-visibility:hidden]"
+            role="list"
+          >
+            @for (point of formule.inclus; track $index) {
+              <li
+                class="py-3 px-0 [border-top:1px_solid_color-mix(in_srgb,_var(--encre)_18%,_transparent)] text-[1.0625rem] leading-[1.45]"
+              >
+                {{ point }}
+              </li>
+            }
+          </ul>
+          <div
+            class="p-[.5rem_clamp(1.5rem,_2.4cqi,_2.5rem)_clamp(1.5rem,_2.4cqi,_2.5rem)] rounded-[0_0_calc(var(--ngs-radius)_*_1.6)_calc(var(--ngs-radius)_*_1.6)] [background:var(--fond)] [transform-origin:50%_0] [backface-visibility:hidden] group-data-plie/depliant:[transform:rotateX(150deg)] motion-safe:[transition:transform_720ms_calc(420ms_+_var(--i)_*_110ms)_cubic-bezier(.3,_1.3,_.45,_1)] in-[.ngs-sans-animation]:transition-none! group-data-plie/depliant:motion-safe:[transition:transform_380ms_calc(var(--i)_*_60ms)_cubic-bezier(.55,_0,_.85,_.35)]"
+          >
+            <a
+              class="flex items-center justify-center min-h-13 py-0 px-6 rounded-ngs [background:var(--bouton)] [color:var(--sur)] text-[1.0625rem] font-semibold no-underline motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! hover:[scale:1.02] active:[scale:.98] focus-visible:[outline:3px_solid_var(--sur)] focus-visible:[outline-offset:-6px]"
+              [href]="formule.action.href"
+              [attr.aria-label]="formule.action.libelle + ', ' + formule.nom"
+              >{{ formule.action.libelle }}</a
+            >
+          </div>
+        </div>
+      </li>
+    }
+  </ul>
+</section>

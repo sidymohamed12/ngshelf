@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "slug": "tarifs-depliants",
+  "categorie": "bloc",
+  "type": "pricing",
+  "titre": {
+    "fr": "Tarifs en dépliants"
+  },
+  "description": {
+    "fr": "Des formules pliées en trois comme des dépliants : elles s'ouvrent volet par volet en entrant dans l'écran et se replient en sortant."
+  },
+  "tags": ["tarifs", "pricing", "dépliant", "pliage", "3d", "formules"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Chaque dépliant ouvre son volet du milieu puis celui du bas ; en quittant l'écran, il se replie dans l'ordre inverse."
+    },
+    "moments": ["entree", "sortie"],
+    "technique": "volets imbriqués en rotateX, transitions CSS décalées, déclenchées par IntersectionObserver"
+  },
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
