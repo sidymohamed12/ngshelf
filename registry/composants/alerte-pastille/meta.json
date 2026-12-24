@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "alerte-pastille",
+  "categorie": "composant",
+  "type": "alerte",
+  "titre": {
+    "fr": "Alerte rangée dans un coin"
+  },
+  "description": {
+    "fr": "Un bandeau d'annonce qu'on ne perd pas en le fermant : il se contracte en pastille dans son coin, et se rouvre quand on la touche."
+  },
+  "tags": ["alerte", "bandeau", "annonce", "pastille", "réduire"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le texte s'échappe, le bandeau se contracte vers son coin jusqu'à l'icône ; un toucher le déroule à nouveau."
+    },
+    "moments": ["ouverture", "entree", "sortie"],
+    "technique": "clip-path arrondi et cascade de translate en transitions CSS"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

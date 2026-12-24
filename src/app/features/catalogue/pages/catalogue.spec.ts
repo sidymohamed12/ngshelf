@@ -147,6 +147,7 @@ describe('page catalogue', () => {
       'accordeon-ressort',
       'accordeon-inonde',
       'alerte-depliee',
+      'alerte-pastille',
       'avatar-nouvelles',
       'avatars-ressort',
       'badge-statut',
@@ -167,7 +168,6 @@ describe('page catalogue', () => {
       'code-verification',
       'curseur-corde',
       'curseur',
-      'dock-loupe',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });

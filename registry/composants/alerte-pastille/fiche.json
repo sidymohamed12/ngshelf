@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-alerte-pastille titre=\"Fermé le lundi 29\" texte=\"Nous rouvrons mardi à 10 h.\" [(ouverte)]=\"ouverte\" />",
+  "api": [
+    {
+      "nom": "titre",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Message court, en gras."
+    },
+    {
+      "nom": "texte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Précision."
+    },
+    {
+      "nom": "genre",
+      "type": "input<'info' / 'danger'>()",
+      "defaut": "'info'",
+      "role": "Couleur du bandeau."
+    },
+    {
+      "nom": "ouverte",
+      "type": "model<boolean>()",
+      "defaut": "true",
+      "role": "Faux quand l'alerte est rangée. Liaison `[(ouverte)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}
