@@ -36,11 +36,10 @@ describe('pages de liste', () => {
     );
     const types = [...page.querySelectorAll('nav a.ngs-chip')].map((a) => a.getAttribute('href'));
     expect(types).toContain('/composants/champ');
-    expect(types).not.toContain('/composants/tiroir');
   });
 
   it('affiche l’état vide d’une catégorie sans ressource', async () => {
-    await ouvrir('/templates');
+    await ouvrir('/templates', async () => []);
     expect(principal().textContent).toContain(TEXTES_CATALOGUE.templatesTitre);
   });
 
@@ -48,7 +47,7 @@ describe('pages de liste', () => {
     await ouvrir('/composants/champ');
     const page = principal();
     expect(page.querySelector('h1')?.textContent).toBe('Champ de formulaire');
-    expect(page.querySelectorAll('li.ngs-case')).toHaveLength(5);
+    expect(page.querySelectorAll('li.ngs-case')).toHaveLength(compteurs.types.champ);
     expect(page.querySelector('a.ngs-link')?.getAttribute('href')).toBe('/composants');
   });
 

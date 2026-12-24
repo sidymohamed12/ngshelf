@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { COMPTEURS } from '@core/registre/registre.donnees';
 import { RegistreService } from '@core/registre/registre.service';
 import { MegaMenuComponent } from './mega-menu.component';
 
@@ -10,8 +11,13 @@ describe('MegaMenuComponent', () => {
   const bouton = (): HTMLButtonElement => racine().querySelector('button') as HTMLButtonElement;
   const panneau = (): HTMLElement => racine().querySelector('.ngs-mega') as HTMLElement;
 
-  async function monter(): Promise<void> {
-    TestBed.configureTestingModule({ providers: [provideRouter([{ path: '**', children: [] }])] });
+  async function monter(compteurs = COMPTEURS): Promise<void> {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([{ path: '**', children: [] }]),
+        { provide: RegistreService, useValue: { compteurs } },
+      ],
+    });
     fixture = TestBed.createComponent(MegaMenuComponent);
     document.body.appendChild(fixture.nativeElement);
     await fixture.whenStable();
@@ -49,7 +55,7 @@ describe('MegaMenuComponent', () => {
   });
 
   it('ne lie pas un type sans ressource, mais l’affiche avec un compteur à zéro', async () => {
-    await monter();
+    await monter({ ...COMPTEURS, types: { ...COMPTEURS.types, tiroir: 0 } });
     expect(panneau().querySelector('a[href="/composants/tiroir"]')).toBeNull();
     const vides = [...panneau().querySelectorAll('span.ngs-mega__lien')];
     const tiroir = vides.find((el) => el.textContent?.includes('Tiroir'));
