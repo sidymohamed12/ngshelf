@@ -5,13 +5,113 @@
 */
 
 @layer components {
+  /*
+    Hero : trois mises en page. Téléphone : une colonne, actions pleine largeur. Tablette (40rem) : titre sur toute
+    la largeur, texte à gauche et actions à droite, vitrine dessous. Dès 64rem : texte et vitrine côte à côte.
+  */
   .hero {
-    padding-block: clamp(2.5rem, 1rem + 5vw, 5.5rem) clamp(2rem, 4vw, 3.5rem);
+    --hero-ratio-navbar: 520 / 128;
+    --hero-ratio-photo: 520 / 727;
+    padding-block: clamp(1.75rem, 1rem + 3vw, 4rem) clamp(2.5rem, 4vw, 4rem);
+  }
+  .hero__grille {
+    display: grid;
+    gap: 2.25rem;
+  }
+  .hero__texte {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+    min-width: 0;
   }
   .hero__titre {
     margin: 0;
-    max-width: 13ch;
-    font-size: clamp(2.6rem, 1.4rem + 3.6vw, 4.75rem);
+    /* « Angular à prendre » tient sur une ligne : taille liée à la largeur de la colonne */
+    font-size: clamp(1.9rem, 9.7vw, 3rem);
+    text-wrap: balance;
+  }
+  .hero__lead {
+    max-width: 44ch;
+  }
+  .hero__actions {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .hero__habiller {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+  .hero__vitrine {
+    min-width: 0;
+  }
+  .hero__legende {
+    margin-top: 1rem;
+    max-width: 34rem;
+  }
+  @media (min-width: 40rem) {
+    .hero {
+      --hero-ratio-navbar: 1040 / 128;
+      --hero-ratio-photo: 1040 / 648;
+    }
+    .hero__texte {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: 'titre titre' 'lead actions' 'fait habiller';
+      gap: 1.25rem 2.5rem;
+      align-items: center;
+    }
+    .hero__titre {
+      grid-area: titre;
+      font-size: clamp(2.9rem, 7.3vw, 4.75rem);
+    }
+    .hero__lead {
+      grid-area: lead;
+    }
+    .hero__fait {
+      grid-area: fait;
+    }
+    .hero__actions {
+      grid-area: actions;
+    }
+    .hero__habiller {
+      grid-area: habiller;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    /* La légende laisse sa place au calendrier posé sur le coin de la vitrine */
+    .hero__legende {
+      max-width: 68%;
+    }
+  }
+  @media (min-width: 64rem) {
+    .hero__grille {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: clamp(2rem, 4vw, 6rem);
+      align-items: center;
+    }
+    .hero__texte {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: clamp(1.25rem, 0.75rem + 0.8vw, 2rem);
+    }
+    .hero__titre {
+      font-size: clamp(2.6rem, 4.3vw, 6.75rem);
+    }
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .hero__habiller {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+  @media (min-width: 120rem) {
+    .hero__lead {
+      font-size: 1.625rem;
+    }
   }
   .hero__titre .line {
     padding-bottom: 0.06em;
@@ -46,8 +146,11 @@
   }
 
   /* Vitrine du hero : les pièces sont des aperçus en vignette, calés par leur rapport largeur / hauteur */
+  /* Le calendrier grandit avec la vitrine, posé sur le coin bas droit de la photo */
   .ngs-vitrine__flottant--cal {
-    width: 14rem;
+    right: -0.5rem;
+    bottom: 0;
+    width: 27%;
     height: auto;
   }
 

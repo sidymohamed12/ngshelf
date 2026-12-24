@@ -1,17 +1,17 @@
 <section class="hero" aria-labelledby="hero-titre">
-  <div class="ngs-container grid gap-10 xl:grid-cols-12 xl:items-center">
-    <div class="grid content-start gap-6 xl:col-span-5" data-hero-texte>
+  <div class="ngs-container hero__grille">
+    <div class="hero__texte" data-hero-texte>
       <h1 class="ngs-display hero__titre m-0" id="hero-titre">{{ textes.h1 }}</h1>
-      <p class="ngs-lead m-0">{{ textes.lead }}</p>
-      <p class="ngs-small m-0 font-semibold">{{ t.fait }}</p>
-      <div class="flex flex-wrap gap-3">
+      <p class="ngs-lead hero__lead m-0">{{ textes.lead }}</p>
+      <p class="ngs-small hero__fait m-0 font-semibold">{{ t.fait }}</p>
+      <div class="hero__actions">
         <a class="ngs-btn ngs-btn--lg" routerLink="/catalogue" data-magnet>{{ textes.cta }}</a>
         <a class="ngs-btn ngs-btn--lg ngs-btn--secondary" routerLink="/" fragment="demarrer">{{
           t.cta2
         }}</a>
       </div>
       @if (habillable()) {
-        <div class="flex flex-wrap items-center gap-3 pt-2" data-hero-habiller>
+        <div class="hero__habiller" data-hero-habiller>
           <span class="ngs-label" id="habiller-label">{{ t.plancheDesign }}</span>
           <app-choix-segment
             [options]="options"
@@ -24,7 +24,7 @@
     </div>
 
     <figure
-      class="ngs-vitrine m-0 xl:col-span-7"
+      class="ngs-vitrine hero__vitrine m-0"
       aria-labelledby="vitrine-legende"
       data-vitrine
       [style]="reglages() ?? null"
@@ -42,14 +42,16 @@
             data-piece
             [piece]="pieces.navbar"
             [reglages]="reglages()"
-            ratio="520 / 76"
+            ratio="var(--hero-ratio-navbar)"
+            [rendu]="rendus().navbar"
           />
           <app-piece-vitrine
             class="ngs-vitrine__piece"
             data-piece
             [piece]="pieces.hero"
             [reglages]="reglages()"
-            ratio="520 / 300"
+            ratio="var(--hero-ratio-photo)"
+            [rendu]="rendus().hero"
           />
         </div>
       </div>
@@ -58,9 +60,14 @@
         data-flottant
         data-profondeur="14"
       >
-        <app-piece-vitrine [piece]="pieces.calendrier" [reglages]="reglages()" ratio="520 / 560" />
+        <app-piece-vitrine
+          [piece]="pieces.calendrier"
+          [reglages]="reglages()"
+          ratio="360 / 436"
+          [rendu]="renduCalendrier"
+        />
       </div>
-      <figcaption class="ngs-small ngs-muted mt-6 max-w-[34rem]" id="vitrine-legende">
+      <figcaption class="ngs-small ngs-muted hero__legende" id="vitrine-legende">
         {{ t.vitrineLegende }}
       </figcaption>
     </figure>

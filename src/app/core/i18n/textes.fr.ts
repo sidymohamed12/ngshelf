@@ -126,6 +126,9 @@ export const TEXTES = {
       /** « Navbar Angular — NgShelf » : le nom d'une catégorie ou d'un type. */
       titrePage: (nom: string) => $localize`:@@liste.titre-page:${nom}:nom: Angular — ${NOM}:site:`,
       types: $localize`:@@liste.types:Par type`,
+      typesTous: $localize`:@@liste.types.tous:Tous`,
+      typesAvant: $localize`:@@liste.types.avant:Voir les types précédents`,
+      typesApres: $localize`:@@liste.types.apres:Voir les types suivants`,
     },
     ressource: {
       titrePage: (titre: string) =>

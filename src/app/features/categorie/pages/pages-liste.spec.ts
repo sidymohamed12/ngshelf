@@ -38,6 +38,23 @@ describe('pages de liste', () => {
     expect(types).toContain('/composants/champ');
   });
 
+  it('range les types du plus fourni au moins fourni, après « Tous » marqué comme page ouverte', async () => {
+    await ouvrir('/blocs');
+    const puces = [...principal().querySelectorAll('nav a.ngs-chip')];
+    expect(puces[0]?.getAttribute('href')).toBe('/blocs');
+    expect(puces[0]?.getAttribute('aria-current')).toBe('page');
+    const comptes = puces
+      .slice(1)
+      .map((a) => Number(a.querySelector('.ngs-chip__count')?.textContent));
+    expect(comptes).toEqual([...comptes].sort((a, b) => b - a));
+  });
+
+  it('marque le type ouvert dans la ligne des types de sa page', async () => {
+    await ouvrir('/composants/champ');
+    const actifs = [...principal().querySelectorAll('nav a.ngs-chip[aria-current="page"]')];
+    expect(actifs.map((a) => a.getAttribute('href'))).toEqual(['/composants/champ']);
+  });
+
   it('ne propose pas la page d’un type sans ressource', async () => {
     await ouvrir('/templates');
     const types = [...principal().querySelectorAll('nav a.ngs-chip')].map((a) =>

@@ -1,4 +1,14 @@
-import { Component, input, model } from '@angular/core';
+import {
+  Component,
+  DOCUMENT,
+  DestroyRef,
+  afterNextRender,
+  computed,
+  inject,
+  input,
+  model,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TEXTES } from '@core/i18n/textes.fr';
 import { TEXTES_ACCUEIL } from '@core/i18n/textes-accueil';
@@ -6,7 +16,10 @@ import { ChoixSegmentComponent } from '@shared/components/choix-segment/choix-se
 import { IconeComponent } from '@shared/components/icone/icone.component';
 import { PieceVitrineComponent } from '@shared/components/piece-vitrine/piece-vitrine.component';
 import { ValeursContrat } from '@shared/livraison/livraison';
-import { OPTIONS_DESIGNS, PIECES_HERO } from '../accueil.donnees';
+import { OPTIONS_DESIGNS, PIECES_HERO, RENDUS_HERO, RENDU_CALENDRIER } from '../accueil.donnees';
+
+/** Même seuil que la grille du hero (accueil.css) : en dessous, la vitrine montre la version téléphone des pièces. */
+const REQUETE_VITRINE_LARGE = '(min-width: 40rem)';
 
 /**
  * Hero de l'accueil (mode « Convaincre ») : le titre, deux actions, le choix d'un design, et la vitrine, un
@@ -30,4 +43,22 @@ export class HeroAccueilComponent {
   protected readonly t = TEXTES_ACCUEIL;
   protected readonly pieces = PIECES_HERO;
   protected readonly options = OPTIONS_DESIGNS;
+  protected readonly renduCalendrier = RENDU_CALENDRIER;
+
+  readonly #document = inject(DOCUMENT);
+  readonly #large = signal(true);
+  /** Taille à laquelle les pièces sont rendues avant d'être mises à l'échelle : la page garde ses proportions partout. */
+  protected readonly rendus = computed(() => RENDUS_HERO[this.#large() ? 'large' : 'telephone']);
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const requete = this.#document.defaultView?.matchMedia?.(REQUETE_VITRINE_LARGE);
+      if (!requete) return;
+      const suivre = (): void => this.#large.set(requete.matches);
+      suivre();
+      requete.addEventListener('change', suivre);
+      destroyRef.onDestroy(() => requete.removeEventListener('change', suivre));
+    });
+  }
 }

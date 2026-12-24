@@ -4,7 +4,12 @@ import { LIBELLES_TYPE } from '@core/i18n/textes.fr';
 import { ApercuVignetteComponent } from '@shared/components/apercu-vignette/apercu-vignette.component';
 import { IconeComponent } from '@shared/components/icone/icone.component';
 import { ValeursContrat } from '@shared/livraison/livraison';
-import { Categorie, SEGMENT_CATEGORIE, TypeRessource } from '@shared/models/taxonomie.model';
+import {
+  ApercuCase,
+  Categorie,
+  SEGMENT_CATEGORIE,
+  TypeRessource,
+} from '@shared/models/taxonomie.model';
 import { ICONE_CATEGORIE, classeCategorie } from '@shared/utils/taxonomie-affichage';
 
 /** Une ressource posée dans une page vitrine : de quoi montrer son aperçu et ouvrir sa fiche. */
@@ -37,6 +42,8 @@ export class PieceVitrineComponent {
   readonly animations = input(true);
   /** Rapport largeur / hauteur de la scène (ex. « 16 / 9 »). */
   readonly ratio = input('16 / 9');
+  /** Taille de rendu de l'aperçu, réduit ou agrandi pour tenir dans la scène ; absente = il remplit la scène. */
+  readonly rendu = input<ApercuCase>();
   readonly coin = input<'gauche' | 'droite'>('gauche');
   /** Faux pour une pièce témoin sans lien vers sa fiche. */
   readonly etiquette = input(true);

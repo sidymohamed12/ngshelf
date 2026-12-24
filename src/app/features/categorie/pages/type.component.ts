@@ -5,6 +5,7 @@ import { cheminCategorie } from '@core/registre/chemins';
 import { ExplorateurComponent } from '@shared/components/explorateur/explorateur.component';
 import { IconeComponent } from '@shared/components/icone/icone.component';
 import { PageIntrouvableComponent } from '@shared/components/page-introuvable/page-introuvable.component';
+import { RailTypesComponent } from '@shared/components/rail-types/rail-types.component';
 import { Categorie, TYPES_PAR_CATEGORIE, TypeRessource } from '@shared/models/taxonomie.model';
 import { classeCategorie } from '@shared/utils/taxonomie-affichage';
 
@@ -18,7 +19,13 @@ function typeValide(categorie: Categorie, type: string | undefined): type is Typ
  */
 @Component({
   selector: 'app-type',
-  imports: [RouterLink, IconeComponent, ExplorateurComponent, PageIntrouvableComponent],
+  imports: [
+    RouterLink,
+    IconeComponent,
+    RailTypesComponent,
+    ExplorateurComponent,
+    PageIntrouvableComponent,
+  ],
   templateUrl: './type.component.html',
 })
 export class TypeComponent {
