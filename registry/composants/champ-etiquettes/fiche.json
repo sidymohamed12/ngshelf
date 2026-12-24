@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-champ-etiquettes libelle=\"Vos métiers\" aide=\"Entrée pour ajouter\" [(valeurs)]=\"metiers\" />",
+  "api": [
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Libellé du champ."
+    },
+    {
+      "nom": "aide",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Aide sous le champ ; vide pour la masquer."
+    },
+    {
+      "nom": "valeurs",
+      "type": "model<readonly string[]>()",
+      "defaut": "[]",
+      "role": "Étiquettes posées. Liaison `[(valeurs)]`."
+    },
+    {
+      "nom": "maximum",
+      "type": "input<number>()",
+      "defaut": "8",
+      "role": "Nombre d'étiquettes au plus."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

@@ -155,6 +155,7 @@ describe('page catalogue', () => {
       'calendrier',
       'carte-gratter',
       'carte-sejour',
+      'champ-etiquettes',
       'champ-email',
       'chargement-colonnes',
       'code-verification',
@@ -166,7 +167,6 @@ describe('page catalogue', () => {
       'infobulle-pendule',
       'interrupteur',
       'liens-apercu',
-      'liens-marquees',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });
