@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-formulaire-paquet\n  titre=\"Réserver une table\"\n  [questions]=\"[\n    { cle: 'nom', question: 'À quel nom ?', aide: 'Celui de la réservation' },\n    { cle: 'heure', question: 'À quelle heure ?', choix: ['12 h', '13 h'] }\n  ]\"\n  (envoyer)=\"reserver($event)\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "texte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase d’introduction ; vide pour la masquer."
+    },
+    {
+      "nom": "questions",
+      "type": "input.required<readonly QuestionPaquet[]>()",
+      "defaut": "—",
+      "role": "`{ cle, question, aide?, choix?, type? }` ; avec `choix`, des boutons ; sinon un champ."
+    },
+    {
+      "nom": "merci",
+      "type": "input<string>()",
+      "defaut": "'C'est noté'",
+      "role": "Dernière carte."
+    },
+    {
+      "nom": "envoyer",
+      "type": "output<Readonly<Record<string, string>>>()",
+      "defaut": "—",
+      "role": "Réponses par `cle`, une fois la dernière donnée."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}
