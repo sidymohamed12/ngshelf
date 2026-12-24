@@ -1,0 +1,57 @@
+<button
+  type="button"
+  class="group/racine inline-grid justify-items-center gap-3.5 p-0 border-0 rounded-ngs bg-transparent text-ngs-text font-[inherit] cursor-pointer focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-6"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-label]="annonce()"
+  (click)="avancer()"
+>
+  <span
+    class="relative block w-[clamp(9rem,_36cqi,_13rem)] aspect-[1] motion-safe:[transition:scale_420ms_cubic-bezier(.2,_1.8,_.4,_1)] in-[.ngs-sans-animation]:transition-none! group-hover/racine:[scale:1.04] group-active/racine:[scale:.93]"
+  >
+    <svg
+      class="absolute inset-0 overflow-visible [rotate:-90deg] fill-none [stroke-width:4]"
+      viewBox="0 0 100 100"
+      aria-hidden="true"
+    >
+      @for (arc of arcs(); track arc.rang) {
+        <g
+          [style.transform]="'rotate(' + arc.depart * 3.6 + 'deg)'"
+          [style.transform-origin]="'50px 50px'"
+        >
+          <circle
+            class="stroke-ngs-border"
+            cx="50"
+            cy="50"
+            r="47"
+            pathLength="100"
+            [attr.stroke-dasharray]="arc.longueur + ' 100'"
+          />
+          <circle
+            class="stroke-ngs-action [stroke-dashoffset:calc(var(--l)_*_1px)] opacity-0 data-vue:[stroke-dashoffset:0] data-vue:opacity-100 motion-safe:[transition:stroke-dashoffset_380ms_cubic-bezier(.65,_0,_.35,_1),_opacity_0s_380ms] in-[.ngs-sans-animation]:transition-none! data-vue:motion-safe:[transition:stroke-dashoffset_620ms_cubic-bezier(.65,_0,_.2,_1),_opacity_0s]"
+            cx="50"
+            cy="50"
+            r="47"
+            pathLength="100"
+            [attr.stroke-dasharray]="arc.longueur + ' 100'"
+            [style.--l]="arc.longueur"
+            [attr.data-vue]="arc.rang < actif() ? '' : null"
+          />
+        </g>
+      }
+    </svg>
+    <span class="absolute inset-[7%] overflow-hidden rounded-full bg-ngs-surface-alt">
+      @for (photo of photos(); track $index) {
+        <img
+          class="absolute inset-0 w-full h-full object-cover opacity-0 [scale:1.25] [clip-path:circle(0%_at_50%_100%)] data-[etat=sorti]:opacity-100 data-[etat=sorti]:[scale:1] data-[etat=sorti]:[clip-path:circle(120%_at_50%_100%)] data-[etat=ici]:z-1 data-[etat=ici]:opacity-100 data-[etat=ici]:[scale:1] data-[etat=ici]:[clip-path:circle(120%_at_50%_100%)] data-[etat=ici]:motion-safe:[transition:clip-path_680ms_cubic-bezier(.65,_0,_.2,_1),_scale_900ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+          [src]="photo.src"
+          alt=""
+          draggable="false"
+          [attr.data-etat]="etatDe($index)"
+        />
+      }
+    </span>
+  </span>
+  <span class="text-[1.5rem] font-[640] leading-[1.2] tracking-[-.03em]" aria-hidden="true">{{
+    nom()
+  }}</span>
+</button>

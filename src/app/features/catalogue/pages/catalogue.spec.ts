@@ -146,6 +146,7 @@ describe('page catalogue', () => {
     expect(slugs()).toEqual([
       'accordeon-ressort',
       'alerte-depliee',
+      'avatar-nouvelles',
       'avatars-ressort',
       'badge-statut',
       'chargement-bulle',
@@ -167,7 +168,6 @@ describe('page catalogue', () => {
       'curseur',
       'dock-loupe',
       'etapes-bille',
-      'etapes-ruban',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });

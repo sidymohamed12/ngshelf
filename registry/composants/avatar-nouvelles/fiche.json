@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-avatar-nouvelles nom=\"Khady\" [photos]=\"photos\" [(vues)]=\"vues\" />",
+  "api": [
+    {
+      "nom": "nom",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom affiché sous le portrait."
+    },
+    {
+      "nom": "photos",
+      "type": "input.required<readonly PhotoNouvelle[]>()",
+      "defaut": "—",
+      "role": "`{ src, alt }`, le portrait d'abord ; un arc par photo suivante."
+    },
+    {
+      "nom": "vues",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Nombre de nouvelles vues. Liaison `[(vues)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

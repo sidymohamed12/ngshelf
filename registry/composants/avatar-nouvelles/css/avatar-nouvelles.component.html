@@ -1,0 +1,49 @@
+<button
+  type="button"
+  class="ano"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-label]="annonce()"
+  (click)="avancer()"
+>
+  <span class="ano__rond">
+    <svg class="ano__anneau" viewBox="0 0 100 100" aria-hidden="true">
+      @for (arc of arcs(); track arc.rang) {
+        <g
+          [style.transform]="'rotate(' + arc.depart * 3.6 + 'deg)'"
+          [style.transform-origin]="'50px 50px'"
+        >
+          <circle
+            class="ano__piste"
+            cx="50"
+            cy="50"
+            r="47"
+            pathLength="100"
+            [attr.stroke-dasharray]="arc.longueur + ' 100'"
+          />
+          <circle
+            class="ano__arc"
+            cx="50"
+            cy="50"
+            r="47"
+            pathLength="100"
+            [attr.stroke-dasharray]="arc.longueur + ' 100'"
+            [style.--l]="arc.longueur"
+            [attr.data-vue]="arc.rang < actif() ? '' : null"
+          />
+        </g>
+      }
+    </svg>
+    <span class="ano__photos">
+      @for (photo of photos(); track $index) {
+        <img
+          class="ano__photo"
+          [src]="photo.src"
+          alt=""
+          draggable="false"
+          [attr.data-etat]="etatDe($index)"
+        />
+      }
+    </span>
+  </span>
+  <span class="ano__nom" aria-hidden="true">{{ nom() }}</span>
+</button>

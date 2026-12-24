@@ -72,7 +72,8 @@ export type CleImages =
   | 'appel-portes'
   | 'boutique-rayon'
   | 'connexion-volets'
-  | 'portfolio-planches';
+  | 'portfolio-planches'
+  | 'avatar-nouvelles';
 
 const PHOTO = (numero: number): string => `Photographie de démonstration ${numero}`;
 
@@ -265,6 +266,12 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'avatars-ressort': portraitsExternes(PORTRAITS_BADGES),
   'temoignages-surligneur': portraitsExternes(PORTRAITS_UNSPLASH),
   'fonctionnalites-pile': externes([1018, 1044, 1036, 870].map((id) => picsum(id, 1400, 1000))),
+  'avatar-nouvelles': [
+    ...portraitsExternes(PORTRAITS_BADGES.slice(0, 3)),
+    ...externes(
+      [1036, 1080, 452, 1018, 312, 1048, 1015, 30, 1067].map((id) => picsum(id, 500, 500)),
+    ),
+  ],
 };
 
 const ILLUSTRATIONS: Readonly<Record<string, string>> = {
@@ -381,6 +388,11 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'temoignages-surligneur': portraitsLocaux(),
   'fonctionnalites-pile': locales(['foret-verte', 'ciel-clair', 'nuit-bleue', 'crepuscule']),
   'badges-suspendus': [...portraitsLocaux(), ...portraitsLocaux()].slice(0, 8),
+  'avatar-nouvelles': [
+    ...portraitsLocaux().slice(0, 3),
+    ...locales(HUIT),
+    ...locales(['aube-ocre']),
+  ],
 };
 
 /** Images de la scène `cle` : externes tant que le retour au local n'est pas fait. */
