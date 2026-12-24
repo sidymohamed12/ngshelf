@@ -1,0 +1,23 @@
+{
+  "usage": "<ngs-manifeste-images\n  [morceaux]=\"['Nous plantons', { image: 'pin.jpg', description: 'Une pinède' }, 'des arbres lents.']\"\n/>",
+  "api": [
+    {
+      "nom": "morceaux",
+      "type": "input.required<readonly (string / ImageManifeste)[]>()",
+      "defaut": "—",
+      "role": "Texte et images `{ image, description }`, dans l'ordre de lecture ; l'ensemble est le titre de la section."
+    },
+    {
+      "nom": "niveauTitre",
+      "type": "input<1 / 2>()",
+      "defaut": "2",
+      "role": "Niveau du titre."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

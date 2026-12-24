@@ -54,7 +54,8 @@ export type CleImages =
   | 'frise-annees'
   | 'hero-rideau'
   | 'chapitres-volet'
-  | 'hero-vitrine';
+  | 'hero-vitrine'
+  | 'manifeste-images';
 
 const PHOTO = (numero: number): string => `Photographie de démonstration ${numero}`;
 
@@ -186,6 +187,12 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
     picsum(1016, 1920, 1200),
     picsum(1044, 1920, 1200),
   ]),
+  'manifeste-images': externes([
+    picsum(1039, 480, 300),
+    picsum(1011, 480, 300),
+    picsum(431, 480, 300),
+    picsum(1044, 480, 300),
+  ]),
   'avatars-ressort': portraitsExternes(PORTRAITS_BADGES),
   'temoignages-surligneur': portraitsExternes(PORTRAITS_UNSPLASH),
   'fonctionnalites-pile': externes([1018, 1044, 1036, 870].map((id) => picsum(id, 1400, 1000))),
@@ -276,6 +283,7 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'hero-rideau': locales(['foret-verte']),
   'chapitres-volet': locales(['foret-verte', 'nuit-bleue', 'or-chaud', 'ciel-clair']),
   'hero-vitrine': locales(['foret-verte', 'nuit-bleue', 'or-chaud', 'ciel-clair']),
+  'manifeste-images': locales(['foret-verte', 'ciel-clair', 'or-chaud', 'nuit-bleue']),
   'avatars-ressort': [...portraitsLocaux(), ...portraitsLocaux().slice(0, 2)],
   'temoignages-surligneur': portraitsLocaux(),
   'fonctionnalites-pile': locales(['foret-verte', 'ciel-clair', 'nuit-bleue', 'crepuscule']),
