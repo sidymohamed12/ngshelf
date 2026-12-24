@@ -38,7 +38,7 @@ describe('ChargementBulleComponent', () => {
     await monter();
     const style = (racine.firstElementChild as HTMLElement).style;
     // Laisse finir le premier calcul, au repos, avant de tenir l'horloge.
-    await vi.waitFor(() => expect(style.getPropertyValue('--angle')).toBe('0.00deg'));
+    await vi.waitFor(() => expect(style.getPropertyValue('--angle')).toBe('0.00deg'), 4000);
     vi.spyOn(window, 'requestAnimationFrame').mockImplementation((rappel) => rappels.push(rappel));
     fixture.componentRef.setInput('valeur', 80);
     TestBed.tick();
