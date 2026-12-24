@@ -1,0 +1,47 @@
+{
+  "usage": "<ngs-appel-portes\n  titre=\"La table vous attend\"\n  gauche=\"Entrez\"\n  droite=\"donc\"\n  image=\"salle.jpg\"\n  action=\"Réserver\"\n  lien=\"/reserver\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "texte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase d’introduction ; vide pour la masquer."
+    },
+    {
+      "nom": "gauche / droite",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Un mot court sur chaque battant ; décoratifs."
+    },
+    {
+      "nom": "texte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase sous le titre ; vide pour la masquer."
+    },
+    {
+      "nom": "image",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Photo derrière les portes, décorative."
+    },
+    {
+      "nom": "action / lien",
+      "type": "input.required<string>() / input<string>()",
+      "defaut": "— / '/'",
+      "role": "Bouton."
+    },
+    {
+      "nom": "longueur",
+      "type": "input<number>()",
+      "defaut": "3",
+      "role": "Longueur de la section, en hauteurs d’écran : plus elle est grande, plus la scène est lente."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<section
+  class="apo"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+>
+  <div class="apo__scene" [style.--c]="lettres()">
+    <div class="apo__salle">
+      <img class="apo__photo" [src]="image()" alt="" loading="lazy" />
+      <div class="apo__ombre"></div>
+      <div class="apo__invitation">
+        <div class="apo__masque">
+          <div class="apo__monte">
+            @if (niveauTitre() === 1) {
+              <h1 class="apo__titre" [id]="id">{{ titre() }}</h1>
+            } @else {
+              <h2 class="apo__titre" [id]="id">{{ titre() }}</h2>
+            }
+          </div>
+        </div>
+        @if (texte()) {
+          <p class="apo__texte">{{ texte() }}</p>
+        }
+        <a class="apo__action" [href]="lien()" (focus)="ouvrir()">{{ action() }}</a>
+      </div>
+    </div>
+    <div class="apo__porte" data-cote="gauche" aria-hidden="true">
+      <span class="apo__mot">{{ gauche() }}</span>
+    </div>
+    <div class="apo__porte" data-cote="droite" aria-hidden="true">
+      <span class="apo__mot">{{ droite() }}</span>
+    </div>
+  </div>
+</section>

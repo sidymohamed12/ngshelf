@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "appel-portes",
+  "categorie": "bloc",
+  "type": "appel-a-l-action",
+  "titre": {
+    "fr": "Appel à l'action entre deux portes"
+  },
+  "description": {
+    "fr": "Deux grands battants portent chacun une moitié de la phrase : ils s'ouvrent au défilement sur une photo et son bouton, puis se referment."
+  },
+  "tags": ["appel", "portes", "photo", "défilement", "ouverture", "bouton"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les battants pivotent et s'écartent, la photo avance et l'invitation monte ; en fin de course, les portes se referment dessus."
+    },
+    "moments": ["ouverture", "entree", "sortie"],
+    "technique": "rotateY en perspective, calculé en CSS d'après l'avancement de la section épinglée"
+  },
+  "parametres": [
+    {
+      "nom": "longueur",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Longueur du défilement"
+      },
+      "min": 2,
+      "max": 6,
+      "pas": 0.5,
+      "unite": "×",
+      "defaut": 3
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

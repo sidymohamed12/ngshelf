@@ -1,0 +1,171 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.apo {
+  width: 100%;
+  height: calc(var(--longueur, 3) * 100svh);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.apo[data-fige] {
+  height: auto;
+}
+.apo__scene {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+.apo__scene {
+  --o: clamp(0, (var(--p, 0.6) - 0.06) * 2.6, 1);
+  --f: clamp(0, (var(--p, 0.6) - 0.8) * 5.4, 1);
+  --a: calc(
+    var(--o) * var(--o) * (3 - 2 * var(--o)) * (1 - var(--f) * var(--f) * (3 - 2 * var(--f)))
+  );
+  --i: clamp(0, (var(--a) - 0.55) * 2.3, 1);
+  perspective: 110rem;
+  background: var(--ngs-color-action, #0b0b0c);
+}
+.apo[data-fige] .apo__scene {
+  position: relative;
+  height: auto;
+  min-height: 36rem;
+}
+.apo__salle {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: white;
+}
+.apo[data-fige] .apo__salle {
+  position: relative;
+  min-height: 36rem;
+}
+.apo__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: calc(1.4 - var(--a) * 0.4);
+}
+.apo[data-fige] .apo__photo {
+  scale: 1;
+}
+.apo__ombre {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.42);
+}
+.apo__invitation {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  text-align: center;
+}
+.apo__masque {
+  overflow: hidden;
+  padding-block: 0.25rem;
+}
+.apo__monte {
+  translate: 0 calc((1 - var(--i)) * 115%);
+}
+.apo[data-fige] .apo__monte {
+  translate: none;
+}
+.apo__titre {
+  max-width: 14ch;
+  margin: 0;
+  padding-bottom: 0.1em;
+  font-size: clamp(2.75rem, 1.4rem + 6cqi, 8.5rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.apo__texte {
+  max-width: 38ch;
+  margin: 1rem 0 0;
+  font-size: clamp(1.0625rem, 1rem + 0.5cqi, 1.5rem);
+  line-height: 1.5;
+  text-wrap: balance;
+  opacity: var(--i);
+}
+.apo[data-fige] .apo__texte {
+  opacity: 1;
+}
+.apo__action {
+  margin-top: 2rem;
+  padding: 0 2rem;
+  border-radius: var(--ngs-radius, 10px);
+  background: white;
+  color: black;
+  font-size: 1.1875rem;
+  font-weight: 640;
+  line-height: 3.75rem;
+  text-decoration: none;
+  scale: calc(0.6 + var(--i) * 0.4);
+  opacity: var(--i);
+}
+.apo[data-fige] .apo__action {
+  scale: 1;
+  opacity: 1;
+}
+.apo__action:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+/* Les battants tournent sur leurs gonds ; ouverts, il en reste un mince chant de chaque côté. */
+.apo__porte {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  width: calc(50% + 0.5px);
+  overflow: hidden;
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  pointer-events: none;
+  backface-visibility: hidden;
+}
+.apo__porte[data-cote='gauche'] {
+  left: 0;
+  transform-origin: 0 50%;
+  transform: rotateY(calc(var(--a) * 84deg));
+  border-right: 1px solid color-mix(in srgb, var(--ngs-color-on-action, #ffffff) 28%, transparent);
+}
+.apo__porte[data-cote='droite'] {
+  right: 0;
+  transform-origin: 100% 50%;
+  transform: rotateY(calc(var(--a) * -84deg));
+}
+.apo[data-fige] .apo__porte {
+  display: none;
+}
+.apo__mot {
+  position: absolute;
+  top: 50%;
+  right: 0.14em;
+  font-size: min(calc(72cqi / var(--c)), 40svh);
+  font-weight: 760;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  translate: 0 -54%;
+}
+.apo__porte[data-cote='droite'] .apo__mot {
+  right: auto;
+  left: 0.14em;
+}

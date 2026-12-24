@@ -1,0 +1,80 @@
+<section
+  class="group/racine w-full h-[calc(var(--longueur,_3)_*_100svh)] bg-ngs-surface data-fige:h-auto"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+>
+  <div
+    class="sticky top-0 w-full h-[100svh] overflow-hidden [--o:clamp(0,_(var(--p,_.6)_-_.06)_*_2.6,_1)] [--f:clamp(0,_(var(--p,_.6)_-_.8)_*_5.4,_1)] [--a:calc(var(--o)_*_var(--o)_*_(3_-_2_*_var(--o))_*_(1_-_var(--f)_*_var(--f)_*_(3_-_2_*_var(--f))))] [--i:clamp(0,_(var(--a)_-_.55)_*_2.3,_1)] [perspective:110rem] bg-ngs-action group-data-fige/racine:relative group-data-fige/racine:h-auto group-data-fige/racine:min-h-144"
+    [style.--c]="lettres()"
+  >
+    <div
+      class="absolute inset-0 overflow-hidden [color:white] group-data-fige/racine:relative group-data-fige/racine:min-h-144"
+    >
+      <img
+        class="absolute inset-0 w-full h-full object-cover [scale:calc(1.4_-_var(--a)_*_.4)] group-data-fige/racine:[scale:1]"
+        [src]="image()"
+        alt=""
+        loading="lazy"
+      />
+      <div class="absolute inset-0 [background:rgb(0_0_0_/_.42)]"></div>
+      <div class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center">
+        <div class="overflow-hidden py-1">
+          <div
+            class="[translate:0_calc((1_-_var(--i))_*_115%)] group-data-fige/racine:[translate:none]"
+          >
+            @if (niveauTitre() === 1) {
+              <h1
+                class="max-w-[14ch] m-0 pb-[.1em] text-[clamp(2.75rem,_1.4rem_+_6cqi,_8.5rem)] font-bold leading-[.98] tracking-[-.05em] text-balance"
+                [id]="id"
+              >
+                {{ titre() }}
+              </h1>
+            } @else {
+              <h2
+                class="max-w-[14ch] m-0 pb-[.1em] text-[clamp(2.75rem,_1.4rem_+_6cqi,_8.5rem)] font-bold leading-[.98] tracking-[-.05em] text-balance"
+                [id]="id"
+              >
+                {{ titre() }}
+              </h2>
+            }
+          </div>
+        </div>
+        @if (texte()) {
+          <p
+            class="max-w-[38ch] m-[1rem_0_0] text-[clamp(1.0625rem,_1rem_+_.5cqi,_1.5rem)] leading-[1.5] text-balance [opacity:var(--i)] group-data-fige/racine:opacity-100"
+          >
+            {{ texte() }}
+          </p>
+        }
+        <a
+          class="mt-8 py-0 px-8 rounded-ngs [background:white] [color:black] text-[1.1875rem] font-[640] leading-[3.75rem] no-underline [scale:calc(.6_+_var(--i)_*_.4)] [opacity:var(--i)] group-data-fige/racine:[scale:1] group-data-fige/racine:opacity-100 focus-visible:[outline:3px_solid_white] focus-visible:outline-offset-4"
+          [href]="lien()"
+          (focus)="ouvrir()"
+          >{{ action() }}</a
+        >
+      </div>
+    </div>
+    <div
+      class="group/porte absolute top-[-1px] bottom-[-1px] w-[calc(50%_+_.5px)] overflow-hidden bg-ngs-action text-ngs-on-action pointer-events-none [backface-visibility:hidden] data-[cote=gauche]:left-0 data-[cote=gauche]:[transform-origin:0_50%] data-[cote=gauche]:[transform:rotateY(calc(var(--a)_*_84deg))] data-[cote=gauche]:[border-right:1px_solid_color-mix(in_srgb,_var(--color-ngs-on-action)_28%,_transparent)] data-[cote=droite]:right-0 data-[cote=droite]:[transform-origin:100%_50%] data-[cote=droite]:[transform:rotateY(calc(var(--a)_*_-84deg))] group-data-fige/racine:hidden"
+      data-cote="gauche"
+      aria-hidden="true"
+    >
+      <span
+        class="absolute top-[50%] right-[.14em] text-[length:min(calc(72cqi_/_var(--c)),_40svh)] font-[760] leading-none tracking-[-.055em] whitespace-nowrap [translate:0_-54%] group-data-[cote=droite]/porte:right-auto group-data-[cote=droite]/porte:left-[.14em]"
+        >{{ gauche() }}</span
+      >
+    </div>
+    <div
+      class="group/porte absolute top-[-1px] bottom-[-1px] w-[calc(50%_+_.5px)] overflow-hidden bg-ngs-action text-ngs-on-action pointer-events-none [backface-visibility:hidden] data-[cote=gauche]:left-0 data-[cote=gauche]:[transform-origin:0_50%] data-[cote=gauche]:[transform:rotateY(calc(var(--a)_*_84deg))] data-[cote=gauche]:[border-right:1px_solid_color-mix(in_srgb,_var(--color-ngs-on-action)_28%,_transparent)] data-[cote=droite]:right-0 data-[cote=droite]:[transform-origin:100%_50%] data-[cote=droite]:[transform:rotateY(calc(var(--a)_*_-84deg))] group-data-fige/racine:hidden"
+      data-cote="droite"
+      aria-hidden="true"
+    >
+      <span
+        class="absolute top-[50%] right-[.14em] text-[length:min(calc(72cqi_/_var(--c)),_40svh)] font-[760] leading-none tracking-[-.055em] whitespace-nowrap [translate:0_-54%] group-data-[cote=droite]/porte:right-auto group-data-[cote=droite]/porte:left-[.14em]"
+        >{{ droite() }}</span
+      >
+    </div>
+  </div>
+</section>
