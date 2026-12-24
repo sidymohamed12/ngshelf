@@ -1,0 +1,47 @@
+<section
+  class="group/racine w-full overflow-hidden py-[clamp(3.5rem,_7cqi,_7rem)] bg-ngs-surface text-ngs-text"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [attr.aria-labelledby]="id"
+>
+  @if (niveauTitre() === 1) {
+    <h1
+      class="max-w-[18ch] m-[0_0_clamp(2rem,_5cqi,_4.5rem)] px-[max(1.25rem,_5cqi)] text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+      [id]="id"
+    >
+      {{ titre() }}
+    </h1>
+  } @else {
+    <h2
+      class="max-w-[18ch] m-[0_0_clamp(2rem,_5cqi,_4.5rem)] px-[max(1.25rem,_5cqi)] text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+      [id]="id"
+    >
+      {{ titre() }}
+    </h2>
+  }
+  <div class="[border-block:1px_solid_var(--color-ngs-border)]">
+    @for (rangee of rangees(); track $index) {
+      <ul
+        class="flex w-[max-content] m-0 p-0 list-none [translate:calc(-25%_+_var(--sens)_*_var(--x,_0px))_0] first:[border-bottom:1px_solid_var(--color-ngs-border)] group-data-fige/racine:flex-wrap group-data-fige/racine:w-full group-data-fige/racine:[translate:none]"
+        role="list"
+        [style.--sens]="$index % 2 ? -1 : 1"
+      >
+        @for (logo of rangee; track $index) {
+          <li
+            class="flex flex-none items-center gap-[.4em] py-[.55em] px-[.7em] text-[clamp(1.75rem,_1rem_+_3.6cqi,_5rem)] font-[680] leading-[1.2] tracking-[-.045em] whitespace-nowrap [transform:skewX(calc(var(--sens)_*_var(--penche,_0deg)))] group-data-fige/racine:[transform:none] group-data-fige/racine:text-[clamp(1.5rem,_1rem_+_1.6cqi,_2.5rem)] group-data-fige/racine:data-copie:hidden"
+            [attr.aria-hidden]="logo.copie ? true : null"
+            [attr.data-copie]="logo.copie ? '' : null"
+          >
+            <svg
+              class="flex-none w-[1em] h-[1em] fill-current"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path [attr.d]="logo.trace" /></svg
+            >{{ logo.nom }}
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</section>

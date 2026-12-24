@@ -1,0 +1,29 @@
+<section
+  class="lvi"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [attr.aria-labelledby]="id"
+>
+  @if (niveauTitre() === 1) {
+    <h1 class="lvi__titre" [id]="id">{{ titre() }}</h1>
+  } @else {
+    <h2 class="lvi__titre" [id]="id">{{ titre() }}</h2>
+  }
+  <div class="lvi__rangees">
+    @for (rangee of rangees(); track $index) {
+      <ul class="lvi__rangee" role="list" [style.--sens]="$index % 2 ? -1 : 1">
+        @for (logo of rangee; track $index) {
+          <li
+            class="lvi__logo"
+            [attr.aria-hidden]="logo.copie ? true : null"
+            [attr.data-copie]="logo.copie ? '' : null"
+          >
+            <svg class="lvi__signe" viewBox="0 0 24 24" aria-hidden="true">
+              <path [attr.d]="logo.trace" /></svg
+            >{{ logo.nom }}
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</section>

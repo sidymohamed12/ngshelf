@@ -1,0 +1,74 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.lvi {
+  width: 100%;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 7cqi, 7rem);
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.lvi__titre {
+  max-width: 18ch;
+  margin: 0 0 clamp(2rem, 5cqi, 4.5rem);
+  padding-inline: max(1.25rem, 5cqi);
+  font-size: clamp(2.25rem, 1.3rem + 4cqi, 5.5rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.lvi__rangees {
+  border-block: 1px solid var(--ngs-color-border, #d9d9de);
+}
+.lvi__rangee {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  translate: calc(-25% + var(--sens) * var(--x, 0px)) 0;
+}
+.lvi__rangee:first-child {
+  border-bottom: 1px solid var(--ngs-color-border, #d9d9de);
+}
+.lvi[data-fige] .lvi__rangee {
+  flex-wrap: wrap;
+  width: 100%;
+  translate: none;
+}
+.lvi__logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.55em 0.7em;
+  font-size: clamp(1.75rem, 1rem + 3.6cqi, 5rem);
+  font-weight: 680;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  transform: skewX(calc(var(--sens) * var(--penche, 0deg)));
+}
+.lvi[data-fige] .lvi__logo {
+  transform: none;
+  font-size: clamp(1.5rem, 1rem + 1.6cqi, 2.5rem);
+}
+.lvi[data-fige] .lvi__logo[data-copie] {
+  display: none;
+}
+.lvi__signe {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
