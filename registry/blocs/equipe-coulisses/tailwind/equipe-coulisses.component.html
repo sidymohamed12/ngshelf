@@ -1,0 +1,85 @@
+<section
+  class="w-full p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)] bg-ngs-surface"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+>
+  <div
+    class="grid gap-5 max-w-360 mx-auto pb-[clamp(2rem,_4cqi,_4rem)] @[64rem]:[grid-template-columns:3fr_2fr] @[64rem]:items-end @[64rem]:gap-16"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="max-w-[42ch] m-0 text-ngs-text-muted text-[clamp(1.05rem,_1rem_+_.25cqi,_1.25rem)] leading-[1.5]"
+      >
+        {{ texte() }}
+      </p>
+    }
+  </div>
+  <div class="max-w-360 mx-auto">
+    <div
+      class="flex flex-wrap gap-2 mb-[clamp(2rem,_4cqi,_3.5rem)]"
+      role="group"
+      [attr.aria-labelledby]="id"
+    >
+      @for (groupe of groupes(); track $index) {
+        <button
+          type="button"
+          class="min-h-11.5 py-0 px-5 [border:1px_solid_var(--color-ngs-border)] rounded-full bg-ngs-surface text-ngs-text font-[inherit] text-[1.0625rem] font-[560] cursor-pointer aria-pressed:[border-color:var(--color-ngs-action)] aria-pressed:bg-ngs-action aria-pressed:text-ngs-on-action motion-safe:[transition:background-color_180ms_ease-out,_color_180ms_ease-out,_scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.96] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3"
+          [attr.aria-pressed]="etatDe($index) === 'ici'"
+          (click)="actif.set($index)"
+        >
+          {{ groupe.nom }}
+        </button>
+      }
+    </div>
+    <div class="grid" aria-live="polite">
+      @for (groupe of groupes(); track $index) {
+        <ul
+          class="group/groupe [grid-area:1/1] grid [grid-template-columns:repeat(2,_minmax(0,_1fr))] content-start gap-[1.5rem_clamp(.75rem,_2cqi,_2rem)] m-0 p-0 list-none invisible @[48rem]:[grid-template-columns:repeat(4,_minmax(0,_1fr))] data-[etat=ici]:visible data-[etat=sorti]:motion-safe:[transition:visibility_0s_900ms] in-[.ngs-sans-animation]:transition-none!"
+          role="list"
+          [attr.data-etat]="etatDe($index)"
+        >
+          @for (personne of groupe.personnes; track $index) {
+            <li class="min-w-0" [style.--i]="$index">
+              <div class="overflow-hidden [border-bottom:2px_solid_var(--color-ngs-text)]">
+                <img
+                  class="block w-full aspect-[4_/_5] rounded-[999px_999px_0_0] object-cover [transform-origin:50%_100%] [translate:0_104%] [rotate:9deg] group-data-[etat=ici]/groupe:[translate:0_0] group-data-[etat=ici]/groupe:[rotate:0deg] group-data-[etat=sorti]/groupe:[translate:0_104%] group-data-[etat=sorti]/groupe:[rotate:-7deg] group-data-[etat=ici]/groupe:motion-safe:[transition:translate_900ms_calc(300ms_+_var(--i)_*_85ms)_cubic-bezier(.2,_1.15,_.35,_1),_rotate_1100ms_calc(300ms_+_var(--i)_*_85ms)_cubic-bezier(.2,_1.4,_.4,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/groupe:motion-safe:[transition:translate_460ms_calc(var(--i)_*_55ms)_cubic-bezier(.6,_0,_.9,_.35),_rotate_460ms_calc(var(--i)_*_55ms)_ease-in]"
+                  [src]="personne.image"
+                  alt=""
+                />
+              </div>
+              <div class="overflow-hidden pt-3.5">
+                <div
+                  class="[translate:0_110%] group-data-[etat=ici]/groupe:[translate:0_0] group-data-[etat=sorti]/groupe:[translate:0_-125%] group-data-[etat=ici]/groupe:motion-safe:[transition:translate_700ms_calc(480ms_+_var(--i)_*_85ms)_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/groupe:motion-safe:[transition:translate_360ms_calc(var(--i)_*_55ms)_cubic-bezier(.6,_0,_.9,_.35)]"
+                >
+                  <p
+                    class="m-0 text-[clamp(1.0625rem,_.95rem_+_.6cqi,_1.5rem)] font-[640] leading-[1.2] tracking-[-.02em]"
+                  >
+                    {{ personne.nom }}
+                  </p>
+                  <p class="m-[.25rem_0_0] text-ngs-text-muted text-[1rem] leading-[1.4]">
+                    {{ personne.role }}
+                  </p>
+                </div>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+</section>
