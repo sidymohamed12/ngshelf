@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "accordeon-ressort",
+  "categorie": "composant",
+  "type": "accordeon",
+  "titre": {
+    "fr": "Accordéon qui se détache"
+  },
+  "description": {
+    "fr": "Une pile de lignes soudées : celle qu'on ouvre se détache du groupe, ses voisines s'écartent et s'arrondissent, puis tout se ressoude."
+  },
+  "tags": ["accordéon", "dépliant", "questions", "liste", "ressort", "panneau"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La ligne ouverte s'écarte des autres sur un ressort et son texte monte ; à la fermeture elle rejoint le groupe."
+    },
+    "moments": ["ouverture", "entree", "sortie"],
+    "technique": "grid-template-rows, margin et border-radius en transitions CSS"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

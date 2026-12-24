@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-accordeon-ressort\n  [lignes]=\"[{ titre: 'Livraison', texte: 'Sous deux jours.' }]\"\n  [(ouverte)]=\"ouverte\"\n/>",
+  "api": [
+    {
+      "nom": "lignes",
+      "type": "input.required<readonly LigneAccordeon[]>()",
+      "defaut": "—",
+      "role": "`{ titre, texte }`, dans l'ordre."
+    },
+    {
+      "nom": "ouverte",
+      "type": "model<number>()",
+      "defaut": "-1",
+      "role": "Rang de la ligne ouverte, -1 si tout est fermé. Liaison `[(ouverte)]`."
+    },
+    {
+      "nom": "niveauTitre",
+      "type": "input<2 / 3 / 4>()",
+      "defaut": "3",
+      "role": "Niveau des titres de ligne."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

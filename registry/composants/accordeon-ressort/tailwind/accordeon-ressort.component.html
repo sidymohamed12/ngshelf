@@ -1,0 +1,51 @@
+<div class="w-full text-ngs-text" [class.ngs-sans-animation]="!animations()">
+  @for (ligne of lignes(); track $index) {
+    <div
+      class="group/ligne [--r:calc(var(--ngs-radius)_+_.5rem)] m-[var(--avant)_0_var(--apres)] overflow-hidden rounded-[0] bg-ngs-surface-alt data-haut:[border-top-left-radius:var(--r)] data-haut:[border-top-right-radius:var(--r)] data-bas:[border-bottom-left-radius:var(--r)] data-bas:[border-bottom-right-radius:var(--r)] motion-safe:[transition:margin_560ms_cubic-bezier(.2,_1.5,_.4,_1),_border-radius_420ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+      [style.--avant]="ouverte() === $index && !$first ? '0.75rem' : '0rem'"
+      [style.--apres]="ouverte() === $index && !$last ? '0.75rem' : '0rem'"
+      [attr.data-ouverte]="ouverte() === $index ? '' : null"
+      [attr.data-haut]="detacheHaut($index) ? '' : null"
+      [attr.data-bas]="detacheBas($index) ? '' : null"
+    >
+      <div class="m-0" role="heading" [attr.aria-level]="niveauTitre()">
+        <button
+          type="button"
+          class="flex items-center justify-between gap-4 w-full min-h-16 py-3 px-5 border-0 bg-transparent [color:inherit] font-[inherit] text-[1.1875rem] font-semibold leading-[1.35] tracking-[-.015em] text-left cursor-pointer focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:[outline-offset:-4px] focus-visible:rounded-[calc(var(--ngs-radius)_+_.25rem)]"
+          [id]="id + '-b' + $index"
+          [attr.aria-expanded]="ouverte() === $index"
+          [attr.aria-controls]="id + '-p' + $index"
+          (click)="basculer($index)"
+        >
+          {{ ligne.titre }}
+          <span
+            class="relative flex-none w-4.5 h-4.5 group-data-ouverte/ligne:[rotate:180deg] motion-safe:[transition:rotate_560ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+            aria-hidden="true"
+            ><span
+              class="absolute top-[calc(50%_-_1px)] left-0 w-full h-[2px] rounded-[1px] [background:currentColor] data-debout:[rotate:90deg] group-data-ouverte/ligne:data-debout:[rotate:0deg] motion-safe:[transition:rotate_420ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+            ></span
+            ><span
+              class="absolute top-[calc(50%_-_1px)] left-0 w-full h-[2px] rounded-[1px] [background:currentColor] data-debout:[rotate:90deg] group-data-ouverte/ligne:data-debout:[rotate:0deg] motion-safe:[transition:rotate_420ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+              data-debout
+            ></span
+          ></span>
+        </button>
+      </div>
+      <div
+        class="grid [grid-template-rows:0fr] group-data-ouverte/ligne:[grid-template-rows:1fr] motion-safe:[transition:grid-template-rows_420ms_cubic-bezier(.65,_0,_.35,_1)] in-[.ngs-sans-animation]:transition-none! group-data-ouverte/ligne:motion-safe:[transition:grid-template-rows_560ms_cubic-bezier(.22,_1,_.36,_1)]"
+        role="region"
+        [id]="id + '-p' + $index"
+        [attr.aria-labelledby]="id + '-b' + $index"
+        [attr.inert]="ouverte() === $index ? null : ''"
+      >
+        <div class="min-h-0 overflow-hidden">
+          <p
+            class="max-w-[60ch] m-0 p-[0_1.25rem_1.375rem] text-ngs-text-muted text-[1.0625rem] leading-[1.6] opacity-0 [translate:0_1.5rem] group-data-ouverte/ligne:opacity-100 group-data-ouverte/ligne:[translate:0_0] motion-safe:[transition:opacity_180ms_ease-in,_translate_420ms_ease-in] in-[.ngs-sans-animation]:transition-none! group-data-ouverte/ligne:motion-safe:[transition:opacity_320ms_120ms_ease-out,_translate_620ms_60ms_cubic-bezier(.22,_1,_.36,_1)]"
+          >
+            {{ ligne.texte }}
+          </p>
+        </div>
+      </div>
+    </div>
+  }
+</div>
