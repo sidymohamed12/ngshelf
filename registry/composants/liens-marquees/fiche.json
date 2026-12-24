@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-liens-marquees\n  libelle=\"Rubriques\"\n  [liens]=\"[{ libelle: 'Ateliers', href: '/ateliers', detail: 'Le samedi matin' }]\"\n/>",
+  "api": [
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom de la navigation, lu par les lecteurs d'écran."
+    },
+    {
+      "nom": "liens",
+      "type": "input.required<readonly LienMarquee[]>()",
+      "defaut": "—",
+      "role": "`{ libelle, href, detail? }` : le détail défile avec le libellé."
+    },
+    {
+      "nom": "duree",
+      "type": "input<number>()",
+      "defaut": "9",
+      "role": "Durée d'un défilement, en secondes."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

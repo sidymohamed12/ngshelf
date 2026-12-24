@@ -159,6 +159,7 @@ describe('page catalogue', () => {
       'etapes-bille',
       'infobulle-pendule',
       'interrupteur',
+      'liens-marquees',
       'liste-raturee',
       'menu-eventail',
       'navbar-marches',
@@ -166,7 +167,6 @@ describe('page catalogue', () => {
       'navbar-tiroirs',
       'navbar-mega-menu',
       'navbar-recherche',
-      'navbar-classique',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });

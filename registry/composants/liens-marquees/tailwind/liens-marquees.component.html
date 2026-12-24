@@ -1,0 +1,48 @@
+<nav
+  class="w-full bg-ngs-surface text-ngs-text"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-label]="libelle()"
+>
+  <ul class="m-0 p-0 [border-top:1px_solid_var(--color-ngs-border)] list-none" role="list">
+    @for (lien of liens(); track $index) {
+      <li
+        class="group/ligne relative overflow-hidden [border-bottom:1px_solid_var(--color-ngs-border)]"
+        [attr.data-actif]="actif() === $index ? '' : null"
+      >
+        <a
+          class="block p-[.22em_max(1.25rem,_5cqi)_.28em] [color:inherit] text-[clamp(2.5rem,_8.5cqi,_8.5rem)] font-bold leading-none tracking-[-.05em] no-underline focus-visible:[outline:3px_solid_var(--color-ngs-action)] focus-visible:[outline-offset:-5px]"
+          [href]="lien.href"
+          (pointerenter)="entrer($index, $event)"
+          (pointerleave)="sortir($index, $event)"
+          (focus)="entrer($index, $event)"
+          (blur)="sortir($index, $event)"
+          >{{ lien.libelle }}</a
+        >
+        <div
+          #bande
+          class="absolute inset-0 overflow-hidden bg-ngs-action text-ngs-on-action pointer-events-none [translate:0_calc(var(--bord,_1)_*_101%)] group-data-actif/ligne:[translate:0_0] motion-safe:[transition:translate_460ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+          aria-hidden="true"
+        >
+          <div
+            class="h-full [translate:0_calc(var(--bord,_1)_*_-101%)] group-data-actif/ligne:[translate:0_0] motion-safe:[transition:translate_460ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+          >
+            <div #piste class="flex items-center w-[max-content] h-full">
+              @for (copie of copies; track copie) {
+                <span
+                  class="flex flex-none items-center gap-[.3em] pr-[.3em] text-[clamp(2.5rem,_8.5cqi,_8.5rem)] font-bold leading-none tracking-[-.05em] whitespace-nowrap"
+                  ><span>{{ lien.libelle }}</span>
+                  @if (lien.detail) {
+                    <span
+                      class="p-[.45em_1em_.5em] [border:2px_solid_currentColor] rounded-full text-[.24em] font-[560] tracking-[-.01em]"
+                      >{{ lien.detail }}</span
+                    >
+                  }
+                </span>
+              }
+            </div>
+          </div>
+        </div>
+      </li>
+    }
+  </ul>
+</nav>

@@ -1,0 +1,31 @@
+<nav class="lma" [class.ngs-sans-animation]="!animations()" [attr.aria-label]="libelle()">
+  <ul class="lma__liste" role="list">
+    @for (lien of liens(); track $index) {
+      <li class="lma__ligne" [attr.data-actif]="actif() === $index ? '' : null">
+        <a
+          class="lma__lien"
+          [href]="lien.href"
+          (pointerenter)="entrer($index, $event)"
+          (pointerleave)="sortir($index, $event)"
+          (focus)="entrer($index, $event)"
+          (blur)="sortir($index, $event)"
+          >{{ lien.libelle }}</a
+        >
+        <div #bande class="lma__bande" aria-hidden="true">
+          <div class="lma__fenetre">
+            <div #piste class="lma__piste">
+              @for (copie of copies; track copie) {
+                <span class="lma__motif"
+                  ><span>{{ lien.libelle }}</span>
+                  @if (lien.detail) {
+                    <span class="lma__detail">{{ lien.detail }}</span>
+                  }
+                </span>
+              }
+            </div>
+          </div>
+        </div>
+      </li>
+    }
+  </ul>
+</nav>
