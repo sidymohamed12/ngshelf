@@ -1,0 +1,68 @@
+<section
+  class="group/racine grid justify-items-start content-between gap-[clamp(2rem,_5cqi,_4rem)] w-full min-h-[min(100svh,_52rem)] p-[clamp(2.5rem,_6cqi,_6rem)_max(1.25rem,_4cqi)] overflow-hidden bg-ngs-action text-ngs-on-action"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+  [attr.data-passe]="passe() ? '' : null"
+>
+  @if (niveauTitre() === 1) {
+    <h1
+      class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.045em] text-balance"
+      [id]="id"
+    >
+      {{ titre() }}
+    </h1>
+  } @else {
+    <h2
+      class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.045em] text-balance"
+      [id]="id"
+    >
+      {{ titre() }}
+    </h2>
+  }
+  <p class="absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)] whitespace-nowrap">
+    {{ passe() ? fini() : annonce() }}
+  </p>
+  <div class="grid items-end w-full" aria-hidden="true">
+    <div
+      class="[grid-area:1/1] grid [grid-template-columns:repeat(2,_minmax(0,_1fr))] gap-y-6 gap-x-4 text-[33cqi] @[44rem]:[grid-template-columns:repeat(4,_minmax(0,_1fr))] @[44rem]:text-[16cqi] group-data-passe/racine:opacity-0 group-data-passe/racine:[translate:0_4rem] motion-safe:[transition:opacity_260ms_ease-in,_translate_460ms_cubic-bezier(.6,_0,_.8,_.3)] in-[.ngs-sans-animation]:transition-none!"
+    >
+      @for (bloc of blocs(); track bloc.nom) {
+        <div class="min-w-0">
+          <span class="flex font-[760] leading-[.86] tracking-[-.02em]">
+            @for (case of bloc.cases; track $index) {
+              <span
+                class="relative grid w-[.6em] h-[.86em] overflow-hidden text-center"
+                [style.--i]="$index"
+              >
+                @for (chiffre of chiffres; track chiffre) {
+                  <span
+                    class="[grid-area:1/1] [translate:0_-115%] invisible data-[etat=ici]:[translate:0_0] data-[etat=ici]:visible data-[etat=sorti]:[translate:0_115%] data-[etat=sorti]:[rotate:24deg] data-[etat=ici]:motion-safe:[transition:translate_560ms_calc((1_-_var(--i))_*_40ms)_cubic-bezier(.3,_1.35,_.45,_1)] in-[.ngs-sans-animation]:transition-none! data-[etat=sorti]:motion-safe:[transition:translate_380ms_cubic-bezier(.55,_0,_.9,_.5),_rotate_380ms_cubic-bezier(.55,_0,_.9,_.5),_visibility_0s_380ms]"
+                    [attr.data-etat]="etatDe(chiffre, case)"
+                    >{{ chiffre }}</span
+                  >
+                }
+              </span>
+            }
+          </span>
+          <span
+            class="block mt-3 text-[clamp(1.0625rem,_.9rem_+_.7cqi,_1.625rem)] font-[560] leading-[1.2]"
+            >{{ bloc.nom }}</span
+          >
+        </div>
+      }
+    </div>
+    <p
+      class="[grid-area:1/1] m-0 overflow-hidden text-[clamp(3.5rem,_13cqi,_14rem)] font-[740] leading-[.95] tracking-[-.065em] invisible group-data-passe/racine:visible"
+    >
+      <span
+        class="block pb-[.12em] [translate:0_110%] group-data-passe/racine:[translate:0_0] motion-safe:[transition:translate_900ms_320ms_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none!"
+        >{{ fini() }}</span
+      >
+    </p>
+  </div>
+  <a
+    class="py-[1.219rem] px-9 rounded-ngs bg-ngs-on-action text-ngs-action text-[1.25rem] font-[640] leading-[1.25] text-center no-underline motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.97] focus-visible:[outline:3px_solid_var(--color-ngs-on-action)] focus-visible:outline-offset-4"
+    [href]="lien()"
+    >{{ action() }}</a
+  >
+</section>
