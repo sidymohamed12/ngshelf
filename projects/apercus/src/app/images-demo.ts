@@ -78,7 +78,8 @@ export type CleImages =
   | 'hero-diaporama'
   | 'fonctionnalites-dominos'
   | 'fonctionnalites-plateau'
-  | 'temoignages-prisme';
+  | 'temoignages-prisme'
+  | 'equipe-ronde';
 
 const PHOTO = (numero: number): string => `Photographie de démonstration ${numero}`;
 
@@ -282,6 +283,7 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'fonctionnalites-dominos': externes([1071, 30].map((id) => picsum(id, 1300, 900))),
   'fonctionnalites-plateau': externes([152, 1080, 312, 1018].map((id) => picsum(id, 1800, 1200))),
   'temoignages-prisme': portraitsExternes(PORTRAITS_BADGES),
+  'equipe-ronde': portraitsExternes(PORTRAITS_BADGES),
 };
 
 const ILLUSTRATIONS: Readonly<Record<string, string>> = {
@@ -408,6 +410,7 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'fonctionnalites-dominos': locales(['or-chaud', 'aube-ocre']),
   'fonctionnalites-plateau': locales(['foret-verte', 'rose-poudre', 'or-chaud', 'nuit-bleue']),
   'temoignages-prisme': portraitsLocaux(),
+  'equipe-ronde': portraitsLocaux(),
 };
 
 /** Images de la scène `cle` : externes tant que le retour au local n'est pas fait. */

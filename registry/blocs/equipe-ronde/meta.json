@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "slug": "equipe-ronde",
+  "categorie": "bloc",
+  "type": "equipe",
+  "titre": {
+    "fr": "Équipe en ronde"
+  },
+  "description": {
+    "fr": "Les portraits forment une grande ronde ; on en choisit un, la ronde tourne pour l'amener en haut et son nom se remplace au milieu."
+  },
+  "tags": ["équipe", "portraits", "ronde", "cercle", "rotation", "noms"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La ronde tourne par le chemin le plus court, les visages restent droits, celui d'en haut grandit et le nom change au centre."
+    },
+    "moments": ["entree", "sortie", "changement"],
+    "technique": "rotate de la ronde et contre-rotation des portraits en transitions CSS, chemin court calculé"
+  },
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
