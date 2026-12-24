@@ -1,0 +1,84 @@
+<section
+  class="w-full p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)] bg-ngs-surface overflow-hidden"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+  [style.--sens]="sens()"
+>
+  <div
+    class="grid gap-5 max-w-360 mx-auto pb-[clamp(2rem,_4cqi,_4rem)] @[64rem]:[grid-template-columns:3fr_2fr] @[64rem]:items-end @[64rem]:gap-16"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    <div class="flex gap-2 @[64rem]:justify-end">
+      <button
+        type="button"
+        class="grid place-items-center w-16 h-16 p-0 border-0 rounded-full bg-ngs-action text-ngs-on-action cursor-pointer aria-disabled:bg-ngs-surface-alt aria-disabled:text-ngs-text-muted motion-safe:[transition:scale_180ms_cubic-bezier(.2,_1.6,_.4,_1),_background-color_260ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.9] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3"
+        aria-label="Témoignage précédent"
+        [attr.aria-disabled]="actif() === 0 ? true : null"
+        (click)="avancer(-1)"
+      >
+        <svg
+          class="w-6.5 h-6.5 fill-none stroke-current [stroke-width:2.25] [stroke-linecap:round] [stroke-linejoin:round]"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="M12 20V4M5 11l7-7 7 7" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="grid place-items-center w-16 h-16 p-0 border-0 rounded-full bg-ngs-action text-ngs-on-action cursor-pointer aria-disabled:bg-ngs-surface-alt aria-disabled:text-ngs-text-muted motion-safe:[transition:scale_180ms_cubic-bezier(.2,_1.6,_.4,_1),_background-color_260ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.9] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3"
+        aria-label="Témoignage suivant"
+        [attr.aria-disabled]="actif() === avis().length - 1 ? true : null"
+        (click)="avancer(1)"
+      >
+        <svg
+          class="w-6.5 h-6.5 fill-none stroke-current [stroke-width:2.25] [stroke-linecap:round] [stroke-linejoin:round]"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="M12 4v16M5 13l7 7 7-7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div
+    class="[--h:36rem] relative max-w-360 h-[var(--h)] mx-auto [perspective:260rem] @[48rem]:[--h:27rem]"
+    aria-live="polite"
+  >
+    @for (un of avis(); track $index) {
+      <figure
+        class="absolute inset-0 grid [grid-template-rows:9rem_1fr_auto] gap-y-5 gap-x-0 m-0 p-[clamp(1.25rem,_3cqi,_3rem)] rounded-ngs bg-ngs-action text-ngs-on-action [transform-origin:50%_50%_calc(var(--h)_*_-.5)] [backface-visibility:hidden] invisible [transform:rotateX(calc(var(--sens)_*_-90deg))] @[48rem]:[grid-template-columns:auto_1fr] @[48rem]:[grid-template-rows:1fr_auto] @[48rem]:gap-[1.5rem_clamp(2rem,_5cqi,_5rem)] data-[etat=ici]:visible data-[etat=ici]:[transform:rotateX(0deg)] data-[etat=sorti]:[transform:rotateX(calc(var(--sens)_*_90deg))] data-[etat=ici]:motion-safe:[transition:transform_980ms_cubic-bezier(.65,_0,_.15,_1)] in-[.ngs-sans-animation]:transition-none! data-[etat=sorti]:motion-safe:[transition:transform_980ms_cubic-bezier(.65,_0,_.15,_1),_visibility_0s_980ms]"
+        [attr.data-etat]="etatDe($index)"
+        [attr.aria-hidden]="actif() === $index ? null : true"
+      >
+        <img
+          class="w-36 h-36 rounded-ngs object-cover @[48rem]:[grid-row:1_/_3] @[48rem]:w-auto @[48rem]:h-[calc(var(--h)_-_2_*_clamp(1.25rem,_3cqi,_3rem))] @[48rem]:aspect-[4_/_5]"
+          [src]="un.photo"
+          alt=""
+        />
+        <blockquote
+          class="m-0 text-[clamp(1.625rem,_1.1rem_+_2.1cqi,_3.5rem)] font-semibold leading-[1.12] tracking-[-.035em] text-pretty"
+        >
+          {{ un.citation }}
+        </blockquote>
+        <figcaption class="grid gap-0.5 text-[1.125rem] leading-[1.4]">
+          <span class="font-[660]">{{ un.nom }}</span><span class="opacity-75">{{ un.role }}</span>
+        </figcaption>
+      </figure>
+    }
+  </div>
+</section>

@@ -1,0 +1,53 @@
+<section
+  class="tpr"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+  [style.--sens]="sens()"
+>
+  <div class="tpr__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="tpr__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="tpr__titre" [id]="id">{{ titre() }}</h2>
+    }
+    <div class="tpr__boutons">
+      <button
+        type="button"
+        class="tpr__bouton"
+        aria-label="Témoignage précédent"
+        [attr.aria-disabled]="actif() === 0 ? true : null"
+        (click)="avancer(-1)"
+      >
+        <svg class="tpr__signe" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20V4M5 11l7-7 7 7" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="tpr__bouton"
+        aria-label="Témoignage suivant"
+        [attr.aria-disabled]="actif() === avis().length - 1 ? true : null"
+        (click)="avancer(1)"
+      >
+        <svg class="tpr__signe" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 4v16M5 13l7 7 7-7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="tpr__volume" aria-live="polite">
+    @for (un of avis(); track $index) {
+      <figure
+        class="tpr__face"
+        [attr.data-etat]="etatDe($index)"
+        [attr.aria-hidden]="actif() === $index ? null : true"
+      >
+        <img class="tpr__photo" [src]="un.photo" alt="" />
+        <blockquote class="tpr__citation">{{ un.citation }}</blockquote>
+        <figcaption class="tpr__auteur">
+          <span class="tpr__nom">{{ un.nom }}</span><span class="tpr__role">{{ un.role }}</span>
+        </figcaption>
+      </figure>
+    }
+  </div>
+</section>

@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-temoignages-prisme\n  titre=\"Ils sont passés à table\"\n  [avis]=\"[{ citation: 'On revient dimanche.', nom: 'Awa Ndiaye', role: 'Voisine', photo: 'awa.jpg' }]\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "avis",
+      "type": "input.required<readonly AvisPrisme[]>()",
+      "defaut": "—",
+      "role": "`{ citation, nom, role, photo }`."
+    },
+    {
+      "nom": "actif",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Rang du témoignage. Liaison `[(actif)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

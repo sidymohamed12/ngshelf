@@ -1,0 +1,183 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.tpr {
+  width: 100%;
+  padding: clamp(3.5rem, 7cqi, 7rem) max(1.25rem, 5cqi);
+  background: var(--ngs-color-surface, #ffffff);
+  overflow: hidden;
+}
+.tpr__tete {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-bottom: clamp(2rem, 4cqi, 4rem);
+}
+@container (min-width: 64rem) {
+  .tpr__tete {
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 4rem;
+  }
+}
+.tpr__titre {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 1.3rem + 4cqi, 5.5rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.tpr__boutons {
+  display: flex;
+  gap: 0.5rem;
+}
+@container (min-width: 64rem) {
+  .tpr__boutons {
+    justify-content: flex-end;
+  }
+}
+.tpr__bouton {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  cursor: pointer;
+}
+.tpr__bouton[aria-disabled='true'] {
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  color: var(--ngs-color-text-muted, #5f5f66);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tpr__bouton {
+    transition:
+      scale 180ms cubic-bezier(0.2, 1.6, 0.4, 1),
+      background-color 260ms ease-out;
+  }
+}
+.tpr__bouton:active {
+  scale: 0.9;
+}
+.tpr__bouton:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 3px;
+}
+.tpr__signe {
+  width: 1.625rem;
+  height: 1.625rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* --h : hauteur d'une face. Le volume tourne autour de son centre, à une demi-face derrière l'écran. */
+.tpr__volume {
+  --h: 36rem;
+  position: relative;
+  max-width: 90rem;
+  height: var(--h);
+  margin-inline: auto;
+  perspective: 260rem;
+}
+@container (min-width: 48rem) {
+  .tpr__volume {
+    --h: 27rem;
+  }
+}
+.tpr__face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 9rem 1fr auto;
+  gap: 1.25rem 0;
+  margin: 0;
+  padding: clamp(1.25rem, 3cqi, 3rem);
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  transform-origin: 50% 50% calc(var(--h) * -0.5);
+  backface-visibility: hidden;
+  visibility: hidden;
+  transform: rotateX(calc(var(--sens) * -90deg));
+}
+@container (min-width: 48rem) {
+  .tpr__face {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 1fr auto;
+    gap: 1.5rem clamp(2rem, 5cqi, 5rem);
+  }
+}
+.tpr__face[data-etat='ici'] {
+  visibility: visible;
+  transform: rotateX(0deg);
+}
+.tpr__face[data-etat='sorti'] {
+  transform: rotateX(calc(var(--sens) * 90deg));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tpr__face[data-etat='ici'] {
+    transition: transform 980ms cubic-bezier(0.65, 0, 0.15, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tpr__face[data-etat='sorti'] {
+    transition:
+      transform 980ms cubic-bezier(0.65, 0, 0.15, 1),
+      visibility 0s 980ms;
+  }
+}
+.tpr__photo {
+  width: 9rem;
+  height: 9rem;
+  border-radius: var(--ngs-radius, 10px);
+  object-fit: cover;
+}
+@container (min-width: 48rem) {
+  .tpr__photo {
+    grid-row: 1 / 3;
+    width: auto;
+    height: calc(var(--h) - 2 * clamp(1.25rem, 3cqi, 3rem));
+    aspect-ratio: 4 / 5;
+  }
+}
+.tpr__citation {
+  margin: 0;
+  font-size: clamp(1.625rem, 1.1rem + 2.1cqi, 3.5rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+.tpr__auteur {
+  display: grid;
+  gap: 0.125rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.tpr__nom {
+  font-weight: 660;
+}
+.tpr__role {
+  opacity: 0.75;
+}
+:host-context(.ngs-sans-animation) .tpr__bouton,
+:host-context(.ngs-sans-animation) .tpr__face {
+  transition: none;
+}
