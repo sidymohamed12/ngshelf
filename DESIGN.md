@@ -342,6 +342,7 @@ Tous sont dans `components.css` et montrés dans tous leurs états sur `design/d
 | Champs | `.ngs-field`, `.ngs-input`, `.ngs-input-wrap`, `__help`, `__error` | — |
 | Badges | `.ngs-badge` + `.ngs-cat-*`, `--reglable`, `--provisoire`, `--neutre` | — |
 | Puce de filtre | `.ngs-chip` | Lien réel vers `/<categorie>` ; active dans la couleur de la famille |
+| Rail des types | `.ngs-rail` (`__tete`, `__fleches`, `__piste`) + `.ngs-chip` | Une seule ligne qui défile (doigt, clavier, flèches), « Tous » puis les types du plus fourni au moins fourni ; bords fondus et flèches seulement s'il reste des types. Jamais de puces empilées sur plusieurs lignes |
 | Contrôles | `.ngs-switch`, `.ngs-seg` (radiogroup, flèches), `.ngs-swatch`, `.ngs-range` | — |
 | **Case de planche** | `.ngs-case` (`__stage` + `__foot`) | Seule carte du site. La scène est interactive, le pied ouvre la fiche |
 | Bloc de code | `.ngs-code`, `.ngs-tabs--dark`, `.ngs-copy`, `.tok-*` | Toujours sombre ; Shiki au build en production |
@@ -353,7 +354,7 @@ Tous sont dans `components.css` et montrés dans tous leurs états sur `design/d
 | Facettes | `.ngs-facettes`, `.ngs-facette` (`details`), `.ngs-option` (`.is-vide`), `.ngs-filtre-actif`, `.ngs-select`, `.ngs-tiroir` | Colonne collante en desktop, tiroir en mobile |
 | Badge secteur | `.ngs-badge--secteur` | Neutre, avec icône Phosphor du secteur |
 | Réglages repliables | `.ngs-reglage` (`details`), `__valeur`, `__corps` | La valeur courante reste lisible même replié |
-| Vitrine | `.ngs-vitrine` (`__cadre`, `__barre`, `__page`, `__piece`, `__flottant`), `.ngs-etiquette` | Composant signature du hero |
+| Vitrine | `.ngs-vitrine` (`__cadre`, `__barre`, `__page`, `__piece`, `__flottant`), `.ngs-etiquette` | Composant signature du hero ; ses pièces sont rendues à taille fixe puis mises à l'échelle. Une colonne sur téléphone, titre pleine largeur et actions à droite dès 40rem, texte et vitrine côte à côte dès 64rem |
 | Pied de page | `.ngs-reseaux` / `.ngs-reseau`, `.ngs-signature` (`__mono`, `__texte`) | Liens dans `config.js` (`auteur`), signature vers le portfolio |
 | Splash | `.ngs-splash` (CSS critique en ligne dans le `<head>`, SVG en ligne) | Valeurs de marque recopiées de `tokens.css` : en Angular, ce bloc (markup et CSS, **sans script**) va dans `index.html` ; absent en mouvement réduit |
 | Thème du site (v0.3) | `.ngs-theme` (`__menu`, `__titre`, `__option`, `__coche`), `.ngs-header__github` | Bouton icône + menu de trois `menuitemradio` ; le lien GitHub du header est masqué sous 30rem (il reste dans le menu mobile) |

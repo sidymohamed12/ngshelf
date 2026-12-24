@@ -34,6 +34,16 @@ export const PIECES_HERO = {
 } as const satisfies Record<string, PieceVitrine>;
 
 /**
+ * Tailles de rendu des pièces du hero (px). Les rapports des scènes sont dans accueil.css
+ * (`--hero-ratio-*`), pour être justes dès le HTML prérendu.
+ */
+export const RENDUS_HERO = {
+  large: { navbar: { largeur: 1040, hauteur: 128 }, hero: { largeur: 1040, hauteur: 648 } },
+  telephone: { navbar: { largeur: 520, hauteur: 128 }, hero: { largeur: 520, hauteur: 727 } },
+} as const;
+export const RENDU_CALENDRIER = { largeur: 360, hauteur: 436 } as const;
+
+/**
  * Pièces de la planche de l'accueil, dans l'ordre d'affichage : la même grille uniforme que le catalogue
  * (ADR 0026). Douze, pour que la dernière rangée soit pleine à 1, 2, 3 et 4 colonnes. Le contenu vient du registre.
  * Les blocs d'abord (neuf), puis trois composants : ceux que cite la phrase d'aide (basculer, choisir une date, glisser).
