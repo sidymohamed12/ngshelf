@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-interrupteur-pancarte libelle=\"Boutique ouverte\" [(actif)]=\"ouverte\" />",
+  "api": [
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Ce que l'on allume, lu par les lecteurs d'écran."
+    },
+    {
+      "nom": "texteActif / texteInactif",
+      "type": "input<string>()",
+      "defaut": "'Ouvert' / 'Fermé'",
+      "role": "Textes des deux faces."
+    },
+    {
+      "nom": "elan",
+      "type": "input<number>()",
+      "defaut": "100",
+      "role": "Force du balancement, en pourcentage."
+    },
+    {
+      "nom": "actif",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Vrai quand il est allumé. Liaison `[(actif)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}
