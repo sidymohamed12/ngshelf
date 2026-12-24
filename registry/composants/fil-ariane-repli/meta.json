@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "fil-ariane-repli",
+  "categorie": "composant",
+  "type": "fil-d-ariane",
+  "titre": {
+    "fr": "Fil d'Ariane qui se déplie"
+  },
+  "description": {
+    "fr": "Un fil d'Ariane court : les niveaux du milieu tiennent dans un bouton, en sortent l'un après l'autre et y rentrent quand on le replie."
+  },
+  "tags": ["fil-ariane", "navigation", "chemin", "niveaux", "repli", "lien"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les niveaux cachés s'ouvrent en largeur et leurs textes montent en cascade ; au repli, ils redescendent et le chemin se resserre."
+    },
+    "moments": ["ouverture", "entree", "sortie"],
+    "technique": "grid-template-columns de 0fr à 1fr et translate, en transitions CSS"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

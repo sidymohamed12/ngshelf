@@ -1,0 +1,174 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.far {
+  width: 100%;
+  color: var(--ngs-color-text, #0b0b0c);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.far__liste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.far__niveau {
+  display: inline-grid;
+  grid-template-columns: 1fr;
+}
+.far__niveau[data-cache] {
+  grid-template-columns: 0fr;
+}
+.far[data-deplie] .far__niveau[data-cache] {
+  grid-template-columns: 1fr;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .far__niveau {
+    transition: grid-template-columns 340ms calc((var(--n) - var(--i)) * 30ms)
+      cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .far[data-deplie] .far__niveau {
+    transition: grid-template-columns 520ms calc((var(--i) - 1) * 70ms)
+      cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.far__fenetre {
+  min-width: 0;
+  overflow: hidden;
+}
+.far__contenu {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  max-width: 100cqi;
+}
+.far__niveau[data-cache] .far__contenu {
+  translate: 0 110%;
+}
+.far[data-deplie] .far__contenu {
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .far__contenu {
+    transition: translate 240ms calc((var(--n) - var(--i)) * 30ms) ease-in;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .far[data-deplie] .far__contenu {
+    transition: translate 560ms calc(60ms + (var(--i) - 1) * 70ms) cubic-bezier(0.2, 1.2, 0.35, 1);
+  }
+}
+.far__chevron {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-inline: 0.125rem;
+  fill: none;
+  stroke: var(--ngs-color-text-muted, #5f5f66);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.far__lien {
+  padding: 0.625rem 0.375rem;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .far__lien {
+    transition: color 150ms ease-out;
+  }
+}
+@media (hover: hover) {
+  .far__lien:hover {
+    color: var(--ngs-color-text, #0b0b0c);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+}
+.far__lien:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: -3px;
+  border-radius: 6px;
+}
+.far__page {
+  padding: 0.625rem 0.375rem;
+  font-weight: 620;
+}
+.far__bascule {
+  display: block;
+  padding-inline: 0.25rem;
+}
+.far__bouton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1875rem;
+  width: 2.75rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  color: var(--ngs-color-text, #0b0b0c);
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .far__bouton {
+    transition: scale 150ms ease-out;
+  }
+}
+.far__bouton:active {
+  scale: 0.94;
+}
+.far__bouton:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 2px;
+}
+.far__point {
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+/* Déplié, les trois points se fondent en un trait : replier. */
+.far[data-deplie] .far__point[data-point='1'] {
+  translate: 0.21875rem 0;
+  scale: 2 0.5;
+}
+.far[data-deplie] .far__point[data-point='3'] {
+  translate: -0.21875rem 0;
+  scale: 2 0.5;
+}
+.far[data-deplie] .far__point[data-point='2'] {
+  scale: 2 0.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .far__point {
+    transition:
+      translate 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      scale 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+:host-context(.ngs-sans-animation) .far__niveau,
+:host-context(.ngs-sans-animation) .far[data-deplie] .far__niveau,
+:host-context(.ngs-sans-animation) .far__contenu,
+:host-context(.ngs-sans-animation) .far[data-deplie] .far__contenu,
+:host-context(.ngs-sans-animation) .far__lien,
+:host-context(.ngs-sans-animation) .far__bouton,
+:host-context(.ngs-sans-animation) .far__point {
+  transition: none;
+}

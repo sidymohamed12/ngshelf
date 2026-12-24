@@ -157,6 +157,7 @@ describe('page catalogue', () => {
       'curseur',
       'dock-loupe',
       'etapes-bille',
+      'fil-ariane-repli',
       'infobulle-pendule',
       'interrupteur',
       'liens-apercu',
@@ -166,7 +167,6 @@ describe('page catalogue', () => {
       'navbar-marches',
       'modale-deployee',
       'navbar-tiroirs',
-      'navbar-mega-menu',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });

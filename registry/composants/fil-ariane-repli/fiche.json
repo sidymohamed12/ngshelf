@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-fil-ariane-repli\n  [niveaux]=\"[\n    { libelle: 'Accueil', href: '/' },\n    { libelle: 'Jardin', href: '/jardin' },\n    { libelle: 'Outils', href: '/jardin/outils' },\n    { libelle: 'Sécateur' }\n  ]\"\n/>",
+  "api": [
+    {
+      "nom": "niveaux",
+      "type": "input.required<readonly NiveauAriane[]>()",
+      "defaut": "—",
+      "role": "`{ libelle, href? }`, de l'accueil à la page en cours, qui est la dernière."
+    },
+    {
+      "nom": "visibles",
+      "type": "input<number>()",
+      "defaut": "3",
+      "role": "Nombre de niveaux à partir duquel le milieu est replié."
+    },
+    {
+      "nom": "deplie",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Vrai quand tout le chemin est visible. Liaison `[(deplie)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

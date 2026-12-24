@@ -1,0 +1,48 @@
+<nav
+  class="far"
+  aria-label="Fil d’Ariane"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-deplie]="deplie() ? '' : null"
+  [style.--n]="niveaux().length"
+>
+  <ol class="far__liste" role="list">
+    @for (niveau of niveaux(); track $index) {
+      <li
+        class="far__niveau"
+        [style.--i]="$index"
+        [attr.data-cache]="cache($index) ? '' : null"
+        [attr.inert]="cache($index) && !deplie() ? '' : null"
+      >
+        <span class="far__fenetre">
+          <span class="far__contenu">
+            @if ($index > 0) {
+              <svg class="far__chevron" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M6 3.5 10.5 8 6 12.5" />
+              </svg>
+            }
+            @if ($index === dernier()) {
+              <span class="far__page" aria-current="page">{{ niveau.libelle }}</span>
+            } @else {
+              <a class="far__lien" [href]="niveau.href ?? '#'">{{ niveau.libelle }}</a>
+            }
+          </span>
+        </span>
+      </li>
+      @if ($index === 0 && repliable()) {
+        <li class="far__bascule">
+          <button
+            type="button"
+            class="far__bouton"
+            [attr.aria-expanded]="deplie()"
+            [attr.aria-label]="deplie() ? 'Replier le chemin' : 'Afficher tout le chemin'"
+            (click)="deplie.set(!deplie())"
+          >
+            <span class="far__point" data-point="1"></span
+            ><span class="far__point" data-point="2"></span
+            ><span class="far__point" data-point="3"></span>
+          </button>
+        </li>
+      }
+    }
+  </ol>
+</nav>
