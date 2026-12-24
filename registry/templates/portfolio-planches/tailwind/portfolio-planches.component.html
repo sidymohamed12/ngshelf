@@ -1,0 +1,112 @@
+<div
+  class="relative isolate flex flex-col justify-between gap-12 w-full min-h-[max(100svh,_36rem)] overflow-hidden [background:black] [color:white]"
+  [class.ngs-sans-animation]="!animations()"
+  [style.--sens]="sens()"
+>
+  <div
+    class="absolute inset-0 -z-1 overflow-hidden touch-pan-y select-none"
+    aria-hidden="true"
+    (pointerdown)="poser($event)"
+    (pointerup)="lever($event)"
+  >
+    @for (projet of vues(); track $index) {
+      <div
+        class="group/cadre absolute inset-0 overflow-hidden z-0 [clip-path:polygon(calc(50%_+_var(--sens)_*_80%)_0%,_calc(50%_+_var(--sens)_*_80%)_0%,_calc(50%_+_var(--sens)_*_50%)_100%,_calc(50%_+_var(--sens)_*_50%)_100%)] data-[etat=sorti]:z-1 data-[etat=sorti]:[clip-path:none] data-[etat=ici]:z-2 data-[etat=ici]:[clip-path:polygon(calc(50%_-_var(--sens)_*_50%)_0%,_calc(50%_+_var(--sens)_*_80%)_0%,_calc(50%_+_var(--sens)_*_50%)_100%,_calc(50%_-_var(--sens)_*_80%)_100%)] data-[etat=ici]:motion-safe:[transition:clip-path_1050ms_cubic-bezier(.76,_0,_.18,_1)] in-[.ngs-sans-animation]:transition-none!"
+        [attr.data-etat]="etatDe($index)"
+      >
+        <img
+          class="block w-full h-full object-cover pointer-events-none [translate:calc(var(--sens)_*_22%)_0] [scale:1.25] group-data-[etat=ici]/cadre:[translate:0_0] group-data-[etat=ici]/cadre:[scale:1] group-data-[etat=sorti]/cadre:[translate:calc(var(--sens)_*_-10%)_0] group-data-[etat=sorti]/cadre:[scale:1.2] group-data-[etat=ici]/cadre:motion-safe:[transition:translate_1050ms_cubic-bezier(.76,_0,_.18,_1),_scale_1500ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/cadre:motion-safe:[transition:translate_1050ms_cubic-bezier(.76,_0,_.18,_1),_scale_1050ms_cubic-bezier(.76,_0,_.18,_1)]"
+          [src]="projet.image"
+          alt=""
+          draggable="false"
+        />
+      </div>
+    }
+    <div
+      class="absolute inset-0 z-3 [background:linear-gradient(rgb(0_0_0_/_.5),_transparent_28%,_transparent_40%,_rgb(0_0_0_/_.72))] pointer-events-none"
+    ></div>
+  </div>
+  <header class="flex items-start justify-between gap-4 p-[max(1.25rem,_2cqi)_max(1.25rem,_3cqi)]">
+    <div>
+      <h1
+        class="m-0 text-[clamp(1.375rem,_1.2rem_+_.6cqi,_2rem)] font-[680] leading-[1.2] tracking-[-.035em]"
+      >
+        {{ auteur() }}
+      </h1>
+      @if (metier()) {
+        <p class="m-[.125rem_0_0] text-[1.0625rem] leading-[1.45]">{{ metier() }}</p>
+      }
+    </div>
+    @if (contact()) {
+      <a
+        class="[color:inherit] text-[1.0625rem] font-semibold leading-[2.75rem] [text-decoration:underline] [text-underline-offset:.3em] focus-visible:[outline:2px_solid_currentColor] focus-visible:outline-offset-3 focus-visible:rounded-[2px]"
+        [href]="contact()"
+        >Écrire</a
+      >
+    }
+  </header>
+  <main class="p-[0_max(1.25rem,_3cqi)_max(1.25rem,_2.5cqi)] pointer-events-none">
+    <div class="grid" aria-hidden="true">
+      @for (projet of vues(); track $index) {
+        <p
+          class="group/titre [grid-area:1/1] self-end flex m-[0_0_0_-.04em] text-[length:min(calc(150cqi_/_var(--c)),_27cqi,_46svh)] font-[760] leading-none tracking-[-.055em] whitespace-nowrap invisible data-[etat=ici]:visible data-[etat=sorti]:motion-safe:[transition:visibility_0s_700ms] in-[.ngs-sans-animation]:transition-none!"
+          [attr.data-etat]="etatDe($index)"
+          [style.--c]="projet.lettres.length"
+        >
+          @for (lettre of projet.lettres; track $index) {
+            <span class="block overflow-hidden p-[.06em_.05em_.14em] mx-[-.05em]"
+              ><span
+                class="block [translate:calc(var(--sens)_*_115%)_0] group-data-[etat=ici]/titre:[translate:0_0] group-data-[etat=sorti]/titre:[translate:calc(var(--sens)_*_-115%)_0] group-data-[etat=ici]/titre:motion-safe:[transition:translate_900ms_calc(260ms_+_var(--i)_*_45ms)_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/titre:motion-safe:[transition:translate_420ms_calc(var(--i)_*_28ms)_cubic-bezier(.6,_0,_.9,_.35)]"
+                [style.--i]="$index"
+                >{{ lettre === ' ' ? '\u00a0' : lettre }}</span
+              ></span
+            >
+          }
+        </p>
+      }
+    </div>
+    <div
+      class="grid gap-6 mt-3 @[56rem]:[grid-template-columns:auto_1fr] @[56rem]:items-end @[56rem]:gap-16"
+    >
+      <div class="min-w-48" aria-live="polite">
+        <h2
+          class="absolute w-[1px] h-[1px] m-0 overflow-hidden [clip-path:inset(50%)] whitespace-nowrap"
+        >
+          {{ courant()?.titre }}
+        </h2>
+        <p class="m-0 text-[1.1875rem] font-[540] leading-[1.4]">{{ courant()?.detail }}</p>
+        <a
+          class="inline-block mt-3.5 py-0 px-6 rounded-ngs [background:white] [color:black] text-[1.0625rem] font-[620] leading-[3.25rem] no-underline pointer-events-auto motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.97] focus-visible:[outline:2px_solid_white] focus-visible:outline-offset-3"
+          [href]="courant()?.lien"
+          >Voir le projet<span
+            class="absolute w-[1px] h-[1px] m-0 overflow-hidden [clip-path:inset(50%)] whitespace-nowrap"
+          >
+            {{ courant()?.titre }}</span
+          ></a
+        >
+      </div>
+      <div
+        class="grid [grid-template-columns:repeat(auto-fit,_minmax(6.5rem,_1fr))] gap-y-0 gap-x-3 pointer-events-auto"
+        role="group"
+        aria-label="Projets"
+        (keydown)="frapper($event)"
+      >
+        @for (projet of vues(); track $index) {
+          <button
+            type="button"
+            class="group/onglet relative min-h-12 p-[.75rem_0_0] border-0 bg-transparent [color:inherit] font-[inherit] text-[1.0625rem] font-[560] leading-[1.4] text-left cursor-pointer focus-visible:[outline:2px_solid_currentColor] focus-visible:outline-offset-3 focus-visible:rounded-[2px] before:content-[''] before:absolute before:top-0 before:left-0 before:right-0 before:h-[2px] before:[background:currentColor] before:opacity-40"
+            data-projet
+            [attr.aria-pressed]="actif() === $index"
+            (click)="actif.set($index)"
+          >
+            <span
+              class="absolute top-0 left-0 right-0 h-[2px] [background:currentColor] [transform-origin:100%_50%] [scale:0_1] group-aria-pressed/onglet:[transform-origin:0_50%] group-aria-pressed/onglet:[scale:1_1] motion-safe:[transition:scale_700ms_cubic-bezier(.76,_0,_.18,_1)] in-[.ngs-sans-animation]:transition-none!"
+              aria-hidden="true"
+            ></span
+            >{{ projet.titre }}
+          </button>
+        }
+      </div>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,63 @@
+<div class="ppl" [class.ngs-sans-animation]="!animations()" [style.--sens]="sens()">
+  <div
+    class="ppl__photos"
+    aria-hidden="true"
+    (pointerdown)="poser($event)"
+    (pointerup)="lever($event)"
+  >
+    @for (projet of vues(); track $index) {
+      <div class="ppl__cadre" [attr.data-etat]="etatDe($index)">
+        <img class="ppl__photo" [src]="projet.image" alt="" draggable="false" />
+      </div>
+    }
+    <div class="ppl__ombre"></div>
+  </div>
+  <header class="ppl__entete">
+    <div>
+      <h1 class="ppl__auteur">{{ auteur() }}</h1>
+      @if (metier()) {
+        <p class="ppl__metier">{{ metier() }}</p>
+      }
+    </div>
+    @if (contact()) {
+      <a class="ppl__contact" [href]="contact()">Écrire</a>
+    }
+  </header>
+  <main class="ppl__bas">
+    <div class="ppl__titres" aria-hidden="true">
+      @for (projet of vues(); track $index) {
+        <p class="ppl__titre" [attr.data-etat]="etatDe($index)" [style.--c]="projet.lettres.length">
+          @for (lettre of projet.lettres; track $index) {
+            <span class="ppl__case"
+              ><span class="ppl__lettre" [style.--i]="$index">{{
+                lettre === ' ' ? '\u00a0' : lettre
+              }}</span></span
+            >
+          }
+        </p>
+      }
+    </div>
+    <div class="ppl__ligne">
+      <div class="ppl__fiche" aria-live="polite">
+        <h2 class="ppl__lu">{{ courant()?.titre }}</h2>
+        <p class="ppl__detail">{{ courant()?.detail }}</p>
+        <a class="ppl__voir" [href]="courant()?.lien"
+          >Voir le projet<span class="ppl__lu"> {{ courant()?.titre }}</span></a
+        >
+      </div>
+      <div class="ppl__index" role="group" aria-label="Projets" (keydown)="frapper($event)">
+        @for (projet of vues(); track $index) {
+          <button
+            type="button"
+            class="ppl__onglet"
+            data-projet
+            [attr.aria-pressed]="actif() === $index"
+            (click)="actif.set($index)"
+          >
+            <span class="ppl__trait" aria-hidden="true"></span>{{ projet.titre }}
+          </button>
+        }
+      </div>
+    </div>
+  </main>
+</div>

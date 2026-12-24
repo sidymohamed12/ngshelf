@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-portfolio-planches\n  auteur=\"Lina Faye\"\n  metier=\"Photographe d’architecture\"\n  contact=\"mailto:lina@exemple.fr\"\n  [projets]=\"[{ titre: 'Pli', detail: 'Oslo, 2026', image: 'pli.jpg', lien: '/pli' }]\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "auteur / metier",
+      "type": "input.required<string>() / input<string>()",
+      "defaut": "— / ''",
+      "role": "Nom (`h1`) et activité."
+    },
+    {
+      "nom": "contact",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Adresse du lien « Écrire » ; vide pour le masquer."
+    },
+    {
+      "nom": "projets",
+      "type": "input.required<readonly ProjetPlanche[]>()",
+      "defaut": "—",
+      "role": "`{ titre, detail, image, lien }`, titres courts."
+    },
+    {
+      "nom": "actif",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Rang du projet affiché. Liaison `[(actif)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}
