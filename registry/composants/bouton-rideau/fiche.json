@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-bouton-rideau lien=\"/visite\" texte=\"Réserver une visite\" />",
+  "api": [
+    {
+      "nom": "texte",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Texte du bouton."
+    },
+    {
+      "nom": "lien",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Adresse : le bouton devient un lien. Vide, c'est un bouton."
+    },
+    {
+      "nom": "activer",
+      "type": "output<void>()",
+      "defaut": "—",
+      "role": "Clic, bouton ou lien."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

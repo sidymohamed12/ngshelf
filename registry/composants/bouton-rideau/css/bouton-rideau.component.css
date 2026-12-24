@@ -1,0 +1,102 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.bri {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ngs-radius, 10px);
+  background: none;
+  color: var(--ngs-color-text, #0b0b0c);
+  font: inherit;
+  font-size: clamp(1.25rem, 1rem + 1.4cqi, 1.625rem);
+  font-weight: 640;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bri {
+    transition: scale 180ms ease-out;
+  }
+}
+.bri:active {
+  scale: 0.97;
+}
+.bri:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 4px;
+}
+.bri__surface {
+  --x: -101%;
+  --y: 0%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 4.5rem;
+  padding: 0 2.25rem;
+  overflow: hidden;
+  border: 2px solid var(--ngs-color-text, #0b0b0c);
+  border-radius: inherit;
+}
+/* Le rideau entre, son texte fait le chemin inverse : il reste immobile et se découvre. */
+.bri__rideau {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  translate: var(--x) var(--y);
+}
+.bri__surface[data-rempli] .bri__rideau {
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bri__rideau {
+    transition: translate 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.bri__double {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  translate: calc(var(--x) * -0.6) calc(var(--y) * -0.6);
+}
+.bri__surface[data-rempli] .bri__double {
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bri__double {
+    transition: translate 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.bri__texte {
+  text-align: center;
+}
+.bri__surface[data-rempli] .bri__texte {
+  translate: calc(var(--x) * -0.5) calc(var(--y) * -0.5);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bri__texte {
+    transition: translate 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+:host-context(.ngs-sans-animation) .bri,
+:host-context(.ngs-sans-animation) .bri__rideau,
+:host-context(.ngs-sans-animation) .bri__double,
+:host-context(.ngs-sans-animation) .bri__texte {
+  transition: none;
+}

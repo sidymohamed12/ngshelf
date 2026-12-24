@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "bouton-rideau",
+  "categorie": "composant",
+  "type": "bouton",
+  "titre": {
+    "fr": "Bouton rempli du côté du pointeur"
+  },
+  "description": {
+    "fr": "Un bouton dont la couleur entre par le bord qu'on franchit et ressort par celui qu'on quitte ; son texte se dédouble et roule au passage."
+  },
+  "tags": ["bouton", "survol", "remplissage", "direction", "lien", "appel"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La couleur suit le sens du pointeur, à l'entrée comme à la sortie, et le texte roule du même côté."
+    },
+    "moments": ["survol", "entree", "sortie"],
+    "technique": "bord franchi calculé au pointeur, translate en transitions CSS"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

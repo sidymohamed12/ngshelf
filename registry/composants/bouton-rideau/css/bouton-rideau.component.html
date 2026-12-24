@@ -1,0 +1,36 @@
+@if (lien()) {
+  <a
+    class="bri"
+    [href]="lien()"
+    [class.ngs-sans-animation]="!animations()"
+    [attr.data-rempli]="rempli() ? '' : null"
+    (click)="activer.emit()"
+    (pointerenter)="entrer($event)"
+    (pointerleave)="sortir($event)"
+    (focus)="viser($event)"
+    (blur)="rempli.set(false)"
+    ><ng-container [ngTemplateOutlet]="dedans"
+  /></a>
+} @else {
+  <button
+    type="button"
+    class="bri"
+    [class.ngs-sans-animation]="!animations()"
+    [attr.data-rempli]="rempli() ? '' : null"
+    (click)="activer.emit()"
+    (pointerenter)="entrer($event)"
+    (pointerleave)="sortir($event)"
+    (focus)="viser($event)"
+    (blur)="rempli.set(false)"
+  >
+    <ng-container [ngTemplateOutlet]="dedans" />
+  </button>
+}
+<ng-template #dedans>
+  <span #surface class="bri__surface" [attr.data-rempli]="rempli() ? '' : null">
+    <span class="bri__texte">{{ texte() }}</span>
+    <span class="bri__rideau" aria-hidden="true"
+      ><span class="bri__double">{{ texte() }}</span></span
+    >
+  </span>
+</ng-template>

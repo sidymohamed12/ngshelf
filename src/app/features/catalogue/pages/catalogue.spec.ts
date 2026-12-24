@@ -156,6 +156,7 @@ describe('page catalogue', () => {
       'navbar-ile',
       'bouton-maintenir',
       'bouton-envoi',
+      'bouton-rideau',
       'calendrier',
       'carte-gratter',
       'carte-sejour',
@@ -167,7 +168,6 @@ describe('page catalogue', () => {
       'selection-cadre',
       'code-verification',
       'curseur-corde',
-      'curseur',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });
