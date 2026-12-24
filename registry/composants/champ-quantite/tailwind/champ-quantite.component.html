@@ -1,0 +1,70 @@
+<div
+  class="inline-grid gap-3 justify-items-center text-ngs-text"
+  [class.ngs-sans-animation]="!animations()"
+>
+  <span class="text-[1.0625rem] font-semibold leading-[1.4]" [id]="id">{{ libelle() }}</span>
+  <div class="flex items-center gap-1 p-1.5 rounded-full bg-ngs-surface-alt">
+    <button
+      type="button"
+      class="grid place-items-center flex-none w-13 h-13 p-0 border-0 rounded-full bg-ngs-surface text-ngs-text cursor-pointer [touch-action:manipulation] aria-disabled:text-ngs-text-muted aria-disabled:bg-transparent motion-safe:[transition:scale_180ms_cubic-bezier(.2,_1.6,_.4,_1),_background-color_180ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.88]"
+      tabindex="-1"
+      aria-label="Retirer"
+      [attr.aria-disabled]="valeur() <= minimum() ? true : null"
+      (click)="changer(-1)"
+    >
+      <svg
+        class="w-5.5 h-5.5 fill-none stroke-current [stroke-width:2.25] [stroke-linecap:round]"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path d="M5 12h14" />
+      </svg>
+    </button>
+    <div
+      class="grid place-items-center min-w-26 rounded-ngs text-[3rem] font-[680] leading-none tracking-[-.03em] tabular-nums focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-2"
+      role="spinbutton"
+      tabindex="0"
+      [attr.aria-labelledby]="id"
+      [attr.aria-valuenow]="valeur()"
+      [attr.aria-valuemin]="minimum()"
+      [attr.aria-valuemax]="maximum()"
+      (keydown)="frapper($event)"
+    >
+      <span #cadran class="flex justify-center" aria-hidden="true">
+        @for (rouleau of rouleaux(); track rouleau.cle) {
+          <span
+            class="inline-grid [grid-template-columns:0fr] opacity-0 data-utile:[grid-template-columns:1fr] data-utile:opacity-100 motion-safe:[transition:grid-template-columns_420ms_cubic-bezier(.22,_1,_.36,_1),_opacity_260ms_ease-out] in-[.ngs-sans-animation]:transition-none!"
+            [attr.data-utile]="rouleau.utile ? '' : null"
+          >
+            <span class="min-w-0 h-[1.1em] overflow-hidden">
+              <span
+                class="block [translate:0_calc(var(--v)_*_-1.1em)] motion-safe:[transition:translate_620ms_cubic-bezier(.2,_1.15,_.3,_1)] in-[.ngs-sans-animation]:transition-none!"
+                [style.--v]="rouleau.chiffre"
+              >
+                @for (chiffre of chiffres; track chiffre) {
+                  <span class="block h-[1.1em] leading-[1.1]">{{ chiffre }}</span>
+                }
+              </span>
+            </span>
+          </span>
+        }
+      </span>
+    </div>
+    <button
+      type="button"
+      class="grid place-items-center flex-none w-13 h-13 p-0 border-0 rounded-full bg-ngs-surface text-ngs-text cursor-pointer [touch-action:manipulation] aria-disabled:text-ngs-text-muted aria-disabled:bg-transparent motion-safe:[transition:scale_180ms_cubic-bezier(.2,_1.6,_.4,_1),_background-color_180ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.88]"
+      tabindex="-1"
+      aria-label="Ajouter"
+      [attr.aria-disabled]="valeur() >= maximum() ? true : null"
+      (click)="changer(1)"
+    >
+      <svg
+        class="w-5.5 h-5.5 fill-none stroke-current [stroke-width:2.25] [stroke-linecap:round]"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path d="M5 12h14M12 5v14" />
+      </svg>
+    </button>
+  </div>
+</div>

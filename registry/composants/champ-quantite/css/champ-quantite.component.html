@@ -1,0 +1,51 @@
+<div class="cqu" [class.ngs-sans-animation]="!animations()">
+  <span class="cqu__libelle" [id]="id">{{ libelle() }}</span>
+  <div class="cqu__cadre">
+    <button
+      type="button"
+      class="cqu__bouton"
+      tabindex="-1"
+      aria-label="Retirer"
+      [attr.aria-disabled]="valeur() <= minimum() ? true : null"
+      (click)="changer(-1)"
+    >
+      <svg class="cqu__signe" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg>
+    </button>
+    <div
+      class="cqu__valeur"
+      role="spinbutton"
+      tabindex="0"
+      [attr.aria-labelledby]="id"
+      [attr.aria-valuenow]="valeur()"
+      [attr.aria-valuemin]="minimum()"
+      [attr.aria-valuemax]="maximum()"
+      (keydown)="frapper($event)"
+    >
+      <span #cadran class="cqu__cadran" aria-hidden="true">
+        @for (rouleau of rouleaux(); track rouleau.cle) {
+          <span class="cqu__case" [attr.data-utile]="rouleau.utile ? '' : null">
+            <span class="cqu__fenetre">
+              <span class="cqu__rouleau" [style.--v]="rouleau.chiffre">
+                @for (chiffre of chiffres; track chiffre) {
+                  <span class="cqu__chiffre">{{ chiffre }}</span>
+                }
+              </span>
+            </span>
+          </span>
+        }
+      </span>
+    </div>
+    <button
+      type="button"
+      class="cqu__bouton"
+      tabindex="-1"
+      aria-label="Ajouter"
+      [attr.aria-disabled]="valeur() >= maximum() ? true : null"
+      (click)="changer(1)"
+    >
+      <svg class="cqu__signe" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 12h14M12 5v14" />
+      </svg>
+    </button>
+  </div>
+</div>

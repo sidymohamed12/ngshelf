@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "slug": "champ-quantite",
+  "categorie": "composant",
+  "type": "champ",
+  "titre": {
+    "fr": "Quantité à chiffres roulants"
+  },
+  "description": {
+    "fr": "Un réglage de quantité dont les chiffres roulent comme un compteur : l'ancien sort d'un côté, le nouveau entre de l'autre, selon le sens."
+  },
+  "tags": ["champ", "quantité", "compteur", "nombre", "panier", "plus-moins"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les chiffres roulent vers le haut en ajoutant, vers le bas en retirant ; à la limite, le compteur bute et revient."
+    },
+    "moments": ["changement", "entree", "sortie"],
+    "technique": "rouleaux de chiffres en translate, transitions CSS ; butée en Web Animations"
+  },
+  "parametres": [
+    {
+      "nom": "maximum",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Maximum"
+      },
+      "min": 5,
+      "max": 200,
+      "pas": 5,
+      "defaut": 120
+    }
+  ],
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
