@@ -1,0 +1,72 @@
+<section
+  class="group/racine w-full p-[clamp(3.5rem,_7cqi,_7rem)_max(1.25rem,_5cqi)] bg-ngs-surface pb-0 overflow-hidden"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+  [attr.data-cache]="cache() ? '' : null"
+>
+  <div
+    class="grid gap-5 max-w-360 mx-auto pb-[clamp(2rem,_4cqi,_4rem)] @[64rem]:[grid-template-columns:3fr_2fr] @[64rem]:items-end @[64rem]:gap-16"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="max-w-[16ch] m-0 text-[clamp(2.25rem,_1.3rem_+_4cqi,_5.5rem)] font-[650] leading-[1.02] tracking-[-.035em] text-balance"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    @if (texte()) {
+      <p
+        class="max-w-[42ch] m-0 text-ngs-text-muted text-[clamp(1.05rem,_1rem_+_.25cqi,_1.25rem)] leading-[1.5]"
+      >
+        {{ texte() }}
+      </p>
+    }
+  </div>
+  <ul
+    class="grid gap-2 max-w-360 m-0 mx-auto p-0 list-none @[48rem]:[grid-template-columns:repeat(var(--n),_minmax(0,_1fr))] @[48rem]:items-end @[48rem]:h-136"
+    role="list"
+    [style.--n]="formules().length"
+  >
+    @for (formule of formules(); track formule.nom) {
+      <li
+        class="group/marche min-w-0 @[48rem]:h-[calc(58%_+_var(--i)_*_(26%_/_(var(--n)_-_1)))]"
+        [style.--i]="$index"
+        [attr.data-choisie]="choisie() === $index ? '' : null"
+      >
+        <div
+          class="relative isolate flex flex-col h-full p-[1.5rem_clamp(1.25rem,_2.2cqi,_2rem)_2rem] overflow-hidden rounded-ngs bg-ngs-surface-alt @[48rem]:rounded-[var(--ngs-radius)_var(--ngs-radius)_0_0] @[48rem]:h-[calc(100%_+_5rem)] group-data-choisie/marche:text-ngs-on-action group-data-choisie/marche:@[48rem]:[translate:0_-4.5rem] group-data-cache/racine:[translate:0_105%] motion-safe:[transition:translate_760ms_cubic-bezier(.3,_1.3,_.4,_1),_color_260ms_120ms_ease-out] in-[.ngs-sans-animation]:transition-none! group-data-cache/racine:motion-safe:[transition:translate_420ms_calc(var(--i)_*_60ms)_cubic-bezier(.6,_0,_.8,_.3)] before:content-[''] before:absolute before:inset-0 before:-z-1 before:bg-ngs-action before:[transform-origin:50%_100%] before:[scale:1_0] group-data-choisie/marche:before:[scale:1_1] motion-safe:before:[transition:scale_560ms_cubic-bezier(.65,_0,_.2,_1)]"
+        >
+          <button
+            type="button"
+            class="grid justify-items-start gap-2 p-0 border-0 bg-transparent [color:inherit] font-[inherit] text-left cursor-pointer after:content-[''] after:absolute after:inset-0 focus-visible:after:[outline:3px_solid_currentColor] focus-visible:after:[outline-offset:-8px] focus-visible:after:rounded-ngs"
+            [attr.aria-pressed]="choisie() === $index"
+            (click)="choisie.set($index)"
+          >
+            <span class="text-[1.5rem] font-[620] leading-[1.2] tracking-[-.03em]">{{
+              formule.nom
+            }}</span><span
+              class="text-[clamp(3.25rem,_1.6rem_+_5.4cqi,_7rem)] font-[720] leading-none tracking-[-.06em] tabular-nums whitespace-nowrap"
+              >{{ formule.prix }}</span
+            >
+          </button>
+          <p class="max-w-[30ch] m-[1rem_0_1.5rem] text-[1.125rem] leading-[1.45]">
+            {{ formule.detail }}
+          </p>
+          <a
+            class="relative z-1 self-start py-[.898rem] px-5 [border:1px_solid_currentColor] rounded-ngs [color:inherit] text-[1.0625rem] font-[620] leading-[1.25] text-center no-underline group-data-choisie/marche:bg-ngs-on-action group-data-choisie/marche:text-ngs-action motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.97] focus-visible:[outline:2px_solid_currentColor] focus-visible:outline-offset-3"
+            [href]="formule.lien"
+            >{{ formule.action }}</a
+          >
+        </div>
+      </li>
+    }
+  </ul>
+</section>

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "slug": "tarifs-podium",
+  "categorie": "bloc",
+  "type": "pricing",
+  "titre": {
+    "fr": "Tarifs en podium"
+  },
+  "description": {
+    "fr": "Les formules se dressent comme les marches d'un podium, de la plus légère à la plus complète ; on en touche une, elle monte et se remplit."
+  },
+  "tags": ["tarifs", "prix", "podium", "formules", "colonnes", "offre"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les colonnes poussent du sol à des hauteurs différentes ; celle qu'on choisit grandit et prend la couleur, l'ancienne redescend."
+    },
+    "moments": ["entree", "sortie", "survol", "changement"],
+    "technique": "translate depuis le bas et remplissage en scaleY, transitions CSS décalées, IntersectionObserver"
+  },
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

@@ -1,0 +1,41 @@
+<section
+  class="tpo"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+  [attr.data-cache]="cache() ? '' : null"
+>
+  <div class="tpo__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="tpo__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="tpo__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="tpo__texte">{{ texte() }}</p>
+    }
+  </div>
+  <ul class="tpo__podium" role="list" [style.--n]="formules().length">
+    @for (formule of formules(); track formule.nom) {
+      <li
+        class="tpo__marche"
+        [style.--i]="$index"
+        [attr.data-choisie]="choisie() === $index ? '' : null"
+      >
+        <div class="tpo__colonne">
+          <button
+            type="button"
+            class="tpo__bouton"
+            [attr.aria-pressed]="choisie() === $index"
+            (click)="choisie.set($index)"
+          >
+            <span class="tpo__nom">{{ formule.nom }}</span><span class="tpo__prix">{{
+              formule.prix
+            }}</span>
+          </button>
+          <p class="tpo__detail">{{ formule.detail }}</p>
+          <a class="tpo__action" [href]="formule.lien">{{ formule.action }}</a>
+        </div>
+      </li>
+    }
+  </ul>
+</section>
