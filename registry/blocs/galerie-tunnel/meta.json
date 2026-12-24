@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "galerie-tunnel",
+  "categorie": "bloc",
+  "type": "galerie",
+  "titre": {
+    "fr": "Galerie en tunnel"
+  },
+  "description": {
+    "fr": "On avance dans la galerie : les photos arrivent du fond, grandissent autour du titre et passent derrière le visiteur."
+  },
+  "tags": ["galerie", "tunnel", "profondeur", "3d", "photos", "défilement"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Au défilement, chaque photo sort de l'ombre au loin, traverse la scène, frôle l'écran et disparaît ; à la fin, le titre passe à son tour."
+    },
+    "moments": ["entree", "sortie"],
+    "technique": "perspective CSS et translateZ calculés d'après l'avancement de la section épinglée"
+  },
+  "parametres": [
+    {
+      "nom": "longueur",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Longueur du défilement"
+      },
+      "min": 2,
+      "max": 10,
+      "pas": 0.5,
+      "unite": "×",
+      "defaut": 5
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

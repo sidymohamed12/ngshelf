@@ -56,6 +56,7 @@ export type CleImages =
   | 'chapitres-volet'
   | 'fonctionnalites-distribution'
   | 'fonctionnalites-orbite'
+  | 'galerie-tunnel'
   | 'hero-vitrine'
   | 'manifeste-images'
   | 'temoignages-souffle';
@@ -198,6 +199,16 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
     picsum(1025, 400, 400),
     picsum(1016, 400, 400),
   ]),
+  'galerie-tunnel': externes([
+    picsum(1015, 900, 675),
+    picsum(1036, 900, 675),
+    picsum(1018, 900, 675),
+    picsum(1016, 900, 675),
+    picsum(1039, 900, 675),
+    picsum(1043, 900, 675),
+    picsum(1044, 900, 675),
+    picsum(1019, 900, 675),
+  ]),
   'hero-vitrine': externes([
     picsum(1015, 1920, 1200),
     picsum(1036, 1920, 1200),
@@ -309,6 +320,7 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
     'rose-poudre',
     'or-chaud',
   ]),
+  'galerie-tunnel': locales(HUIT),
   'hero-vitrine': locales(['foret-verte', 'nuit-bleue', 'or-chaud', 'ciel-clair']),
   'manifeste-images': locales(['foret-verte', 'ciel-clair', 'or-chaud', 'nuit-bleue']),
   'temoignages-souffle': portraitsLocaux(),
