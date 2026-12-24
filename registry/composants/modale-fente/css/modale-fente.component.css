@@ -1,0 +1,147 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.mfe {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  overflow: auto;
+  border: 0;
+  background: none;
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.mfe::backdrop {
+  background: none;
+}
+.mfe__voile {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--ngs-color-action, #0b0b0c) 45%, transparent);
+  opacity: 0;
+}
+.mfe[data-etat='ici'] .mfe__voile {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mfe[data-etat='ici'] .mfe__voile {
+    transition: opacity 360ms ease-out;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mfe[data-etat='sorti'] .mfe__voile {
+    transition: opacity 260ms 240ms ease-in;
+  }
+}
+/* Le trait s'ouvre en largeur, le cadre en hauteur : la fermeture inverse l'ordre. */
+.mfe__trait {
+  position: relative;
+  display: grid;
+  align-content: center;
+  max-width: 34rem;
+  min-height: 100%;
+  margin: auto;
+  clip-path: inset(0 50%);
+}
+.mfe[data-etat='ici'] .mfe__trait {
+  clip-path: inset(0 0%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mfe[data-etat='ici'] .mfe__trait {
+    transition: clip-path 340ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mfe[data-etat='sorti'] .mfe__trait {
+    transition: clip-path 240ms 270ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+.mfe__cadre {
+  padding: clamp(1.5rem, 6vw, 2.5rem);
+  background: var(--ngs-color-surface, #ffffff);
+  clip-path: inset(calc(50% - 1.5px) 0);
+}
+.mfe[data-etat='ici'] .mfe__cadre {
+  clip-path: inset(0% 0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mfe[data-etat='ici'] .mfe__cadre {
+    transition: clip-path 620ms 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mfe[data-etat='sorti'] .mfe__cadre {
+    transition: clip-path 300ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+.mfe__titre {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(1.875rem, 7vw, 2.75rem);
+  font-weight: 660;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  translate: 0 2.5rem;
+}
+.mfe[data-etat='ici'] .mfe__titre {
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mfe[data-etat='ici'] .mfe__titre {
+    transition: translate 760ms 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+.mfe__corps {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  translate: 0 3.5rem;
+}
+.mfe[data-etat='ici'] .mfe__corps {
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mfe[data-etat='ici'] .mfe__corps {
+    transition: translate 820ms 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+.mfe__pied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+  translate: 0 4.5rem;
+}
+.mfe[data-etat='ici'] .mfe__pied {
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mfe[data-etat='ici'] .mfe__pied {
+    transition: translate 880ms 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+:host-context(.ngs-sans-animation) .mfe[data-etat='ici'] .mfe__voile,
+:host-context(.ngs-sans-animation) .mfe[data-etat='sorti'] .mfe__voile,
+:host-context(.ngs-sans-animation) .mfe[data-etat='ici'] .mfe__trait,
+:host-context(.ngs-sans-animation) .mfe[data-etat='sorti'] .mfe__trait,
+:host-context(.ngs-sans-animation) .mfe[data-etat='ici'] .mfe__cadre,
+:host-context(.ngs-sans-animation) .mfe[data-etat='sorti'] .mfe__cadre,
+:host-context(.ngs-sans-animation) .mfe[data-etat='ici'] .mfe__titre,
+:host-context(.ngs-sans-animation) .mfe[data-etat='ici'] .mfe__corps,
+:host-context(.ngs-sans-animation) .mfe[data-etat='ici'] .mfe__pied {
+  transition: none;
+}

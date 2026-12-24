@@ -1,0 +1,38 @@
+<dialog
+  #dialogue
+  class="group/racine fixed inset-0 w-full max-w-[none] h-[100dvh] max-h-[none] m-0 p-4 [overflow:auto] border-0 bg-transparent text-ngs-text backdrop:bg-transparent"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-etat]="etat()"
+  [attr.aria-labelledby]="id"
+  (cancel)="annuler($event)"
+  (click)="toucherFond($event)"
+>
+  <div
+    class="fixed inset-0 [background:color-mix(in_srgb,_var(--color-ngs-action)_45%,_transparent)] opacity-0 group-data-[etat=ici]/racine:opacity-100 group-data-[etat=ici]/racine:motion-safe:[transition:opacity_360ms_ease-out] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/racine:motion-safe:[transition:opacity_260ms_240ms_ease-in]"
+    (click)="ouverte.set(false)"
+  ></div>
+  <div
+    class="relative grid content-center max-w-136 min-h-full m-auto [clip-path:inset(0_50%)] group-data-[etat=ici]/racine:[clip-path:inset(0_0%)] group-data-[etat=ici]/racine:motion-safe:[transition:clip-path_340ms_cubic-bezier(.65,_0,_.35,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/racine:motion-safe:[transition:clip-path_240ms_270ms_cubic-bezier(.65,_0,_.35,_1)]"
+  >
+    <div
+      class="p-[clamp(1.5rem,_6vw,_2.5rem)] bg-ngs-surface [clip-path:inset(calc(50%_-_1.5px)_0)] group-data-[etat=ici]/racine:[clip-path:inset(0%_0)] group-data-[etat=ici]/racine:motion-safe:[transition:clip-path_620ms_260ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/racine:motion-safe:[transition:clip-path_300ms_cubic-bezier(.65,_0,_.35,_1)]"
+    >
+      <h2
+        class="max-w-[16ch] m-0 text-[clamp(1.875rem,_7vw,_2.75rem)] font-[660] leading-[1.04] tracking-[-.045em] text-balance [translate:0_2.5rem] group-data-[etat=ici]/racine:[translate:0_0] group-data-[etat=ici]/racine:motion-safe:[transition:translate_760ms_280ms_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none!"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+      <div
+        class="mt-4 text-[1.125rem] leading-[1.55] [translate:0_3.5rem] group-data-[etat=ici]/racine:[translate:0_0] group-data-[etat=ici]/racine:motion-safe:[transition:translate_820ms_320ms_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none!"
+      >
+        <ng-content />
+      </div>
+      <div
+        class="flex flex-wrap gap-2 mt-7 [translate:0_4.5rem] group-data-[etat=ici]/racine:[translate:0_0] group-data-[etat=ici]/racine:motion-safe:[transition:translate_880ms_360ms_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none!"
+      >
+        <ng-content select="[pied]" />
+      </div>
+    </div>
+  </div>
+</dialog>

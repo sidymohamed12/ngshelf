@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "modale-fente",
+  "categorie": "composant",
+  "type": "modale",
+  "titre": {
+    "fr": "Modale ouverte par une fente"
+  },
+  "description": {
+    "fr": "Une ligne traverse l'écran puis s'ouvre en haut et en bas sur la fenêtre ; à la fermeture, elle se referme en ligne et disparaît."
+  },
+  "tags": ["modale", "dialogue", "fente", "fenêtre", "confirmation"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Un trait se tire, s'écarte en fenêtre et son contenu monte ; à la fermeture, tout se referme sur le trait."
+    },
+    "moments": ["ouverture", "entree", "sortie"],
+    "technique": "dialogue natif, deux clip-path imbriqués en transitions CSS décalées"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
