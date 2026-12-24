@@ -1,0 +1,59 @@
+<section
+  class="group/racine w-full h-[calc(var(--longueur,_3)_*_100svh)] bg-ngs-surface data-fige:h-auto"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+  [style.--n]="chiffres().length"
+  [style.--m]="tranches()"
+>
+  <div
+    class="sticky top-0 w-full h-[100svh] overflow-hidden bg-ngs-action text-ngs-on-action group-data-fige/racine:relative group-data-fige/racine:h-auto group-data-fige/racine:pb-[clamp(3rem,_6cqi,_6rem)]"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="relative m-0 p-[max(1.5rem,_3cqi)_max(1.25rem,_5cqi)] text-[clamp(1.25rem,_1rem_+_1cqi,_2rem)] font-semibold leading-[1.2] tracking-[-.02em]"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="relative m-0 p-[max(1.5rem,_3cqi)_max(1.25rem,_5cqi)] text-[clamp(1.25rem,_1rem_+_1cqi,_2rem)] font-semibold leading-[1.2] tracking-[-.02em]"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    <ul class="[--t:calc(var(--p,_.5)_*_(var(--n)_-_.1)_-_.45)] m-0 p-0 list-none" role="list">
+      @for (chiffre of chiffres(); track $index) {
+        <li
+          class="[--d:calc(var(--t)_-_var(--i))] absolute inset-0 grid place-content-center justify-items-center group-data-fige/racine:relative group-data-fige/racine:py-8 group-data-fige/racine:px-0"
+          [style.--i]="$index"
+          [style.--c]="chiffre.valeur.length"
+        >
+          <p
+            class="relative m-0 text-[length:min(calc(142cqi_/_var(--c)),_62svh)] font-[760] leading-[.95] tracking-[-.055em] whitespace-nowrap tabular-nums group-data-fige/racine:text-[length:min(calc(120cqi_/_var(--c)),_14rem)]"
+          >
+            <span class="opacity-0 group-data-fige/racine:opacity-100">{{ chiffre.valeur }}</span>
+            @for (k of rangs(); track k) {
+              <span
+                class="[--e:clamp(0,_(var(--d)_+_.62)_*_2.5_-_var(--k)_*_.05,_1)] [--s:clamp(0,_(var(--d)_-_.18)_*_2.5_-_var(--k)_*_.05,_1)] absolute inset-0 [clip-path:inset(calc(var(--k)_*_100%_/_var(--m)_-_.4px)_-1em_calc(100%_-_(var(--k)_+_1)_*_100%_/_var(--m)_-_.4px)_-1em)] [translate:calc(var(--sens)_*_((1_-_var(--e))_*_(1_-_var(--e))_*_125cqi_-_var(--s)_*_var(--s)_*_125cqi))] [will-change:translate] group-data-fige/racine:hidden"
+                aria-hidden="true"
+                [style.--k]="k"
+                [style.--sens]="k % 2 ? 1 : -1"
+                >{{ chiffre.valeur }}</span
+              >
+            }
+          </p>
+          <p class="overflow-hidden m-0 py-1 px-5">
+            <span
+              class="[--e:clamp(0,_(var(--d)_+_.36)_*_4,_1)] [--s:clamp(0,_(var(--d)_-_.14)_*_4,_1)] block max-w-[24ch] text-[clamp(1.25rem,_1rem_+_1.4cqi,_2.5rem)] font-[560] leading-[1.2] tracking-[-.025em] text-center text-balance [translate:0_calc((1_-_var(--e))_*_120%_-_var(--s)_*_120%)] group-data-fige/racine:[translate:none]"
+              >{{ chiffre.libelle }}</span
+            >
+          </p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
