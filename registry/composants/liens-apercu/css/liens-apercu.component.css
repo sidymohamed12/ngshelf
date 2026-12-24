@@ -1,0 +1,145 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.lap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.lap__liste {
+  margin: 0;
+  padding: 0 max(1.25rem, 5cqi);
+  list-style: none;
+}
+.lap__ligne {
+  border-bottom: 1px solid var(--ngs-color-border, #d9d9de);
+}
+.lap__lien {
+  display: grid;
+  gap: 0.25rem;
+  padding: clamp(1.25rem, 3cqi, 2.75rem) 0;
+  color: inherit;
+  text-decoration: none;
+}
+@container (min-width: 48rem) {
+  .lap__lien {
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 2rem;
+  }
+}
+.lap[data-ouvert] .lap__lien {
+  color: var(--ngs-color-text-muted, #5f5f66);
+}
+.lap[data-ouvert] .lap__lien[data-vise] {
+  color: var(--ngs-color-text, #0b0b0c);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lap__lien {
+    transition: color 260ms ease-out;
+  }
+}
+.lap__lien:focus-visible {
+  outline: 3px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: -3px;
+  border-radius: 4px;
+}
+.lap__nom {
+  font-size: clamp(2rem, 1rem + 4.6cqi, 6rem);
+  font-weight: 660;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+.lap__lien[data-vise] .lap__nom {
+  translate: clamp(0.5rem, 1.5cqi, 1.5rem) 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lap__nom {
+    transition: translate 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.lap__note {
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.lap__cadre {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(13rem, 24cqi, 25rem);
+  aspect-ratio: 4 / 5;
+  pointer-events: none;
+}
+.lap__photos {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--ngs-radius, 10px);
+  clip-path: inset(50% 50% 50% 50%);
+  scale: 0.7;
+}
+.lap[data-ouvert] .lap__photos {
+  clip-path: inset(0% 0% 0% 0%);
+  scale: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lap__photos {
+    transition:
+      clip-path 420ms cubic-bezier(0.7, 0, 0.2, 1),
+      scale 420ms cubic-bezier(0.7, 0, 0.2, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lap[data-ouvert] .lap__photos {
+    transition:
+      clip-path 640ms cubic-bezier(0.22, 1, 0.36, 1),
+      scale 640ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.lap__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  translate: 0 calc(var(--sens) * 101%);
+  z-index: 0;
+}
+.lap__photo[data-etat='sorti'] {
+  translate: 0 calc(var(--sens) * -30%);
+  z-index: 1;
+}
+.lap__photo[data-etat='ici'] {
+  translate: 0 0;
+  z-index: 2;
+}
+/* Refermé : la dernière photo reste en place pendant que le cadre se resserre. */
+@media (prefers-reduced-motion: no-preference) {
+  .lap[data-ouvert] .lap__photo[data-etat='ici'] {
+    transition: translate 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lap[data-ouvert] .lap__photo[data-etat='sorti'] {
+    transition: translate 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+:host-context(.ngs-sans-animation) .lap__lien,
+:host-context(.ngs-sans-animation) .lap__nom,
+:host-context(.ngs-sans-animation) .lap__photos,
+:host-context(.ngs-sans-animation) .lap[data-ouvert] .lap__photos,
+:host-context(.ngs-sans-animation) .lap[data-ouvert] .lap__photo {
+  transition: none;
+}

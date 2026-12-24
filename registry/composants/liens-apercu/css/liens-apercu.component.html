@@ -1,0 +1,41 @@
+<nav
+  class="lap"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-label]="libelle()"
+  [attr.data-ouvert]="ouvert() ? '' : null"
+  (pointermove)="suivre($event)"
+  (pointerleave)="fermer()"
+  (focusout)="fermer()"
+>
+  <ul class="lap__liste" role="list">
+    @for (lien of liens(); track $index) {
+      <li class="lap__ligne">
+        <a
+          class="lap__lien"
+          [href]="lien.href"
+          [attr.data-vise]="vise().ici === $index ? '' : null"
+          (pointerenter)="entrer($index, $event)"
+          (focus)="cibler($index, $event)"
+        >
+          <span class="lap__nom">{{ lien.libelle }}</span>
+          @if (lien.note) {
+            <span class="lap__note">{{ lien.note }}</span>
+          }
+        </a>
+      </li>
+    }
+  </ul>
+  <div #cadre class="lap__cadre" aria-hidden="true">
+    <div class="lap__photos" [style.--sens]="sens()">
+      @for (lien of liens(); track $index) {
+        <img
+          class="lap__photo"
+          [src]="lien.image"
+          alt=""
+          loading="lazy"
+          [attr.data-etat]="etatDe($index)"
+        />
+      }
+    </div>
+  </div>
+</nav>
