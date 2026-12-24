@@ -1,0 +1,197 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.gpe {
+  width: 100%;
+  padding: clamp(3.5rem, 7cqi, 7rem) max(1.25rem, 5cqi);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.gpe__tete {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-bottom: clamp(2rem, 4cqi, 4rem);
+}
+@container (min-width: 64rem) {
+  .gpe__tete {
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 4rem;
+  }
+}
+.gpe__titre {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 1.3rem + 4cqi, 5.5rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.gpe__texte {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: clamp(1.05rem, 1rem + 0.25cqi, 1.25rem);
+  line-height: 1.5;
+}
+.gpe__corps {
+  max-width: 90rem;
+  margin-inline: auto;
+}
+.gpe__scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-action, #0b0b0c);
+  perspective: 140cqi;
+  container-type: inline-size;
+}
+@container (min-width: 48rem) {
+  .gpe__scene {
+    aspect-ratio: 2 / 1;
+  }
+}
+/* Un seul espace 3D pour toutes les lames : chacune masque bien les flancs de sa voisine. */
+.gpe__rangee {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+/* Un prisme carré par lame : sa largeur donne aussi la profondeur de ses faces. */
+.gpe__lame {
+  --l: calc(100cqi / var(--n));
+  position: absolute;
+  top: 0;
+  left: calc(var(--i) * var(--l));
+  width: var(--l);
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--l) / -2)) rotateY(calc(var(--tour) * -90deg));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gpe__lame {
+    transition: transform 1000ms calc(var(--i) * 55ms) cubic-bezier(0.65, 0, 0.2, 1);
+  }
+}
+.gpe__face {
+  position: absolute;
+  inset: 0 -0.4px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  transform: rotateY(calc(var(--face) * 90deg)) translateZ(calc(var(--l) / 2));
+}
+.gpe__image {
+  position: absolute;
+  top: 0;
+  left: calc(var(--i) * var(--l) * -1);
+  width: 100cqi;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+.gpe__pied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+}
+.gpe__legendes {
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+}
+.gpe__legende {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: clamp(1.25rem, 1rem + 1.1cqi, 2.125rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  visibility: hidden;
+  translate: 0 120%;
+}
+.gpe__legende[data-etat='ici'] {
+  visibility: visible;
+  translate: 0 0;
+}
+.gpe__legende[data-etat='sorti'] {
+  translate: 0 -120%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gpe__legende[data-etat='ici'] {
+    transition: translate 700ms 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gpe__legende[data-etat='sorti'] {
+    transition:
+      translate 420ms ease-in,
+      visibility 0s 420ms;
+  }
+}
+.gpe__pas {
+  display: flex;
+  flex: none;
+  gap: 0.5rem;
+}
+.gpe__bouton {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  border: 1px solid var(--ngs-color-border, #d9d9de);
+  border-radius: 50%;
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gpe__bouton {
+    transition:
+      background-color 150ms ease-out,
+      color 150ms ease-out,
+      scale 150ms ease-out;
+  }
+}
+@media (hover: hover) {
+  .gpe__bouton:hover {
+    background: var(--ngs-color-action, #0b0b0c);
+    color: var(--ngs-color-on-action, #ffffff);
+  }
+}
+.gpe__bouton:active {
+  scale: 0.94;
+}
+.gpe__bouton:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 3px;
+}
+.gpe__fleche {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:host-context(.ngs-sans-animation) .gpe__lame,
+:host-context(.ngs-sans-animation) .gpe__legende,
+:host-context(.ngs-sans-animation) .gpe__bouton {
+  transition: none;
+}

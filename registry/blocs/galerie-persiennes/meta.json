@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "slug": "galerie-persiennes",
+  "categorie": "bloc",
+  "type": "galerie",
+  "titre": {
+    "fr": "Galerie en persiennes"
+  },
+  "description": {
+    "fr": "Une grande photo montée sur des lames verticales : elles pivotent en cascade et leur tranche révèle la photo suivante."
+  },
+  "tags": ["galerie", "persiennes", "lames", "3d", "photos", "rotation"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les lames pivotent d'un quart de tour l'une après l'autre ; la photo quittée part de profil pendant que la suivante se met de face, dans le sens choisi."
+    },
+    "moments": ["entree", "sortie", "changement"],
+    "technique": "prismes à quatre faces en preserve-3d, rotateY en transition CSS décalée par lame"
+  },
+  "parametres": [
+    {
+      "nom": "lames",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Lames"
+      },
+      "min": 4,
+      "max": 16,
+      "pas": 1,
+      "defaut": 9
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
