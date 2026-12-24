@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-bouton-envoi [etat]=\"etat()\" (envoyer)=\"envoyer()\">Envoyer la demande</ngs-bouton-envoi>",
+  "api": [
+    {
+      "nom": "etat",
+      "type": "input<EtatEnvoi>()",
+      "defaut": "'repos'",
+      "role": "`repos`, `envoi`, `fait` ou `echec` : c'est vous qui le changez."
+    },
+    {
+      "nom": "libelleFait / libelleEchec",
+      "type": "input<string>()",
+      "defaut": "'Envoyé' / 'Réessayer'",
+      "role": "Textes du résultat."
+    },
+    {
+      "nom": "type",
+      "type": "input<'button' / 'submit'>()",
+      "defaut": "'button'",
+      "role": "Type du bouton natif."
+    },
+    {
+      "nom": "envoyer",
+      "type": "output<void>()",
+      "defaut": "—",
+      "role": "Clic au repos ou après un échec."
+    },
+    {
+      "nom": "ng-content",
+      "type": "—",
+      "defaut": "—",
+      "role": "Texte du bouton au repos."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

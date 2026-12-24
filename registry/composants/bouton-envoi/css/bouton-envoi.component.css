@@ -1,0 +1,188 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.ben {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  min-width: 3.5rem;
+  height: 3.5rem;
+  padding: 0 1.75rem;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: var(--ngs-color-on-action, #ffffff);
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 620;
+  line-height: 1;
+  cursor: pointer;
+}
+.ben[data-etat='envoi'] {
+  cursor: progress;
+}
+.ben[data-etat='fait'] {
+  cursor: default;
+}
+.ben[data-etat='echec'] {
+  color: var(--ngs-color-surface, #ffffff);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ben {
+    transition: scale 150ms ease-out;
+  }
+}
+.ben:active {
+  scale: 0.97;
+}
+.ben:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+/* Le fond se rogne en cercle : le bouton garde sa largeur et ne déplace rien. */
+.ben__forme {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ngs-color-action, #0b0b0c);
+  clip-path: inset(0 0% 0 0% round 1.75rem);
+}
+.ben[data-etat='envoi'] .ben__forme {
+  clip-path: inset(0 calc(50% - 1.75rem) 0 calc(50% - 1.75rem) round 1.75rem);
+}
+.ben[data-etat='echec'] .ben__forme {
+  background: var(--ngs-color-danger, #b42318);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ben__forme {
+    transition:
+      clip-path 560ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 260ms ease-out;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ben[data-etat='envoi'] .ben__forme {
+    transition: clip-path 460ms 60ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+.ben__face {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  opacity: 0;
+  translate: 0 2.25rem;
+}
+.ben__face[data-face='repos'] {
+  translate: 0 -2.25rem;
+}
+.ben[data-etat='repos'] .ben__face[data-face='repos'] {
+  opacity: 1;
+  translate: 0 0;
+}
+.ben[data-etat='fait'] .ben__face[data-face='fait'] {
+  opacity: 1;
+  translate: 0 0;
+}
+.ben[data-etat='echec'] .ben__face[data-face='echec'] {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ben__face {
+    transition:
+      opacity 200ms ease-out,
+      translate 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.ben__arc {
+  position: absolute;
+  top: calc(50% - 0.875rem);
+  left: calc(50% - 0.875rem);
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0;
+  scale: 0.4;
+}
+.ben[data-etat='envoi'] .ben__arc {
+  opacity: 1;
+  scale: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ben__arc {
+    transition:
+      opacity 160ms ease-in,
+      scale 200ms ease-in;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ben[data-etat='envoi'] .ben__arc {
+    transition:
+      opacity 240ms 240ms ease-out,
+      scale 420ms 240ms cubic-bezier(0.2, 1.5, 0.4, 1);
+  }
+}
+.ben__icone {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+}
+.ben__trace {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.ben[data-etat='fait'] .ben__trace {
+  stroke-dashoffset: 0;
+}
+.ben[data-etat='echec'] .ben__trace {
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ben[data-etat='fait'] .ben__trace {
+    transition: stroke-dashoffset 460ms 280ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ben[data-etat='echec'] .ben__trace {
+    transition: stroke-dashoffset 460ms 280ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+.ben__lu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host-context(.ngs-sans-animation) .ben,
+:host-context(.ngs-sans-animation) .ben__forme,
+:host-context(.ngs-sans-animation) .ben[data-etat='envoi'] .ben__forme,
+:host-context(.ngs-sans-animation) .ben__face,
+:host-context(.ngs-sans-animation) .ben__arc,
+:host-context(.ngs-sans-animation) .ben[data-etat='envoi'] .ben__arc,
+:host-context(.ngs-sans-animation) .ben[data-etat='fait'] .ben__trace,
+:host-context(.ngs-sans-animation) .ben[data-etat='echec'] .ben__trace {
+  transition: none;
+}

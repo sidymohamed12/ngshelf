@@ -1,0 +1,59 @@
+<button
+  #bouton
+  class="group/racine relative isolate inline-grid place-items-center min-w-14 h-14 py-0 px-7 overflow-hidden border-0 bg-transparent text-ngs-on-action font-[inherit] text-[1.125rem] font-[620] leading-none cursor-pointer data-[etat=envoi]:[cursor:progress] data-[etat=fait]:[cursor:default] data-[etat=echec]:text-ngs-surface motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.97] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3 focus-visible:rounded-full"
+  [class.ngs-sans-animation]="!animations()"
+  [type]="type()"
+  [attr.data-etat]="etat()"
+  [attr.aria-disabled]="bloque() ? true : null"
+  (click)="toucher($event)"
+>
+  <span
+    class="absolute inset-0 -z-1 bg-ngs-action [clip-path:inset(0_0%_0_0%_round_1.75rem)] group-data-[etat=envoi]/racine:[clip-path:inset(0_calc(50%_-_1.75rem)_0_calc(50%_-_1.75rem)_round_1.75rem)] group-data-[etat=echec]/racine:bg-ngs-danger motion-safe:[transition:clip-path_560ms_cubic-bezier(.22,_1,_.36,_1),_background-color_260ms_ease-out] in-[.ngs-sans-animation]:transition-none! group-data-[etat=envoi]/racine:motion-safe:[transition:clip-path_460ms_60ms_cubic-bezier(.65,_0,_.35,_1)]"
+    aria-hidden="true"
+  ></span>
+  <span
+    class="[grid-area:1/1] flex items-center gap-2 whitespace-nowrap opacity-0 [translate:0_2.25rem] data-[face=repos]:[translate:0_-2.25rem] group-data-[etat=repos]/racine:data-[face=repos]:opacity-100 group-data-[etat=repos]/racine:data-[face=repos]:[translate:0_0] group-data-[etat=fait]/racine:data-[face=fait]:opacity-100 group-data-[etat=fait]/racine:data-[face=fait]:[translate:0_0] group-data-[etat=echec]/racine:data-[face=echec]:opacity-100 group-data-[etat=echec]/racine:data-[face=echec]:[translate:0_0] motion-safe:[transition:opacity_200ms_ease-out,_translate_420ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+    data-face="repos"
+    [attr.aria-hidden]="etat() === 'repos' ? null : true"
+    ><ng-content
+  /></span>
+  <svg
+    #arc
+    class="absolute top-[calc(50%_-_.875rem)] left-[calc(50%_-_.875rem)] w-7 h-7 fill-none stroke-current [stroke-width:2.5] [stroke-linecap:round] opacity-0 [scale:.4] group-data-[etat=envoi]/racine:opacity-100 group-data-[etat=envoi]/racine:[scale:1] motion-safe:[transition:opacity_160ms_ease-in,_scale_200ms_ease-in] in-[.ngs-sans-animation]:transition-none! group-data-[etat=envoi]/racine:motion-safe:[transition:opacity_240ms_240ms_ease-out,_scale_420ms_240ms_cubic-bezier(.2,_1.5,_.4,_1)]"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+  >
+    <path d="M12 3a9 9 0 0 1 9 9" />
+  </svg>
+  <span
+    class="[grid-area:1/1] flex items-center gap-2 whitespace-nowrap opacity-0 [translate:0_2.25rem] data-[face=repos]:[translate:0_-2.25rem] group-data-[etat=repos]/racine:data-[face=repos]:opacity-100 group-data-[etat=repos]/racine:data-[face=repos]:[translate:0_0] group-data-[etat=fait]/racine:data-[face=fait]:opacity-100 group-data-[etat=fait]/racine:data-[face=fait]:[translate:0_0] group-data-[etat=echec]/racine:data-[face=echec]:opacity-100 group-data-[etat=echec]/racine:data-[face=echec]:[translate:0_0] motion-safe:[transition:opacity_200ms_ease-out,_translate_420ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+    data-face="fait"
+    [attr.aria-hidden]="etat() === 'fait' ? null : true"
+  >
+    <svg class="flex-none w-5.5 h-5.5" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        class="fill-none stroke-current [stroke-width:2.5] [stroke-linecap:round] [stroke-linejoin:round] [stroke-dasharray:1] [stroke-dashoffset:1] group-data-[etat=fait]/racine:[stroke-dashoffset:0] group-data-[etat=echec]/racine:[stroke-dashoffset:0] group-data-[etat=fait]/racine:motion-safe:[transition:stroke-dashoffset_460ms_280ms_cubic-bezier(.65,_0,_.35,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=echec]/racine:motion-safe:[transition:stroke-dashoffset_460ms_280ms_cubic-bezier(.65,_0,_.35,_1)]"
+        pathLength="1"
+        d="M5 12.5 10 17.5 19 7"
+      /></svg
+    >{{ libelleFait() }}
+  </span>
+  <span
+    class="[grid-area:1/1] flex items-center gap-2 whitespace-nowrap opacity-0 [translate:0_2.25rem] data-[face=repos]:[translate:0_-2.25rem] group-data-[etat=repos]/racine:data-[face=repos]:opacity-100 group-data-[etat=repos]/racine:data-[face=repos]:[translate:0_0] group-data-[etat=fait]/racine:data-[face=fait]:opacity-100 group-data-[etat=fait]/racine:data-[face=fait]:[translate:0_0] group-data-[etat=echec]/racine:data-[face=echec]:opacity-100 group-data-[etat=echec]/racine:data-[face=echec]:[translate:0_0] motion-safe:[transition:opacity_200ms_ease-out,_translate_420ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+    data-face="echec"
+    [attr.aria-hidden]="etat() === 'echec' ? null : true"
+  >
+    <svg class="flex-none w-5.5 h-5.5" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        class="fill-none stroke-current [stroke-width:2.5] [stroke-linecap:round] [stroke-linejoin:round] [stroke-dasharray:1] [stroke-dashoffset:1] group-data-[etat=fait]/racine:[stroke-dashoffset:0] group-data-[etat=echec]/racine:[stroke-dashoffset:0] group-data-[etat=fait]/racine:motion-safe:[transition:stroke-dashoffset_460ms_280ms_cubic-bezier(.65,_0,_.35,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=echec]/racine:motion-safe:[transition:stroke-dashoffset_460ms_280ms_cubic-bezier(.65,_0,_.35,_1)]"
+        pathLength="1"
+        d="M19 12a7 7 0 1 1-2.2-5.1M17 2.5V7h-4.5"
+      /></svg
+    >{{ libelleEchec() }}
+  </span>
+</button>
+<span
+  class="absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)] whitespace-nowrap"
+  role="status"
+  >{{ annonce() }}</span
+>

@@ -1,0 +1,28 @@
+<button
+  #bouton
+  class="ben"
+  [class.ngs-sans-animation]="!animations()"
+  [type]="type()"
+  [attr.data-etat]="etat()"
+  [attr.aria-disabled]="bloque() ? true : null"
+  (click)="toucher($event)"
+>
+  <span class="ben__forme" aria-hidden="true"></span>
+  <span class="ben__face" data-face="repos" [attr.aria-hidden]="etat() === 'repos' ? null : true"
+    ><ng-content
+  /></span>
+  <svg #arc class="ben__arc" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 3a9 9 0 0 1 9 9" />
+  </svg>
+  <span class="ben__face" data-face="fait" [attr.aria-hidden]="etat() === 'fait' ? null : true">
+    <svg class="ben__icone" viewBox="0 0 24 24" aria-hidden="true">
+      <path class="ben__trace" pathLength="1" d="M5 12.5 10 17.5 19 7" /></svg
+    >{{ libelleFait() }}
+  </span>
+  <span class="ben__face" data-face="echec" [attr.aria-hidden]="etat() === 'echec' ? null : true">
+    <svg class="ben__icone" viewBox="0 0 24 24" aria-hidden="true">
+      <path class="ben__trace" pathLength="1" d="M19 12a7 7 0 1 1-2.2-5.1M17 2.5V7h-4.5" /></svg
+    >{{ libelleEchec() }}
+  </span>
+</button>
+<span class="ben__lu" role="status">{{ annonce() }}</span>

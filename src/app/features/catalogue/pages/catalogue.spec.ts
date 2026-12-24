@@ -151,6 +151,7 @@ describe('page catalogue', () => {
       'navbar-restaurant',
       'navbar-ile',
       'bouton-maintenir',
+      'bouton-envoi',
       'calendrier',
       'carte-gratter',
       'carte-sejour',
@@ -166,7 +167,6 @@ describe('page catalogue', () => {
       'liens-apercu',
       'liens-marquees',
       'liste-raturee',
-      'menu-eventail',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });

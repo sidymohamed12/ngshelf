@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "bouton-envoi",
+  "categorie": "composant",
+  "type": "bouton",
+  "titre": {
+    "fr": "Bouton qui suit l'envoi"
+  },
+  "description": {
+    "fr": "Un bouton qui se resserre en rond pendant l'envoi, tourne, puis se rouvre sur le résultat : une coche, ou une secousse si l'envoi échoue."
+  },
+  "tags": ["bouton", "envoi", "chargement", "succès", "erreur", "formulaire"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le texte s'échappe, le bouton se ferme en cercle et un arc tourne ; il se rouvre avec le résultat, dont l'icône se dessine."
+    },
+    "moments": ["changement", "entree", "sortie"],
+    "technique": "clip-path arrondi et translate en transitions CSS, rotation et secousse en Web Animations"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
