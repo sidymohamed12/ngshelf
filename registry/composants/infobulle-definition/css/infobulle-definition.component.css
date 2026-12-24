@@ -1,0 +1,115 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.ide {
+  position: relative;
+  display: inline-block;
+}
+.ide__mot {
+  padding: 0 0.12em;
+  border: 0;
+  background: linear-gradient(var(--ngs-color-action, #0b0b0c), var(--ngs-color-action, #0b0b0c)) 0
+    100% / 100% 0.09em no-repeat;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: help;
+}
+.ide[data-ouverte] .ide__mot {
+  background-size: 100% 100%;
+  color: var(--ngs-color-on-action, #ffffff);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ide__mot {
+    transition:
+      background-size 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 200ms ease-out;
+  }
+}
+.ide__mot:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 3px;
+}
+.ide__bulle {
+  --dx: 0px;
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  z-index: 10;
+  width: max-content;
+  max-width: min(19rem, 82vw);
+  padding: 0.875rem 1.125rem;
+  border-radius: var(--ngs-radius, 10px) var(--ngs-radius, 10px) 0 0;
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  font-size: 1.0625rem;
+  font-weight: 480;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-align: left;
+  translate: calc(-50% + var(--dx)) 1px;
+  scale: 0;
+  visibility: hidden;
+  clip-path: inset(100% calc(50% - 1.5rem) 0 calc(50% - 1.5rem));
+  pointer-events: none;
+}
+.ide[data-ouverte] .ide__bulle {
+  scale: 1;
+  visibility: visible;
+  clip-path: inset(0% 0% 0% 0%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ide__bulle {
+    transition:
+      clip-path 260ms cubic-bezier(0.65, 0, 0.35, 1),
+      scale 0s 260ms,
+      visibility 0s 260ms;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ide[data-ouverte] .ide__bulle {
+    transition:
+      clip-path 520ms 80ms cubic-bezier(0.22, 1, 0.36, 1),
+      scale 0s,
+      visibility 0s;
+  }
+}
+.ide__texte {
+  display: block;
+  translate: 0 1.5rem;
+  opacity: 0;
+}
+.ide[data-ouverte] .ide__texte {
+  translate: 0 0;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ide__texte {
+    transition:
+      translate 260ms ease-in,
+      opacity 160ms ease-in;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ide[data-ouverte] .ide__texte {
+    transition:
+      translate 620ms 140ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 240ms 160ms ease-out;
+  }
+}
+:host-context(.ngs-sans-animation) .ide__mot,
+:host-context(.ngs-sans-animation) .ide__bulle,
+:host-context(.ngs-sans-animation) .ide[data-ouverte] .ide__bulle,
+:host-context(.ngs-sans-animation) .ide__texte,
+:host-context(.ngs-sans-animation) .ide[data-ouverte] .ide__texte {
+  transition: none;
+}

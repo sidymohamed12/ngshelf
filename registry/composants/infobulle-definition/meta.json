@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "infobulle-definition",
+  "categorie": "composant",
+  "type": "infobulle",
+  "titre": {
+    "fr": "Mot à définition"
+  },
+  "description": {
+    "fr": "Un mot souligné dans une phrase : au survol, au focus ou au doigt, son trait s'épaissit en surligneur et sa définition s'ouvre au-dessus."
+  },
+  "tags": ["infobulle", "définition", "mot", "texte", "glossaire"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le soulignement remplit le mot, la bulle se déroule depuis lui et ses lignes montent ; elle se replie dans le mot en partant."
+    },
+    "moments": ["survol", "entree", "sortie"],
+    "technique": "clip-path et background-size en transitions CSS, bulle recalée dans l'écran"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

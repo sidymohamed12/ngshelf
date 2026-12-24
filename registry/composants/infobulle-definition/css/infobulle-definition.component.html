@@ -1,0 +1,23 @@
+<span
+  class="ide"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-ouverte]="ouverte() ? '' : null"
+  (pointerenter)="survoler($event, true)"
+  (pointerleave)="survoler($event, false)"
+  (keydown.escape)="ouverte.set(false)"
+>
+  <button
+    #mot
+    type="button"
+    class="ide__mot"
+    [attr.aria-describedby]="id"
+    (focus)="ouvrir()"
+    (blur)="ouverte.set(false)"
+    (click)="ouvrir()"
+  >
+    <ng-content />
+  </button>
+  <span #bulle class="ide__bulle" role="tooltip" [id]="id"
+    ><span class="ide__texte">{{ definition() }}</span></span
+  >
+</span>
