@@ -1,0 +1,111 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.for {
+  width: 100%;
+  height: calc(var(--longueur, 3) * 100svh);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.for[data-fige] {
+  height: auto;
+}
+.for__scene {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+.for {
+  --n: 6;
+}
+.for__scene {
+  display: grid;
+  place-items: center;
+}
+.for[data-fige] .for__scene {
+  position: relative;
+  height: 100svh;
+}
+.for__disque {
+  --a: clamp(0, var(--p, 0.5) * 4, 1);
+  --q: clamp(0, (var(--p, 0.5) - 0.8) * 5.4, 1);
+  grid-area: 1 / 1;
+  width: min(44cqi, 46svh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ngs-color-action, #0b0b0c);
+  scale: calc(
+    (0.72 + var(--a) * 0.28 + sin(var(--q) * 3.1416) * 0.12) * (1 - var(--q) * var(--q) * 0.97)
+  );
+}
+.for__titre {
+  --q: clamp(0, (var(--p, 0.5) - 0.78) * 7, 1);
+  grid-area: 1 / 1;
+  z-index: 1;
+  max-width: min(38cqi, 40svh);
+  margin: 0;
+  color: var(--ngs-color-on-action, #ffffff);
+  font-size: clamp(1.25rem, min(4.2cqi, 5.4svh), 4rem);
+  font-weight: 680;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: center;
+  text-wrap: balance;
+  scale: calc(1 - var(--q));
+  opacity: calc(1 - var(--q));
+}
+.for__orbite {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* L'arrivée en spirale : le rayon se resserre pendant que l'angle rattrape son retard. */
+.for__astre {
+  --e: clamp(0, var(--p, 0.5) * 3.6 - var(--i) * 0.12, 1);
+  --s: clamp(0, (var(--p, 0.5) - 0.64) * 5.2 - var(--i) * 0.1, 1);
+  --v: calc((1 - var(--e)) * (1 - var(--e)));
+  --k: calc((1 + var(--v) * 1.5) * (1 - var(--s) * var(--s)));
+  --angle: calc(
+    (
+        var(--i) / var(--n) + 0.04 + (var(--p, 0.5) - 0.5) * var(--tours) - var(--v) * 0.4 +
+          var(--s) * var(--s) * 0.35
+      ) *
+      6.2832
+  );
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  width: clamp(5.5rem, 13cqi, 12rem);
+  translate: calc(-50% + cos(var(--angle)) * var(--k) * min(35cqi, 66svh))
+    calc(-50% + sin(var(--angle)) * var(--k) * 35svh);
+  scale: calc(1 - var(--s) * var(--s));
+  will-change: translate;
+}
+.for__photo {
+  width: clamp(4rem, min(11cqi, 19svh), 10rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.for__nom {
+  font-size: clamp(0.9375rem, 0.85rem + 0.45cqi, 1.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-align: center;
+}

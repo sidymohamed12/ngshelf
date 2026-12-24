@@ -55,6 +55,7 @@ export type CleImages =
   | 'hero-rideau'
   | 'chapitres-volet'
   | 'fonctionnalites-distribution'
+  | 'fonctionnalites-orbite'
   | 'hero-vitrine'
   | 'manifeste-images';
 
@@ -188,6 +189,14 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
     picsum(1015, 800, 900),
     picsum(1011, 800, 900),
   ]),
+  'fonctionnalites-orbite': externes([
+    picsum(1039, 400, 400),
+    picsum(1011, 400, 400),
+    picsum(1036, 400, 400),
+    picsum(1015, 400, 400),
+    picsum(1025, 400, 400),
+    picsum(1016, 400, 400),
+  ]),
   'hero-vitrine': externes([
     picsum(1015, 1920, 1200),
     picsum(1036, 1920, 1200),
@@ -290,6 +299,14 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'hero-rideau': locales(['foret-verte']),
   'chapitres-volet': locales(['foret-verte', 'nuit-bleue', 'or-chaud', 'ciel-clair']),
   'fonctionnalites-distribution': locales(['foret-verte', 'ciel-clair', 'nuit-bleue', 'or-chaud']),
+  'fonctionnalites-orbite': locales([
+    'foret-verte',
+    'ciel-clair',
+    'nuit-bleue',
+    'vert-profond',
+    'rose-poudre',
+    'or-chaud',
+  ]),
   'hero-vitrine': locales(['foret-verte', 'nuit-bleue', 'or-chaud', 'ciel-clair']),
   'manifeste-images': locales(['foret-verte', 'ciel-clair', 'or-chaud', 'nuit-bleue']),
   'avatars-ressort': [...portraitsLocaux(), ...portraitsLocaux().slice(0, 2)],

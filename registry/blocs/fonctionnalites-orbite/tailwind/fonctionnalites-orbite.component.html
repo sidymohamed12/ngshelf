@@ -1,0 +1,51 @@
+<section
+  class="group/racine w-full h-[calc(var(--longueur,_3)_*_100svh)] bg-ngs-surface data-fige:h-auto [--n:6]"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+  [style.--n]="elements().length"
+  [style.--tours]="tours()"
+>
+  <div
+    class="sticky top-0 w-full h-[100svh] overflow-hidden grid place-items-center group-data-fige/racine:relative group-data-fige/racine:h-[100svh]"
+  >
+    <div
+      class="[--a:clamp(0,_var(--p,_.5)_*_4,_1)] [--q:clamp(0,_(var(--p,_.5)_-_.8)_*_5.4,_1)] [grid-area:1/1] w-[min(44cqi,_46svh)] aspect-[1] rounded-full bg-ngs-action [scale:calc((.72_+_var(--a)_*_.28_+_sin(var(--q)_*_3.1416)_*_.12)_*_(1_-_var(--q)_*_var(--q)_*_.97))]"
+      aria-hidden="true"
+    ></div>
+    @if (niveauTitre() === 1) {
+      <h1
+        class="[--q:clamp(0,_(var(--p,_.5)_-_.78)_*_7,_1)] [grid-area:1/1] z-1 max-w-[min(38cqi,_40svh)] m-0 text-ngs-on-action text-[clamp(1.25rem,_min(4.2cqi,_5.4svh),_4rem)] font-[680] leading-none tracking-[-.04em] text-center text-balance [scale:calc(1_-_var(--q))] [opacity:calc(1_-_var(--q))]"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="[--q:clamp(0,_(var(--p,_.5)_-_.78)_*_7,_1)] [grid-area:1/1] z-1 max-w-[min(38cqi,_40svh)] m-0 text-ngs-on-action text-[clamp(1.25rem,_min(4.2cqi,_5.4svh),_4rem)] font-[680] leading-none tracking-[-.04em] text-center text-balance [scale:calc(1_-_var(--q))] [opacity:calc(1_-_var(--q))]"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    <ul class="absolute inset-0 m-0 p-0 list-none" role="list">
+      @for (element of elements(); track $index) {
+        <li
+          class="[--e:clamp(0,_var(--p,_.5)_*_3.6_-_var(--i)_*_.12,_1)] [--s:clamp(0,_(var(--p,_.5)_-_.64)_*_5.2_-_var(--i)_*_.1,_1)] [--v:calc((1_-_var(--e))_*_(1_-_var(--e)))] [--k:calc((1_+_var(--v)_*_1.5)_*_(1_-_var(--s)_*_var(--s)))] [--angle:calc((var(--i)_/_var(--n)_+_.04_+_(var(--p,_.5)_-_.5)_*_var(--tours)_-_var(--v)_*_.4_+_var(--s)_*_var(--s)_*_.35)_*_6.2832)] absolute top-[50%] left-[50%] grid justify-items-center gap-2 w-[clamp(5.5rem,_13cqi,_12rem)] [translate:calc(-50%_+_cos(var(--angle))_*_var(--k)_*_min(35cqi,_66svh))_calc(-50%_+_sin(var(--angle))_*_var(--k)_*_35svh)] [scale:calc(1_-_var(--s)_*_var(--s))] [will-change:translate]"
+          [style.--i]="$index"
+        >
+          <img
+            class="w-[clamp(4rem,_min(11cqi,_19svh),_10rem)] aspect-[1] rounded-full object-cover"
+            [src]="element.image"
+            alt=""
+          />
+          <span
+            class="text-[clamp(.9375rem,_.85rem_+_.45cqi,_1.25rem)] font-semibold leading-[1.2] tracking-[-.015em] text-center"
+            >{{ element.nom }}</span
+          >
+        </li>
+      }
+    </ul>
+  </div>
+</section>
