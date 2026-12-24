@@ -1,0 +1,54 @@
+<section
+  class="group/racine w-full h-[calc(var(--longueur,_3)_*_100svh)] bg-ngs-surface data-fige:h-auto"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+>
+  <div
+    class="sticky top-0 w-full h-[100svh] overflow-hidden [--e:clamp(0,_var(--p,_.05)_*_7_+_.1,_1)] [--z:clamp(0,_(var(--p,_.05)_-_.16)_*_2.2,_1)] [--l:clamp(0,_(var(--p,_.05)_-_.56)_*_8,_1)] [--s:clamp(0,_(var(--p,_.05)_-_.82)_*_5.6,_1)] group-data-fige/racine:relative group-data-fige/racine:h-auto group-data-fige/racine:p-[clamp(3rem,_6cqi,_6rem)_max(1.25rem,_5cqi)]"
+  >
+    <div
+      class="absolute top-0 left-0 right-0 z-3 overflow-hidden p-[max(1.25rem,_2.5cqi)_max(1.25rem,_5cqi)] group-data-fige/racine:static group-data-fige/racine:p-[0_0_2rem]"
+    >
+      @if (niveauTitre() === 1) {
+        <h1
+          class="m-0 text-[clamp(1.5rem,_1.1rem_+_1.6cqi,_3rem)] font-[650] leading-[1.05] tracking-[-.035em] [translate:0_calc(var(--z)_*_-300%)] group-data-fige/racine:[translate:none]"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h1>
+      } @else {
+        <h2
+          class="m-0 text-[clamp(1.5rem,_1.1rem_+_1.6cqi,_3rem)] font-[650] leading-[1.05] tracking-[-.035em] [translate:0_calc(var(--z)_*_-300%)] group-data-fige/racine:[translate:none]"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h2>
+      }
+    </div>
+    <ul
+      class="absolute inset-0 m-0 p-0 list-none group-data-fige/racine:static group-data-fige/racine:grid group-data-fige/racine:[grid-template-columns:repeat(auto-fit,_minmax(min(100%,_16rem),_1fr))] group-data-fige/racine:gap-3"
+      role="list"
+    >
+      @for (photo of visibles(); track $index) {
+        <li
+          class="[--x:0] [--y:0] [--w:.24] [--h:.28] [--k:calc(1_+_var(--z)_*_var(--z)_*_2.7)] absolute top-[calc(50%_-_var(--h)_*_50svh)] left-[calc(50%_-_var(--w)_*_50cqi)] w-[calc(var(--w)_*_100cqi)] h-[calc(var(--h)_*_100svh)] overflow-hidden rounded-ngs [translate:calc(var(--x)_*_var(--k)_*_(2.1_-_var(--e)_*_1.1)_*_100cqi)_calc(var(--y)_*_var(--k)_*_(2.1_-_var(--e)_*_1.1)_*_100svh)] [scale:var(--k)] data-[place=0]:[--w:.36] data-[place=0]:[--h:.4] data-[place=0]:z-2 data-[place=0]:[translate:0_0] data-[place=0]:[scale:1] data-[place=0]:top-[calc((1_-_var(--h))_*_50%_*_(1_-_var(--z)))] data-[place=0]:left-[calc((1_-_var(--w))_*_50%_*_(1_-_var(--z)))] data-[place=0]:w-[calc((var(--w)_+_(1_-_var(--w))_*_var(--z))_*_100%)] data-[place=0]:h-[calc((var(--h)_+_(1_-_var(--h))_*_var(--z))_*_100%)] data-[place=0]:rounded-[calc(var(--ngs-radius)_*_(1_-_var(--z)))] data-[place=0]:[clip-path:inset(calc(var(--s)_*_50%)_0)] data-[place=1]:[--x:-.31] data-[place=1]:[--y:-.16] data-[place=1]:[--h:.36] data-[place=2]:[--x:.31] data-[place=2]:[--y:-.2] data-[place=2]:[--h:.26] data-[place=3]:[--x:-.33] data-[place=3]:[--y:.24] data-[place=3]:[--w:.2] data-[place=4]:[--x:.33] data-[place=4]:[--y:.16] data-[place=4]:[--h:.38] data-[place=4]:[--w:.2] data-[place=5]:[--x:-.08] data-[place=5]:[--y:.36] data-[place=5]:[--w:.22] data-[place=5]:[--h:.22] data-[place=6]:[--x:.12] data-[place=6]:[--y:-.33] data-[place=6]:[--w:.2] data-[place=6]:[--h:.18] group-data-fige/racine:static group-data-fige/racine:w-full group-data-fige/racine:h-auto group-data-fige/racine:aspect-[4_/_3] group-data-fige/racine:[translate:none] group-data-fige/racine:[scale:1] group-data-fige/racine:data-[place=0]:[grid-column:1_/_-1] group-data-fige/racine:data-[place=0]:w-full group-data-fige/racine:data-[place=0]:h-auto group-data-fige/racine:data-[place=0]:aspect-[16_/_9] group-data-fige/racine:data-[place=0]:[clip-path:none]"
+          [attr.data-place]="$index"
+        >
+          <img class="block w-full h-full object-cover" [src]="photo.src" [alt]="photo.alt" />
+        </li>
+      }
+    </ul>
+    @if (legende()) {
+      <p
+        class="absolute inset-[auto_0_0_0] z-3 overflow-hidden m-0 p-[2rem_max(1.25rem,_5cqi)_max(1.5rem,_3cqi)] pointer-events-none group-data-fige/racine:static group-data-fige/racine:p-[1.5rem_0_0]"
+      >
+        <span
+          class="block max-w-[18ch] [color:white] text-[clamp(2rem,_1.2rem_+_4cqi,_6rem)] font-[660] leading-none tracking-[-.045em] [text-shadow:0_0_2.5rem_rgb(0_0_0_/_.45)] text-balance [translate:0_calc((1_-_var(--l))_*_140%_+_var(--s)_*_140%)] group-data-fige/racine:text-ngs-text group-data-fige/racine:[text-shadow:none] group-data-fige/racine:[translate:none]"
+          >{{ legende() }}</span
+        >
+      </p>
+    }
+  </div>
+</section>

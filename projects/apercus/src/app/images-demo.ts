@@ -65,7 +65,8 @@ export type CleImages =
   | 'equipe-coulisses'
   | 'liens-apercu'
   | 'cartes-a-jeter'
-  | 'hero-decoupe';
+  | 'hero-decoupe'
+  | 'galerie-zoom';
 
 const PHOTO = (numero: number): string => `Photographie de démonstration ${numero}`;
 
@@ -243,6 +244,11 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'liens-apercu': externes([1011, 1036, 1018, 1015].map((id) => picsum(id, 700, 875))),
   'cartes-a-jeter': externes([1018, 1015, 1039, 1043, 1036].map((id) => picsum(id, 800, 1000))),
   'hero-decoupe': externes([picsum(1018, 2000, 1300)]),
+  'galerie-zoom': externes(
+    [1015, 1018, 1036, 1039, 1016, 1043, 1044].map((id) =>
+      picsum(id, id === 1015 ? 2000 : 900, id === 1015 ? 1250 : 700),
+    ),
+  ),
   'equipe-coulisses': portraitsExternes(PORTRAITS_BADGES),
   'avatars-ressort': portraitsExternes(PORTRAITS_BADGES),
   'temoignages-surligneur': portraitsExternes(PORTRAITS_UNSPLASH),
@@ -351,6 +357,7 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'liens-apercu': locales(['foret-verte', 'nuit-bleue', 'ciel-clair', 'crepuscule']),
   'cartes-a-jeter': locales(['foret-verte', 'nuit-bleue', 'ciel-clair', 'crepuscule', 'or-chaud']),
   'hero-decoupe': locales(['foret-verte']),
+  'galerie-zoom': locales(HUIT).slice(0, 7),
   'equipe-coulisses': [...portraitsLocaux(), ...portraitsLocaux().slice(0, 2)],
   'avatars-ressort': [...portraitsLocaux(), ...portraitsLocaux().slice(0, 2)],
   'temoignages-surligneur': portraitsLocaux(),

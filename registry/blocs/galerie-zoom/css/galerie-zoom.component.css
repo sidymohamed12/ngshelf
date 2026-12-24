@@ -1,0 +1,190 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.gzo {
+  width: 100%;
+  height: calc(var(--longueur, 3) * 100svh);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.gzo[data-fige] {
+  height: auto;
+}
+.gzo__scene {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+.gzo__scene {
+  --e: clamp(0, var(--p, 0.05) * 7 + 0.1, 1);
+  --z: clamp(0, (var(--p, 0.05) - 0.16) * 2.2, 1);
+  --l: clamp(0, (var(--p, 0.05) - 0.56) * 8, 1);
+  --s: clamp(0, (var(--p, 0.05) - 0.82) * 5.6, 1);
+}
+.gzo[data-fige] .gzo__scene {
+  position: relative;
+  height: auto;
+  padding: clamp(3rem, 6cqi, 6rem) max(1.25rem, 5cqi);
+}
+.gzo__tete {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  overflow: hidden;
+  padding: max(1.25rem, 2.5cqi) max(1.25rem, 5cqi);
+}
+.gzo[data-fige] .gzo__tete {
+  position: static;
+  padding: 0 0 2rem;
+}
+.gzo__titre {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.1rem + 1.6cqi, 3rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  translate: 0 calc(var(--z) * -300%);
+}
+.gzo[data-fige] .gzo__titre {
+  translate: none;
+}
+.gzo__mosaique {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gzo[data-fige] .gzo__mosaique {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+}
+/* Chaque case est placée depuis le centre, en parts d'écran ; le zoom éloigne les voisines d'autant. */
+.gzo__case {
+  --x: 0;
+  --y: 0;
+  --w: 0.24;
+  --h: 0.28;
+  --k: calc(1 + var(--z) * var(--z) * 2.7);
+  position: absolute;
+  top: calc(50% - var(--h) * 50svh);
+  left: calc(50% - var(--w) * 50cqi);
+  width: calc(var(--w) * 100cqi);
+  height: calc(var(--h) * 100svh);
+  overflow: hidden;
+  border-radius: var(--ngs-radius, 10px);
+  translate: calc(var(--x) * var(--k) * (2.1 - var(--e) * 1.1) * 100cqi)
+    calc(var(--y) * var(--k) * (2.1 - var(--e) * 1.1) * 100svh);
+  scale: var(--k);
+}
+.gzo__case[data-place='0'] {
+  --w: 0.36;
+  --h: 0.4;
+  z-index: 2;
+  translate: 0 0;
+  scale: 1;
+  top: calc((1 - var(--h)) * 50% * (1 - var(--z)));
+  left: calc((1 - var(--w)) * 50% * (1 - var(--z)));
+  width: calc((var(--w) + (1 - var(--w)) * var(--z)) * 100%);
+  height: calc((var(--h) + (1 - var(--h)) * var(--z)) * 100%);
+  border-radius: calc(var(--ngs-radius, 10px) * (1 - var(--z)));
+  clip-path: inset(calc(var(--s) * 50%) 0);
+}
+.gzo__case[data-place='1'] {
+  --x: -0.31;
+  --y: -0.16;
+  --h: 0.36;
+}
+.gzo__case[data-place='2'] {
+  --x: 0.31;
+  --y: -0.2;
+  --h: 0.26;
+}
+.gzo__case[data-place='3'] {
+  --x: -0.33;
+  --y: 0.24;
+  --w: 0.2;
+}
+.gzo__case[data-place='4'] {
+  --x: 0.33;
+  --y: 0.16;
+  --h: 0.38;
+  --w: 0.2;
+}
+.gzo__case[data-place='5'] {
+  --x: -0.08;
+  --y: 0.36;
+  --w: 0.22;
+  --h: 0.22;
+}
+.gzo__case[data-place='6'] {
+  --x: 0.12;
+  --y: -0.33;
+  --w: 0.2;
+  --h: 0.18;
+}
+.gzo[data-fige] .gzo__case {
+  position: static;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  translate: none;
+  scale: 1;
+}
+.gzo[data-fige] .gzo__case[data-place='0'] {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  clip-path: none;
+}
+.gzo__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gzo__masque {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 3;
+  overflow: hidden;
+  margin: 0;
+  padding: 2rem max(1.25rem, 5cqi) max(1.5rem, 3cqi);
+  pointer-events: none;
+}
+.gzo[data-fige] .gzo__masque {
+  position: static;
+  padding: 1.5rem 0 0;
+}
+.gzo__legende {
+  display: block;
+  max-width: 18ch;
+  color: white;
+  font-size: clamp(2rem, 1.2rem + 4cqi, 6rem);
+  font-weight: 660;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-shadow: 0 0 2.5rem rgb(0 0 0 / 0.45);
+  text-wrap: balance;
+  translate: 0 calc((1 - var(--l)) * 140% + var(--s) * 140%);
+}
+.gzo[data-fige] .gzo__legende {
+  color: var(--ngs-color-text, #0b0b0c);
+  text-shadow: none;
+  translate: none;
+}
