@@ -8,7 +8,8 @@
   accueil.css : mise en page de la page d'accueil (maquette index.html).
   Le contrat de tokens des ressources (src/styles/contrat/) n'est pas chargé par le site.
 */
-@import 'tailwindcss';
+/* Seul src/ est lu : sans cette limite, les classes de toutes les ressources (registry/) alourdissent le site. */
+@import 'tailwindcss' source('./');
 @import './styles/tokens.css';
 @import './styles/components.css';
 @import './styles/catalogue.css';
