@@ -1,0 +1,30 @@
+<div class="ain" [class.ngs-sans-animation]="!animations()">
+  @for (ligne of lignes(); track $index) {
+    <div class="ain__ligne" data-ligne [attr.data-ouverte]="ouverte() === $index ? '' : null">
+      <div role="heading" [attr.aria-level]="niveauTitre()">
+        <button
+          type="button"
+          class="ain__bouton"
+          [id]="id + '-b' + $index"
+          [attr.aria-expanded]="ouverte() === $index"
+          [attr.aria-controls]="id + '-t' + $index"
+          (click)="basculer($event, $index)"
+        >
+          <span class="ain__titre">{{ ligne.titre }}</span>
+          <span class="ain__signe" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div
+        class="ain__volet"
+        role="region"
+        [id]="id + '-t' + $index"
+        [attr.aria-labelledby]="id + '-b' + $index"
+        [attr.inert]="ouverte() === $index ? null : ''"
+      >
+        <div class="ain__cadre">
+          <p class="ain__texte">{{ ligne.texte }}</p>
+        </div>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-accordeon-inonde [lignes]=\"[{ titre: 'Le pain', texte: 'Cuit à l’aube.' }]\" [(ouverte)]=\"ligne\" />",
+  "api": [
+    {
+      "nom": "lignes",
+      "type": "input.required<readonly LigneInonde[]>()",
+      "defaut": "—",
+      "role": "`{ titre, texte }`."
+    },
+    {
+      "nom": "niveauTitre",
+      "type": "input<2 / 3 / 4>()",
+      "defaut": "3",
+      "role": "Niveau des titres dans la page."
+    },
+    {
+      "nom": "ouverte",
+      "type": "model<number>()",
+      "defaut": "-1",
+      "role": "Rang de la ligne ouverte ; -1 si tout est fermé. Liaison `[(ouverte)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}
