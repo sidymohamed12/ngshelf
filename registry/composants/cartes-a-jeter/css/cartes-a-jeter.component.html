@@ -1,0 +1,70 @@
+<div
+  class="caj"
+  role="group"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-label]="libelle()"
+>
+  <div class="caj__pile">
+    @for (carte of cartes(); track $index) {
+      <article
+        class="caj__carte"
+        [style.z-index]="cartes().length - $index"
+        [style.--d]="$index - dessus()"
+        [style.--sens]="jetees()[$index] ?? 0"
+        [attr.data-jetee]="$index < dessus() ? '' : null"
+        [attr.data-dessus]="$index === dessus() ? '' : null"
+        [attr.data-tiree]="$index === dessus() && tiree() ? '' : null"
+        [attr.data-loin]="$index - dessus() > 2 ? '' : null"
+        [attr.aria-hidden]="$index === dessus() ? null : true"
+        (pointerdown)="saisir($event, $index)"
+        (pointermove)="tirer($event)"
+        (pointerup)="lacher($event)"
+        (pointercancel)="lacher($event, true)"
+      >
+        <img class="caj__photo" [src]="carte.image" alt="" draggable="false" />
+        <div class="caj__legende">
+          <p class="caj__titre">{{ carte.titre }}</p>
+          <p class="caj__texte">{{ carte.texte }}</p>
+        </div>
+      </article>
+    }
+    <p
+      class="caj__fin"
+      [attr.data-finie]="finie() ? '' : null"
+      [attr.aria-hidden]="finie() ? null : true"
+    >
+      Tout est trié
+    </p>
+  </div>
+  <div class="caj__actions">
+    <button
+      type="button"
+      class="caj__bouton"
+      [attr.aria-disabled]="finie() ? true : null"
+      (click)="jeter(false)"
+    >
+      {{ libelleNon() }}
+    </button>
+    <button
+      type="button"
+      class="caj__rappel"
+      aria-label="Rappeler la dernière carte"
+      [attr.aria-disabled]="dessus() ? null : true"
+      (click)="rappeler()"
+    >
+      <svg class="caj__icone" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10h-3" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      class="caj__bouton"
+      data-plein
+      [attr.aria-disabled]="finie() ? true : null"
+      (click)="jeter(true)"
+    >
+      {{ libelleOui() }}
+    </button>
+  </div>
+  <p class="caj__lu" role="status">{{ annonce() }}</p>
+</div>

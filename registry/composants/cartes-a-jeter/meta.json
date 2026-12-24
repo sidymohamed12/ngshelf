@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "cartes-a-jeter",
+  "categorie": "composant",
+  "type": "carte",
+  "titre": {
+    "fr": "Cartes à trier d'un geste"
+  },
+  "description": {
+    "fr": "Une pile de cartes que l'on jette à gauche ou à droite : celle du dessus s'envole en tournant, la suivante se redresse et prend sa place."
+  },
+  "tags": ["cartes", "tri", "glisser", "balayer", "pile", "choix"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La carte suit le doigt en penchant, s'envole avec l'élan donné, et la pile avance d'un cran sur un ressort ; on peut la rappeler."
+    },
+    "moments": ["sortie", "entree", "changement"],
+    "technique": "pointer events pour le geste, translate et rotate en transitions CSS"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

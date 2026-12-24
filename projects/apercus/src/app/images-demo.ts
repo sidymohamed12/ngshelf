@@ -63,7 +63,8 @@ export type CleImages =
   | 'navbar-marches'
   | 'temoignages-souffle'
   | 'equipe-coulisses'
-  | 'liens-apercu';
+  | 'liens-apercu'
+  | 'cartes-a-jeter';
 
 const PHOTO = (numero: number): string => `Photographie de démonstration ${numero}`;
 
@@ -239,6 +240,7 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   ]),
   'temoignages-souffle': portraitsExternes(PORTRAITS_UNSPLASH),
   'liens-apercu': externes([1011, 1036, 1018, 1015].map((id) => picsum(id, 700, 875))),
+  'cartes-a-jeter': externes([1018, 1015, 1039, 1043, 1036].map((id) => picsum(id, 800, 1000))),
   'equipe-coulisses': portraitsExternes(PORTRAITS_BADGES),
   'avatars-ressort': portraitsExternes(PORTRAITS_BADGES),
   'temoignages-surligneur': portraitsExternes(PORTRAITS_UNSPLASH),
@@ -345,6 +347,7 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'navbar-marches': locales(['ciel-clair', 'foret-verte', 'vert-profond', 'nuit-bleue']),
   'temoignages-souffle': portraitsLocaux(),
   'liens-apercu': locales(['foret-verte', 'nuit-bleue', 'ciel-clair', 'crepuscule']),
+  'cartes-a-jeter': locales(['foret-verte', 'nuit-bleue', 'ciel-clair', 'crepuscule', 'or-chaud']),
   'equipe-coulisses': [...portraitsLocaux(), ...portraitsLocaux().slice(0, 2)],
   'avatars-ressort': [...portraitsLocaux(), ...portraitsLocaux().slice(0, 2)],
   'temoignages-surligneur': portraitsLocaux(),
