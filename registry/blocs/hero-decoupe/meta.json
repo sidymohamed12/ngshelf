@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "hero-decoupe",
+  "categorie": "bloc",
+  "type": "hero",
+  "titre": {
+    "fr": "Hero à travers les lettres"
+  },
+  "description": {
+    "fr": "Une photo visible seulement dans les lettres d'un mot géant : au défilement on plonge dans le mot jusqu'à la photo entière, où la phrase apparaît."
+  },
+  "tags": ["hero", "lettres", "masque", "photo", "zoom", "défilement", "plein-écran"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le mot grandit jusqu'à dévorer l'écran, la photo se découvre et la phrase monte ; à la fin elle s'échappe et la photo se retire."
+    },
+    "moments": ["entree", "sortie", "changement"],
+    "technique": "mix-blend-mode sur un voile, scale exponentiel calculé en CSS d'après l'avancement de la section épinglée"
+  },
+  "parametres": [
+    {
+      "nom": "longueur",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Longueur du défilement"
+      },
+      "min": 2,
+      "max": 6,
+      "pas": 0.5,
+      "unite": "×",
+      "defaut": 3.5
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

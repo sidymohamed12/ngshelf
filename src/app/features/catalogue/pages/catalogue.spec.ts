@@ -70,6 +70,7 @@ describe('page catalogue', () => {
   it('lit les filtres dans l’URL : type et option animée, avec leurs compteurs', async () => {
     await ouvrir('/catalogue?type=hero&animees=1');
     expect(slugs().sort()).toEqual([
+      'hero-decoupe',
       'hero-grille-defilante',
       'hero-projecteur',
       'hero-restaurant',
@@ -78,7 +79,7 @@ describe('page catalogue', () => {
       'media-extensible',
       'mur-images',
     ]);
-    expect(statut()).toBe('7 ressources');
+    expect(statut()).toBe('8 ressources');
     const puces = [...page().querySelectorAll('.ngs-filtre-actif')].map((p) =>
       p.textContent?.trim(),
     );
@@ -123,9 +124,9 @@ describe('page catalogue', () => {
       page()
         .querySelector<HTMLElement>(`input[name="famille"][value="${valeur}"]`)
         ?.closest('label');
-    expect(option('bloc')?.querySelector('.ngs-option__compte')?.textContent).toBe('7');
+    expect(option('bloc')?.querySelector('.ngs-option__compte')?.textContent).toBe('8');
     expect(option('composant')?.classList).toContain('is-vide');
-    expect(option('')?.querySelector('.ngs-option__compte')?.textContent).toBe('7');
+    expect(option('')?.querySelector('.ngs-option__compte')?.textContent).toBe('8');
   });
 
   it('filtre par la recherche après une courte pause de frappe, et la met dans l’URL', async () => {
