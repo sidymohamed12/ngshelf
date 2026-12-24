@@ -107,10 +107,12 @@ describe('recherche : dialogue et déclencheur', () => {
     await monter();
     await ouvrir();
     await saisir('calend');
-    expect(options()).toHaveLength(1);
+    expect(options()).toHaveLength(2);
     expect(options()[0].querySelector('mark')?.textContent).toBe('Calend');
-    expect(racine().querySelector('[role="status"]')?.textContent).toContain('1 résultat');
-    expect(options()[0].getAttribute('href')).toBe('/composants/calendrier/calendrier');
+    expect(racine().querySelector('[role="status"]')?.textContent).toContain('2 résultats');
+    expect([...options()].map((option) => option.getAttribute('href'))).toContain(
+      '/composants/calendrier/calendrier',
+    );
   });
 
   it('ne propose plus les designs, retirés du catalogue (ADR 0032)', async () => {

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "calendrier-creneaux",
+  "categorie": "composant",
+  "type": "calendrier",
+  "titre": {
+    "fr": "Créneaux de la semaine"
+  },
+  "description": {
+    "fr": "Une semaine en ligne et ses horaires dessous : changer de jour fait partir les heures d'un côté et tomber les suivantes en cascade."
+  },
+  "tags": ["calendrier", "créneaux", "horaires", "semaine", "rendez-vous", "réservation"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le repère glisse vers le jour choisi, les anciens horaires s'effacent de son côté et les nouveaux arrivent l'un après l'autre."
+    },
+    "moments": ["entree", "sortie", "changement"],
+    "technique": "une grille par jour, cascade de translate en transitions CSS selon le sens"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

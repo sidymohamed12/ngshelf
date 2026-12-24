@@ -115,7 +115,7 @@ describe('page catalogue', () => {
     cocher('input[name="famille"][value="composant"]');
     await stabiliser();
     expect(url()).toBe('/catalogue?c=composants&type=calendrier');
-    expect(slugs()).toEqual(['calendrier']);
+    expect(slugs()).toEqual(['calendrier-creneaux', 'calendrier']);
   });
 
   it('compte chaque facette avec les autres filtres, et grise une valeur sans résultat', async () => {
@@ -138,7 +138,7 @@ describe('page catalogue', () => {
     await new Promise((resolve) => setTimeout(resolve, 300));
     await stabiliser();
     expect(url()).toBe('/catalogue?q=calend');
-    expect(slugs()).toEqual(['calendrier']);
+    expect(slugs()).toEqual(['calendrier-creneaux', 'calendrier']);
   });
 
   it('trie de A à Z', async () => {
