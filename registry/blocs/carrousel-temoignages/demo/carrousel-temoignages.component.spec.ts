@@ -155,8 +155,15 @@ describe('CarrouselTemoignagesComponent', () => {
   });
 
   describe('lecture automatique', () => {
+    // jsdom cadence requestAnimationFrame avec setInterval : falsifier l'un sans l'autre figerait
+    // les animations des fichiers de test suivants.
+    const figerHorloge = (): unknown =>
+      vi.useFakeTimers({
+        toFake: ['setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame'],
+      });
+
     it('passe au témoignage suivant à chaque durée écoulée', async () => {
-      vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+      figerHorloge();
       await monter({ lectureAuto: true, dureeAffichage: DUREE_S });
       expect(logoActif()).toBe('Alpha');
       vi.advanceTimersByTime(DUREE_S * 1000);
@@ -168,7 +175,7 @@ describe('CarrouselTemoignagesComponent', () => {
     });
 
     it('se met en pause au survol', async () => {
-      vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+      figerHorloge();
       await monter({ lectureAuto: true, dureeAffichage: DUREE_S });
       const panneau = scene().parentElement as HTMLElement;
       panneau.dispatchEvent(new Event('pointerenter'));
@@ -183,7 +190,7 @@ describe('CarrouselTemoignagesComponent', () => {
     });
 
     it('ne tourne pas quand les animations sont coupées', async () => {
-      vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+      figerHorloge();
       await monter({ lectureAuto: true, animations: false, dureeAffichage: DUREE_S });
       vi.advanceTimersByTime(DUREE_S * 3000);
       expect(logoActif()).toBe('Alpha');

@@ -25,20 +25,31 @@ describe('AppelCompteReboursComponent', () => {
     vi.restoreAllMocks();
   });
 
+  afterEach(() => vi.useRealTimers());
+
   const lire = (): string =>
     [...racine.querySelectorAll('[data-etat="ici"]')]
       .map((chiffre) => chiffre.textContent)
       .join('');
 
   it('découpe le temps qui reste et fait tomber la seconde passée', async () => {
-    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'Date'] });
+    // jsdom cadence requestAnimationFrame avec setInterval : falsifier l'un sans l'autre figerait
+    // les animations des fichiers de test suivants.
+    vi.useFakeTimers({
+      toFake: [
+        'setInterval',
+        'clearInterval',
+        'requestAnimationFrame',
+        'cancelAnimationFrame',
+        'Date',
+      ],
+    });
     await monter({ date: Date.now() + 90_061_000 });
     expect(lire()).toBe('01010101');
     vi.advanceTimersByTime(1000);
     fixture.detectChanges();
     expect(lire()).toBe('01010100');
     expect(racine.querySelector('[data-etat="sorti"]')?.textContent).toBe('1');
-    vi.useRealTimers();
   });
 
   it('passe à l’invitation une fois l’instant venu', async () => {
