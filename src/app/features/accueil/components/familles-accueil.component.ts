@@ -22,9 +22,10 @@ interface Famille {
   readonly cases: readonly EntreeIndex[];
 }
 
-const LIBELLE_LIEN: Partial<Record<Categorie, string>> = {
+const LIBELLE_LIEN: Record<Categorie, string> = {
   composant: TEXTES_ACCUEIL.famillesComposantsCta,
   bloc: TEXTES_ACCUEIL.famillesBlocsCta,
+  template: TEXTES_ACCUEIL.famillesTemplatesCta,
 };
 
 /**
@@ -48,15 +49,14 @@ export class FamillesAccueilComponent {
     return CATEGORIES.map((categorie) => {
       const compte = COMPTEURS.categories[categorie];
       const libelle = LIBELLE_LIEN[categorie];
-      const slugs: readonly string[] =
-        categorie === 'composant' || categorie === 'bloc' ? SLUGS_FAMILLES[categorie] : [];
+      const slugs: readonly string[] = SLUGS_FAMILLES[categorie];
       return {
         categorie,
         classe: classeCategorie(categorie),
         nom: LIBELLES_CATEGORIE[categorie].pluriel,
         compte: libelleCompte(compte),
         texte: DESCRIPTIONS_CATEGORIE[categorie],
-        lien: compte > 0 && libelle ? { libelle, chemin: cheminCategorie(categorie) } : null,
+        lien: compte > 0 ? { libelle, chemin: cheminCategorie(categorie) } : null,
         cases: slugs.flatMap((slug) => entrees.filter((e) => e.slug === slug)),
       };
     });

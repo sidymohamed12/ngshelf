@@ -38,6 +38,15 @@ describe('pages de liste', () => {
     expect(types).toContain('/composants/champ');
   });
 
+  it('ne propose pas la page d’un type sans ressource', async () => {
+    await ouvrir('/templates');
+    const types = [...principal().querySelectorAll('nav a.ngs-chip')].map((a) =>
+      a.getAttribute('href'),
+    );
+    expect(types).toContain('/templates/portfolio');
+    expect(types).not.toContain('/templates/landing');
+  });
+
   it('affiche l’état vide d’une catégorie sans ressource', async () => {
     await ouvrir('/templates', async () => []);
     expect(principal().textContent).toContain(TEXTES_CATALOGUE.templatesTitre);

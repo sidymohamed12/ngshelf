@@ -53,8 +53,9 @@ export const SLUGS_PLANCHE: readonly string[] = [
   'curseur',
 ];
 
-/** Ressources montrées dans le panneau de chaque famille (les templates ont leur propre vue). */
+/** Ressources montrées dans le panneau de chaque famille. */
 export const SLUGS_FAMILLES = {
   composant: ['interrupteur', 'curseur'],
   bloc: ['galerie-accordeon', 'questions-frequentes'],
+  template: ['connexion-volets', 'portfolio-planches'],
 } as const;

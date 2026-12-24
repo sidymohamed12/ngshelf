@@ -100,9 +100,6 @@
     grid-column: auto;
     grid-row: auto;
   }
-  .famille__vide {
-    background: transparent;
-  }
   @media (min-width: 64rem) {
     .familles--pin .familles__piste {
       display: flex;

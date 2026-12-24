@@ -1,6 +1,7 @@
 import { EntreeIndex } from '@shared/models/index-catalogue.model';
 import composants from '@generated/registre/index-composant.json';
 import blocs from '@generated/registre/index-bloc.json';
+import templates from '@generated/registre/index-template.json';
 import calendrier from '@generated/registre/fiche/calendrier.json';
 import {
   DESIGNS_ACCUEIL,
@@ -10,7 +11,7 @@ import {
   estDesignAccueil,
 } from './accueil.donnees';
 
-const REGISTRE = [...composants, ...blocs] as unknown as readonly EntreeIndex[];
+const REGISTRE = [...composants, ...blocs, ...templates] as unknown as readonly EntreeIndex[];
 
 describe("données de l'accueil", () => {
   it('pose dans la vitrine des pièces qui existent dans le registre, avec leur vrai type', () => {
