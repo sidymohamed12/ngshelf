@@ -1,0 +1,74 @@
+<div class="w-full text-ngs-text" [class.ngs-sans-animation]="!animations()">
+  <label class="block mb-2 text-[1.125rem] font-semibold leading-[1.4]" [for]="id">{{
+    libelle()
+  }}</label>
+  <div
+    class="relative flex items-center overflow-hidden [border:1px_solid_var(--color-ngs-border)] rounded-ngs bg-ngs-surface after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[5px] after:bg-ngs-action after:[transform-origin:0_50%] after:[scale:var(--part)_1] motion-safe:after:[transition:scale_560ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none! focus-within:[border-color:var(--color-ngs-action)]"
+    [style.--part]="tenues() / (regles().length || 1)"
+  >
+    <input
+      #champ
+      class="flex-1 min-w-0 h-20 p-[0_0_0_1.25rem] border-0 [outline:none] bg-transparent [color:inherit] font-[inherit] text-[clamp(1.375rem,_1.1rem_+_1.6cqi,_1.875rem)] font-[580] tracking-[-.01em]"
+      [id]="id"
+      [type]="visible() ? 'text' : 'password'"
+      [value]="valeur()"
+      [attr.autocomplete]="autocomplete()"
+      [attr.aria-describedby]="id + '-r'"
+      autocapitalize="none"
+      spellcheck="false"
+      (input)="saisir($event)"
+    />
+    <button
+      type="button"
+      class="group/bouton grid place-items-center flex-none w-18 h-20 p-0 border-0 bg-transparent [color:inherit] cursor-pointer focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:[outline-offset:-6px] focus-visible:rounded-ngs motion-safe:[transition:scale_180ms_cubic-bezier(.2,_1.6,_.4,_1)] in-[.ngs-sans-animation]:transition-none! active:[scale:.88]"
+      [attr.aria-pressed]="visible()"
+      aria-label="Montrer la saisie"
+      [attr.aria-controls]="id"
+      (click)="basculer()"
+    >
+      <svg
+        class="w-11 h-11 fill-none stroke-current [stroke-width:3] [stroke-linecap:round] [stroke-linejoin:round]"
+        viewBox="0 0 48 48"
+        aria-hidden="true"
+      >
+        <g
+          class="[transform-origin:24px_28px] [scale:1_0] opacity-0 group-aria-pressed/bouton:[scale:1_1] group-aria-pressed/bouton:opacity-100 motion-safe:[transition:scale_180ms_cubic-bezier(.65,_0,_.35,_1),_opacity_0s_180ms] in-[.ngs-sans-animation]:transition-none! group-aria-pressed/bouton:motion-safe:[transition:scale_420ms_100ms_cubic-bezier(.2,_1.6,_.4,_1),_opacity_0s_100ms]"
+        >
+          <path
+            class="fill-none"
+            d="M5 24c5-8.5 11.5-12.5 19-12.5S38 15.5 43 24c-5 8.5-11.5 12.5-19 12.5S10 32.5 5 24Z"
+          />
+          <circle
+            class="fill-current [stroke:none] [transform-origin:24px_24px] [scale:.4] group-aria-pressed/bouton:[scale:1] motion-safe:[transition:scale_520ms_180ms_cubic-bezier(.2,_1.8,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+            cx="24"
+            cy="24"
+            r="6.500"
+          />
+        </g>
+        <path
+          class="[transform-origin:24px_24px] group-aria-pressed/bouton:[scale:1_-.4] group-aria-pressed/bouton:opacity-0 motion-safe:[transition:scale_260ms_120ms_cubic-bezier(.22,_1,_.36,_1),_opacity_120ms_120ms_ease-out] in-[.ngs-sans-animation]:transition-none! group-aria-pressed/bouton:motion-safe:[transition:scale_180ms_cubic-bezier(.65,_0,_.35,_1),_opacity_100ms_80ms_ease-in]"
+          d="M5 24c5 6 11.5 9 19 9s14-3 19-9M24 33v6M12.5 30l-3.5 5M35.5 30l3.5 5"
+        />
+      </svg>
+    </button>
+  </div>
+  <ul
+    class="flex flex-wrap gap-y-2 gap-x-7 m-[1rem_0_0] p-0 list-none"
+    role="list"
+    [id]="id + '-r'"
+  >
+    @for (regle of etats(); track regle.texte) {
+      <li
+        class="group/regle text-[1.125rem] font-[560] leading-[1.4] data-tenue:text-ngs-text-muted motion-safe:[transition:color_320ms_ease-out] in-[.ngs-sans-animation]:transition-none!"
+        [attr.data-tenue]="regle.tenue ? '' : null"
+      >
+        <span
+          class="[background:linear-gradient(currentColor,_currentColor)_0_55%_/_0%_2px_no-repeat] group-data-tenue/regle:[background-size:100%_2px] motion-safe:[transition:background-size_460ms_cubic-bezier(.65,_0,_.2,_1)] in-[.ngs-sans-animation]:transition-none!"
+          >{{ regle.texte }}</span><span
+          class="absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)] whitespace-nowrap"
+          >{{ regle.tenue ? ', c’est bon' : ', à faire' }}</span
+        >
+      </li>
+    }
+  </ul>
+</div>

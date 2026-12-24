@@ -1,0 +1,212 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.cmp {
+  width: 100%;
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.cmp__libelle {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.cmp__cadre {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--ngs-color-border, #d9d9de);
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-surface, #ffffff);
+}
+/* La jauge : un trait plein au bas du champ. */
+.cmp__cadre::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background: var(--ngs-color-action, #0b0b0c);
+  transform-origin: 0 50%;
+  scale: var(--part) 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cmp__cadre::after {
+    transition: scale 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.cmp__cadre:focus-within {
+  border-color: var(--ngs-color-action, #0b0b0c);
+}
+.cmp__champ {
+  flex: 1;
+  min-width: 0;
+  height: 5rem;
+  padding: 0 0 0 1.25rem;
+  border: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: clamp(1.375rem, 1.1rem + 1.6cqi, 1.875rem);
+  font-weight: 580;
+  letter-spacing: -0.01em;
+}
+.cmp__bouton {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 4.5rem;
+  height: 5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.cmp__bouton:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: -6px;
+  border-radius: var(--ngs-radius, 10px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cmp__bouton {
+    transition: scale 180ms cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+}
+.cmp__bouton:active {
+  scale: 0.88;
+}
+.cmp__oeil {
+  width: 2.75rem;
+  height: 2.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cmp__ouvert {
+  transform-origin: 24px 28px;
+  scale: 1 0;
+  opacity: 0;
+}
+.cmp__bouton[aria-pressed='true'] .cmp__ouvert {
+  scale: 1 1;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cmp__ouvert {
+    transition:
+      scale 180ms cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0s 180ms;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cmp__bouton[aria-pressed='true'] .cmp__ouvert {
+    transition:
+      scale 420ms 100ms cubic-bezier(0.2, 1.6, 0.4, 1),
+      opacity 0s 100ms;
+  }
+}
+.cmp__contour {
+  fill: none;
+}
+.cmp__iris {
+  fill: currentColor;
+  stroke: none;
+  transform-origin: 24px 24px;
+  scale: 0.4;
+}
+.cmp__bouton[aria-pressed='true'] .cmp__iris {
+  scale: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cmp__iris {
+    transition: scale 520ms 180ms cubic-bezier(0.2, 1.8, 0.4, 1);
+  }
+}
+.cmp__cils {
+  transform-origin: 24px 24px;
+}
+.cmp__bouton[aria-pressed='true'] .cmp__cils {
+  scale: 1 -0.4;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cmp__cils {
+    transition:
+      scale 260ms 120ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 120ms 120ms ease-out;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cmp__bouton[aria-pressed='true'] .cmp__cils {
+    transition:
+      scale 180ms cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 100ms 80ms ease-in;
+  }
+}
+.cmp__regles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cmp__regle {
+  font-size: 1.125rem;
+  font-weight: 560;
+  line-height: 1.4;
+}
+.cmp__regle[data-tenue] {
+  color: var(--ngs-color-text-muted, #5f5f66);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cmp__regle {
+    transition: color 320ms ease-out;
+  }
+}
+.cmp__texte {
+  background: linear-gradient(currentColor, currentColor) 0 55% / 0% 2px no-repeat;
+}
+.cmp__regle[data-tenue] .cmp__texte {
+  background-size: 100% 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cmp__texte {
+    transition: background-size 460ms cubic-bezier(0.65, 0, 0.2, 1);
+  }
+}
+.cmp__lu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host-context(.ngs-sans-animation) .cmp__cadre,
+:host-context(.ngs-sans-animation) .cmp__bouton,
+:host-context(.ngs-sans-animation) .cmp__ouvert,
+:host-context(.ngs-sans-animation) .cmp__bouton[aria-pressed='true'] .cmp__ouvert,
+:host-context(.ngs-sans-animation) .cmp__iris,
+:host-context(.ngs-sans-animation) .cmp__cils,
+:host-context(.ngs-sans-animation) .cmp__bouton[aria-pressed='true'] .cmp__cils,
+:host-context(.ngs-sans-animation) .cmp__regle,
+:host-context(.ngs-sans-animation) .cmp__texte {
+  transition: none;
+}
