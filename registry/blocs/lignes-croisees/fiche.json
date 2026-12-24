@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-lignes-croisees titre=\"Notre parti pris\" [lignes]=\"['On répare', 'avant de vendre', 'et on montre comment.']\" signature=\"L'équipe de l'atelier\" />",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 / 2>()",
+      "defaut": "— / 2",
+      "role": "Nom de la section, lu par les lecteurs d'écran, et son niveau."
+    },
+    {
+      "nom": "lignes",
+      "type": "input.required<readonly string[]>()",
+      "defaut": "—",
+      "role": "Lignes de la phrase, de trois à six, vingt lettres au plus chacune."
+    },
+    {
+      "nom": "signature",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Texte sous la phrase."
+    },
+    {
+      "nom": "longueur",
+      "type": "input<number>()",
+      "defaut": "3",
+      "role": "Longueur de la section, en hauteurs d’écran : plus elle est grande, plus la scène est lente."
+    }
+  ]
+}

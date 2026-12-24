@@ -1,0 +1,40 @@
+<section
+  class="group/racine w-full h-[calc(var(--longueur,_3)_*_100svh)] bg-ngs-surface data-fige:h-auto"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+  [style.--c]="lettres()"
+>
+  <div
+    class="sticky top-0 w-full h-[100svh] overflow-hidden [container-type:inline-size] grid content-center group-data-fige/racine:relative group-data-fige/racine:h-auto group-data-fige/racine:p-[clamp(3.5rem,_7cqi,_7rem)_0]"
+  >
+    <div
+      class="absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)] whitespace-nowrap"
+      role="heading"
+      [attr.aria-level]="niveauTitre()"
+      [id]="id"
+    >
+      {{ titre() }}
+    </div>
+    <p
+      class="m-0 text-[length:min(calc(170cqi_/_var(--c)),_17svh)] font-[720] leading-none tracking-[-.055em] text-center whitespace-nowrap"
+    >
+      @for (ligne of lignes(); track $index) {
+        <span
+          class="[--e:clamp(0,_1_-_(var(--p,_.5)_*_3.2_-_var(--i)_*_.09),_1)] [--s:clamp(0,_(var(--p,_.5)_-_.62)_*_3.4_-_var(--i)_*_.07,_1)] block [translate:calc((var(--e)_*_var(--e)_*_var(--e)_*_80cqi_-_var(--s)_*_var(--s)_*_var(--s)_*_125cqi)_*_var(--d))_0] [rotate:calc((var(--e)_*_var(--e)_*_var(--e)_-_var(--s)_*_var(--s)_*_var(--s))_*_var(--d)_*_6deg)]"
+          [style.--i]="$index"
+          [style.--d]="$index % 2 ? 1 : -1"
+          >{{ ligne }}
+        </span>
+      }
+    </p>
+    @if (signature()) {
+      <p
+        class="m-[2rem_0_0] text-ngs-text-muted text-[clamp(1.125rem,_1rem_+_.5cqi,_1.5rem)] leading-[1.4] text-center [opacity:calc(clamp(0,_(var(--p,_.5)_-_.32)_*_10,_1)_-_clamp(0,_(var(--p,_.5)_-_.62)_*_10,_1))]"
+      >
+        {{ signature() }}
+      </p>
+    }
+  </div>
+</section>

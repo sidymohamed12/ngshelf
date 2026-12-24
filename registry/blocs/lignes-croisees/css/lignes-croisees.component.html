@@ -1,0 +1,24 @@
+<section
+  class="lcr"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+  [style.--c]="lettres()"
+>
+  <div class="lcr__scene">
+    <div class="lcr__lu" role="heading" [attr.aria-level]="niveauTitre()" [id]="id">
+      {{ titre() }}
+    </div>
+    <p class="lcr__phrase">
+      @for (ligne of lignes(); track $index) {
+        <span class="lcr__ligne" [style.--i]="$index" [style.--d]="$index % 2 ? 1 : -1"
+          >{{ ligne }}
+        </span>
+      }
+    </p>
+    @if (signature()) {
+      <p class="lcr__signature">{{ signature() }}</p>
+    }
+  </div>
+</section>
