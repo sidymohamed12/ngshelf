@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-navbar-marches\n  marque=\"Grève\"\n  [liens]=\"[{ libelle: 'Séjours', href: '/sejours', image: 'plage.jpg' }]\"\n/>",
+  "api": [
+    {
+      "nom": "marque / accueil",
+      "type": "input.required<string>() / input<string>()",
+      "defaut": "— / '/'",
+      "role": "Nom du site et adresse de l'accueil."
+    },
+    {
+      "nom": "liens",
+      "type": "input.required<readonly LienMarche[]>()",
+      "defaut": "—",
+      "role": "De trois à cinq : `{ libelle, href, image }`."
+    },
+    {
+      "nom": "note",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Ligne en bas du menu ; vide pour la masquer."
+    },
+    {
+      "nom": "marches",
+      "type": "input<number>()",
+      "defaut": "5",
+      "role": "Nombre de colonnes."
+    },
+    {
+      "nom": "ouvert",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Vrai quand le menu est ouvert. Liaison `[(ouvert)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

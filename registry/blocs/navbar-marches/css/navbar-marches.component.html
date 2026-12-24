@@ -1,0 +1,63 @@
+<header class="nma" [class.ngs-sans-animation]="!animations()">
+  <a class="nma__marque" [href]="accueil()">{{ marque() }}</a>
+  <button
+    type="button"
+    class="nma__bouton"
+    aria-haspopup="dialog"
+    [attr.aria-expanded]="ouvert()"
+    (click)="ouvert.set(true)"
+  >
+    Menu
+  </button>
+  <dialog
+    #panneau
+    class="nma__panneau"
+    aria-label="Menu"
+    [attr.data-etat]="etat()"
+    (cancel)="annuler($event)"
+  >
+    <div class="nma__escalier" aria-hidden="true" [style.--n]="marches()">
+      @for (i of rangs(); track i) {
+        <span class="nma__marche" [style.--i]="i"></span>
+      }
+    </div>
+    <div class="nma__contenu">
+      <div class="nma__tete">
+        <a class="nma__marque" [href]="accueil()">{{ marque() }}</a>
+        <button type="button" class="nma__bouton" (click)="ouvert.set(false)">Fermer</button>
+      </div>
+      <div class="nma__milieu">
+        <nav aria-label="Principale">
+          <ul class="nma__liens" role="list">
+            @for (lien of liens(); track $index) {
+              <li class="nma__masque">
+                <a
+                  class="nma__lien"
+                  [href]="lien.href"
+                  [style.--i]="$index"
+                  [attr.data-vise]="vise().ici === $index ? '' : null"
+                  (pointerenter)="viser($index)"
+                  (focus)="viser($index)"
+                  (click)="ouvert.set(false)"
+                  >{{ lien.libelle }}</a
+                >
+              </li>
+            }
+          </ul>
+        </nav>
+        <div class="nma__photos" aria-hidden="true">
+          @for (lien of liens(); track $index) {
+            <span class="nma__cadre" [attr.data-etat]="etatDe($index)"
+              ><img class="nma__photo" [src]="lien.image" alt="" loading="lazy"
+            /></span>
+          }
+        </div>
+      </div>
+      @if (note()) {
+        <p class="nma__masque">
+          <span class="nma__note">{{ note() }}</span>
+        </p>
+      }
+    </div>
+  </dialog>
+</header>

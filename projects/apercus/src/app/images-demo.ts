@@ -60,6 +60,7 @@ export type CleImages =
   | 'hero-vitrine'
   | 'manifeste-images'
   | 'galerie-persiennes'
+  | 'navbar-marches'
   | 'temoignages-souffle'
   | 'equipe-coulisses';
 
@@ -229,6 +230,12 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
     picsum(1015, 1600, 1000),
     picsum(1016, 1600, 1000),
   ]),
+  'navbar-marches': externes([
+    picsum(1011, 900, 1100),
+    picsum(1015, 900, 1100),
+    picsum(1039, 900, 1100),
+    picsum(1036, 900, 1100),
+  ]),
   'temoignages-souffle': portraitsExternes(PORTRAITS_UNSPLASH),
   'equipe-coulisses': portraitsExternes(PORTRAITS_BADGES),
   'avatars-ressort': portraitsExternes(PORTRAITS_BADGES),
@@ -333,6 +340,7 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'hero-vitrine': locales(['foret-verte', 'nuit-bleue', 'or-chaud', 'ciel-clair']),
   'manifeste-images': locales(['foret-verte', 'ciel-clair', 'or-chaud', 'nuit-bleue']),
   'galerie-persiennes': locales(['foret-verte', 'nuit-bleue', 'ciel-clair', 'or-chaud']),
+  'navbar-marches': locales(['ciel-clair', 'foret-verte', 'vert-profond', 'nuit-bleue']),
   'temoignages-souffle': portraitsLocaux(),
   'equipe-coulisses': [...portraitsLocaux(), ...portraitsLocaux().slice(0, 2)],
   'avatars-ressort': [...portraitsLocaux(), ...portraitsLocaux().slice(0, 2)],
