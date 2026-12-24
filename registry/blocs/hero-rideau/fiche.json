@@ -1,0 +1,47 @@
+{
+  "usage": "<ngs-hero-rideau\n  [lignes]=\"['Une maison', 'sous les pins']\"\n  image=\"maison.jpg\"\n  suite=\"Quatre chambres, un poêle et la mer à dix minutes.\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "lignes",
+      "type": "input.required<readonly string[]>()",
+      "defaut": "—",
+      "role": "Titre de la page, une entrée par ligne."
+    },
+    {
+      "nom": "image / description",
+      "type": "input.required<string>() / input<string>()",
+      "defaut": "— / ''",
+      "role": "Photo plein écran et ce qu'elle montre."
+    },
+    {
+      "nom": "action",
+      "type": "input<{ libelle, href } / null>()",
+      "defaut": "null",
+      "role": "Lien sous le titre."
+    },
+    {
+      "nom": "suite",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase découverte derrière la photo quand les lames sont parties."
+    },
+    {
+      "nom": "lames",
+      "type": "input<number>()",
+      "defaut": "9",
+      "role": "Nombre de lames."
+    },
+    {
+      "nom": "longueur",
+      "type": "input<number>()",
+      "defaut": "2",
+      "role": "Longueur de la section, en hauteurs d’écran : plus elle est grande, plus la scène est lente."
+    }
+  ]
+}

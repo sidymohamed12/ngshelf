@@ -51,7 +51,8 @@ export type CleImages =
   | 'navbar-ile'
   | 'hero-projecteur'
   | 'galerie-polaroids'
-  | 'frise-annees';
+  | 'frise-annees'
+  | 'hero-rideau';
 
 const PHOTO = (numero: number): string => `Photographie de démonstration ${numero}`;
 
@@ -170,6 +171,7 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
     [1015, 29, 1039, 1036, 640, 1044, 1016, 870].map((id) => picsum(id, 600, 600)),
   ),
   'frise-annees': externes([527, 342, 1044, 490].map((id) => picsum(id, 1000, 750))),
+  'hero-rideau': externes([picsum(1039, 1920, 1200)]),
   'avatars-ressort': portraitsExternes(PORTRAITS_BADGES),
   'temoignages-surligneur': portraitsExternes(PORTRAITS_UNSPLASH),
   'fonctionnalites-pile': externes([1018, 1044, 1036, 870].map((id) => picsum(id, 1400, 1000))),
@@ -257,6 +259,7 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
     'crepuscule',
   ]),
   'frise-annees': locales(['aube-ocre', 'nuit-bleue', 'foret-verte', 'or-chaud']),
+  'hero-rideau': locales(['foret-verte']),
   'avatars-ressort': [...portraitsLocaux(), ...portraitsLocaux().slice(0, 2)],
   'temoignages-surligneur': portraitsLocaux(),
   'fonctionnalites-pile': locales(['foret-verte', 'ciel-clair', 'nuit-bleue', 'crepuscule']),

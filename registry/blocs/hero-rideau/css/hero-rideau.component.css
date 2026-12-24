@@ -1,0 +1,152 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.hri {
+  width: 100%;
+  height: calc(var(--longueur, 3) * 100svh);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.hri[data-fige] {
+  height: auto;
+}
+.hri__scene {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+.hri__suite {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  padding: max(1.25rem, 6cqi);
+  font-size: clamp(2rem, 1rem + 4.4cqi, 5.5rem);
+  font-weight: 640;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-align: center;
+  text-wrap: balance;
+  scale: calc(0.86 + var(--p, 0) * 0.14);
+}
+.hri[data-fige] .hri__suite {
+  position: relative;
+  grid-area: 2 / 1;
+  padding: clamp(4rem, 10cqi, 9rem) max(1.25rem, 6cqi);
+  scale: 1;
+}
+.hri[data-fige] .hri__scene {
+  display: grid;
+  position: relative;
+  height: auto;
+}
+.hri__rideau {
+  position: absolute;
+  inset: 0;
+}
+.hri[data-fige] .hri__rideau {
+  position: relative;
+  grid-area: 1 / 1;
+  height: 100svh;
+}
+/* Chaque lame porte toute la photo et n'en montre qu'une bande : aucun raccord visible une fois posées. */
+.hri__lame {
+  --s: clamp(0, var(--p, 0) * 1.75 - var(--i) / var(--n) * 0.7, 1);
+  position: absolute;
+  inset: 0;
+  clip-path: inset(
+    0 calc(100% - (var(--i) + 1) * 100% / var(--n) - 0.6px) 0 calc(var(--i) * 100% / var(--n))
+  );
+  translate: 0 calc(var(--sens) * var(--s) * var(--s) * 101%);
+  will-change: translate;
+}
+.hri__lame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.12) 65%);
+}
+.hri__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hri__propos {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: max(1.25rem, 4cqi);
+  color: #ffffff;
+}
+.hri[data-fige] .hri__propos {
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: end;
+}
+.hri__titre {
+  margin: 0;
+  font-size: clamp(3rem, 11.5cqi, 13rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+.hri__masque {
+  display: block;
+  overflow: hidden;
+  margin: 0;
+  padding-bottom: 0.12em;
+}
+.hri__masque[data-action] {
+  margin-top: 1rem;
+  padding: 0.25rem;
+}
+.hri__ligne {
+  --s: clamp(0, var(--p, 0) * 3.4 - var(--i) * 0.16, 1);
+  display: block;
+  translate: 0 calc(var(--s) * -125%);
+}
+.hri__action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  border-radius: var(--ngs-radius, 10px);
+  background: #ffffff;
+  color: #0b0b0c;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .hri__action:hover {
+    background: #e4e4e7;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hri__action {
+    transition:
+      background-color 150ms ease-out,
+      scale 150ms ease-out;
+  }
+}
+.hri__action:active {
+  scale: 0.97;
+}
+.hri__action:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -6px;
+}
+:host-context(.ngs-sans-animation) .hri__action {
+  transition: none;
+}
