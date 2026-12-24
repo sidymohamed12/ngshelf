@@ -7,7 +7,7 @@
 export const CATEGORIES = ['composant', 'bloc', 'template'] as const;
 export type Categorie = (typeof CATEGORIES)[number];
 
-/** Catégorie telle qu'écrite dans l'URL (/composants, /blocs/navbar…). */
+/** Catégorie telle qu'écrite dans l'URL (/composants, /blocs/hero…). */
 export const SEGMENT_CATEGORIE = {
   composant: 'composants',
   bloc: 'blocs',
@@ -42,10 +42,10 @@ export const TYPES_PAR_CATEGORIE = {
     'navigation-mobile',
     'barre-navigation',
     'barre-laterale',
+    'liens',
+    'footer',
   ],
   bloc: [
-    'navbar',
-    'footer',
     'hero',
     'fonctionnalites',
     'pricing',

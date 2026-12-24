@@ -145,6 +145,8 @@ describe('page catalogue', () => {
     expect(slugs()).toEqual([
       'avatars-ressort',
       'chargement-bulle',
+      'navbar-restaurant',
+      'navbar-ile',
       'bouton-maintenir',
       'calendrier',
       'carte-gratter',
@@ -159,14 +161,12 @@ describe('page catalogue', () => {
       'interrupteur',
       'liste-raturee',
       'menu-eventail',
+      'navbar-marches',
       'modale-deployee',
       'navbar-mega-menu',
       'navbar-recherche',
       'navbar-classique',
       'navbar-laterale',
-      'navbar-masquee',
-      'navbar-plein-ecran',
-      'navbar-pilule',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });
@@ -221,9 +221,9 @@ describe('page catalogue', () => {
     await ouvrir('/catalogue?c=blocs');
     expect(meta('robots')).toBe('noindex, follow');
     expect(canonique()).toBe('/blocs');
-    await harness.navigateByUrl('/catalogue?c=blocs&type=navbar');
+    await harness.navigateByUrl('/catalogue?c=blocs&type=galerie');
     await stabiliser();
-    expect(canonique()).toBe('/blocs/navbar');
+    expect(canonique()).toBe('/blocs/galerie');
     await harness.navigateByUrl('/catalogue?type=hero,bouton');
     await stabiliser();
     expect(canonique()).toBe('/catalogue');

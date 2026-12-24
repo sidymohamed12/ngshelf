@@ -42,7 +42,7 @@ const ENTREES: readonly EntreeIndex[] = [
   entree({
     slug: 'navbar-resto',
     categorie: 'bloc',
-    type: 'navbar',
+    type: 'galerie',
     animee: true,
     titre: { fr: 'Éclair' },
     ajouteLe: '2026-01-15',
@@ -84,9 +84,9 @@ describe('lireFiltres', () => {
   });
 
   it('écarte les types qui ne sont pas de la catégorie choisie', () => {
-    expect(lire('c=blocs&type=navbar,bouton').types).toEqual(['navbar']);
-    expect(lire('c=templates&type=navbar').types).toEqual([]);
-    expect(lire('type=navbar,bouton,navbar').types).toEqual(['navbar', 'bouton']);
+    expect(lire('c=blocs&type=galerie,bouton').types).toEqual(['galerie']);
+    expect(lire('c=templates&type=galerie').types).toEqual([]);
+    expect(lire('type=galerie,bouton,galerie').types).toEqual(['galerie', 'bouton']);
   });
 
   it('impose les axes de la page, quoi que dise l’URL', () => {
@@ -107,7 +107,7 @@ describe('versParametres', () => {
   it('écrit les filtres actifs, dans le format que lireFiltres relit', () => {
     const filtres: FiltresCatalogue = {
       categorie: 'bloc',
-      types: ['hero', 'navbar'],
+      types: ['hero', 'galerie'],
       q: 'photo',
       tri: 'az',
       reglables: true,
@@ -116,7 +116,7 @@ describe('versParametres', () => {
     const parametres = versParametres(filtres);
     expect(parametres).toEqual({
       c: 'blocs',
-      type: 'hero,navbar',
+      type: 'hero,galerie',
       q: 'photo',
       tri: 'az',
       reglables: '1',
@@ -130,7 +130,7 @@ describe('versParametres', () => {
   });
 
   it('n’écrit jamais les axes imposés par la page (déjà dans le chemin)', () => {
-    const portee = { type: 'navbar' } as const;
+    const portee = { type: 'galerie' } as const;
     const filtres = lire('q=menu', portee);
     expect(versParametres(filtres, portee)).toMatchObject({
       c: null,
@@ -147,12 +147,12 @@ describe('versParametres', () => {
 
 describe('modification des filtres', () => {
   it('retire les types d’une autre catégorie quand on change de catégorie', () => {
-    const filtres = { ...FILTRES_VIDES, types: ['bouton', 'navbar'] } as const;
-    expect(avecCategorie(filtres, 'bloc').types).toEqual(['navbar']);
+    const filtres = { ...FILTRES_VIDES, types: ['bouton', 'galerie'] } as const;
+    expect(avecCategorie(filtres, 'bloc').types).toEqual(['galerie']);
     expect(avecCategorie(filtres, 'template').types).toEqual([]);
     expect(avecCategorie({ ...filtres, categorie: 'bloc' }, null).types).toEqual([
       'bouton',
-      'navbar',
+      'galerie',
     ]);
   });
 
@@ -198,7 +198,7 @@ describe('modification des filtres', () => {
 
 describe('taxonomie des filtres', () => {
   it('retrouve la catégorie d’un type et les types proposés', () => {
-    expect(categorieDuType('navbar')).toBe('bloc');
+    expect(categorieDuType('galerie')).toBe('bloc');
     expect(typesProposes('bloc')).toContain('hero');
     expect(typesProposes(null)).toContain('bouton');
     expect(typesProposes(null)).toContain('landing');
@@ -211,7 +211,7 @@ describe('correspond et filtrer', () => {
     expect(slugs(filtrer(ENTREES, animees))).toEqual(['carte-voyage', 'navbar-resto']);
     const composantsAnimes = { ...animees, categorie: 'composant' } as const;
     expect(slugs(filtrer(ENTREES, composantsAnimes))).toEqual(['carte-voyage']);
-    const deuxTypes = { ...FILTRES_VIDES, types: ['bouton', 'navbar'] } as const;
+    const deuxTypes = { ...FILTRES_VIDES, types: ['bouton', 'galerie'] } as const;
     expect(slugs(filtrer(ENTREES, deuxTypes))).toEqual(['bouton', 'navbar-resto']);
   });
 

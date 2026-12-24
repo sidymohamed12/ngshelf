@@ -20,8 +20,8 @@ describe('cheminCanonique (ADR 0012)', () => {
   });
 
   it('pointe un type vers sa page de type', () => {
-    expect(cheminCanonique('/catalogue', filtres({ categorie: 'bloc', types: ['navbar'] }))).toBe(
-      '/blocs/navbar',
+    expect(cheminCanonique('/catalogue', filtres({ categorie: 'bloc', types: ['galerie'] }))).toBe(
+      '/blocs/galerie',
     );
   });
 
@@ -35,7 +35,7 @@ describe('cheminCanonique (ADR 0012)', () => {
   });
 
   it('retombe sur /catalogue quand les filtres ne décrivent aucune page de chemin', () => {
-    expect(cheminCanonique('/catalogue', filtres({ types: ['navbar', 'hero'] }))).toBe(
+    expect(cheminCanonique('/catalogue', filtres({ types: ['galerie', 'hero'] }))).toBe(
       '/catalogue',
     );
   });

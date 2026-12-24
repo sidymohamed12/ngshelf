@@ -22,9 +22,15 @@ describe('PieceVitrineComponent', () => {
   });
 
   it('prend la couleur de la famille de la ressource', () => {
-    const hote = afficher({ slug: 'navbar-restaurant', categorie: 'bloc', type: 'navbar' });
-    expect(hote.classList.contains('ngs-cat-blocs')).toBe(true);
-    expect(hote.querySelector('a')?.getAttribute('href')).toBe('/blocs/navbar/navbar-restaurant');
+    const hote = afficher({
+      slug: 'navbar-restaurant',
+      categorie: 'composant',
+      type: 'barre-navigation',
+    });
+    expect(hote.classList.contains('ngs-cat-composants')).toBe(true);
+    expect(hote.querySelector('a')?.getAttribute('href')).toBe(
+      '/composants/barre-navigation/navbar-restaurant',
+    );
   });
 
   it("garde l'aperçu décoratif : la scène est cachée aux lecteurs d'écran", () => {

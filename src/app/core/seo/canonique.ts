@@ -5,7 +5,7 @@ import { FiltresCatalogue, categorieDuType } from '@core/registre/filtres';
 export const CHEMIN_CATALOGUE = '/catalogue';
 
 /**
- * Canonique d'une page de liste (ADR 0012, décision 3). Une page de chemin (`/blocs`, `/blocs/navbar`)
+ * Canonique d'une page de liste (ADR 0012, décision 3). Une page de chemin (`/blocs`, `/blocs/hero`)
  * est son propre canonique, paramètres exclus. `/catalogue?c=blocs` montre la même chose que `/blocs` :
  * son canonique est ce chemin, prérendu et indexé, et la page reste `noindex`. Quand les filtres ne
  * décrivent aucune page de chemin, le canonique reste `/catalogue`. `q`, `tri` et les options ne

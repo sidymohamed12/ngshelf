@@ -13,7 +13,7 @@ function typeValide(categorie: Categorie, type: string | undefined): type is Typ
 }
 
 /**
- * Page d'un type (/blocs/navbar), prérendue s'il a au moins une ressource (ADR 0004).
+ * Page d'un type (/blocs/hero), prérendue s'il a au moins une ressource (ADR 0004).
  * `categorie` vient de `data` de la route, `type` du paramètre d'URL.
  */
 @Component({

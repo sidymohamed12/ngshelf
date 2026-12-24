@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "slug": "pied-devoile",
-  "categorie": "bloc",
+  "categorie": "composant",
   "type": "footer",
   "titre": {
     "fr": "Pied de page dévoilé"

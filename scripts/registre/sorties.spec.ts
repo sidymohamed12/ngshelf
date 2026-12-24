@@ -56,7 +56,7 @@ const METAS: readonly MetaRegistre[] = [
     type: 'bouton',
   }),
   ressource({ slug: 'ancienne', statut: 'deprecie' }),
-  ressource({ slug: 'nav', categorie: 'bloc', type: 'navbar', titre: { fr: 'Navigation' } }),
+  ressource({ slug: 'nav', categorie: 'bloc', type: 'galerie', titre: { fr: 'Navigation' } }),
   DESIGN,
 ];
 
@@ -95,7 +95,7 @@ describe('construireSorties', () => {
     expect(sorties.compteurs).toEqual({
       total: 3,
       categories: { composant: 2, bloc: 1, template: 0 },
-      types: { carte: 1, bouton: 1, navbar: 1 },
+      types: { carte: 1, bouton: 1, galerie: 1 },
       options: { reglables: 3, animees: 1 },
     });
   });

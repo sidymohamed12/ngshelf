@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "slug": "navbar-restaurant",
-  "categorie": "bloc",
-  "type": "navbar",
+  "categorie": "composant",
+  "type": "barre-navigation",
   "titre": {
     "fr": "Barre de navigation"
   },

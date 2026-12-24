@@ -365,7 +365,7 @@ function validerDesign(meta: Objet, rapport: Rapport): void {
   }
 }
 
-/** Dossier attendu : `<segment de la catégorie>/<slug>` (ex. blocs/navbar-restaurant). */
+/** Dossier attendu : `<segment de la catégorie>/<slug>` (ex. blocs/hero-restaurant). */
 function validerEmplacement(meta: Objet, chemin: string, rapport: Rapport): void {
   const categorie = CATEGORIES_REGISTRE.find((c) => c === meta['categorie']);
   if (categorie === undefined) return;

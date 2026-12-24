@@ -42,7 +42,7 @@ describe('MegaMenuComponent', () => {
     const composants = panneau().querySelector('a[href="/composants"]') as HTMLElement;
     expect(composants.textContent).toContain('Composants');
     expect(composants.textContent).toContain(`${compteurs.categories.composant} ressources`);
-    expect(panneau().querySelector('a[href="/blocs/navbar"]')).not.toBeNull();
+    expect(panneau().querySelector('a[href="/blocs/galerie"]')).not.toBeNull();
     expect(panneau().querySelector('a[href="/catalogue"]')?.textContent).toContain(
       'Tout le catalogue',
     );
