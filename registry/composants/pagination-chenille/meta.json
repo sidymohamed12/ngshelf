@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "slug": "pagination-chenille",
+  "categorie": "composant",
+  "type": "pagination",
+  "titre": {
+    "fr": "Pagination en chenille"
+  },
+  "description": {
+    "fr": "Des points de pagination où la pastille active s'étire jusqu'au point suivant, puis se rassemble : son avant part, son arrière la rejoint."
+  },
+  "tags": ["pagination", "points", "carrousel", "chenille", "progression"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La pastille s'allonge vers la page choisie, avale les points croisés et se contracte à l'arrivée."
+    },
+    "moments": ["changement"],
+    "technique": "bords gauche et droit d'une même pastille en transitions CSS de durées différentes selon le sens"
+  },
+  "parametres": [
+    {
+      "nom": "total",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Nombre de pages"
+      },
+      "min": 3,
+      "max": 9,
+      "pas": 1,
+      "defaut": 6
+    }
+  ],
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

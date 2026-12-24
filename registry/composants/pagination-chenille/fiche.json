@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-pagination-chenille libelle=\"Photos\" [total]=\"6\" [(actif)]=\"photo\" />",
+  "api": [
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Ce que l'on parcourt, lu par les lecteurs d'écran."
+    },
+    {
+      "nom": "total",
+      "type": "input.required<number>()",
+      "defaut": "—",
+      "role": "Nombre de pages, neuf au plus."
+    },
+    {
+      "nom": "actif",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Rang de la page, à partir de 0. Liaison `[(actif)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}
