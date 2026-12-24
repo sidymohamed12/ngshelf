@@ -157,6 +157,7 @@ describe('page catalogue', () => {
       'carte-gratter',
       'carte-sejour',
       'cartes-a-jeter',
+      'cases-cascade',
       'champ-etiquettes',
       'champ-email',
       'chargement-colonnes',
@@ -167,7 +168,6 @@ describe('page catalogue', () => {
       'dock-loupe',
       'etapes-bille',
       'etapes-ruban',
-      'fil-ariane-repli',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });
