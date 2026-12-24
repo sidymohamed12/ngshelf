@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "badge-compteur",
+  "categorie": "composant",
+  "type": "badge",
+  "titre": {
+    "fr": "Pastille de compteur"
+  },
+  "description": {
+    "fr": "La pastille d'une cloche ou d'un panier : elle jaillit au premier arrivage, son chiffre roule à chaque ajout et l'icône tinte ; vidée, elle éclate."
+  },
+  "tags": ["badge", "compteur", "pastille", "notification", "cloche", "panier"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La pastille surgit avec un rebond, l'ancien chiffre sort par le haut et le nouveau monte ; à zéro, elle éclate en anneau."
+    },
+    "moments": ["entree", "sortie", "changement"],
+    "technique": "chiffres en états et translate, éclat et tintement en Web Animations"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
