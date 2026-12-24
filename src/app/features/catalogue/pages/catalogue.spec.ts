@@ -166,7 +166,7 @@ describe('page catalogue', () => {
       'fil-ariane-repli',
       'infobulle-pendule',
       'interrupteur',
-      'liens-apercu',
+      'interrupteur-astre',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });

@@ -1,0 +1,23 @@
+{
+  "usage": "<ngs-interrupteur-astre libelle=\"Thème sombre\" [(nuit)]=\"sombre\" />",
+  "api": [
+    {
+      "nom": "libelle",
+      "type": "input<string>()",
+      "defaut": "'Thème sombre'",
+      "role": "Libellé lu par les lecteurs d'écran."
+    },
+    {
+      "nom": "nuit",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Vrai la nuit. Liaison `[(nuit)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

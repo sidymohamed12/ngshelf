@@ -1,0 +1,37 @@
+<button
+  type="button"
+  role="switch"
+  class="ias"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-checked]="nuit()"
+  [attr.aria-label]="libelle()"
+  (click)="nuit.set(!nuit())"
+>
+  <svg class="ias__ciel" viewBox="0 0 80 40" aria-hidden="true">
+    <defs>
+      <mask [id]="id">
+        <rect x="-20" y="-20" width="80" height="80" fill="#fff" />
+        <circle class="ias__ombre" cx="26" cy="14" r="10" fill="#000" />
+      </mask>
+    </defs>
+    @for (etoile of etoiles; track $index) {
+      <circle
+        class="ias__etoile"
+        [style.--i]="$index"
+        [attr.cx]="etoile.x"
+        [attr.cy]="etoile.y"
+        [attr.r]="etoile.r"
+      />
+    }
+    <g class="ias__astre">
+      <g class="ias__rayons">
+        @for (i of rayons; track i) {
+          <g [attr.transform]="'rotate(' + i * 45 + ' 20 20)'">
+            <path class="ias__rayon" [style.--i]="i" d="M20 9V6.5" />
+          </g>
+        }
+      </g>
+      <g [attr.mask]="'url(#' + id + ')'"><circle class="ias__disque" cx="20" cy="20" r="8" /></g>
+    </g>
+  </svg>
+</button>
