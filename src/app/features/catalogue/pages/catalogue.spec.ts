@@ -163,10 +163,10 @@ describe('page catalogue', () => {
       'menu-eventail',
       'navbar-marches',
       'modale-deployee',
+      'navbar-tiroirs',
       'navbar-mega-menu',
       'navbar-recherche',
       'navbar-classique',
-      'navbar-laterale',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });

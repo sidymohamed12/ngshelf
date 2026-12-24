@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "slug": "navbar-tiroirs",
+  "categorie": "composant",
+  "type": "barre-navigation",
+  "titre": {
+    "fr": "Navbar à cartes dépliées"
+  },
+  "description": {
+    "fr": "Une barre compacte qui s'agrandit vers le bas : ses rubriques montent en cartes, l'une après l'autre, puis redescendent quand on referme."
+  },
+  "tags": ["navbar", "navigation", "menu", "cartes", "dépliant", "en-tête"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La barre s'étire, les cartes montent en se redressant ; à la fermeture elles retombent en ordre inverse et la barre se resserre."
+    },
+    "moments": ["ouverture", "entree", "sortie"],
+    "technique": "grid-template-rows et translate en transitions CSS, contenu fermé rendu inerte"
+  },
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

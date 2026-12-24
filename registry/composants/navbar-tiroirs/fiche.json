@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-navbar-tiroirs\n  marque=\"Ponton\"\n  [rubriques]=\"[{ titre: 'Louer', liens: [{ libelle: 'Voiliers', href: '/voiliers' }] }]\"\n  action=\"Réserver\"\n  lienAction=\"/reserver\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "marque / accueil",
+      "type": "input.required<string>() / input<string>()",
+      "defaut": "— / '/'",
+      "role": "Nom du site et adresse de son accueil."
+    },
+    {
+      "nom": "rubriques",
+      "type": "input.required<readonly RubriqueTiroir[]>()",
+      "defaut": "—",
+      "role": "`{ titre, liens: { libelle, href }[] }`, trois de préférence."
+    },
+    {
+      "nom": "action / lienAction",
+      "type": "input<string>()",
+      "defaut": "'' / '/'",
+      "role": "Bouton à droite ; sans texte, il est masqué."
+    },
+    {
+      "nom": "ouverte",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Vrai quand les cartes sont dépliées. Liaison `[(ouverte)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}
