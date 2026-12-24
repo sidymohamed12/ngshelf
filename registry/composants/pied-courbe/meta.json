@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "pied-courbe",
+  "categorie": "composant",
+  "type": "footer",
+  "titre": {
+    "fr": "Pied de page à bord élastique"
+  },
+  "description": {
+    "fr": "Le bord du pied de page arrive bombé, s'aplatit en montant et tremble comme une peau tendue ; il se regonfle quand on repart."
+  },
+  "tags": ["footer", "pied-de-page", "courbe", "élastique", "défilement"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le bord bombé s'aplatit sur un ressort pendant que les liens montent ; en remontant la page, il se bombe à nouveau."
+    },
+    "moments": ["entree", "sortie"],
+    "technique": "tracé SVG recalculé par un ressort en requestAnimationFrame, arrêté au repos"
+  },
+  "parametres": [
+    {
+      "nom": "bombe",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Hauteur du bombé"
+      },
+      "min": 0,
+      "max": 220,
+      "pas": 10,
+      "unite": "px",
+      "defaut": 130
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
