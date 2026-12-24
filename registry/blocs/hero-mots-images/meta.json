@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "slug": "hero-mots-images",
+  "categorie": "bloc",
+  "type": "hero",
+  "titre": {
+    "fr": "Hero aux photos entre les mots"
+  },
+  "description": {
+    "fr": "Un titre géant où des photos s'ouvrent entre les mots, au fil de la ligne ; on en survole une, elle s'élargit et pousse la phrase."
+  },
+  "tags": ["hero", "titre", "photos", "mots", "typographie", "accueil"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les photos s'ouvrent l'une après l'autre et poussent les mots ; en quittant l'écran, elles se referment et la phrase se resserre."
+    },
+    "moments": ["entree", "sortie", "survol"],
+    "technique": "largeur des photos et translate en transitions CSS décalées, montée des mots en Web Animations"
+  },
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
