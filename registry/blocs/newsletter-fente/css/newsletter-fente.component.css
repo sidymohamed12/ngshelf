@@ -1,0 +1,264 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.nfe {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(30rem, 46cqi, 42rem);
+  overflow: hidden;
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+}
+.nfe__lu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  outline: none;
+}
+.nfe__fond {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  opacity: 0;
+}
+.nfe[data-ouverte] .nfe__fond {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nfe__fond {
+    transition: opacity 0s 700ms;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nfe[data-ouverte] .nfe__fond {
+    transition: opacity 0s;
+  }
+}
+.nfe__formulaire {
+  width: 100%;
+  max-width: 34rem;
+  scale: 0.86;
+}
+.nfe[data-ouverte] .nfe__formulaire {
+  scale: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nfe__formulaire {
+    transition: scale 700ms cubic-bezier(0.7, 0, 0.2, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nfe[data-ouverte] .nfe__formulaire {
+    transition: scale 900ms 80ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+.nfe__texte {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.25rem, 1rem + 0.9cqi, 1.75rem);
+  font-weight: 560;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.nfe__libelle {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 560;
+  line-height: 1.4;
+}
+.nfe__rangee {
+  display: grid;
+  gap: 0.625rem;
+}
+@container (min-width: 32rem) {
+  .nfe__rangee {
+    grid-template-columns: 1fr auto;
+  }
+}
+.nfe__champ {
+  width: 100%;
+  min-width: 0;
+  height: 3.5rem;
+  padding: 0 1.125rem;
+  border: 1px solid var(--ngs-color-border, #d9d9de);
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+  font: inherit;
+  font-size: 1.0625rem;
+}
+.nfe__champ[aria-invalid='true'] {
+  border-color: var(--ngs-color-danger, #b42318);
+}
+.nfe__champ:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 2px;
+}
+.nfe__envoyer {
+  height: 3.5rem;
+  padding: 0 1.75rem;
+  border: 0;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nfe__envoyer {
+    transition: scale 150ms ease-out;
+  }
+}
+.nfe__envoyer:active {
+  scale: 0.97;
+}
+.nfe__envoyer:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 3px;
+}
+.nfe__erreur {
+  min-height: 1.5rem;
+  margin: 0.5rem 0 0;
+  color: var(--ngs-color-danger, #b42318);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.nfe__fermer {
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ngs-color-text, #0b0b0c);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 560;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.nfe__fermer:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+/* Deux copies du bandeau, chacune découpée à sa moitié : fermées, elles n'en font qu'un. */
+.nfe__moitie {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  pointer-events: none;
+}
+.nfe__moitie[data-moitie='haut'] {
+  clip-path: inset(0 0 calc(50% - 0.5px) 0);
+}
+.nfe__moitie[data-moitie='bas'] {
+  clip-path: inset(50% 0 0 0);
+}
+.nfe[data-ouverte] .nfe__moitie[data-moitie='haut'] {
+  translate: 0 -39%;
+}
+.nfe[data-ouverte] .nfe__moitie[data-moitie='bas'] {
+  translate: 0 39%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nfe__moitie {
+    transition: translate 900ms cubic-bezier(0.76, 0, 0.18, 1);
+  }
+}
+.nfe__geant {
+  grid-area: 1 / 1;
+  padding: 0 1.25rem 0.1em;
+  font-size: clamp(3.25rem, 12.5cqi, 14rem);
+  font-weight: 740;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  text-align: center;
+  text-wrap: balance;
+}
+.nfe__geant[data-merci] {
+  translate: 0 40rem;
+}
+.nfe[data-inscrit] .nfe__geant[data-merci] {
+  translate: 0 0;
+}
+.nfe[data-inscrit] .nfe__geant[data-titre] {
+  translate: 0 -40rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nfe__geant {
+    transition: translate 1100ms 120ms cubic-bezier(0.76, 0, 0.18, 1);
+  }
+}
+.nfe__devant {
+  position: absolute;
+  inset: auto 0 clamp(1.5rem, 4cqi, 3.5rem) 0;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+.nfe__ouvrir {
+  min-height: 3.5rem;
+  padding: 0 2rem;
+  border: 0;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-on-action, #ffffff);
+  color: var(--ngs-color-action, #0b0b0c);
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 620;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.nfe[data-ouverte] .nfe__ouvrir {
+  translate: 0 12rem;
+}
+.nfe[data-inscrit] .nfe__ouvrir {
+  translate: 0 12rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nfe__ouvrir {
+    transition:
+      translate 700ms cubic-bezier(0.76, 0, 0.18, 1),
+      scale 150ms ease-out;
+  }
+}
+.nfe__ouvrir:active {
+  scale: 0.97;
+}
+.nfe__ouvrir:focus-visible {
+  outline: 3px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: -7px;
+}
+:host-context(.ngs-sans-animation) .nfe__fond,
+:host-context(.ngs-sans-animation) .nfe[data-ouverte] .nfe__fond,
+:host-context(.ngs-sans-animation) .nfe__formulaire,
+:host-context(.ngs-sans-animation) .nfe[data-ouverte] .nfe__formulaire,
+:host-context(.ngs-sans-animation) .nfe__envoyer,
+:host-context(.ngs-sans-animation) .nfe__moitie,
+:host-context(.ngs-sans-animation) .nfe__geant,
+:host-context(.ngs-sans-animation) .nfe__ouvrir {
+  transition: none;
+}

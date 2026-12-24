@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "slug": "newsletter-fente",
+  "categorie": "bloc",
+  "type": "newsletter",
+  "titre": {
+    "fr": "Newsletter dans la fente"
+  },
+  "description": {
+    "fr": "Un bandeau au titre géant qui se fend en deux : les moitiés s'écartent et le formulaire apparaît entre elles, puis tout se referme sur un merci."
+  },
+  "tags": ["newsletter", "formulaire", "fente", "titre", "géant", "inscription"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le titre se coupe à mi-hauteur et ses deux moitiés s'écartent sur le formulaire ; à l'inscription, elles se rejoignent et le titre a changé."
+    },
+    "moments": ["entree", "sortie", "ouverture"],
+    "technique": "deux copies du titre découpées en clip-path, translate en transition CSS"
+  },
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

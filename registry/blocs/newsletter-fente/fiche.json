@@ -1,0 +1,47 @@
+{
+  "usage": "<ngs-newsletter-fente\n  titre=\"Une lettre par mois\"\n  merci=\"À très vite\"\n  (inscrire)=\"envoyer($event)\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 / 2>()",
+      "defaut": "— / 2",
+      "role": "Titre géant, court."
+    },
+    {
+      "nom": "texte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase au-dessus du champ ; vide pour la masquer."
+    },
+    {
+      "nom": "merci",
+      "type": "input<string>()",
+      "defaut": "'C'est noté'",
+      "role": "Titre une fois l'inscription faite."
+    },
+    {
+      "nom": "libelleOuvrir / libelleEnvoyer",
+      "type": "input<string>()",
+      "defaut": "'S'inscrire' / 'Envoyer'",
+      "role": "Textes des boutons."
+    },
+    {
+      "nom": "ouverte",
+      "type": "model<boolean>()",
+      "defaut": "false",
+      "role": "Vrai quand la fente est ouverte. Liaison `[(ouverte)]`."
+    },
+    {
+      "nom": "inscrire",
+      "type": "output<string>()",
+      "defaut": "—",
+      "role": "Adresse valable, à l'envoi."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}
