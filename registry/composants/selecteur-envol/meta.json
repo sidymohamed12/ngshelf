@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "selecteur-envol",
+  "categorie": "composant",
+  "type": "selection",
+  "titre": {
+    "fr": "Liste dont le choix s'envole"
+  },
+  "description": {
+    "fr": "Une liste déroulante : ses options tombent en cascade, et celle qu'on choisit s'envole prendre sa place dans le champ."
+  },
+  "tags": ["sélection", "liste", "déroulante", "options", "champ", "formulaire"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les options tombent l'une après l'autre ; la choisie file vers le champ pendant que la liste se replie."
+    },
+    "moments": ["ouverture", "entree", "sortie", "changement"],
+    "technique": "clip-path et cascade en transitions CSS, vol du texte en Web Animations (FLIP)"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

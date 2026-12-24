@@ -1,0 +1,49 @@
+<div
+  class="sen"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-ouverte]="ouverte() ? '' : null"
+  (focusout)="quitter($event)"
+>
+  <span class="sen__libelle" [id]="id">{{ libelle() }}</span>
+  <button
+    #bouton
+    type="button"
+    class="sen__champ"
+    role="combobox"
+    aria-haspopup="listbox"
+    [attr.aria-expanded]="ouverte()"
+    [attr.aria-controls]="id + '-l'"
+    [attr.aria-labelledby]="id + ' ' + id + '-v'"
+    [attr.aria-activedescendant]="ouverte() ? id + '-' + visee() : null"
+    (click)="basculer()"
+    (keydown)="frapper($event)"
+  >
+    <span #texte class="sen__valeur" [id]="id + '-v'" [attr.data-vide]="valeur() ? null : ''">{{
+      valeur() || invite()
+    }}</span>
+    <svg class="sen__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
+  </button>
+  <ul
+    class="sen__liste"
+    role="listbox"
+    [id]="id + '-l'"
+    [attr.aria-labelledby]="id"
+    [style.--n]="options().length"
+  >
+    @for (option of options(); track option) {
+      <li
+        class="sen__option"
+        role="option"
+        [id]="id + '-' + $index"
+        [style.--i]="$index"
+        [attr.aria-selected]="valeur() === option"
+        [attr.data-visee]="visee() === $index ? '' : null"
+        (pointerenter)="visee.set($index)"
+        (pointerdown)="$event.preventDefault()"
+        (click)="choisir($index)"
+      >
+        <span data-mot>{{ option }}</span>
+      </li>
+    }
+  </ul>
+</div>

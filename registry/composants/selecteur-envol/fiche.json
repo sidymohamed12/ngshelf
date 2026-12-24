@@ -1,0 +1,35 @@
+{
+  "usage": "<ngs-selecteur-envol libelle=\"Ville de départ\" [options]=\"['Dakar', 'Thiès', 'Saint-Louis']\" [(valeur)]=\"ville\" />",
+  "api": [
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Libellé du champ."
+    },
+    {
+      "nom": "options",
+      "type": "input.required<readonly string[]>()",
+      "defaut": "—",
+      "role": "Options, différentes les unes des autres."
+    },
+    {
+      "nom": "invite",
+      "type": "input<string>()",
+      "defaut": "'Choisir'",
+      "role": "Texte tant que rien n'est choisi."
+    },
+    {
+      "nom": "valeur",
+      "type": "model<string>()",
+      "defaut": "''",
+      "role": "Option choisie. Liaison `[(valeur)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}
