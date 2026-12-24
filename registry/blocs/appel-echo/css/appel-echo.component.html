@@ -1,0 +1,38 @@
+<section
+  class="aec"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+  [style.--c]="titre().length"
+>
+  <div class="aec__scene">
+    <div class="aec__centre">
+      @for (echo of echos; track echo) {
+        <span
+          class="aec__echo"
+          aria-hidden="true"
+          [style.--r]="echo"
+          [style.--sens]="echo % 2 ? 1 : -1"
+          >{{ titre() }}</span
+        >
+      }
+      @if (niveauTitre() === 1) {
+        <h1 class="aec__titre" [id]="id">{{ titre() }}</h1>
+      } @else {
+        <h2 class="aec__titre" [id]="id">{{ titre() }}</h2>
+      }
+    </div>
+    <div class="aec__fond" aria-hidden="true">
+      <span class="aec__centre"
+        ><span class="aec__encre">{{ titre() }}</span></span
+      >
+    </div>
+    <div class="aec__suite">
+      @if (texte()) {
+        <p class="aec__texte">{{ texte() }}</p>
+      }
+      <a class="aec__action" [href]="lien()">{{ action() }}</a>
+    </div>
+  </div>
+</section>
