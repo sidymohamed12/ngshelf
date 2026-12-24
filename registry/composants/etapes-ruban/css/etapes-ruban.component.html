@@ -1,0 +1,32 @@
+<div class="eru" [class.ngs-sans-animation]="!animations()" [style.--part]="part()">
+  <ol class="eru__liste" role="list" [attr.aria-label]="libelle()">
+    @for (etape of etapes(); track $index) {
+      <li
+        class="eru__etape"
+        [attr.data-faite]="$index < actif() ? '' : null"
+        [attr.data-ici]="$index === actif() ? '' : null"
+        [attr.aria-current]="$index === actif() ? 'step' : null"
+      >
+        <span class="eru__lu">{{ etape }}{{ $index < actif() ? ', terminée' : '' }}</span>
+        <span class="eru__disque" aria-hidden="true">
+          <span class="eru__rouleau">
+            <span class="eru__numero">{{ $index + 1 }}</span>
+            <span class="eru__numero"
+              ><svg class="eru__coche" viewBox="0 0 24 24">
+                <path class="eru__trace" pathLength="1" d="M5 12.5 10 17.5 19 7" /></svg
+            ></span>
+          </span>
+        </span>
+      </li>
+    }
+  </ol>
+  <div class="eru__noms" aria-hidden="true">
+    @for (etape of etapes(); track $index) {
+      <span
+        class="eru__nom"
+        [attr.data-place]="$index < nomme() ? 'avant' : $index > nomme() ? 'apres' : 'ici'"
+        >{{ etape }}</span
+      >
+    }
+  </div>
+</div>

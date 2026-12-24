@@ -1,0 +1,59 @@
+<div
+  class="w-full text-ngs-text"
+  [class.ngs-sans-animation]="!animations()"
+  [style.--part]="part()"
+>
+  <ol
+    class="relative flex justify-between m-0 p-0 rounded-full bg-ngs-surface-alt list-none overflow-hidden before:content-[''] before:absolute before:inset-0 before:rounded-full before:bg-ngs-action before:[translate:calc((var(--part)_-_1)_*_(100%_-_3.5rem))_0] motion-safe:before:[transition:translate_760ms_cubic-bezier(.65,_0,_.2,_1)] in-[.ngs-sans-animation]:transition-none!"
+    role="list"
+    [attr.aria-label]="libelle()"
+  >
+    @for (etape of etapes(); track $index) {
+      <li
+        class="group/etape relative"
+        [attr.data-faite]="$index < actif() ? '' : null"
+        [attr.data-ici]="$index === actif() ? '' : null"
+        [attr.aria-current]="$index === actif() ? 'step' : null"
+      >
+        <span
+          class="absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)] whitespace-nowrap"
+          >{{ etape }}{{ $index < actif() ? ', terminée' : '' }}</span
+        >
+        <span
+          class="block w-14 h-14 overflow-hidden text-ngs-text-muted group-data-faite/etape:text-ngs-on-action group-data-ici/etape:text-ngs-on-action motion-safe:[transition:color_300ms_240ms_ease-out] in-[.ngs-sans-animation]:transition-none!"
+          aria-hidden="true"
+        >
+          <span
+            class="block group-data-faite/etape:[translate:0_-3.5rem] motion-safe:[transition:translate_560ms_cubic-bezier(.3,_1.3,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+          >
+            <span
+              class="grid place-items-center h-14 text-[1.25rem] font-[680] leading-none tabular-nums"
+              >{{ $index + 1 }}</span
+            >
+            <span
+              class="grid place-items-center h-14 text-[1.25rem] font-[680] leading-none tabular-nums"
+              ><svg class="w-6 h-6" viewBox="0 0 24 24">
+                <path
+                  class="fill-none stroke-current [stroke-width:2.75] [stroke-linecap:round] [stroke-linejoin:round] [stroke-dasharray:1] [stroke-dashoffset:1] group-data-faite/etape:[stroke-dashoffset:0] group-data-faite/etape:motion-safe:[transition:stroke-dashoffset_420ms_300ms_cubic-bezier(.65,_0,_.35,_1)] in-[.ngs-sans-animation]:transition-none!"
+                  pathLength="1"
+                  d="M5 12.5 10 17.5 19 7"
+                /></svg
+            ></span>
+          </span>
+        </span>
+      </li>
+    }
+  </ol>
+  <div
+    class="relative grid overflow-hidden mt-4 text-[clamp(2.25rem,_1.2rem_+_6cqi,_4.5rem)] font-[680] leading-[1.12] tracking-[-.05em]"
+    aria-hidden="true"
+  >
+    @for (etape of etapes(); track $index) {
+      <span
+        class="[grid-area:1/1] invisible data-[place=ici]:visible data-[place=avant]:[translate:0_-105%] data-[place=apres]:[translate:0_105%] motion-safe:[transition:translate_700ms_cubic-bezier(.65,_0,_.15,_1),_visibility_0s_700ms] in-[.ngs-sans-animation]:transition-none! data-[place=ici]:motion-safe:[transition:translate_700ms_cubic-bezier(.65,_0,_.15,_1),_visibility_0s]"
+        [attr.data-place]="$index < nomme() ? 'avant' : $index > nomme() ? 'apres' : 'ici'"
+        >{{ etape }}</span
+      >
+    }
+  </div>
+</div>

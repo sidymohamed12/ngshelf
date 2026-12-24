@@ -165,9 +165,9 @@ describe('page catalogue', () => {
       'curseur',
       'dock-loupe',
       'etapes-bille',
+      'etapes-ruban',
       'fil-ariane-repli',
       'infobulle-pendule',
-      'interrupteur',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });

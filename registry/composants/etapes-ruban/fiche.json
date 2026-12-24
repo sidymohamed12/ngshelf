@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-etapes-ruban libelle=\"Votre commande\" [etapes]=\"['Panier', 'Adresse', 'Paiement']\" [actif]=\"1\" />",
+  "api": [
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom du parcours, lu par les lecteurs d'écran."
+    },
+    {
+      "nom": "etapes",
+      "type": "input.required<readonly string[]>()",
+      "defaut": "—",
+      "role": "Noms des étapes, de deux à six."
+    },
+    {
+      "nom": "actif",
+      "type": "input<number>()",
+      "defaut": "0",
+      "role": "Rang de l'étape en cours ; au-delà de la dernière, tout est coché."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}
