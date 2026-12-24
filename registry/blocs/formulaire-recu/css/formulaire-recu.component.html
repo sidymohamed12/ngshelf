@@ -1,0 +1,65 @@
+<section class="fre" [class.ngs-sans-animation]="!animations()" [attr.aria-labelledby]="id">
+  <div class="fre__cote">
+    @if (niveauTitre() === 1) {
+      <h1 class="fre__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="fre__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="fre__texte">{{ texte() }}</p>
+    }
+    <form class="fre__formulaire" (submit)="soumettre($event)">
+      @for (champ of champs(); track champ.nom) {
+        <div class="fre__groupe">
+          <label class="fre__libelle" [for]="id + '-' + champ.nom">{{ champ.libelle }}</label>
+          @if (champ.choix; as choix) {
+            <select
+              class="fre__champ"
+              required
+              [id]="id + '-' + champ.nom"
+              [name]="champ.nom"
+              (change)="saisir(champ.nom, $event)"
+            >
+              <option value="">Choisir</option>
+              @for (un of choix; track un) {
+                <option [value]="un">{{ un }}</option>
+              }
+            </select>
+          } @else {
+            <input
+              class="fre__champ"
+              required
+              [id]="id + '-' + champ.nom"
+              [name]="champ.nom"
+              [type]="champ.type ?? 'text'"
+              [attr.autocomplete]="champ.autocomplete ?? null"
+              (input)="saisir(champ.nom, $event)"
+            />
+          }
+        </div>
+      }
+      <button type="submit" class="fre__envoi">{{ action() }}</button>
+      <p class="fre__merci" role="status">{{ envoye() ? merci() : '' }}</p>
+    </form>
+  </div>
+  <div class="fre__machine" aria-hidden="true">
+    <div class="fre__fente"></div>
+    <div class="fre__sortie">
+      <div #recu class="fre__recu">
+        <p class="fre__enseigne">{{ enseigne() }}</p>
+        @for (ligne of lignes(); track ligne.nom) {
+          <div class="fre__ligne" [attr.data-pleine]="ligne.reponse ? '' : null">
+            <div class="fre__pli">
+              <span class="fre__question">{{ ligne.libelle }}</span><span class="fre__reponse">{{
+                ligne.reponse
+              }}</span>
+            </div>
+          </div>
+        }
+        <div class="fre__ligne" [attr.data-pleine]="complet() ? '' : null">
+          <div class="fre__pli"><span class="fre__barres"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

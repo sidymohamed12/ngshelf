@@ -1,0 +1,225 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.fre {
+  width: 100%;
+  padding: clamp(3.5rem, 7cqi, 7rem) max(1.25rem, 5cqi);
+  background: var(--ngs-color-surface, #ffffff);
+  display: grid;
+  gap: 3rem clamp(2rem, 6cqi, 7rem);
+  overflow: hidden;
+}
+@container (min-width: 56rem) {
+  .fre {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+.fre__titre {
+  max-width: 12ch;
+  margin: 0;
+  font-size: clamp(2.5rem, 1.4rem + 4cqi, 5.5rem);
+  font-weight: 670;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.fre__texte {
+  max-width: 40ch;
+  margin: 1rem 0 0;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+.fre__cote {
+  max-width: 34rem;
+}
+.fre__formulaire {
+  display: grid;
+  gap: 1.125rem;
+  margin-top: 2rem;
+}
+.fre__groupe {
+  display: grid;
+  gap: 0.375rem;
+}
+.fre__libelle {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.fre__champ {
+  width: 100%;
+  height: 3.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--ngs-color-border, #d9d9de);
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+  font: inherit;
+  font-size: 1.1875rem;
+}
+.fre__champ:focus-visible {
+  border-color: var(--ngs-color-action, #0b0b0c);
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 2px;
+}
+.fre__envoi {
+  justify-self: start;
+  height: 3.75rem;
+  margin-top: 0.5rem;
+  padding: 0 2rem;
+  border: 0;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  font: inherit;
+  font-size: 1.1875rem;
+  font-weight: 620;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fre__envoi {
+    transition: scale 150ms ease-out;
+  }
+}
+.fre__envoi:active {
+  scale: 0.97;
+}
+.fre__envoi:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 3px;
+}
+.fre__merci {
+  min-height: 1.6rem;
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 560;
+}
+.fre__machine {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  max-width: 30rem;
+  min-height: 32rem;
+  margin-inline: auto;
+}
+/* La fente cache le haut du papier : il semble en sortir. */
+.fre__fente {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--ngs-color-action, #0b0b0c);
+}
+.fre__sortie {
+  position: absolute;
+  top: 0.75rem;
+  right: 1.5rem;
+  bottom: -12rem;
+  left: 1.5rem;
+  overflow: hidden;
+}
+.fre__recu {
+  top: 0;
+  right: 0;
+  left: 0;
+  padding: 2.25rem 1.5rem 1.25rem;
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  font-variant-numeric: tabular-nums;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 0.75rem),
+    91.6% 100%,
+    83.3% calc(100% - 0.75rem),
+    75% 100%,
+    66.6% calc(100% - 0.75rem),
+    58.3% 100%,
+    50% calc(100% - 0.75rem),
+    41.6% 100%,
+    33.3% calc(100% - 0.75rem),
+    25% 100%,
+    16.6% calc(100% - 0.75rem),
+    8.3% 100%,
+    0 calc(100% - 0.75rem)
+  );
+}
+.fre__enseigne {
+  margin: 0 0 0.75rem;
+  font-size: 1.75rem;
+  font-weight: 680;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+.fre__ligne {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+.fre__ligne[data-pleine] {
+  grid-template-rows: 1fr;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fre__ligne {
+    transition: grid-template-rows 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.fre__pli {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  min-height: 0;
+  overflow: hidden;
+  font-size: 1.1875rem;
+  line-height: 1.4;
+  translate: 0 -1rem;
+}
+.fre__ligne[data-pleine] .fre__pli {
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fre__pli {
+    transition: translate 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.fre__question {
+  padding: 0.625rem 0;
+  color: var(--ngs-color-text-muted, #5f5f66);
+}
+.fre__reponse {
+  min-width: 0;
+  padding: 0.625rem 0;
+  font-weight: 620;
+  overflow-wrap: anywhere;
+}
+.fre__barres {
+  width: 100%;
+  height: 4rem;
+  margin: 1rem 0 0.75rem;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ngs-color-text, #0b0b0c) 0 3px,
+    transparent 3px 5px,
+    var(--ngs-color-text, #0b0b0c) 5px 6px,
+    transparent 6px 11px,
+    var(--ngs-color-text, #0b0b0c) 11px 16px,
+    transparent 16px 18px
+  );
+}
+:host-context(.ngs-sans-animation) .fre__envoi,
+:host-context(.ngs-sans-animation) .fre__ligne,
+:host-context(.ngs-sans-animation) .fre__pli {
+  transition: none;
+}

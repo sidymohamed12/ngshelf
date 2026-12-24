@@ -1,0 +1,53 @@
+{
+  "usage": "<ngs-formulaire-recu\n  titre=\"Composer votre panier\"\n  enseigne=\"Le Marché couvert\"\n  [champs]=\"[{ nom: 'prenom', libelle: 'Prénom', autocomplete: 'given-name' }]\"\n  action=\"Commander\"\n  (envoyer)=\"commander($event)\"\n/>",
+  "api": [
+    {
+      "nom": "titre / niveauTitre",
+      "type": "input.required<string>() / input<1 | 2>()",
+      "defaut": "— / 2",
+      "role": "Titre de la section et son niveau."
+    },
+    {
+      "nom": "texte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Phrase d’introduction ; vide pour la masquer."
+    },
+    {
+      "nom": "enseigne",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom en tête du reçu."
+    },
+    {
+      "nom": "champs",
+      "type": "input.required<readonly ChampRecu[]>()",
+      "defaut": "—",
+      "role": "`{ nom, libelle, type?, autocomplete?, choix? }` ; avec `choix`, une liste déroulante."
+    },
+    {
+      "nom": "action",
+      "type": "input<string>()",
+      "defaut": "'Envoyer'",
+      "role": "Texte du bouton."
+    },
+    {
+      "nom": "merci",
+      "type": "input<string>()",
+      "defaut": "'C’est noté, à très vite.'",
+      "role": "Message après l'envoi."
+    },
+    {
+      "nom": "envoyer",
+      "type": "output<Record<string, string>>()",
+      "defaut": "—",
+      "role": "Réponses, par nom de champ."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}
