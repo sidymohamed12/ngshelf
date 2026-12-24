@@ -1,0 +1,129 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.ema {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: max(100svh, 38rem);
+  overflow: hidden;
+  background: var(--ngs-color-surface, #ffffff);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.ema__entete {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 3;
+  padding: 1rem max(1.25rem, 5cqi);
+}
+.ema__marque {
+  color: inherit;
+  font-size: 1.5rem;
+  font-weight: 720;
+  line-height: 2.75rem;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+.ema__marque:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.ema__page {
+  flex: 1;
+  display: grid;
+  grid-template-rows: minmax(16rem, 1fr) auto;
+}
+.ema__bassin {
+  position: relative;
+  user-select: none;
+}
+/* Le pied des chiffres trempe : l'eau passe devant eux. */
+.ema__bouee {
+  position: absolute;
+  bottom: -0.2em;
+  left: calc((var(--i) + 1) * 100% / (var(--n) + 1));
+  font-size: min(34cqi, 46svh);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  transform: translate(-50%, 0);
+  transform-origin: 50% 80%;
+}
+.ema__mer {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 1000px;
+  overflow: visible;
+  fill: var(--ngs-color-action, #0b0b0c);
+}
+.ema__message {
+  position: relative;
+  z-index: 2;
+  padding: clamp(3rem, 6cqi, 5.5rem) max(1.25rem, 5cqi) max(2rem, 4cqi);
+  color: var(--ngs-color-on-action, #ffffff);
+}
+.ema__titre {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 1.2rem + 4cqi, 5.5rem);
+  font-weight: 660;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.ema__texte {
+  max-width: 44ch;
+  margin: 1rem 0 0;
+  font-size: clamp(1.0625rem, 1rem + 0.3cqi, 1.3125rem);
+  line-height: 1.5;
+}
+.ema__liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+.ema__lien {
+  padding: 0 1.5rem;
+  border: 1px solid currentColor;
+  border-radius: var(--ngs-radius, 10px);
+  color: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 3.25rem;
+  text-decoration: none;
+}
+.ema__lien[data-premier] {
+  border-color: var(--ngs-color-on-action, #ffffff);
+  background: var(--ngs-color-on-action, #ffffff);
+  color: var(--ngs-color-action, #0b0b0c);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ema__lien {
+    transition: scale 150ms ease-out;
+  }
+}
+.ema__lien:active {
+  scale: 0.97;
+}
+.ema__lien:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+:host-context(.ngs-sans-animation) .ema__lien {
+  transition: none;
+}

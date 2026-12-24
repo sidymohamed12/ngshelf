@@ -90,10 +90,12 @@ describe('recherche : dialogue et déclencheur', () => {
     const titres = [...racine().querySelectorAll('[role="group"]')].map((g) =>
       document.getElementById(g.getAttribute('aria-labelledby') ?? '')?.textContent?.trim(),
     );
-    expect(titres).toEqual(['Composants', 'Blocs']);
+    expect(titres).toEqual(['Composants', 'Blocs', 'Templates']);
     // Au plus 6 ressources montrées par groupe : les suivantes sont derrière le lien « Voir tout ».
-    const { composant, bloc } = compteurs.categories;
-    expect(options()).toHaveLength([composant, bloc].reduce((n, c) => n + Math.min(c, 6), 0));
+    const { composant, bloc, template } = compteurs.categories;
+    expect(options()).toHaveLength(
+      [composant, bloc, template].reduce((n, c) => n + Math.min(c, 6), 0),
+    );
     expect(racine().querySelector('a[href="/composants"]')?.textContent).toContain(
       `(${composant})`,
     );
