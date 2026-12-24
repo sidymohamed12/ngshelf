@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "onglets-intercalaires",
+  "categorie": "composant",
+  "type": "onglets",
+  "titre": {
+    "fr": "Onglets en intercalaires"
+  },
+  "description": {
+    "fr": "Des onglets de classeur : celui qu'on choisit se lève et sa fiche glisse par-dessus l'ancienne, du côté où elle se trouve."
+  },
+  "tags": ["onglets", "intercalaires", "classeur", "fiches", "navigation"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "L'onglet se lève, la nouvelle fiche arrive de son côté pendant que l'ancienne recule et s'efface."
+    },
+    "moments": ["entree", "sortie", "changement"],
+    "technique": "translate et scale en transitions CSS, états posés sur chaque fiche"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

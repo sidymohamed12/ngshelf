@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-onglets-intercalaires libelle=\"Le séjour\" [onglets]=\"[{ libelle: 'Arrivée', titre: 'Dès 16 h', texte: 'La clé est chez Awa.' }]\" />",
+  "api": [
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Nom du groupe d'onglets, lu par les lecteurs d'écran."
+    },
+    {
+      "nom": "onglets",
+      "type": "input.required<readonly Intercalaire[]>()",
+      "defaut": "—",
+      "role": "`{ libelle, titre, texte }`."
+    },
+    {
+      "nom": "actif",
+      "type": "model<number>()",
+      "defaut": "0",
+      "role": "Rang de l'onglet ouvert. Liaison `[(actif)]`."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}
