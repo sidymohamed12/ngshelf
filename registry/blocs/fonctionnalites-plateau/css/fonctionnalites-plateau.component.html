@@ -1,0 +1,30 @@
+<section
+  class="fpl"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+>
+  <div class="fpl__scene">
+    <div class="fpl__zoom" [style.--recul]="camera().recul">
+      <div class="fpl__plateau" [style.--x]="camera().x" [style.--y]="camera().y">
+        <div class="fpl__arret" data-titre>
+          @if (niveauTitre() === 1) {
+            <h1 class="fpl__titre" [id]="id">{{ titre() }}</h1>
+          } @else {
+            <h2 class="fpl__titre" [id]="id">{{ titre() }}</h2>
+          }
+        </div>
+        @for (place of places(); track place.titre) {
+          <article class="fpl__arret" [style.--ax]="place.x" [style.--ay]="place.y">
+            <img class="fpl__photo" [src]="place.image" alt="" loading="lazy" />
+            <div class="fpl__legende">
+              <h3 class="fpl__nom">{{ place.titre }}</h3>
+              <p class="fpl__texte">{{ place.texte }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>

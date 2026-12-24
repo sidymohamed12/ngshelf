@@ -76,7 +76,8 @@ export type CleImages =
   | 'avatar-nouvelles'
   | 'hero-mots-images'
   | 'hero-diaporama'
-  | 'fonctionnalites-dominos';
+  | 'fonctionnalites-dominos'
+  | 'fonctionnalites-plateau';
 
 const PHOTO = (numero: number): string => `Photographie de démonstration ${numero}`;
 
@@ -278,6 +279,7 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'hero-mots-images': externes([514, 1031, 1018].map((id) => picsum(id, 900, 600))),
   'hero-diaporama': externes([1036, 1018, 1015].map((id) => picsum(id, 2000, 1300))),
   'fonctionnalites-dominos': externes([1071, 30].map((id) => picsum(id, 1300, 900))),
+  'fonctionnalites-plateau': externes([152, 1080, 312, 1018].map((id) => picsum(id, 1800, 1200))),
 };
 
 const ILLUSTRATIONS: Readonly<Record<string, string>> = {
@@ -402,6 +404,7 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'hero-mots-images': locales(['or-chaud', 'aube-ocre', 'foret-verte']),
   'hero-diaporama': locales(['nuit-bleue', 'foret-verte', 'ciel-clair']),
   'fonctionnalites-dominos': locales(['or-chaud', 'aube-ocre']),
+  'fonctionnalites-plateau': locales(['foret-verte', 'rose-poudre', 'or-chaud', 'nuit-bleue']),
 };
 
 /** Images de la scène `cle` : externes tant que le retour au local n'est pas fait. */
