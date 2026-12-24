@@ -1,0 +1,32 @@
+<section class="fsu" [class.ngs-sans-animation]="!animations()" [attr.aria-labelledby]="id">
+  <div class="fsu__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="fsu__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="fsu__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="fsu__texte">{{ texte() }}</p>
+    }
+  </div>
+  <div class="fsu__corps">
+    <ol class="fsu__liste" role="list">
+      @for (etape of etapes(); track $index) {
+        <li #bloc class="fsu__etape" [attr.data-lue]="lue().ici === $index ? '' : null">
+          <img class="fsu__vignette" [src]="etape.image" alt="" loading="lazy" />
+          <h3 class="fsu__nom">{{ etape.titre }}</h3>
+          <p class="fsu__detail">{{ etape.texte }}</p>
+        </li>
+      }
+    </ol>
+    <div class="fsu__colonne" aria-hidden="true">
+      <div class="fsu__fenetre" [style.--sens]="lue().ici >= lue().sorti ? 1 : -1">
+        @for (etape of etapes(); track $index) {
+          <div class="fsu__cadre" [attr.data-etat]="etatDe($index)">
+            <img class="fsu__photo" [src]="etape.image" alt="" loading="lazy" />
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
