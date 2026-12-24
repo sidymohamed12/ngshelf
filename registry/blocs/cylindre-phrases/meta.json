@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "slug": "cylindre-phrases",
+  "categorie": "bloc",
+  "type": "section-contenu",
+  "titre": {
+    "fr": "Phrases sur un cylindre"
+  },
+  "description": {
+    "fr": "Un début de phrase fixe et ses suites enroulées sur un cylindre : chacune monte de l'avant, s'arrête au centre, puis bascule derrière."
+  },
+  "tags": ["texte", "cylindre", "3d", "défilement", "phrases", "typographie"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Au défilement, chaque fin de phrase bascule depuis le bas du cylindre, se pose en face du début, puis s'en va par le haut."
+    },
+    "moments": ["entree", "sortie"],
+    "technique": "rotateX et translateZ calculés en CSS d'après l'avancement de la section épinglée"
+  },
+  "parametres": [
+    {
+      "nom": "longueur",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Longueur du défilement"
+      },
+      "min": 2,
+      "max": 8,
+      "pas": 0.5,
+      "unite": "×",
+      "defaut": 4.5
+    },
+    {
+      "nom": "angle",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Angle entre deux phrases"
+      },
+      "min": 16,
+      "max": 40,
+      "pas": 1,
+      "unite": "°",
+      "defaut": 26
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

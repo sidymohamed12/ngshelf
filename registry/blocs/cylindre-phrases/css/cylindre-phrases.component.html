@@ -1,0 +1,29 @@
+<section
+  class="cyp"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+  [style.--n]="phrases().length"
+  [style.--angle]="angle()"
+>
+  <div class="cyp__scene">
+    <div class="cyp__corps">
+      @if (niveauTitre() === 1) {
+        <h1 class="cyp__titre" [id]="id">{{ amorce() }}</h1>
+      } @else {
+        <h2 class="cyp__titre" [id]="id">{{ amorce() }}</h2>
+      }
+      <div class="cyp__vue">
+        <ul class="cyp__cylindre" role="list">
+          @for (phrase of phrases(); track $index) {
+            <li class="cyp__phrase" [style.--i]="$index">{{ phrase }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+    @if (texte()) {
+      <p class="cyp__texte">{{ texte() }}</p>
+    }
+  </div>
+</section>
