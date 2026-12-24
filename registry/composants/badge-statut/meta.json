@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "badge-statut",
+  "categorie": "composant",
+  "type": "badge",
+  "titre": {
+    "fr": "Badge de statut vivant"
+  },
+  "description": {
+    "fr": "Un badge qui suit une commande ou un envoi : à chaque statut, l'ancien texte sort par le haut, le nouveau monte et le badge change de largeur."
+  },
+  "tags": ["badge", "statut", "état", "suivi", "commande", "icône"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Les textes se relaient dans un masque pendant que le badge s'élargit ou se resserre ; l'icône du nouveau statut se dessine."
+    },
+    "moments": ["changement", "entree", "sortie"],
+    "technique": "grid-template-columns de 0fr à 1fr, translate et stroke-dashoffset en transitions CSS"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

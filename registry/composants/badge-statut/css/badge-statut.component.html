@@ -1,0 +1,15 @@
+<span class="bst" [class.ngs-sans-animation]="!animations()" [attr.data-ton]="statut()?.ton">
+  <span class="bst__lu" role="status">{{ statut()?.libelle }}</span>
+  @for (un of statuts(); track un.cle) {
+    <span class="bst__case" aria-hidden="true" [attr.data-etat]="etatDe($index)">
+      <span class="bst__fenetre">
+        <span class="bst__contenu">
+          <svg class="bst__icone" viewBox="0 0 16 16">
+            <path class="bst__trace" pathLength="1" [attr.d]="traces[un.ton]" />
+          </svg>
+          <span class="bst__texte">{{ un.libelle }}</span>
+        </span>
+      </span>
+    </span>
+  }
+</span>

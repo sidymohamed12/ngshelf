@@ -1,0 +1,33 @@
+<span
+  class="relative inline-flex items-center h-10 p-[0_1rem_0_.75rem] overflow-hidden rounded-full bg-ngs-surface-alt text-ngs-text text-[1.0625rem] font-semibold leading-none whitespace-nowrap data-[ton=succes]:bg-ngs-action data-[ton=succes]:text-ngs-on-action data-[ton=echec]:bg-ngs-danger data-[ton=echec]:text-ngs-surface motion-safe:[transition:background-color_420ms_ease-out,_color_420ms_ease-out] in-[.ngs-sans-animation]:transition-none!"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-ton]="statut()?.ton"
+>
+  <span
+    class="absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)] whitespace-nowrap"
+    role="status"
+    >{{ statut()?.libelle }}</span
+  >
+  @for (un of statuts(); track un.cle) {
+    <span
+      class="group/case inline-grid [grid-template-columns:0fr] h-full data-[etat=ici]:[grid-template-columns:1fr] motion-safe:[transition:grid-template-columns_520ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+      aria-hidden="true"
+      [attr.data-etat]="etatDe($index)"
+    >
+      <span class="min-w-0 overflow-hidden">
+        <span
+          class="flex items-center gap-2 w-[max-content] h-full [translate:0_100%] group-data-[etat=ici]/case:[translate:0_0] group-data-[etat=sorti]/case:[translate:0_-100%] group-data-[etat=ici]/case:motion-safe:[transition:translate_560ms_80ms_cubic-bezier(.2,_1.25,_.35,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/case:motion-safe:[transition:translate_260ms_cubic-bezier(.6,_0,_.9,_.35)]"
+        >
+          <svg class="flex-none w-4.5 h-4.5 overflow-visible" viewBox="0 0 16 16">
+            <path
+              class="fill-none stroke-current [stroke-width:2.25] [stroke-linecap:round] [stroke-linejoin:round] [stroke-dasharray:1] [stroke-dashoffset:1] group-data-[etat=ici]/case:[stroke-dashoffset:0] group-data-[etat=sorti]/case:[stroke-dashoffset:0] group-data-[etat=ici]/case:motion-safe:[transition:stroke-dashoffset_620ms_260ms_cubic-bezier(.65,_0,_.35,_1)] in-[.ngs-sans-animation]:transition-none!"
+              pathLength="1"
+              [attr.d]="traces[un.ton]"
+            />
+          </svg>
+          <span class="pr-[.0625rem]">{{ un.libelle }}</span>
+        </span>
+      </span>
+    </span>
+  }
+</span>
