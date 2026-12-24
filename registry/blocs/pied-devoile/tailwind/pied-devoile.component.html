@@ -1,0 +1,60 @@
+<footer
+  class="w-full overflow-clip bg-ngs-action text-ngs-on-action"
+  [class.ngs-sans-animation]="!animations()"
+>
+  <div
+    class="flex flex-col justify-between gap-[clamp(2.5rem,_8svh,_7rem)] min-h-[min(100svh,_60rem)] p-[clamp(2.5rem,_5cqi,_5rem)_max(1.25rem,_5cqi)_1.5rem] [translate:0_calc((1_-_var(--p,_1))_*_-100%)]"
+  >
+    <div
+      class="grid [grid-template-columns:repeat(2,_minmax(0,_1fr))] gap-y-10 gap-x-6 @[56rem]:[grid-template-columns:2fr_1fr_1fr]"
+    >
+      @if (phrase()) {
+        <p
+          class="[grid-column:1_/_-1] max-w-[20ch] m-0 text-[clamp(1.6rem,_1.2rem_+_1.7cqi,_3rem)] font-[620] leading-[1.12] tracking-[-.03em] text-balance @[56rem]:[grid-column:auto]"
+        >
+          {{ phrase() }}
+        </p>
+      }
+      @for (colonne of colonnes(); track $index) {
+        <nav
+          class="[--e:clamp(0,_(var(--p,_1)_-_.5_-_var(--i)_*_.08)_*_3.4,_1)] [translate:0_calc((1_-_var(--e))_*_(1_-_var(--e))_*_5rem)] [opacity:var(--e)]"
+          [style.--i]="$index"
+          [attr.aria-label]="colonne.titre"
+        >
+          <p class="m-[0_0_.5rem] text-[1.0625rem] font-[620] leading-[1.5]">{{ colonne.titre }}</p>
+          <ul class="m-0 p-0 list-none" role="list">
+            @for (lien of colonne.liens; track $index) {
+              <li>
+                <a
+                  class="inline-flex items-center min-h-11 [color:inherit] text-[1.0625rem] [text-decoration:underline_transparent] [text-underline-offset:.3em] motion-safe:[transition:text-decoration-color_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! hover:[text-decoration-color:currentColor] focus-visible:[outline:2px_solid_currentColor] focus-visible:outline-offset-3 focus-visible:rounded-[2px]"
+                  [href]="lien.href"
+                  >{{ lien.libelle }}</a
+                >
+              </li>
+            }
+          </ul>
+        </nav>
+      }
+    </div>
+    <p
+      class="relative flex justify-between overflow-hidden m-0 text-[length:calc(132cqi_/_var(--n))] font-[780] leading-[.86] tracking-[-.05em] [text-transform:uppercase] select-none"
+      [style.--n]="lettres().length"
+    >
+      <span
+        class="absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)] whitespace-nowrap"
+        >{{ marque() }}</span
+      >
+      @for (lettre of lettres(); track $index) {
+        <span
+          class="[--e:clamp(0,_(var(--p,_1)_-_.12_-_var(--i)_/_var(--n)_*_.3)_*_2.6,_1)] [--v:calc((1_-_var(--e))_*_(1_-_var(--e)))] block pt-[.06em] [translate:0_calc(var(--v)_*_105%)] [rotate:calc(var(--v)_*_14deg)] [transform-origin:0_100%]"
+          aria-hidden="true"
+          [style.--i]="$index"
+          >{{ lettre }}</span
+        >
+      }
+    </p>
+    @if (mentions()) {
+      <p class="m-0 text-[1rem] leading-[1.5]">{{ mentions() }}</p>
+    }
+  </div>
+</footer>

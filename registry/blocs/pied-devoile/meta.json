@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "slug": "pied-devoile",
+  "categorie": "bloc",
+  "type": "footer",
+  "titre": {
+    "fr": "Pied de page dévoilé"
+  },
+  "description": {
+    "fr": "Le pied de page attend sous la page, qui se lève pour le découvrir ; le nom géant monte lettre par lettre, et replonge quand on remonte."
+  },
+  "tags": ["footer", "pied-de-page", "dévoilé", "lettres", "géant", "défilement"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "En bas de page, le contenu se soulève comme une feuille, les colonnes arrivent puis les lettres du nom sortent du sol ; en remontant, tout se range dans l'ordre inverse."
+    },
+    "moments": ["entree", "sortie"],
+    "technique": "contenu retenu par translate et lettres échelonnées en CSS, d'après la part visible du pied de page"
+  },
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
