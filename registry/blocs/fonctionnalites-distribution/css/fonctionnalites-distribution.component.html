@@ -1,0 +1,34 @@
+<section
+  class="fdi"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+  [style.--n]="cartes().length"
+>
+  <div class="fdi__scene">
+    @if (niveauTitre() === 1) {
+      <h1 class="fdi__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="fdi__titre" [id]="id">{{ titre() }}</h2>
+    }
+    <ul #grille class="fdi__grille" role="list">
+      @for (carte of cartes(); track $index) {
+        <li #place class="fdi__place" [style.--i]="$index">
+          <div class="fdi__carte">
+            <div class="fdi__face">
+              @if (carte.image) {
+                <img class="fdi__photo" [src]="carte.image" alt="" />
+              }
+              <div class="fdi__propos">
+                <h3 class="fdi__nom">{{ carte.nom }}</h3>
+                <p class="fdi__detail">{{ carte.texte }}</p>
+              </div>
+            </div>
+            <div class="fdi__dos" aria-hidden="true"></div>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

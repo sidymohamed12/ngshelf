@@ -54,6 +54,7 @@ export type CleImages =
   | 'frise-annees'
   | 'hero-rideau'
   | 'chapitres-volet'
+  | 'fonctionnalites-distribution'
   | 'hero-vitrine'
   | 'manifeste-images';
 
@@ -181,6 +182,12 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
     picsum(1016, 1920, 1200),
     picsum(1011, 1920, 1200),
   ]),
+  'fonctionnalites-distribution': externes([
+    picsum(1043, 800, 900),
+    picsum(1036, 800, 900),
+    picsum(1015, 800, 900),
+    picsum(1011, 800, 900),
+  ]),
   'hero-vitrine': externes([
     picsum(1015, 1920, 1200),
     picsum(1036, 1920, 1200),
@@ -282,6 +289,7 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'frise-annees': locales(['aube-ocre', 'nuit-bleue', 'foret-verte', 'or-chaud']),
   'hero-rideau': locales(['foret-verte']),
   'chapitres-volet': locales(['foret-verte', 'nuit-bleue', 'or-chaud', 'ciel-clair']),
+  'fonctionnalites-distribution': locales(['foret-verte', 'ciel-clair', 'nuit-bleue', 'or-chaud']),
   'hero-vitrine': locales(['foret-verte', 'nuit-bleue', 'or-chaud', 'ciel-clair']),
   'manifeste-images': locales(['foret-verte', 'ciel-clair', 'or-chaud', 'nuit-bleue']),
   'avatars-ressort': [...portraitsLocaux(), ...portraitsLocaux().slice(0, 2)],
