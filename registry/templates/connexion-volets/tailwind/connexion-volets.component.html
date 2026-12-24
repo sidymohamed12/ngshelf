@@ -1,0 +1,127 @@
+<main
+  class="group/racine relative grid [grid-template-rows:13rem_auto] w-full overflow-hidden bg-ngs-surface text-ngs-text @[56rem]:[grid-template-rows:none] @[56rem]:[grid-template-columns:1fr_1fr] @[56rem]:items-center @[56rem]:min-h-[max(100svh,_46rem)]"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-mode]="mode()"
+>
+  @for (formulaire of formulaires; track formulaire.mode) {
+    <form
+      #page
+      class="group/page [grid-area:2_/_1] self-start w-full max-w-124 mx-auto p-[2rem_1.25rem_2.5rem] invisible @[56rem]:[grid-area:1/1] @[56rem]:self-center @[56rem]:py-12 @[56rem]:px-8 data-[etat=ici]:visible @[56rem]:data-[cote=inscription]:[grid-column:2] data-[etat=sorti]:motion-safe:[transition:visibility_0s_460ms] in-[.ngs-sans-animation]:transition-none!"
+      novalidate
+      [attr.data-cote]="formulaire.mode"
+      [attr.data-etat]="etatDe(formulaire.mode)"
+      [attr.inert]="mode() === formulaire.mode ? null : ''"
+      [attr.aria-labelledby]="id + formulaire.mode"
+      (submit)="envoyer($event, formulaire.mode, formulaire.champs)"
+    >
+      <h1
+        class="opacity-0 [translate:0_2.5rem] group-data-[etat=ici]/page:opacity-100 group-data-[etat=ici]/page:[translate:0_0] group-data-[etat=sorti]/page:opacity-0 group-data-[etat=sorti]/page:[translate:0_-2rem] group-data-[etat=ici]/page:motion-safe:[transition:opacity_360ms_calc(320ms_+_var(--i)_*_65ms)_ease-out,_translate_760ms_calc(300ms_+_var(--i)_*_65ms)_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/page:motion-safe:[transition:opacity_200ms_calc(var(--i)_*_25ms)_ease-in,_translate_300ms_calc(var(--i)_*_25ms)_ease-in] max-w-[12ch] m-[0_0_1.75rem] text-[clamp(2.25rem,_1.6rem_+_2.4cqi,_4rem)] font-[660] leading-none tracking-[-.045em] text-balance"
+        [id]="id + formulaire.mode"
+        [style.--i]="0"
+      >
+        {{ formulaire.titre }}
+      </h1>
+      @for (champ of formulaire.champs; track champ) {
+        <div
+          class="opacity-0 [translate:0_2.5rem] group-data-[etat=ici]/page:opacity-100 group-data-[etat=ici]/page:[translate:0_0] group-data-[etat=sorti]/page:opacity-0 group-data-[etat=sorti]/page:[translate:0_-2rem] group-data-[etat=ici]/page:motion-safe:[transition:opacity_360ms_calc(320ms_+_var(--i)_*_65ms)_ease-out,_translate_760ms_calc(300ms_+_var(--i)_*_65ms)_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/page:motion-safe:[transition:opacity_200ms_calc(var(--i)_*_25ms)_ease-in,_translate_300ms_calc(var(--i)_*_25ms)_ease-in]"
+          [style.--i]="$index + 1"
+        >
+          <label
+            class="block mb-1.5 text-[1.0625rem] font-[580] leading-[1.4]"
+            [for]="id + formulaire.mode + champ"
+            >{{ libelles[champ] }}</label
+          >
+          <div class="relative">
+            <input
+              class="w-full h-14 py-0 px-4.5 [border:1px_solid_var(--color-ngs-border)] rounded-ngs bg-ngs-surface text-ngs-text font-[inherit] text-[1.0625rem] data-secret:pr-26 aria-invalid:[border-color:var(--color-ngs-danger)] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-2"
+              [id]="id + formulaire.mode + champ"
+              [name]="champ"
+              [type]="typeDe(champ)"
+              [attr.autocomplete]="completion(champ, formulaire.mode)"
+              [attr.data-secret]="champ === 'motDePasse' ? '' : null"
+              [attr.aria-invalid]="mode() === formulaire.mode && erreurs()[champ] ? true : null"
+              [attr.aria-describedby]="id + formulaire.mode + champ + '-e'"
+            />
+            @if (champ === 'motDePasse') {
+              <button
+                type="button"
+                class="absolute top-1.5 right-1.5 h-11 py-0 px-3 border-0 rounded-ngs bg-transparent text-ngs-text font-[inherit] text-[1rem] font-[560] cursor-pointer focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:[outline-offset:-2px]"
+                [attr.aria-pressed]="visible()"
+                (click)="visible.set(!visible())"
+              >
+                {{ visible() ? 'Masquer' : 'Montrer' }}
+              </button>
+            }
+          </div>
+          <p
+            class="min-h-7 m-0 pt-1 text-ngs-danger text-[1rem] leading-[1.4]"
+            [id]="id + formulaire.mode + champ + '-e'"
+          >
+            {{ mode() === formulaire.mode ? erreurs()[champ] : '' }}
+          </p>
+        </div>
+      }
+      <div
+        class="opacity-0 [translate:0_2.5rem] group-data-[etat=ici]/page:opacity-100 group-data-[etat=ici]/page:[translate:0_0] group-data-[etat=sorti]/page:opacity-0 group-data-[etat=sorti]/page:[translate:0_-2rem] group-data-[etat=ici]/page:motion-safe:[transition:opacity_360ms_calc(320ms_+_var(--i)_*_65ms)_ease-out,_translate_760ms_calc(300ms_+_var(--i)_*_65ms)_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/page:motion-safe:[transition:opacity_200ms_calc(var(--i)_*_25ms)_ease-in,_translate_300ms_calc(var(--i)_*_25ms)_ease-in]"
+        [style.--i]="4"
+      >
+        <button
+          type="submit"
+          class="w-full h-14.5 border-0 rounded-ngs bg-ngs-action text-ngs-on-action font-[inherit] text-[1.125rem] font-[620] cursor-pointer aria-disabled:[cursor:progress] motion-safe:[transition:scale_150ms_ease-out] in-[.ngs-sans-animation]:transition-none! active:[scale:.98] focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3"
+          [attr.aria-disabled]="occupe() ? true : null"
+        >
+          {{ occupe() ? 'Un instant…' : formulaire.action }}
+        </button>
+        <p class="min-h-7 m-0 pt-1 text-ngs-danger text-[1rem] leading-[1.4]" role="alert">
+          {{ mode() === formulaire.mode ? erreurServeur() : '' }}
+        </p>
+      </div>
+      <div
+        class="opacity-0 [translate:0_2.5rem] group-data-[etat=ici]/page:opacity-100 group-data-[etat=ici]/page:[translate:0_0] group-data-[etat=sorti]/page:opacity-0 group-data-[etat=sorti]/page:[translate:0_-2rem] group-data-[etat=ici]/page:motion-safe:[transition:opacity_360ms_calc(320ms_+_var(--i)_*_65ms)_ease-out,_translate_760ms_calc(300ms_+_var(--i)_*_65ms)_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/page:motion-safe:[transition:opacity_200ms_calc(var(--i)_*_25ms)_ease-in,_translate_300ms_calc(var(--i)_*_25ms)_ease-in] flex flex-wrap justify-between gap-y-0 gap-x-4"
+        [style.--i]="5"
+      >
+        <p class="m-0 text-[1.0625rem] leading-[2.75rem]">
+          {{ formulaire.question }}
+          <button
+            type="button"
+            class="inline-block p-0 border-0 bg-transparent [color:inherit] font-[inherit] text-[1.0625rem] font-[580] leading-[2.75rem] [text-decoration:underline] [text-underline-offset:.25em] cursor-pointer focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-2 focus-visible:rounded-[2px]"
+            (click)="changer()"
+          >
+            {{ formulaire.autre }}
+          </button>
+        </p>
+        @if (formulaire.mode === 'connexion') {
+          <a
+            class="inline-block p-0 border-0 bg-transparent [color:inherit] font-[inherit] text-[1.0625rem] font-[580] leading-[2.75rem] [text-decoration:underline] [text-underline-offset:.25em] cursor-pointer focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-2 focus-visible:rounded-[2px]"
+            [href]="lienOubli()"
+            >Mot de passe oublié</a
+          >
+        }
+      </div>
+    </form>
+  }
+  <div
+    class="relative [grid-area:1/1] self-stretch overflow-hidden [color:white] @[56rem]:absolute @[56rem]:inset-3 @[56rem]:pointer-events-none @[56rem]:[clip-path:inset(0%_0%_0%_50%_round_1.25rem)] @[56rem]:group-data-[mode=inscription]/racine:[clip-path:inset(0%_50%_0%_0%_round_1.25rem)] motion-safe:[transition:clip-path_900ms_cubic-bezier(.76,_0,_.18,_1)] in-[.ngs-sans-animation]:transition-none!"
+  >
+    <img
+      class="absolute inset-0 w-full h-full object-cover [scale:1.15] [translate:0_4%] group-data-[mode=inscription]/racine:[translate:0_-4%] @[56rem]:[translate:7%_0] @[56rem]:group-data-[mode=inscription]/racine:[translate:-7%_0] motion-safe:[transition:translate_1100ms_cubic-bezier(.76,_0,_.18,_1)] in-[.ngs-sans-animation]:transition-none!"
+      [src]="image()"
+      alt=""
+    />
+    <div
+      class="absolute inset-0 [background:linear-gradient(transparent_45%,_rgb(0_0_0_/_.62))]"
+    ></div>
+    <p
+      class="absolute top-5 left-5 m-0 text-[1.5rem] font-[720] leading-[1.2] tracking-[-.04em] @[56rem]:top-7 @[56rem]:left-[calc(50%_+_1.75rem)] @[56rem]:group-data-[mode=inscription]/racine:left-7"
+    >
+      {{ marque() }}
+    </p>
+    @if (accroche()) {
+      <p
+        class="absolute right-5 bottom-5 left-5 m-0 text-[clamp(1.375rem,_1rem_+_1.6cqi,_2.75rem)] font-[620] leading-[1.08] tracking-[-.035em] text-balance @[56rem]:right-7 @[56rem]:bottom-7 @[56rem]:left-[calc(50%_+_1.75rem)] @[56rem]:group-data-[mode=inscription]/racine:right-[calc(50%_+_1.75rem)] @[56rem]:group-data-[mode=inscription]/racine:left-7"
+      >
+        {{ accroche() }}
+      </p>
+    }
+  </div>
+</main>

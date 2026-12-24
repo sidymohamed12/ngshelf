@@ -69,7 +69,8 @@ export type CleImages =
   | 'galerie-zoom'
   | 'equipe-prenoms'
   | 'fonctionnalites-suivies'
-  | 'appel-portes';
+  | 'appel-portes'
+  | 'connexion-volets';
 
 const PHOTO = (numero: number): string => `Photographie de démonstration ${numero}`;
 
@@ -255,6 +256,7 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'equipe-prenoms': portraitsExternes(PORTRAITS_BADGES),
   'fonctionnalites-suivies': externes([425, 766, 1060, 431].map((id) => picsum(id, 1200, 1300))),
   'appel-portes': externes([picsum(1043, 1920, 1200)]),
+  'connexion-volets': externes([picsum(1015, 1400, 1800)]),
   'equipe-coulisses': portraitsExternes(PORTRAITS_BADGES),
   'avatars-ressort': portraitsExternes(PORTRAITS_BADGES),
   'temoignages-surligneur': portraitsExternes(PORTRAITS_UNSPLASH),
@@ -367,6 +369,7 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'equipe-prenoms': [...portraitsLocaux(), ...portraitsLocaux().slice(0, 2)],
   'fonctionnalites-suivies': locales(['aube-ocre', 'foret-verte', 'nuit-bleue', 'or-chaud']),
   'appel-portes': locales(['crepuscule']),
+  'connexion-volets': locales(['nuit-bleue']),
   'equipe-coulisses': [...portraitsLocaux(), ...portraitsLocaux().slice(0, 2)],
   'avatars-ressort': [...portraitsLocaux(), ...portraitsLocaux().slice(0, 2)],
   'temoignages-surligneur': portraitsLocaux(),
