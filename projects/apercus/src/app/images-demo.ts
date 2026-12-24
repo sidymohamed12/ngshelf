@@ -70,6 +70,7 @@ export type CleImages =
   | 'equipe-prenoms'
   | 'fonctionnalites-suivies'
   | 'appel-portes'
+  | 'boutique-rayon'
   | 'connexion-volets'
   | 'portfolio-planches';
 
@@ -257,6 +258,7 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'equipe-prenoms': portraitsExternes(PORTRAITS_BADGES),
   'fonctionnalites-suivies': externes([425, 766, 1060, 431].map((id) => picsum(id, 1200, 1300))),
   'appel-portes': externes([picsum(1043, 1920, 1200)]),
+  'boutique-rayon': externes([429, 312, 674, 766, 1080, 225].map((id) => picsum(id, 700, 800))),
   'connexion-volets': externes([picsum(1015, 1400, 1800)]),
   'portfolio-planches': externes([1081, 1031, 1048, 1067].map((id) => picsum(id, 1600, 1100))),
   'equipe-coulisses': portraitsExternes(PORTRAITS_BADGES),
@@ -371,6 +373,7 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'equipe-prenoms': [...portraitsLocaux(), ...portraitsLocaux().slice(0, 2)],
   'fonctionnalites-suivies': locales(['aube-ocre', 'foret-verte', 'nuit-bleue', 'or-chaud']),
   'appel-portes': locales(['crepuscule']),
+  'boutique-rayon': locales(HUIT).slice(0, 6),
   'connexion-volets': locales(['nuit-bleue']),
   'portfolio-planches': locales(['foret-verte', 'nuit-bleue', 'ciel-clair', 'crepuscule']),
   'equipe-coulisses': [...portraitsLocaux(), ...portraitsLocaux().slice(0, 2)],
