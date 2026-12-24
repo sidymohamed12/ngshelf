@@ -81,7 +81,8 @@ export type CleImages =
   | 'temoignages-prisme'
   | 'equipe-ronde'
   | 'galerie-grille-souple'
-  | 'galerie-livre';
+  | 'galerie-livre'
+  | 'couches-eclatees';
 
 const PHOTO = (numero: number): string => `Photographie de démonstration ${numero}`;
 
@@ -292,6 +293,7 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'galerie-livre': externes(
     [1018, 514, 1036, 1011, 1015, 1031, 360, 1070].map((id) => picsum(id, 900, 1200)),
   ),
+  'couches-eclatees': externes([1080, 766].map((id) => picsum(id, 900, 900))),
 };
 
 const ILLUSTRATIONS: Readonly<Record<string, string>> = {
@@ -421,6 +423,7 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   'equipe-ronde': portraitsLocaux(),
   'galerie-grille-souple': [...locales(HUIT), ...locales(['aube-ocre'])],
   'galerie-livre': locales(HUIT),
+  'couches-eclatees': locales(['aube-ocre', 'or-chaud']),
 };
 
 /** Images de la scène `cle` : externes tant que le retour au local n'est pas fait. */

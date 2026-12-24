@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "couches-eclatees",
+  "categorie": "bloc",
+  "type": "section-contenu",
+  "titre": {
+    "fr": "Objet éclaté en couches"
+  },
+  "description": {
+    "fr": "Un objet vu de face bascule et se sépare en couches ; chacune sort à son tour avec son explication, puis tout se réassemble."
+  },
+  "tags": ["couches", "éclaté", "isométrique", "3d", "défilement", "explication", "produit"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "L'objet bascule, ses couches s'écartent, chacune glisse dehors pendant que son texte monte, et la pile se referme à la fin."
+    },
+    "moments": ["entree", "sortie", "changement"],
+    "technique": "rotateX, rotateZ et translateZ calculés en CSS d'après l'avancement de la section épinglée"
+  },
+  "parametres": [
+    {
+      "nom": "longueur",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Longueur du défilement"
+      },
+      "min": 3,
+      "max": 8,
+      "pas": 0.5,
+      "unite": "×",
+      "defaut": 5
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

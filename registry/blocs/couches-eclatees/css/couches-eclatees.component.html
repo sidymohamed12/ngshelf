@@ -1,0 +1,47 @@
+<section
+  class="cec"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+  [style.--n]="couches().length"
+>
+  <div class="cec__scene">
+    <div class="cec__titres">
+      @if (niveauTitre() === 1) {
+        <h1 class="cec__titre" [id]="id">{{ titre() }}</h1>
+      } @else {
+        <h2 class="cec__titre" [id]="id">{{ titre() }}</h2>
+      }
+    </div>
+    <div class="cec__monde" aria-hidden="true">
+      <div class="cec__pile">
+        @for (lame of lames(); track lame.nom) {
+          <div
+            class="cec__couche"
+            [style.--i]="$index"
+            [style.--h]="lame.hauteur"
+            [style.--k]="lame.place"
+            [attr.data-ton]="$index % 3"
+          >
+            @if (lame.image) {
+              <img class="cec__photo" [src]="lame.image" alt="" />
+            }
+          </div>
+        }
+      </div>
+    </div>
+    <ol class="cec__textes" role="list">
+      @for (lame of lames(); track lame.nom) {
+        <li class="cec__texte" [style.--k]="lame.place">
+          <h3 class="cec__masque">
+            <span class="cec__nom">{{ lame.nom }}</span>
+          </h3>
+          <p class="cec__masque">
+            <span class="cec__detail">{{ lame.texte }}</span>
+          </p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
