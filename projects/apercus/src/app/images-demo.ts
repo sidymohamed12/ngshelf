@@ -75,7 +75,8 @@ export type CleImages =
   | 'portfolio-planches'
   | 'avatar-nouvelles'
   | 'hero-mots-images'
-  | 'hero-diaporama';
+  | 'hero-diaporama'
+  | 'fonctionnalites-dominos';
 
 const PHOTO = (numero: number): string => `Photographie de démonstration ${numero}`;
 
@@ -276,6 +277,7 @@ const EXTERNES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   ],
   'hero-mots-images': externes([514, 1031, 1018].map((id) => picsum(id, 900, 600))),
   'hero-diaporama': externes([1036, 1018, 1015].map((id) => picsum(id, 2000, 1300))),
+  'fonctionnalites-dominos': externes([1071, 30].map((id) => picsum(id, 1300, 900))),
 };
 
 const ILLUSTRATIONS: Readonly<Record<string, string>> = {
@@ -399,6 +401,7 @@ const LOCALES: Readonly<Record<CleImages, readonly ImageDemo[]>> = {
   ],
   'hero-mots-images': locales(['or-chaud', 'aube-ocre', 'foret-verte']),
   'hero-diaporama': locales(['nuit-bleue', 'foret-verte', 'ciel-clair']),
+  'fonctionnalites-dominos': locales(['or-chaud', 'aube-ocre']),
 };
 
 /** Images de la scène `cle` : externes tant que le retour au local n'est pas fait. */
