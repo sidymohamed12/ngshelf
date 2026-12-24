@@ -1,0 +1,172 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.mni {
+  position: relative;
+  display: inline-block;
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.mni__bouton {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3.5rem;
+  padding: 0 1.125rem 0 1.5rem;
+  border: 0;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 620;
+  cursor: pointer;
+}
+.mni__bouton:focus-visible {
+  outline: 2px solid var(--ngs-color-action, #0b0b0c);
+  outline-offset: 3px;
+}
+.mni__chevron {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mni[data-ouvert] .mni__chevron {
+  rotate: 180deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mni__chevron {
+    transition: rotate 420ms cubic-bezier(0.2, 1.5, 0.4, 1);
+  }
+}
+.mni__panneau {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 10;
+  width: 17.5rem;
+  overflow: hidden;
+  border-radius: var(--ngs-radius, 10px);
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+  visibility: hidden;
+  clip-path: inset(0 60% 100% 0 round var(--ngs-radius, 10px));
+}
+.mni[data-ouvert] .mni__panneau {
+  visibility: visible;
+  clip-path: inset(0 0% 0% 0 round var(--ngs-radius, 10px));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mni__panneau {
+    transition:
+      clip-path 260ms cubic-bezier(0.65, 0, 0.35, 1),
+      visibility 0s 260ms;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mni[data-ouvert] .mni__panneau {
+    transition:
+      clip-path 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      height 460ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s;
+  }
+}
+.mni__liste {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0.375rem;
+  list-style: none;
+}
+.mni[data-dedans] .mni__liste {
+  translate: -100% 0;
+}
+.mni__liste[data-sous] {
+  translate: 100% 0;
+  visibility: hidden;
+}
+.mni__liste[data-sous][data-ici] {
+  translate: 0 0;
+  visibility: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mni__liste {
+    transition: translate 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mni__liste[data-sous] {
+    transition:
+      translate 460ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s 460ms;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mni__liste[data-sous][data-ici] {
+    transition:
+      translate 460ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s;
+  }
+}
+.mni__entree {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: calc(var(--ngs-radius, 10px) - 0.25rem);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 540;
+  text-align: left;
+  cursor: pointer;
+}
+.mni__entree[data-retour] {
+  justify-content: flex-start;
+  color: var(--ngs-color-text-muted, #5f5f66);
+}
+@media (hover: hover) {
+  .mni__entree:hover {
+    background: var(--ngs-color-action, #0b0b0c);
+    color: var(--ngs-color-on-action, #ffffff);
+  }
+}
+.mni__entree:focus-visible {
+  background: var(--ngs-color-action, #0b0b0c);
+  color: var(--ngs-color-on-action, #ffffff);
+  outline: none;
+}
+.mni__signe {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:host-context(.ngs-sans-animation) .mni__chevron,
+:host-context(.ngs-sans-animation) .mni__panneau,
+:host-context(.ngs-sans-animation) .mni[data-ouvert] .mni__panneau,
+:host-context(.ngs-sans-animation) .mni__liste {
+  transition: none;
+}

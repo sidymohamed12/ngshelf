@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "menu-niveaux",
+  "categorie": "composant",
+  "type": "menu-deroulant",
+  "titre": {
+    "fr": "Menu à niveaux glissants"
+  },
+  "description": {
+    "fr": "Un menu déroulant où un sous-menu prend la place du précédent : les listes glissent de côté et le panneau change de hauteur avec elles."
+  },
+  "tags": ["menu", "déroulant", "sous-menu", "niveaux", "actions", "panneau"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le panneau se déplie, la liste part à gauche pendant que le sous-menu arrive de droite, et la hauteur suit."
+    },
+    "moments": ["ouverture", "entree", "sortie", "changement"],
+    "technique": "hauteur mesurée de chaque liste, translate et height en transitions CSS"
+  },
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

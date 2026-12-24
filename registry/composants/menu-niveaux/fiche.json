@@ -1,0 +1,29 @@
+{
+  "usage": "<ngs-menu-niveaux libelle=\"Partager\" [entrees]=\"[{ libelle: 'Exporter', enfants: [{ libelle: 'En PDF' }] }]\" (choisir)=\"agir($event)\" />",
+  "api": [
+    {
+      "nom": "libelle",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Texte du bouton."
+    },
+    {
+      "nom": "entrees",
+      "type": "input.required<readonly EntreeNiveau[]>()",
+      "defaut": "—",
+      "role": "`{ libelle, enfants? }`, sur deux niveaux."
+    },
+    {
+      "nom": "choisir",
+      "type": "output<string>()",
+      "defaut": "—",
+      "role": "Libellé de l'entrée choisie ; le menu se ferme."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

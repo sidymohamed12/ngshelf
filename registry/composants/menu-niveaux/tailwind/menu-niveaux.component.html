@@ -1,0 +1,96 @@
+<div
+  class="group/racine relative inline-block text-ngs-text"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-ouvert]="ouvert() ? '' : null"
+  [attr.data-dedans]="niveau() >= 0 ? '' : null"
+  (keydown)="frapper($event)"
+  (focusout)="quitter($event)"
+>
+  <button
+    #bouton
+    type="button"
+    class="flex items-center gap-2.5 min-h-14 p-[0_1.125rem_0_1.5rem] border-0 rounded-ngs bg-ngs-action text-ngs-on-action font-[inherit] text-[1.125rem] font-[620] cursor-pointer focus-visible:[outline:2px_solid_var(--color-ngs-action)] focus-visible:outline-offset-3"
+    [attr.aria-expanded]="ouvert()"
+    [attr.aria-controls]="id"
+    (click)="basculer()"
+  >
+    {{ libelle()
+    }}<svg
+      class="w-5 h-5 fill-none stroke-current [stroke-width:2.5] [stroke-linecap:round] [stroke-linejoin:round] group-data-ouvert/racine:[rotate:180deg] motion-safe:[transition:rotate_420ms_cubic-bezier(.2,_1.5,_.4,_1)] in-[.ngs-sans-animation]:transition-none!"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path d="M5 9l7 7 7-7" />
+    </svg>
+  </button>
+  <div
+    class="absolute top-[calc(100%_+_.5rem)] left-0 z-10 w-70 overflow-hidden rounded-ngs bg-ngs-surface-alt invisible [clip-path:inset(0_60%_100%_0_round_var(--ngs-radius))] group-data-ouvert/racine:visible group-data-ouvert/racine:[clip-path:inset(0_0%_0%_0_round_var(--ngs-radius))] motion-safe:[transition:clip-path_260ms_cubic-bezier(.65,_0,_.35,_1),_visibility_0s_260ms] in-[.ngs-sans-animation]:transition-none! group-data-ouvert/racine:motion-safe:[transition:clip-path_520ms_cubic-bezier(.22,_1,_.36,_1),_height_460ms_cubic-bezier(.22,_1,_.36,_1),_visibility_0s]"
+    [id]="id"
+    [style.height.px]="hauteur()"
+  >
+    <ul
+      class="absolute top-0 left-0 right-0 m-0 p-1.5 list-none group-data-dedans/racine:[translate:-100%_0] data-sous:[translate:100%_0] data-sous:invisible data-sous:data-ici:[translate:0_0] data-sous:data-ici:visible motion-safe:[transition:translate_460ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none! data-sous:motion-safe:[transition:translate_460ms_cubic-bezier(.22,_1,_.36,_1),_visibility_0s_460ms] data-sous:data-ici:motion-safe:[transition:translate_460ms_cubic-bezier(.22,_1,_.36,_1),_visibility_0s]"
+      role="list"
+      [attr.inert]="ouvert() && niveau() < 0 ? null : ''"
+    >
+      @for (entree of entrees(); track entree.libelle) {
+        <li>
+          <button
+            type="button"
+            class="flex items-center justify-between gap-3 w-full min-h-13 py-0 px-4 border-0 rounded-[calc(var(--ngs-radius)_-_.25rem)] bg-transparent [color:inherit] font-[inherit] text-[1.125rem] font-[540] text-left cursor-pointer data-retour:justify-start data-retour:text-ngs-text-muted hover:bg-ngs-action hover:text-ngs-on-action focus-visible:bg-ngs-action focus-visible:text-ngs-on-action focus-visible:[outline:none]"
+            (click)="toucher(entree, $index)"
+          >
+            {{ entree.libelle }}
+            @if (entree.enfants) {
+              <svg
+                class="flex-none w-5 h-5 fill-none stroke-current [stroke-width:2.25] [stroke-linecap:round] [stroke-linejoin:round]"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            }
+          </button>
+        </li>
+      }
+    </ul>
+    @for (menu of sousMenus(); track menu.rang) {
+      <ul
+        class="absolute top-0 left-0 right-0 m-0 p-1.5 list-none group-data-dedans/racine:[translate:-100%_0] data-sous:[translate:100%_0] data-sous:invisible data-sous:data-ici:[translate:0_0] data-sous:data-ici:visible motion-safe:[transition:translate_460ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none! data-sous:motion-safe:[transition:translate_460ms_cubic-bezier(.22,_1,_.36,_1),_visibility_0s_460ms] data-sous:data-ici:motion-safe:[transition:translate_460ms_cubic-bezier(.22,_1,_.36,_1),_visibility_0s]"
+        role="list"
+        data-sous
+        [attr.aria-label]="menu.libelle"
+        [attr.data-ici]="niveau() === menu.rang ? '' : null"
+        [attr.inert]="ouvert() && niveau() === menu.rang ? null : ''"
+      >
+        @for (entree of menu.enfants; track entree.libelle) {
+          <li>
+            <button
+              type="button"
+              class="flex items-center justify-between gap-3 w-full min-h-13 py-0 px-4 border-0 rounded-[calc(var(--ngs-radius)_-_.25rem)] bg-transparent [color:inherit] font-[inherit] text-[1.125rem] font-[540] text-left cursor-pointer data-retour:justify-start data-retour:text-ngs-text-muted hover:bg-ngs-action hover:text-ngs-on-action focus-visible:bg-ngs-action focus-visible:text-ngs-on-action focus-visible:[outline:none]"
+              (click)="toucher(entree, $index)"
+            >
+              {{ entree.libelle }}
+            </button>
+          </li>
+        }
+        <li>
+          <button
+            type="button"
+            class="flex items-center justify-between gap-3 w-full min-h-13 py-0 px-4 border-0 rounded-[calc(var(--ngs-radius)_-_.25rem)] bg-transparent [color:inherit] font-[inherit] text-[1.125rem] font-[540] text-left cursor-pointer data-retour:justify-start data-retour:text-ngs-text-muted hover:bg-ngs-action hover:text-ngs-on-action focus-visible:bg-ngs-action focus-visible:text-ngs-on-action focus-visible:[outline:none]"
+            data-retour
+            (click)="remonter()"
+          >
+            <svg
+              class="flex-none w-5 h-5 fill-none stroke-current [stroke-width:2.25] [stroke-linecap:round] [stroke-linejoin:round]"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M15 5l-7 7 7 7" /></svg
+            >{{ menu.libelle }}
+          </button>
+        </li>
+      </ul>
+    }
+  </div>
+</div>
