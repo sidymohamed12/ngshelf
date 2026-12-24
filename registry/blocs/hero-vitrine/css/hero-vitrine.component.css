@@ -1,0 +1,209 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.hvi {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  background: #0b0b0c;
+  color: #ffffff;
+}
+.hvi__plan {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+  z-index: 0;
+}
+.hvi__plan[data-etat='sorti'] {
+  visibility: visible;
+  z-index: 1;
+}
+.hvi__plan[data-etat='ici'] {
+  visibility: visible;
+  z-index: 2;
+}
+.hvi__plan::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.08) 55%, rgb(0 0 0 / 0.45));
+}
+.hvi__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hvi__plan[data-etat='sorti'] .hvi__photo {
+  scale: 1.12;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hvi__plan[data-etat='sorti'] .hvi__photo {
+    transition: scale 1050ms cubic-bezier(0.72, 0, 0.16, 1);
+  }
+}
+.hvi__devant {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: min(100svh, 64rem);
+  padding: max(1.25rem, 3cqi) max(1.25rem, 5cqi) max(1.5rem, 4cqi);
+}
+.hvi__titre {
+  margin: 0;
+  font-size: clamp(1.25rem, 1rem + 0.9cqi, 2rem);
+  font-weight: 620;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.hvi__bas {
+  display: grid;
+  gap: 1.75rem;
+}
+@container (min-width: 60rem) {
+  .hvi__bas {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 4rem;
+  }
+}
+.hvi__fiches {
+  display: grid;
+  min-width: 0;
+}
+.hvi__fiche {
+  grid-area: 1 / 1;
+  align-self: end;
+  min-width: 0;
+}
+.hvi__masque {
+  overflow: hidden;
+  margin: 0;
+  padding: 0.1em 0.25rem;
+}
+.hvi__ligne {
+  display: block;
+  translate: 0 125%;
+}
+.hvi__fiche[data-etat='ici'] .hvi__ligne {
+  translate: 0 0;
+}
+.hvi__fiche[data-etat='sorti'] .hvi__ligne {
+  translate: 0 -125%;
+}
+/* « En attente » n'a pas de transition : la ligne redescend sans être vue, prête à remonter. */
+@media (prefers-reduced-motion: no-preference) {
+  .hvi__fiche[data-etat='ici'] .hvi__ligne {
+    transition: translate 900ms calc(420ms + var(--r) * 90ms) cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hvi__fiche[data-etat='sorti'] .hvi__ligne {
+    transition: translate 480ms calc(var(--r) * 50ms) cubic-bezier(0.6, 0, 0.9, 0.4);
+  }
+}
+.hvi__nom {
+  font-size: clamp(3rem, 11cqi, 12rem);
+  font-weight: 720;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+.hvi__texte {
+  max-width: 38ch;
+  font-size: clamp(1.1rem, 1rem + 0.45cqi, 1.45rem);
+  line-height: 1.45;
+}
+.hvi__action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  margin: 0.5rem 0;
+  padding: 0 1.75rem;
+  border-radius: var(--ngs-radius, 10px);
+  background: #ffffff;
+  color: #0b0b0c;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .hvi__action:hover {
+    background: #e4e4e7;
+  }
+}
+.hvi__action:focus-visible {
+  outline: 3px solid #0b0b0c;
+  outline-offset: -6px;
+}
+.hvi__vignettes {
+  display: flex;
+  gap: clamp(0.5rem, 1cqi, 0.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hvi__vignette {
+  display: block;
+  width: clamp(3rem, 9cqi, 9rem);
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid rgb(255 255 255 / 0.4);
+  border-radius: var(--ngs-radius, 10px);
+  background: none;
+  cursor: pointer;
+}
+.hvi__vignette[aria-pressed='true'] {
+  border-color: #ffffff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hvi__vignette {
+    transition:
+      border-color 200ms ease-out,
+      translate 200ms ease-out;
+  }
+}
+@media (hover: hover) {
+  .hvi__vignette:hover {
+    translate: 0 -4px;
+  }
+}
+.hvi__vignette:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+.hvi__mini {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hvi__vignette[aria-pressed='true'] .hvi__mini {
+  scale: 1.15;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hvi__mini {
+    transition: scale 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+:host-context(.ngs-sans-animation) .hvi__plan[data-etat='sorti'] .hvi__photo,
+:host-context(.ngs-sans-animation) .hvi__fiche[data-etat='ici'] .hvi__ligne,
+:host-context(.ngs-sans-animation) .hvi__fiche[data-etat='sorti'] .hvi__ligne,
+:host-context(.ngs-sans-animation) .hvi__vignette,
+:host-context(.ngs-sans-animation) .hvi__mini {
+  transition: none;
+}

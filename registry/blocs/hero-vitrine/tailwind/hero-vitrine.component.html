@@ -1,0 +1,98 @@
+<section
+  class="relative isolate w-full overflow-hidden [background:#0b0b0c] [color:#ffffff]"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+>
+  @for (vue of vues(); track $index) {
+    <div
+      #plan
+      class="group/plan absolute inset-0 overflow-hidden invisible z-0 data-[etat=sorti]:visible data-[etat=sorti]:z-1 data-[etat=ici]:visible data-[etat=ici]:z-2 after:content-[''] after:absolute after:inset-0 after:[background:linear-gradient(to_top,_rgb(0_0_0_/_.8),_rgb(0_0_0_/_.08)_55%,_rgb(0_0_0_/_.45))]"
+      [attr.data-etat]="etatDe($index)"
+      aria-hidden="true"
+    >
+      <img
+        class="block w-full h-full object-cover group-data-[etat=sorti]/plan:[scale:1.12] group-data-[etat=sorti]/plan:motion-safe:[transition:scale_1050ms_cubic-bezier(.72,_0,_.16,_1)] in-[.ngs-sans-animation]:transition-none!"
+        [src]="vue.image"
+        alt=""
+      />
+    </div>
+  }
+  <div
+    class="relative z-3 flex flex-col justify-between gap-8 min-h-[min(100svh,_64rem)] p-[max(1.25rem,_3cqi)_max(1.25rem,_5cqi)_max(1.5rem,_4cqi)]"
+  >
+    @if (niveauTitre() === 1) {
+      <h1
+        class="m-0 text-[clamp(1.25rem,_1rem_+_.9cqi,_2rem)] font-[620] leading-[1.2] tracking-[-.02em]"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h1>
+    } @else {
+      <h2
+        class="m-0 text-[clamp(1.25rem,_1rem_+_.9cqi,_2rem)] font-[620] leading-[1.2] tracking-[-.02em]"
+        [id]="id"
+      >
+        {{ titre() }}
+      </h2>
+    }
+    <div
+      class="grid gap-7 @[60rem]:[grid-template-columns:1fr_auto] @[60rem]:items-end @[60rem]:gap-16"
+    >
+      <div class="grid min-w-0" aria-live="polite">
+        @for (vue of vues(); track $index) {
+          <div
+            class="group/fiche [grid-area:1/1] self-end min-w-0"
+            [attr.data-etat]="etatDe($index)"
+            [attr.inert]="$index === etat().ici ? null : ''"
+          >
+            <p class="overflow-hidden m-0 py-[.1em] px-1">
+              <span
+                class="block [translate:0_125%] group-data-[etat=ici]/fiche:[translate:0_0] group-data-[etat=sorti]/fiche:[translate:0_-125%] group-data-[etat=ici]/fiche:motion-safe:[transition:translate_900ms_calc(420ms_+_var(--r)_*_90ms)_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/fiche:motion-safe:[transition:translate_480ms_calc(var(--r)_*_50ms)_cubic-bezier(.6,_0,_.9,_.4)] text-[clamp(3rem,_11cqi,_12rem)] font-[720] leading-[.95] tracking-[-.05em]"
+                style="--r: 0"
+                >{{ vue.nom }}</span
+              >
+            </p>
+            <p class="overflow-hidden m-0 py-[.1em] px-1">
+              <span
+                class="block [translate:0_125%] group-data-[etat=ici]/fiche:[translate:0_0] group-data-[etat=sorti]/fiche:[translate:0_-125%] group-data-[etat=ici]/fiche:motion-safe:[transition:translate_900ms_calc(420ms_+_var(--r)_*_90ms)_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/fiche:motion-safe:[transition:translate_480ms_calc(var(--r)_*_50ms)_cubic-bezier(.6,_0,_.9,_.4)] max-w-[38ch] text-[clamp(1.1rem,_1rem_+_.45cqi,_1.45rem)] leading-[1.45]"
+                style="--r: 1"
+                >{{ vue.texte }}</span
+              >
+            </p>
+            <p class="overflow-hidden m-0 py-[.1em] px-1">
+              <span
+                class="block [translate:0_125%] group-data-[etat=ici]/fiche:[translate:0_0] group-data-[etat=sorti]/fiche:[translate:0_-125%] group-data-[etat=ici]/fiche:motion-safe:[transition:translate_900ms_calc(420ms_+_var(--r)_*_90ms)_cubic-bezier(.16,_1,_.3,_1)] in-[.ngs-sans-animation]:transition-none! group-data-[etat=sorti]/fiche:motion-safe:[transition:translate_480ms_calc(var(--r)_*_50ms)_cubic-bezier(.6,_0,_.9,_.4)]"
+                style="--r: 2"
+                ><a
+                  class="inline-flex items-center min-h-13 my-2 mx-0 py-0 px-7 rounded-ngs [background:#ffffff] [color:#0b0b0c] text-[1.0625rem] font-semibold no-underline hover:[background:#e4e4e7] focus-visible:[outline:3px_solid_#0b0b0c] focus-visible:[outline-offset:-6px]"
+                  [href]="vue.href"
+                  >{{ libelleAction() }}</a
+                ></span
+              >
+            </p>
+          </div>
+        }
+      </div>
+      <ul class="flex gap-[clamp(.5rem,_1cqi,_.75rem)] m-0 p-0 list-none" role="list">
+        @for (vue of vues(); track $index) {
+          <li>
+            <button
+              #vignette
+              type="button"
+              class="group/vignette block w-[clamp(3rem,_9cqi,_9rem)] aspect-[3_/_4] p-0 overflow-hidden [border:2px_solid_rgb(255_255_255_/_.4)] rounded-ngs bg-transparent cursor-pointer aria-pressed:[border-color:#ffffff] motion-safe:[transition:border-color_200ms_ease-out,_translate_200ms_ease-out] in-[.ngs-sans-animation]:transition-none! hover:[translate:0_-4px] focus-visible:[outline:3px_solid_#ffffff] focus-visible:outline-offset-3"
+              [attr.aria-label]="vue.nom"
+              [attr.aria-pressed]="$index === etat().ici"
+              (click)="actif.set($index)"
+            >
+              <img
+                class="block w-full h-full object-cover group-aria-pressed/vignette:[scale:1.15] motion-safe:[transition:scale_700ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+                [src]="vue.image"
+                alt=""
+              />
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

@@ -74,10 +74,11 @@ describe('page catalogue', () => {
       'hero-projecteur',
       'hero-restaurant',
       'hero-rideau',
+      'hero-vitrine',
       'media-extensible',
       'mur-images',
     ]);
-    expect(statut()).toBe('6 ressources');
+    expect(statut()).toBe('7 ressources');
     const puces = [...page().querySelectorAll('.ngs-filtre-actif')].map((p) =>
       p.textContent?.trim(),
     );
@@ -122,9 +123,9 @@ describe('page catalogue', () => {
       page()
         .querySelector<HTMLElement>(`input[name="famille"][value="${valeur}"]`)
         ?.closest('label');
-    expect(option('bloc')?.querySelector('.ngs-option__compte')?.textContent).toBe('6');
+    expect(option('bloc')?.querySelector('.ngs-option__compte')?.textContent).toBe('7');
     expect(option('composant')?.classList).toContain('is-vide');
-    expect(option('')?.querySelector('.ngs-option__compte')?.textContent).toBe('6');
+    expect(option('')?.querySelector('.ngs-option__compte')?.textContent).toBe('7');
   });
 
   it('filtre par la recherche après une courte pause de frappe, et la met dans l’URL', async () => {
