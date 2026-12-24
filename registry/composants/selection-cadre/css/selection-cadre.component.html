@@ -1,0 +1,30 @@
+<fieldset class="sca" [class.ngs-sans-animation]="!animations()">
+  <legend class="sca__libelle">{{ libelle() }}</legend>
+  <div #grille class="sca__grille">
+    @for (un of choix(); track un.valeur) {
+      <label class="sca__tuile">
+        <input
+          type="radio"
+          class="sca__radio"
+          [name]="id"
+          [value]="un.valeur"
+          [checked]="valeur() === un.valeur"
+          (change)="valeur.set(un.valeur)"
+        />
+        <span class="sca__nom">{{ un.nom }}</span>
+        @if (un.detail) {
+          <span class="sca__detail">{{ un.detail }}</span>
+        }
+      </label>
+    }
+    <span
+      class="sca__cadre"
+      aria-hidden="true"
+      [attr.data-pose]="place() ? '' : null"
+      [style.--x.px]="place()?.x"
+      [style.--y.px]="place()?.y"
+      [style.--l.px]="place()?.l"
+      [style.--h.px]="place()?.h"
+    ></span>
+  </div>
+</fieldset>

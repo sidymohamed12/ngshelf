@@ -1,0 +1,39 @@
+<fieldset class="w-full m-0 p-0 border-0 text-ngs-text" [class.ngs-sans-animation]="!animations()">
+  <legend class="mb-3.5 p-0 text-[1.375rem] font-[640] leading-[1.25] tracking-[-.025em]">
+    {{ libelle() }}
+  </legend>
+  <div
+    #grille
+    class="relative grid [grid-template-columns:repeat(auto-fit,_minmax(min(100%,_11rem),_1fr))] gap-2"
+  >
+    @for (un of choix(); track un.valeur) {
+      <label
+        class="grid content-end min-h-26 py-4 px-5 rounded-ngs bg-ngs-surface-alt cursor-pointer has-focus-visible:[outline:2px_solid_var(--color-ngs-action)] has-focus-visible:outline-offset-5"
+      >
+        <input
+          type="radio"
+          class="absolute w-[1px] h-[1px] m-0 opacity-0"
+          [name]="id"
+          [value]="un.valeur"
+          [checked]="valeur() === un.valeur"
+          (change)="valeur.set(un.valeur)"
+        />
+        <span class="text-[1.375rem] font-[640] leading-[1.2] tracking-[-.03em]">{{ un.nom }}</span>
+        @if (un.detail) {
+          <span class="mt-1 text-ngs-text-muted text-[1.0625rem] leading-[1.4]">{{
+            un.detail
+          }}</span>
+        }
+      </label>
+    }
+    <span
+      class="absolute top-[var(--y,_0)] left-[var(--x,_0)] w-[var(--l,_100%)] h-[var(--h,_100%)] [border:3px_solid_var(--color-ngs-action)] rounded-ngs pointer-events-none opacity-0 data-pose:opacity-100 data-pose:motion-safe:[transition:left_520ms_cubic-bezier(.3,_1.25,_.4,_1),_top_520ms_cubic-bezier(.3,_1.25,_.4,_1),_width_420ms_cubic-bezier(.22,_1,_.36,_1),_height_420ms_cubic-bezier(.22,_1,_.36,_1)] in-[.ngs-sans-animation]:transition-none!"
+      aria-hidden="true"
+      [attr.data-pose]="place() ? '' : null"
+      [style.--x.px]="place()?.x"
+      [style.--y.px]="place()?.y"
+      [style.--l.px]="place()?.l"
+      [style.--h.px]="place()?.h"
+    ></span>
+  </div>
+</fieldset>

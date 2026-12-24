@@ -160,6 +160,7 @@ describe('page catalogue', () => {
       'champ-etiquettes',
       'champ-email',
       'chargement-colonnes',
+      'selection-cadre',
       'code-verification',
       'curseur-corde',
       'curseur',
@@ -167,7 +168,6 @@ describe('page catalogue', () => {
       'etapes-bille',
       'etapes-ruban',
       'fil-ariane-repli',
-      'infobulle-pendule',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });
