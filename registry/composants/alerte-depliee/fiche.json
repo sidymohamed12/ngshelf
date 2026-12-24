@@ -1,0 +1,41 @@
+{
+  "usage": "<ngs-alerte-depliee genre=\"succes\" titre=\"C’est enregistré\" texte=\"Vos horaires sont à jour.\" [(visible)]=\"visible\" />",
+  "api": [
+    {
+      "nom": "titre",
+      "type": "input.required<string>()",
+      "defaut": "—",
+      "role": "Message principal, court."
+    },
+    {
+      "nom": "texte",
+      "type": "input<string>()",
+      "defaut": "''",
+      "role": "Précision ; vide pour la masquer."
+    },
+    {
+      "nom": "genre",
+      "type": "input<GenreAlerte>()",
+      "defaut": "'info'",
+      "role": "`info`, `succes` ou `danger` ; une erreur est annoncée tout de suite."
+    },
+    {
+      "nom": "visible",
+      "type": "model<boolean>()",
+      "defaut": "true",
+      "role": "Vrai quand l'alerte est affichée. Liaison `[(visible)]`."
+    },
+    {
+      "nom": "fermable",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "Affiche le bouton de fermeture."
+    },
+    {
+      "nom": "animations",
+      "type": "input<boolean>()",
+      "defaut": "true",
+      "role": "false : aucun mouvement (aussi : .ngs-sans-animation sur un parent, ou mouvement réduit)."
+    }
+  ]
+}

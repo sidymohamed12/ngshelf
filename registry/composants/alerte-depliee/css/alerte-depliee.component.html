@@ -1,0 +1,37 @@
+<div
+  class="ald"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-etat]="etat()"
+  [attr.data-genre]="genre()"
+  [attr.inert]="visible() ? null : ''"
+>
+  <div class="ald__fenetre">
+    <div class="ald__bandeau">
+      <span class="ald__pastille" aria-hidden="true">
+        <svg class="ald__icone" viewBox="0 0 24 24">
+          <path class="ald__trace" pathLength="1" [attr.d]="traces[genre()]" />
+        </svg>
+      </span>
+      <div class="ald__message" [attr.role]="genre() === 'danger' ? 'alert' : 'status'">
+        @if (visible()) {
+          <p class="ald__titre">{{ titre() }}</p>
+          @if (texte()) {
+            <p class="ald__texte">{{ texte() }}</p>
+          }
+        }
+      </div>
+      @if (fermable()) {
+        <button
+          type="button"
+          class="ald__fermer"
+          aria-label="Fermer l’alerte"
+          (click)="visible.set(false)"
+        >
+          <svg class="ald__icone" viewBox="0 0 24 24" aria-hidden="true">
+            <path class="ald__croix" d="M7 7l10 10M17 7 7 17" />
+          </svg>
+        </button>
+      }
+    </div>
+  </div>
+</div>

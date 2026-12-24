@@ -1,0 +1,197 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.ald {
+  --fond: var(--ngs-color-surface-alt, #f4f4f5);
+  --teinte: var(--ngs-color-action, #0b0b0c);
+  --sur: var(--ngs-color-on-action, #ffffff);
+  display: grid;
+  grid-template-rows: 0fr;
+  width: 100%;
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.ald[data-genre='danger'] {
+  --fond: color-mix(
+    in srgb,
+    var(--ngs-color-danger, #b42318) 12%,
+    var(--ngs-color-surface, #ffffff)
+  );
+  --teinte: var(--ngs-color-danger, #b42318);
+  --sur: var(--ngs-color-surface, #ffffff);
+}
+.ald[data-etat='ici'] {
+  grid-template-rows: 1fr;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ald[data-etat='ici'] {
+    transition: grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ald[data-etat='sorti'] {
+    transition: grid-template-rows 360ms 460ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+.ald__fenetre {
+  min-height: 0;
+  overflow: hidden;
+}
+/* Fermé, le bandeau est rogné à la seule pastille. */
+.ald__bandeau {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding: 0.75rem;
+  border-radius: 1.75rem;
+  background: var(--fond);
+  clip-path: inset(0.75rem calc(100% - 3.25rem) calc(100% - 3.25rem) 0.75rem round 1.25rem);
+  opacity: 0;
+}
+.ald[data-etat='ici'] .ald__bandeau {
+  clip-path: inset(0rem 0% 0% 0rem round 1.75rem);
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ald[data-etat='ici'] .ald__bandeau {
+    transition:
+      clip-path 720ms 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 1ms;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ald[data-etat='sorti'] .ald__bandeau {
+    transition:
+      clip-path 420ms cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 120ms 520ms;
+  }
+}
+.ald__pastille {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--teinte);
+  color: var(--sur);
+  scale: 0;
+}
+.ald[data-etat='ici'] .ald__pastille {
+  scale: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ald[data-etat='ici'] .ald__pastille {
+    transition: scale 460ms cubic-bezier(0.2, 1.7, 0.4, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ald[data-etat='sorti'] .ald__pastille {
+    transition: scale 240ms 400ms cubic-bezier(0.6, -0.4, 0.8, 0.4);
+  }
+}
+.ald__icone {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.ald__trace {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.ald[data-etat='ici'] .ald__trace {
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ald[data-etat='ici'] .ald__trace {
+    transition: stroke-dashoffset 520ms 320ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+.ald__croix {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.ald__message {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0;
+  opacity: 0;
+  translate: 0 1.25rem;
+}
+.ald[data-etat='ici'] .ald__message {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ald[data-etat='ici'] .ald__message {
+    transition:
+      opacity 320ms 480ms ease-out,
+      translate 620ms 440ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ald[data-etat='sorti'] .ald__message {
+    transition:
+      opacity 160ms ease-in,
+      translate 260ms ease-in;
+  }
+}
+.ald__titre {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 620;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.ald__texte {
+  margin: 0.125rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.ald__fermer {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.125rem -0.125rem -0.125rem 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .ald__fermer:hover {
+    background: color-mix(in srgb, var(--ngs-color-text, #0b0b0c) 8%, transparent);
+  }
+}
+.ald__fermer:focus-visible {
+  outline: 2px solid var(--teinte);
+  outline-offset: -3px;
+}
+:host-context(.ngs-sans-animation) .ald,
+:host-context(.ngs-sans-animation) .ald[data-etat='ici'] .ald__bandeau,
+:host-context(.ngs-sans-animation) .ald[data-etat='sorti'] .ald__bandeau,
+:host-context(.ngs-sans-animation) .ald[data-etat='ici'] .ald__pastille,
+:host-context(.ngs-sans-animation) .ald[data-etat='sorti'] .ald__pastille,
+:host-context(.ngs-sans-animation) .ald[data-etat='ici'] .ald__trace,
+:host-context(.ngs-sans-animation) .ald[data-etat='ici'] .ald__message,
+:host-context(.ngs-sans-animation) .ald[data-etat='sorti'] .ald__message {
+  transition: none;
+}

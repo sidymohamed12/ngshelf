@@ -144,6 +144,7 @@ describe('page catalogue', () => {
     await ouvrir('/catalogue?c=composants&tri=az');
     expect(slugs()).toEqual([
       'accordeon-ressort',
+      'alerte-depliee',
       'avatars-ressort',
       'badge-statut',
       'chargement-bulle',
@@ -166,7 +167,6 @@ describe('page catalogue', () => {
       'liens-marquees',
       'liste-raturee',
       'menu-eventail',
-      'navbar-marches',
     ]);
     expect(page().querySelector<HTMLSelectElement>('#tri')?.value).toBe('az');
   });

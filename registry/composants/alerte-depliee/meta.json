@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "slug": "alerte-depliee",
+  "categorie": "composant",
+  "type": "alerte",
+  "titre": {
+    "fr": "Alerte qui se déroule"
+  },
+  "description": {
+    "fr": "Une alerte qui naît d'une simple pastille : elle se déroule en bandeau, dit son message, puis se renroule quand on la ferme."
+  },
+  "tags": ["alerte", "message", "bandeau", "avertissement", "erreur", "succès"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "La pastille saute, le bandeau se déroule depuis elle et le texte monte ; à la fermeture, tout rentre dans la pastille, qui disparaît."
+    },
+    "moments": ["entree", "sortie"],
+    "technique": "clip-path arrondi, scale et grid-template-rows en transitions CSS"
+  },
+  "parametres": [
+    {
+      "nom": "genre",
+      "genre": "choix",
+      "libelle": {
+        "fr": "Genre"
+      },
+      "options": [
+        {
+          "valeur": "info",
+          "libelle": {
+            "fr": "Information"
+          }
+        },
+        {
+          "valeur": "succes",
+          "libelle": {
+            "fr": "Succès"
+          }
+        },
+        {
+          "valeur": "danger",
+          "libelle": {
+            "fr": "Erreur"
+          }
+        }
+      ],
+      "defaut": "info"
+    }
+  ],
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}
