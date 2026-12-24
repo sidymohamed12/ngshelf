@@ -1,0 +1,66 @@
+<section
+  class="group/racine w-full h-[calc(var(--longueur,_3)_*_100svh)] bg-ngs-surface data-fige:h-auto"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.data-fige]="fige() ? '' : null"
+  [style.--longueur]="longueur()"
+  [attr.aria-labelledby]="id"
+  [style.--n]="chapitres().length"
+>
+  <div
+    class="sticky top-0 w-full h-[100svh] overflow-hidden [background:#0b0b0c] [color:#ffffff] group-data-fige/racine:relative group-data-fige/racine:h-auto"
+  >
+    <ol class="[--t:calc(var(--p,_0)_*_(var(--n)_-_.8))] m-0 p-0 list-none" role="list">
+      @for (chapitre of chapitres(); track $index) {
+        <li
+          class="[--d:calc(var(--t)_-_var(--i))] [--e:clamp(0,_(var(--d)_+_1)_*_1.9_-_.9,_1)] [--s:clamp(0,_var(--d)_*_1.9_-_.9,_1)] absolute inset-0 overflow-hidden [clip-path:polygon(0_calc(100%_-_var(--e)_*_130%),_100%_calc(130%_-_var(--e)_*_130%),_100%_101%,_0_101%)] group-data-fige/racine:relative group-data-fige/racine:h-[min(100svh,_52rem)] group-data-fige/racine:[clip-path:none] after:content-[''] after:absolute after:inset-0 after:[background:linear-gradient(to_top,_rgb(0_0_0_/_.78),_rgb(0_0_0_/_.2)_60%,_rgb(0_0_0_/_.5))] after:opacity-100"
+          [style.--i]="$index"
+        >
+          <img
+            class="absolute inset-0 w-full h-full object-cover [scale:calc(1.3_-_var(--e)_*_.24)] [translate:0_calc((1_-_var(--e))_*_14%_-_var(--s)_*_9%)] [will-change:translate] group-data-fige/racine:[scale:1] group-data-fige/racine:[translate:none]"
+            [src]="chapitre.image"
+            [alt]="chapitre.description ?? ''"
+          />
+          <div
+            class="absolute inset-[auto_0_0_0] z-1 grid gap-4 p-[max(1.25rem,_5cqi)] @[60rem]:[grid-template-columns:2fr_1fr] @[60rem]:items-end @[60rem]:gap-16"
+          >
+            <p class="overflow-hidden m-0 pb-[.15em]">
+              <span
+                class="[--a:clamp(0,_(var(--d)_+_.34)_*_3,_1)] [--q:clamp(0,_(var(--d)_-_.24)_*_3.2,_1)] block text-[clamp(3rem,_11cqi,_11rem)] font-bold leading-[.95] tracking-[-.05em] text-balance [translate:0_calc((1_-_var(--a))_*_(1_-_var(--a))_*_120%_-_var(--q)_*_var(--q)_*_125%)] group-data-fige/racine:[translate:none]"
+                >{{ chapitre.nom }}</span
+              >
+            </p>
+            <p class="overflow-hidden m-0 pb-[.15em]">
+              <span
+                class="[--a:clamp(0,_(var(--d)_+_.26)_*_3.8,_1)] [--q:clamp(0,_(var(--d)_-_.2)_*_3.2,_1)] block max-w-[36ch] text-[clamp(1.1rem,_1rem_+_.45cqi,_1.45rem)] leading-[1.45] text-pretty [translate:0_calc((1_-_var(--a))_*_(1_-_var(--a))_*_115%_-_var(--q)_*_var(--q)_*_125%)] group-data-fige/racine:[translate:none]"
+                >{{ chapitre.texte }}</span
+              >
+            </p>
+          </div>
+        </li>
+      }
+    </ol>
+    <div
+      class="absolute inset-[0_0_auto_0] z-2 grid gap-4 p-[max(1.25rem,_2.5cqi)_max(1.25rem,_5cqi)]"
+    >
+      @if (niveauTitre() === 1) {
+        <h1
+          class="m-0 text-[clamp(1.125rem,_1rem_+_.5cqi,_1.5rem)] font-semibold leading-[1.3] tracking-[-.015em]"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h1>
+      } @else {
+        <h2
+          class="m-0 text-[clamp(1.125rem,_1rem_+_.5cqi,_1.5rem)] font-semibold leading-[1.3] tracking-[-.015em]"
+          [id]="id"
+        >
+          {{ titre() }}
+        </h2>
+      }
+      <span
+        class="h-[2px] rounded-full [background:#ffffff] [scale:var(--p,_0)_1] [transform-origin:0_50%] group-data-fige/racine:hidden"
+        aria-hidden="true"
+      ></span>
+    </div>
+  </div>
+</section>

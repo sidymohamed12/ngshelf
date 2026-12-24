@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "chapitres-volet",
+  "categorie": "bloc",
+  "type": "section-contenu",
+  "titre": {
+    "fr": "Chapitres en volets obliques"
+  },
+  "description": {
+    "fr": "Des chapitres plein écran : chaque photo arrive en volet oblique par-dessus la précédente, pendant que l'ancien titre s'en va par le haut."
+  },
+  "tags": ["chapitres", "récit", "photo", "volet", "oblique", "défilement", "plein-écran"],
+  "contratTokens": 1,
+  "motion": {
+    "resume": {
+      "fr": "Le titre du chapitre sort par le haut, la photo suivante monte en biais et recouvre l'ancienne qui recule, puis le nouveau titre entre à son tour."
+    },
+    "moments": ["entree", "sortie", "changement"],
+    "technique": "clip-path en polygone et translate calculés en CSS d'après l'avancement de la section épinglée"
+  },
+  "parametres": [
+    {
+      "nom": "longueur",
+      "genre": "nombre",
+      "libelle": {
+        "fr": "Longueur du défilement"
+      },
+      "min": 2,
+      "max": 8,
+      "pas": 0.5,
+      "unite": "×",
+      "defaut": 4.5
+    }
+  ],
+  "rendu": "grand-ecran",
+  "variantes": ["tailwind", "css"],
+  "angularMin": "22.0",
+  "licence": "MIT",
+  "auteur": {
+    "nom": "Sidy"
+  },
+  "statut": "provisoire",
+  "ajouteLe": "2026-12-24",
+  "dependances": {
+    "npm": [],
+    "ressources": []
+  }
+}

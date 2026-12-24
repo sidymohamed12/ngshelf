@@ -1,0 +1,153 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.chv {
+  width: 100%;
+  height: calc(var(--longueur, 3) * 100svh);
+  background: var(--ngs-color-surface, #ffffff);
+}
+.chv[data-fige] {
+  height: auto;
+}
+.chv__scene {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+.chv__scene {
+  background: #0b0b0c;
+  color: #ffffff;
+}
+.chv[data-fige] .chv__scene {
+  position: relative;
+  height: auto;
+}
+.chv__liste {
+  --t: calc(var(--p, 0) * (var(--n) - 0.8));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chv__volet {
+  --d: calc(var(--t) - var(--i));
+  --e: clamp(0, (var(--d) + 1) * 1.9 - 0.9, 1);
+  --s: clamp(0, var(--d) * 1.9 - 0.9, 1);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: polygon(
+    0 calc(100% - var(--e) * 130%),
+    100% calc(130% - var(--e) * 130%),
+    100% 101%,
+    0 101%
+  );
+}
+.chv[data-fige] .chv__volet {
+  position: relative;
+  height: min(100svh, 52rem);
+  clip-path: none;
+}
+.chv__volet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.78), rgb(0 0 0 / 0.2) 60%, rgb(0 0 0 / 0.5));
+  opacity: 1;
+}
+.chv__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: calc(1.3 - var(--e) * 0.24);
+  translate: 0 calc((1 - var(--e)) * 14% - var(--s) * 9%);
+  will-change: translate;
+}
+.chv[data-fige] .chv__photo {
+  scale: 1;
+  translate: none;
+}
+.chv__propos {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 1;
+  display: grid;
+  gap: 1rem;
+  padding: max(1.25rem, 5cqi);
+}
+@container (min-width: 60rem) {
+  .chv__propos {
+    grid-template-columns: 2fr 1fr;
+    align-items: end;
+    gap: 4rem;
+  }
+}
+.chv__masque {
+  overflow: hidden;
+  margin: 0;
+  padding-bottom: 0.15em;
+}
+.chv__nom {
+  --a: clamp(0, (var(--d) + 0.34) * 3, 1);
+  --q: clamp(0, (var(--d) - 0.24) * 3.2, 1);
+  display: block;
+  font-size: clamp(3rem, 11cqi, 11rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+  translate: 0 calc((1 - var(--a)) * (1 - var(--a)) * 120% - var(--q) * var(--q) * 125%);
+}
+.chv__detail {
+  --a: clamp(0, (var(--d) + 0.26) * 3.8, 1);
+  --q: clamp(0, (var(--d) - 0.2) * 3.2, 1);
+  display: block;
+  max-width: 36ch;
+  font-size: clamp(1.1rem, 1rem + 0.45cqi, 1.45rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+  translate: 0 calc((1 - var(--a)) * (1 - var(--a)) * 115% - var(--q) * var(--q) * 125%);
+}
+.chv[data-fige] .chv__nom {
+  translate: none;
+}
+.chv[data-fige] .chv__detail {
+  translate: none;
+}
+.chv__tete {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 2;
+  display: grid;
+  gap: 1rem;
+  padding: max(1.25rem, 2.5cqi) max(1.25rem, 5cqi);
+}
+.chv__titre {
+  margin: 0;
+  font-size: clamp(1.125rem, 1rem + 0.5cqi, 1.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+.chv__jauge {
+  height: 2px;
+  border-radius: 999px;
+  background: #ffffff;
+  scale: var(--p, 0) 1;
+  transform-origin: 0 50%;
+}
+.chv[data-fige] .chv__jauge {
+  display: none;
+}
