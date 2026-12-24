@@ -1,0 +1,34 @@
+<section
+  class="cdi"
+  [class.ngs-sans-animation]="!animations()"
+  [attr.aria-labelledby]="id"
+  [attr.data-cache]="cache() ? '' : null"
+>
+  <div class="cdi__tete">
+    @if (niveauTitre() === 1) {
+      <h1 class="cdi__titre" [id]="id">{{ titre() }}</h1>
+    } @else {
+      <h2 class="cdi__titre" [id]="id">{{ titre() }}</h2>
+    }
+    @if (texte()) {
+      <p class="cdi__texte">{{ texte() }}</p>
+    }
+  </div>
+  <ul class="cdi__liste" role="list">
+    @for (disque of disques(); track disque.libelle) {
+      <li
+        class="cdi__mesure"
+        [style.--i]="$index"
+        [style.--part]="disque.part"
+        [style.--taille]="disque.taille"
+        [attr.data-ton]="$index % 3"
+      >
+        <span class="cdi__disque" aria-hidden="true"></span>
+        <span class="cdi__valeur"
+          ><span class="cdi__monte">{{ disque.affiche }}</span></span
+        >
+        <span class="cdi__libelle">{{ disque.libelle }}</span>
+      </li>
+    }
+  </ul>
+</section>

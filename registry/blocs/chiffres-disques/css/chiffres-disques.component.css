@@ -1,0 +1,168 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:host {
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  font-family: var(--ngs-font-family, system-ui, sans-serif);
+  color: var(--ngs-color-text, #0b0b0c);
+}
+.cdi {
+  width: 100%;
+  padding: clamp(3.5rem, 7cqi, 7rem) max(1.25rem, 5cqi);
+  background: var(--ngs-color-surface, #ffffff);
+  overflow: hidden;
+}
+.cdi__tete {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-bottom: clamp(2rem, 4cqi, 4rem);
+}
+@container (min-width: 64rem) {
+  .cdi__tete {
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 4rem;
+  }
+}
+.cdi__titre {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 1.3rem + 4cqi, 5.5rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.cdi__texte {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--ngs-color-text-muted, #5f5f66);
+  font-size: clamp(1.05rem, 1rem + 0.25cqi, 1.25rem);
+  line-height: 1.5;
+}
+.cdi__liste {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  max-width: 90rem;
+  margin: 0;
+  margin-inline: auto;
+  padding: 0;
+  list-style: none;
+}
+@container (min-width: 48rem) {
+  .cdi__liste {
+    display: flex;
+    align-items: flex-end;
+    gap: 0;
+  }
+}
+/* Les disques se touchent : leurs diamètres se partagent la largeur. */
+.cdi__mesure {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  width: max(11rem, calc(var(--taille) * 100%));
+  aspect-ratio: 1;
+  text-align: center;
+}
+@container (min-width: 48rem) {
+  .cdi__mesure {
+    flex: none;
+    width: calc(var(--part) * 100%);
+  }
+}
+.cdi__mesure[data-ton='0'] {
+  color: var(--ngs-color-on-action, #ffffff);
+}
+.cdi__disque {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--ngs-color-action, #0b0b0c);
+  transform-origin: 50% 100%;
+}
+.cdi__mesure[data-ton='1'] .cdi__disque {
+  background: var(--ngs-color-surface-alt, #f4f4f5);
+}
+.cdi__mesure[data-ton='2'] .cdi__disque {
+  border: 3px solid var(--ngs-color-text, #0b0b0c);
+  background: none;
+}
+.cdi[data-cache] .cdi__disque {
+  scale: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cdi__disque {
+    transition: scale 1000ms calc(var(--i) * 110ms) cubic-bezier(0.25, 1.45, 0.4, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cdi[data-cache] .cdi__disque {
+    transition: scale 380ms calc(var(--i) * 40ms) cubic-bezier(0.6, 0, 0.8, 0.3);
+  }
+}
+.cdi__valeur {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  font-size: clamp(2.25rem, calc(var(--taille) * 11cqi), 9rem);
+  font-weight: 720;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.cdi__monte {
+  display: block;
+  padding: 0 0.06em 0.06em;
+}
+.cdi[data-cache] .cdi__monte {
+  translate: 0 110%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cdi__monte {
+    transition: translate 820ms calc(var(--i) * 110ms + 380ms) cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cdi[data-cache] .cdi__monte {
+    transition: translate 260ms cubic-bezier(0.7, 0, 0.8, 0.3);
+  }
+}
+.cdi__libelle {
+  position: relative;
+  max-width: 10ch;
+  margin-top: 0.25rem;
+  font-size: clamp(1rem, 0.7rem + 0.8cqi, 1.375rem);
+  font-weight: 560;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.cdi[data-cache] .cdi__libelle {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cdi__libelle {
+    transition: opacity 420ms calc(var(--i) * 110ms + 560ms) ease-out;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cdi[data-cache] .cdi__libelle {
+    transition: opacity 180ms ease-in;
+  }
+}
+:host-context(.ngs-sans-animation) .cdi__disque,
+:host-context(.ngs-sans-animation) .cdi[data-cache] .cdi__disque,
+:host-context(.ngs-sans-animation) .cdi__monte,
+:host-context(.ngs-sans-animation) .cdi[data-cache] .cdi__monte,
+:host-context(.ngs-sans-animation) .cdi__libelle,
+:host-context(.ngs-sans-animation) .cdi[data-cache] .cdi__libelle {
+  transition: none;
+}
