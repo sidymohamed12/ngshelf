@@ -1,0 +1,41 @@
+<section class="fme" [class.ngs-sans-animation]="!animations()" [attr.aria-labelledby]="id">
+  <div class="fme__grille">
+    <div>
+      @if (niveauTitre() === 1) {
+        <h1 class="fme__titre" [id]="id">{{ titre() }}</h1>
+      } @else {
+        <h2 class="fme__titre" [id]="id">{{ titre() }}</h2>
+      }
+      @if (texte()) {
+        <p class="fme__texte">{{ texte() }}</p>
+      }
+      <ul class="fme__choix" role="list">
+        @for (une of questions(); track $index) {
+          <li>
+            <button
+              type="button"
+              class="fme__bouton"
+              [attr.aria-pressed]="etatDe($index) === 'ici'"
+              [attr.aria-controls]="id + '-fil'"
+              (click)="actif.set($index)"
+            >
+              {{ une.question }}
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+    <div class="fme__fil" [id]="id + '-fil'" aria-live="polite">
+      @for (une of questions(); track $index) {
+        <div class="fme__echange" [attr.data-etat]="etatDe($index)">
+          <p class="fme__demande">{{ une.question }}</p>
+          <p class="fme__reponse">{{ une.reponse }}</p>
+        </div>
+      }
+      <div #saisie class="fme__saisie" aria-hidden="true">
+        <span class="fme__point"></span><span class="fme__point"></span
+        ><span class="fme__point"></span>
+      </div>
+    </div>
+  </div>
+</section>
